@@ -10,15 +10,15 @@ benchmark copy. Reorganization follows the transfer.
 
 ## Requirements checklist
 
-- [ ] The standalone repository contains both benchmark workstreams, their
+- [x] The standalone repository contains both benchmark workstreams, their
   tests, examples, frozen inputs, documentation, and task history, including
   this migration task. Retained experiment evidence is recoverable from
   the destination repository or its documented archive.
-- [ ] The new repository installs and runs independently of the original
+- [x] The new repository installs and runs independently of the original
   workspace. Hosted runs use Crystal Lattice as an external dependency.
-- [ ] The new repository includes an adapted `AGENTS.md` and maintained
+- [x] The new repository includes an adapted `AGENTS.md` and maintained
   documentation guidance derived from the current Crystal Lattice guides.
-- [ ] The verified handoff makes the original benchmark copy safe to
+- [x] The verified handoff makes the original benchmark copy safe to
   retire and leaves a pointer to its new home. Preserve the current
   benchmark and results layout through this transfer, with path and setup
   changes needed for standalone operation. Schedule broader organization
@@ -105,9 +105,9 @@ removing the inventoried source copies and updating surviving references.
   standalone setup and links.
 - [x] Validate the standalone install, historical replay, and Crystal
   Lattice dependency.
-- [ ] Publish the public repository and verify the fresh clone and
+- [x] Publish the public repository and verify the fresh clone and
   reviewed evidence archive.
-- [ ] Update the source repository's references and retire its migrated
+- [x] Update the source repository's references and retire its migrated
   copies after the handoff checks. Record completion in the transferred
   copy of this task.
 
@@ -140,3 +140,25 @@ removing the inventoried source copies and updating surviving references.
 - The 71-test suite passed with Node.js available. Recomputed the 52
   Task 180 workload-band rows from the 230 exported scores.
   See [the results guide](../../docs/results.md) for the archive.
+
+
+## Completion Notes
+
+- Published `dynamicprogrammingsolutions/recall-and-reason` with both
+  benchmark families, their code and tests, the adapted documentation
+  guide, and the complete benchmark task directory. The checkout beside
+  Crystal Lattice retains the existing code and results layout.
+- A fresh public clone installed successfully, passed all 71 tests with
+  Node.js available, and generated the expected seeded examples. The
+  `historical-results-v1` release archive and all 2,453 per-file checksums
+  verified after download. All 2,650 retained evidence files matched
+  their source hashes at handoff.
+- Standard and Flex API smoke requests returned correct replies, their
+  respective provider-reported service tiers, and nonzero reasoning
+  usage. Both requested medium explicitly. The provider response did
+  not expose the exact effective effort for independent verification.
+- Retired the original local benchmark and task copies after
+  verification. The Crystal Lattice checkout has a pointer at
+  `tools/closed-book-recall/README.md`. The originals are recoverable
+  from the sibling checkout's private `.migration/source-checkout/`.
+- Task 240 tracks reporting and layout changes after this transfer.

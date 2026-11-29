@@ -32,7 +32,7 @@ models and reasoning settings.
   summary tables and primary/secondary chart atlases across current and
   historical results while retaining detailed evidence. Owner:
   `tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md`.
-- [ ] **Standalone repository:** Move both benchmark workstreams and their
+- [x] **Standalone repository:** Move both benchmark workstreams and their
   evidence, documentation, and tasks to Recall & Reason. Verify the
   handoff before cleaning up the Crystal Lattice checkout. Owner:
   `tasks/20261126-llm-recall-and-reasoning-benchmarks/250-migrate-recall-and-reason.md`.
@@ -67,4 +67,4 @@ models and reasoning settings.
 - [x] `tasks/20261126-llm-recall-and-reasoning-benchmarks/220-scale-ordered-arithmetic-and-dependencies.md`
 - [ ] `tasks/20261126-llm-recall-and-reasoning-benchmarks/230-compare-models-across-arithmetic-scaling-profiles.md`
 - [ ] `tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md`
-- [ ] `tasks/20261126-llm-recall-and-reasoning-benchmarks/250-migrate-recall-and-reason.md`
+- [x] `tasks/20261126-llm-recall-and-reasoning-benchmarks/250-migrate-recall-and-reason.md`
