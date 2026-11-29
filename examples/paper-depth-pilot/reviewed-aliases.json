@@ -1,0 +1,14 @@
+{
+  "MN1": ["a depthwise convolution"],
+  "MN3": [
+    "the expansion of the 15th bottleneck layer",
+    "15th bottleneck layer",
+    "the expansion of the 15th MobileNetV2 bottleneck layer"
+  ],
+  "MN4": ["22.1 percentage points"],
+  "AN2": [
+    "Convolutional layer 3",
+    "third convolutional layer (Conv3)",
+    "the third convolutional layer (conv3)"
+  ]
+}

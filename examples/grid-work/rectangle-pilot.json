@@ -1,0 +1,10 @@
+{
+  "seeds": [42076, 67103, 94117],
+  "max_draws": 30,
+  "profiles": {
+    "baseline": {"width": 4, "rows": 8, "lookback": 3, "calculations": 1},
+    "more-work": {"width": 4, "rows": 8, "lookback": 3, "calculations": 3},
+    "deeper": {"width": 2, "rows": 24, "lookback": 3, "calculations": 1, "wiring": "spine"},
+    "wider": {"width": 8, "rows": 8, "lookback": 5, "calculations": 1}
+  }
+}

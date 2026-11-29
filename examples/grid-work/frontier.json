@@ -1,0 +1,12 @@
+{
+  "seed": 3622496,
+  "grid": {"width": 3, "operations": 2, "seed_rows": 12, "operators": ["+", "*"], "modulus": 7},
+  "conditions": ["near", "spread", "frontier"],
+  "candidate_cap": 1200,
+  "targets": {"sensitive_seed_cells": [1, 4], "sensitive_early_cells": [1, 4]},
+  "workloads": [
+    {"rows": 18, "pairs": 5, "lag_caps": {"near": 4, "spread": 12, "frontier": 17}, "cuts": {"frontier": 12}, "live_bands": {"near": [8, 13], "spread": [16, 28], "frontier": [36, 44]}},
+    {"rows": 24, "pairs": 5, "lag_caps": {"near": 4, "spread": 12, "frontier": 23}, "cuts": {"frontier": 16}, "live_bands": {"near": [8, 13], "spread": [16, 29], "frontier": [48, 56]}},
+    {"rows": 32, "pairs": 5, "lag_caps": {"near": 4, "spread": 12, "frontier": 31}, "cuts": {"frontier": 21}, "live_bands": {"near": [8, 13], "spread": [16, 30], "frontier": [63, 71]}}
+  ]
+}

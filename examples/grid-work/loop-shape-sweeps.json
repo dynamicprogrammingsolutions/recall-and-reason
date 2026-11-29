@@ -1,0 +1,80 @@
+{
+  "seeds": [42076, 42090, 42120],
+  "minimum_density": 0.5,
+  "sweeps": [
+    {
+      "id": "repeat-size-2",
+      "label": "Repeat / depth · size 2",
+      "parameter_name": "repeat",
+      "vary": "repeat",
+      "values": [2, 3, 4, 6, 8, 12],
+      "base": {"size": 2, "calculations": 1}
+    },
+    {
+      "id": "repeat-size-4",
+      "label": "Repeat / depth · size 4",
+      "parameter_name": "repeat",
+      "vary": "repeat",
+      "values": [2, 3, 4, 6, 8, 12],
+      "base": {"size": 4, "calculations": 1}
+    },
+    {
+      "id": "width-height-2",
+      "label": "Width · height 2",
+      "parameter_name": "width",
+      "settings": [
+        {"parameter": 2, "baseline": true, "spec": {"size": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 3, "spec": {"size": null, "width": 3, "height": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 4, "spec": {"size": null, "width": 4, "height": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 6, "spec": {"size": null, "width": 6, "height": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 8, "spec": {"size": null, "width": 8, "height": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 12, "spec": {"size": null, "width": 12, "height": 2, "calculations": 1, "repeat": 2}}
+      ]
+    },
+    {
+      "id": "width-height-4",
+      "label": "Width · height 4",
+      "parameter_name": "width",
+      "settings": [
+        {"parameter": 4, "baseline": true, "spec": {"size": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 6, "spec": {"size": null, "width": 6, "height": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 8, "spec": {"size": null, "width": 8, "height": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 12, "spec": {"size": null, "width": 12, "height": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 16, "spec": {"size": null, "width": 16, "height": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 24, "spec": {"size": null, "width": 24, "height": 4, "calculations": 1, "repeat": 2}}
+      ]
+    },
+    {
+      "id": "calculations-size-4",
+      "label": "Calculations per cell · size 4",
+      "parameter_name": "calculations",
+      "vary": "calculations",
+      "values": [1, 2, 3],
+      "base": {"size": 4, "repeat": 2}
+    },
+    {
+      "id": "height-density-50",
+      "label": "Height + calculations · ≥50% density",
+      "parameter_name": "height",
+      "settings": [
+        {"parameter": 4, "baseline": true, "spec": {"size": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 6, "spec": {"size": null, "width": 4, "height": 6, "calculations": 2, "repeat": 2}},
+        {"parameter": 8, "spec": {"size": null, "width": 4, "height": 8, "calculations": 3, "repeat": 2}},
+        {"parameter": 10, "spec": {"size": null, "width": 4, "height": 10, "calculations": 4, "repeat": 2}},
+        {"parameter": 12, "spec": {"size": null, "width": 4, "height": 12, "calculations": 5, "repeat": 2}}
+      ]
+    },
+    {
+      "id": "coupled-size-repeat",
+      "label": "Coupled size + repeat · ≥50% density",
+      "parameter_name": "size",
+      "settings": [
+        {"parameter": 2, "baseline": true, "spec": {"size": 2, "calculations": 1, "repeat": 2}},
+        {"parameter": 4, "baseline": true, "spec": {"size": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 5, "spec": {"size": 5, "calculations": 2, "repeat": 2}},
+        {"parameter": 6, "spec": {"size": 6, "calculations": 2, "repeat": 3}},
+        {"parameter": 7, "spec": {"size": 7, "calculations": 3, "repeat": 3}}
+      ]
+    }
+  ]
+}

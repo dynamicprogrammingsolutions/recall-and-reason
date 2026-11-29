@@ -1,0 +1,32 @@
+{
+  "plugins": [
+    "path:${env:BUILTIN_PLUGINS}/openai_responses",
+    "path:${env:BUILTIN_PLUGINS}/feature-request-options",
+    "path:${env:BUILTIN_PLUGINS}/feature-system-message",
+    "plugins.tool_gating_feature.ToolGatingFeature"
+  ],
+  "plugin_policy": {
+    "allow_bash_tools": false
+  },
+  "providers": {
+    "openai-standard": {
+      "provider": "openai_responses",
+      "auth_mode": "api",
+      "system_message_as_instructions": true,
+      "strip_leading_system_or_developer_message": true,
+      "enable_web_search": false,
+      "disable_all_tools": true,
+      "enable_openai_automatic_compaction": false,
+      "reasoning_effort": "low",
+      "enable_flex_processing": false,
+      "enable_fast_mode": false
+    }
+  },
+  "agents": {
+    "api-standard-reason": {
+      "provider": "openai-standard",
+      "model": "gpt-6-luna",
+      "system_message": "Solve the problem using only the supplied data and follow its answer format."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "models": [
+    "gpt-6-astra",
+    "gpt-6.2-astra"
+  ],
+  "repeats": 3,
+  "batch_size": 10,
+  "concurrency": 10,
+  "timeout": 110,
+  "attempts": 3
+}

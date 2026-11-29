@@ -1,0 +1,18 @@
+{
+  "family": "rulebook",
+  "seed": 351872610,
+  "depth_edges": [192, 270, 376, 524, 733, 1025],
+  "width_edges": [2, 3, 5, 8, 12],
+  "max_evaluations_by_wave": [2048, 2880, 4011, 5590, 7820],
+  "per_cell": 2,
+  "models": [
+    "gpt-6-luna", "gpt-6.1-terra", "gpt-5.6-terra",
+    "gpt-5.6-sol", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.2-sol"
+  ],
+  "full_wave_models": ["gpt-5.6-sol", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.2-sol"],
+  "effort": "medium",
+  "concurrency": 10,
+  "timeout": 240,
+  "requests_per_minute": 60,
+  "min_tail_support": 3
+}

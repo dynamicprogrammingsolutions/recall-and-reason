@@ -1,0 +1,19 @@
+{
+  "seeds": [43006, 43007, 43035],
+  "minimum_density": 0.08,
+  "directions": [
+    {
+      "id": "natural-height-matched-work",
+      "label": "Natural height at matched effective work",
+      "parameter_name": "height",
+      "settings": [
+        {"parameter": 4, "spec": {"size": null, "width": 4, "height": 4, "calculations": 1, "repeat": 8, "rule_rows": 4}},
+        {"parameter": 6, "spec": {"size": null, "width": 4, "height": 6, "calculations": 1, "repeat": 5, "rule_rows": 8}},
+        {"parameter": 8, "spec": {"size": null, "width": 4, "height": 8, "calculations": 1, "repeat": 11, "rule_rows": 4}},
+        {"parameter": 12, "spec": {"size": null, "width": 4, "height": 12, "calculations": 1, "repeat": 6, "rule_rows": 8}},
+        {"parameter": 16, "spec": {"size": null, "width": 4, "height": 16, "calculations": 1, "repeat": 10, "rule_rows": 6}},
+        {"parameter": 24, "spec": {"size": null, "width": 4, "height": 24, "calculations": 1, "repeat": 4, "rule_rows": 16}}
+      ]
+    }
+  ]
+}

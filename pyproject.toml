@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "closed-book-recall"
+version = "0.1.0"
+description = "Tool-free LLM benchmarks for factual recall and procedural reasoning"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8"]
+
+[project.scripts]
+recall-bench = "recallbench.cli:main"
+reason-bench = "reasonbench.cli:main"
+grid-bench = "gridbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["recallbench*", "reasonbench*", "gridbench*"]

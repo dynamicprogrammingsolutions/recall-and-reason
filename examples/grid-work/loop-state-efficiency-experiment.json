@@ -1,0 +1,32 @@
+{
+  "seeds": [43006, 43007, 43035],
+  "minimum_density": 0.08,
+  "directions": [
+    {
+      "id": "state-combination",
+      "label": "Height + repeat + calculations transition",
+      "parameter_name": "height/repeat/calculations",
+      "settings": [
+        {"parameter": "6/3/2", "spec": {"size": null, "width": 4, "height": 6, "calculations": 2, "repeat": 3}},
+        {"parameter": "6/4/2", "spec": {"size": null, "width": 4, "height": 6, "calculations": 2, "repeat": 4}},
+        {"parameter": "7/3/3", "spec": {"size": null, "width": 4, "height": 7, "calculations": 3, "repeat": 3}},
+        {"parameter": "7/4/3", "spec": {"size": null, "width": 4, "height": 7, "calculations": 3, "repeat": 4}},
+        {"parameter": "8/3/3", "spec": {"size": null, "width": 4, "height": 8, "calculations": 3, "repeat": 3}},
+        {"parameter": "8/4/3", "spec": {"size": null, "width": 4, "height": 8, "calculations": 3, "repeat": 4}}
+      ]
+    },
+    {
+      "id": "height-context-only",
+      "label": "Height-only context at fixed listed work",
+      "parameter_name": "height",
+      "settings": [
+        {"parameter": 4, "spec": {"size": null, "width": 4, "height": 4, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}},
+        {"parameter": 6, "spec": {"size": null, "width": 4, "height": 6, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}},
+        {"parameter": 8, "spec": {"size": null, "width": 4, "height": 8, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}},
+        {"parameter": 12, "spec": {"size": null, "width": 4, "height": 12, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}},
+        {"parameter": 16, "spec": {"size": null, "width": 4, "height": 16, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}},
+        {"parameter": 24, "spec": {"size": null, "width": 4, "height": 24, "calculations": 1, "repeat": 8, "rule_rows": 4}, "generation": {"kind": "padded_context", "base_height": 4}}
+      ]
+    }
+  ]
+}

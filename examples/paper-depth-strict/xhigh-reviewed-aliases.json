@@ -1,0 +1,42 @@
+{
+  "ANX14": [
+    "40.9% top-5 error",
+    "40.9% top-5 error."
+  ],
+  "CNX05": [
+    "81.3% top-1 accuracy",
+    "81.3% top-1 accuracy.",
+    "81.3% ImageNet top-1 accuracy."
+  ],
+  "CNX19": [
+    "ConvNeXt-L (Large)",
+    "ConvNeXt-Large (ConvNeXt-L)"
+  ],
+  "DNZ07": [
+    "the learning rate was additionally reduced at epoch 90.",
+    "90th epoch"
+  ],
+  "GOZ21": [
+    "38.02% mAP."
+  ],
+  "MN3": [
+    "15th bottleneck block's expansion layer.",
+    "15th bottleneck layer’s expansion output",
+    "15th layer (the expansion layer)",
+    "Layer 15 (the 15th bottleneck’s expansion layer).",
+    "the 15th MobileNetV2 bottleneck layer.",
+    "The 15th backbone layer."
+  ],
+  "MNX11": [
+    "72.0%; 74.7%",
+    "72.0% and 74.7%.",
+    "72.0%, 74.7%."
+  ],
+  "MNX13": [
+    "143 ms."
+  ],
+  "VGY17": [
+    "352, 384, 416 pixels.",
+    "352, 384, 416 pixels"
+  ]
+}

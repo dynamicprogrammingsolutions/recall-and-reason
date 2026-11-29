@@ -1,0 +1,21 @@
+{
+  "designs": [
+    {
+      "family": "dependency", "seed": 748769,
+      "depth_edges": [4, 10, 25, 62, 154, 385],
+      "width_edges": [2, 4, 8, 16, 32],
+      "max_evaluations": 4096, "per_cell": 2
+    },
+    {
+      "family": "rulebook", "seed": 609401,
+      "depth_edges": [6, 12, 24, 48, 96, 192],
+      "width_edges": [2, 3, 5, 8, 12],
+      "max_evaluations": 1024, "per_cell": 2
+    }
+  ],
+  "run": {
+    "models": ["gpt-6-luna", "gpt-6.1-terra"],
+    "efforts": ["medium"], "repeats": 1,
+    "concurrency": 10, "timeout": 150, "attempts": 1
+  }
+}

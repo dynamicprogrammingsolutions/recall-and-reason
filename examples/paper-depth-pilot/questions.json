@@ -1,0 +1,50 @@
+[
+  {
+    "id": "MN1", "group": "MobileNetV2", "depth": 1, "kind": "text",
+    "prompt": "In the original MobileNetV2 paper, what kind of convolution performs the spatial filtering in an inverted residual block?",
+    "answers": ["depthwise convolution", "depthwise", "depthwise spatial convolution", "3x3 depthwise convolution", "depthwise 3x3 convolution", "3×3 depthwise convolution", "depthwise 3×3 convolution", "depthwise convolution (3×3)", "depthwise convolution (3x3)", "3-by-3 depthwise convolution", "depthwise convolution with a 3×3 kernel", "depthwise convolution with a 3x3 kernel"],
+    "source": "Sandler et al., CVPR 2018, Table 1"
+  },
+  {
+    "id": "MN2", "group": "MobileNetV2", "depth": 2, "kind": "number",
+    "prompt": "In the original MobileNetV2 paper's architecture table, how many bottleneck blocks are in the stage with 64 output channels?",
+    "answers": ["4", "4 blocks", "four", "four blocks", "4 bottleneck blocks"],
+    "source": "Sandler et al., CVPR 2018, Table 2, row with c=64"
+  },
+  {
+    "id": "MN3", "group": "MobileNetV2", "depth": 3, "kind": "number",
+    "prompt": "In the original MobileNetV2 paper's SSDLite detector, the first detection layer attaches to the expansion of which numbered MobileNetV2 backbone layer?",
+    "answers": ["15", "layer 15", "15th", "15th layer", "the 15th layer", "expansion of layer 15", "layer 15 (output stride 16)", "layer 15 (stride 16)", "15 (output stride 16)"],
+    "source": "Sandler et al., CVPR 2018, Section 6.2"
+  },
+  {
+    "id": "MN4", "group": "MobileNetV2", "depth": 4, "kind": "number",
+    "prompt": "What exact COCO test-dev mAP (in percentage points) does the original MobileNetV2 paper report for MobileNetV2 plus SSDLite, in its comparison with other detectors?",
+    "answers": ["22.1", "22.1 mAP", "22.1% mAP", "22.1 AP"],
+    "source": "Sandler et al., CVPR 2018, Table 6"
+  },
+  {
+    "id": "AN1", "group": "AlexNet", "depth": 1, "kind": "number",
+    "prompt": "How many convolutional layers are in the main AlexNet architecture described in the original 2012 paper?",
+    "answers": ["5", "five", "5 convolutional layers", "five convolutional layers", "5 conv layers"],
+    "source": "Krizhevsky et al., NeurIPS 2012, Section 3.5"
+  },
+  {
+    "id": "AN2", "group": "AlexNet", "depth": 2, "kind": "number",
+    "prompt": "In the original two-GPU AlexNet, which numbered convolutional layer receives feature maps from the previous convolutional layer on both GPUs?",
+    "answers": ["3", "conv3", "Conv 3", "layer 3", "3rd", "third", "third convolutional layer", "the third convolutional layer", "3rd convolutional layer"],
+    "source": "Krizhevsky et al., NeurIPS 2012, Sections 3.2 and 3.5"
+  },
+  {
+    "id": "AN3", "group": "AlexNet", "depth": 3, "kind": "number",
+    "prompt": "In the original AlexNet paper's PCA-based RGB color augmentation, what standard deviation was used for the zero-mean Gaussian that supplies the random color coefficients?",
+    "answers": ["0.1", "sigma = 0.1", "SD = 0.1", "standard deviation 0.1"],
+    "source": "Krizhevsky et al., NeurIPS 2012, Section 4.1"
+  },
+  {
+    "id": "AN4", "group": "AlexNet", "depth": 4, "kind": "number",
+    "prompt": "In the original AlexNet paper, what ILSVRC-2012 top-5 validation error percentage is reported for the single CNN pretrained on the full Fall 2011 ImageNet release and then fine-tuned for the contest?",
+    "answers": ["16.6"],
+    "source": "Krizhevsky et al., NeurIPS 2012, Table 2, row 1 CNN*"
+  }
+]

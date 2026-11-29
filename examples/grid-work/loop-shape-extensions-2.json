@@ -1,0 +1,23 @@
+{
+  "seeds": [42076, 42090, 42120],
+  "minimum_density": 0.5,
+  "sweeps": [
+    {
+      "id": "repeat-size-4",
+      "label": "Repeat / depth · size 4",
+      "parameter_name": "repeat",
+      "vary": "repeat",
+      "values": [32, 48],
+      "base": {"size": 4, "calculations": 1}
+    },
+    {
+      "id": "width-height-4",
+      "label": "Width · height 4",
+      "parameter_name": "width",
+      "settings": [
+        {"parameter": 64, "spec": {"size": null, "width": 64, "height": 4, "calculations": 1, "repeat": 2}},
+        {"parameter": 96, "spec": {"size": null, "width": 96, "height": 4, "calculations": 1, "repeat": 2}}
+      ]
+    }
+  ]
+}

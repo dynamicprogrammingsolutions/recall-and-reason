@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6-luna",
+  "agent": "codex-reason",
+  "concurrency": 10,
+  "requests_per_minute": 60,
+  "timeout": 240,
+  "stage_call_cap": 80,
+  "order_seed": 2266126
+}

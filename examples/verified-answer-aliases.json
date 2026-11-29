@@ -1,0 +1,19 @@
+{
+  "Q16": [
+    "Janet Morris and Chris Morris",
+    "Chris Morris and Janet Morris"
+  ],
+  "Q30": [
+    "80.0 exact match"
+  ],
+  "Q31": [
+    "5.84 perplexity"
+  ],
+  "Q38": [
+    "28M",
+    "28 million parameters"
+  ],
+  "Q41": [
+    "96.1% F1"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "method": "Python random.Random(seed).sample(pool, 4), without replacement; pool curated for recognizable CNN architecture families",
+  "seed": 4419,
+  "pool": [
+    "GoogLeNet",
+    "ResNet",
+    "Network in Network",
+    "SqueezeNet",
+    "AlexNet",
+    "DenseNet",
+    "ShuffleNetV1",
+    "Xception",
+    "MobileNetV2",
+    "EfficientNet",
+    "ConvNeXt"
+  ],
+  "selected": [
+    "MobileNetV2",
+    "AlexNet",
+    "ConvNeXt",
+    "ShuffleNetV1"
+  ]
+}

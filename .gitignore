@@ -1,0 +1,19 @@
+__pycache__/
+*.egg-info/
+.venv/
+results/
+
+# Local dependencies, credentials, and runtime state.
+/.migration/
+/.deps/
+.crystal/
+.plugin_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+/historical-results-v1.tar.gz*

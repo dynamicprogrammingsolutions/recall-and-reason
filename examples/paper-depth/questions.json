@@ -1,0 +1,338 @@
+[
+  {
+    "id": "MN1",
+    "group": "MobileNetV2",
+    "depth": 1,
+    "kind": "text",
+    "prompt": "In the original MobileNetV2 paper, what kind of convolution performs the spatial filtering in an inverted residual block?",
+    "answers": [
+      "depthwise convolution",
+      "depthwise",
+      "depthwise spatial convolution",
+      "3x3 depthwise convolution",
+      "depthwise 3x3 convolution",
+      "3×3 depthwise convolution",
+      "depthwise 3×3 convolution",
+      "depthwise convolution (3×3)",
+      "depthwise convolution (3x3)",
+      "3-by-3 depthwise convolution",
+      "depthwise convolution with a 3×3 kernel",
+      "depthwise convolution with a 3x3 kernel",
+      "a depthwise convolution"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 1"
+  },
+  {
+    "id": "MN2",
+    "group": "MobileNetV2",
+    "depth": 2,
+    "kind": "number",
+    "prompt": "In the original MobileNetV2 paper's architecture table, how many bottleneck blocks are in the stage with 64 output channels?",
+    "answers": [
+      "4",
+      "4 blocks",
+      "four",
+      "four blocks",
+      "4 bottleneck blocks"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 2, row with c=64"
+  },
+  {
+    "id": "MN3",
+    "group": "MobileNetV2",
+    "depth": 3,
+    "kind": "number",
+    "prompt": "In the original MobileNetV2 paper's SSDLite detector, the first detection layer attaches to the expansion of which numbered MobileNetV2 backbone layer?",
+    "answers": [
+      "15",
+      "layer 15",
+      "15th",
+      "15th layer",
+      "the 15th layer",
+      "expansion of layer 15",
+      "layer 15 (output stride 16)",
+      "layer 15 (stride 16)",
+      "15 (output stride 16)",
+      "the expansion of the 15th bottleneck layer",
+      "15th bottleneck layer",
+      "the expansion of the 15th MobileNetV2 bottleneck layer"
+    ],
+    "source": "Sandler et al., CVPR 2018, Section 6.2"
+  },
+  {
+    "id": "MN4",
+    "group": "MobileNetV2",
+    "depth": 4,
+    "kind": "number",
+    "prompt": "What exact COCO test-dev mAP (in percentage points) does the original MobileNetV2 paper report for MobileNetV2 plus SSDLite, in its comparison with other detectors?",
+    "answers": [
+      "22.1",
+      "22.1 mAP",
+      "22.1% mAP",
+      "22.1 AP",
+      "22.1 percentage points"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 6"
+  },
+  {
+    "id": "MN5",
+    "group": "MobileNetV2",
+    "depth": 5,
+    "kind": "number",
+    "prompt": "In Table 5 of the original MobileNetV2 paper, how many million parameters does the SSDLite detection head alone have for 80 COCO classes, excluding the MobileNetV2 backbone?",
+    "answers": [
+      "2.1",
+      "2.1M",
+      "2.1M parameters",
+      "2.1 million parameters"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 5 (not the full detector in Table 6)"
+  },
+  {
+    "id": "AN1",
+    "group": "AlexNet",
+    "depth": 1,
+    "kind": "number",
+    "prompt": "How many convolutional layers are in the main AlexNet architecture described in the original 2012 paper?",
+    "answers": [
+      "5",
+      "five",
+      "5 convolutional layers",
+      "five convolutional layers",
+      "5 conv layers"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Section 3.5"
+  },
+  {
+    "id": "AN2",
+    "group": "AlexNet",
+    "depth": 2,
+    "kind": "number",
+    "prompt": "In the original two-GPU AlexNet, which numbered convolutional layer receives feature maps from the previous convolutional layer on both GPUs?",
+    "answers": [
+      "3",
+      "conv3",
+      "Conv 3",
+      "layer 3",
+      "3rd",
+      "third",
+      "third convolutional layer",
+      "the third convolutional layer",
+      "3rd convolutional layer",
+      "Convolutional layer 3",
+      "third convolutional layer (Conv3)",
+      "the third convolutional layer (conv3)"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Sections 3.2 and 3.5"
+  },
+  {
+    "id": "AN3",
+    "group": "AlexNet",
+    "depth": 3,
+    "kind": "number",
+    "prompt": "In the original AlexNet paper's PCA-based RGB color augmentation, what standard deviation was used for the zero-mean Gaussian that supplies the random color coefficients?",
+    "answers": [
+      "0.1",
+      "sigma = 0.1",
+      "SD = 0.1",
+      "standard deviation 0.1"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Section 4.1"
+  },
+  {
+    "id": "AN5",
+    "group": "AlexNet",
+    "depth": 4,
+    "kind": "sequence",
+    "prompt": "Which convolutional layers in the main AlexNet had their neuron biases initialized to 1 in the original paper? Give just the layer numbers, earliest to latest.",
+    "answers": [
+      "2, 4, 5",
+      "2, 4, and 5",
+      "2, 4 and 5",
+      "conv2, conv4, conv5",
+      "conv2, conv4 and conv5",
+      "conv2, conv4, and conv5",
+      "layers 2, 4, and 5",
+      "second, fourth, and fifth",
+      "2nd, 4th, and 5th"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Section 5"
+  },
+  {
+    "id": "AN4",
+    "group": "AlexNet",
+    "depth": 5,
+    "kind": "number",
+    "prompt": "In the original AlexNet paper, what ILSVRC-2012 top-5 validation error percentage is reported for the single CNN pretrained on the full Fall 2011 ImageNet release and then fine-tuned for the contest?",
+    "answers": [
+      "16.6"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Table 2, row 1 CNN*"
+  },
+  {
+    "id": "CN1",
+    "group": "ConvNeXt",
+    "depth": 1,
+    "kind": "text",
+    "prompt": "What activation function did the original ConvNeXt paper use in the final ConvNeXt residual block?",
+    "answers": [
+      "GELU",
+      "Gaussian Error Linear Unit",
+      "GELU (Gaussian Error Linear Unit)",
+      "Gaussian Error Linear Unit (GELU)"
+    ],
+    "source": "Liu et al., CVPR 2022, Section 2.6 and Figure 4"
+  },
+  {
+    "id": "CN2",
+    "group": "ConvNeXt",
+    "depth": 2,
+    "kind": "sequence",
+    "prompt": "How many residual blocks are in each of the four stages of ConvNeXt-T (Tiny) in the original paper? Give the four counts from input to output.",
+    "answers": [
+      "3, 3, 9, 3",
+      "3, 3, 9, and 3",
+      "3, 3, 9 and 3",
+      "3-3-9-3",
+      "3/3/9/3"
+    ],
+    "source": "Liu et al., CVPR 2022, Section 3"
+  },
+  {
+    "id": "CN3",
+    "group": "ConvNeXt",
+    "depth": 3,
+    "kind": "text",
+    "prompt": "In the original ConvNeXt, does LayerNorm go immediately before or immediately after the stride-2 convolution in the downsampling layers between stages? Answer before or after.",
+    "answers": [
+      "before",
+      "immediately before",
+      "before the convolution",
+      "before the stride-2 convolution",
+      "LayerNorm before convolution",
+      "LayerNorm first",
+      "before (LayerNorm → convolution)"
+    ],
+    "source": "Liu et al., CVPR 2022, Section 2.6"
+  },
+  {
+    "id": "CN4",
+    "group": "ConvNeXt",
+    "depth": 4,
+    "kind": "sequence",
+    "prompt": "In the original ConvNeXt paper’s isotropic ablation, how many blocks do the non-hierarchical ConvNeXt-S, ConvNeXt-B, and ConvNeXt-L have, in that order?",
+    "answers": [
+      "18, 18, 36",
+      "18, 18, and 36",
+      "18, 18 and 36",
+      "18-18-36",
+      "18, 18, 36 blocks"
+    ],
+    "source": "Liu et al., CVPR 2022, Section 3.2"
+  },
+  {
+    "id": "CN5",
+    "group": "ConvNeXt",
+    "depth": 5,
+    "kind": "number",
+    "prompt": "For the isotropic ConvNeXt experiments in the original paper, how many epochs did the extended ImageNet-1K learning-rate warmup last?",
+    "answers": [
+      "50",
+      "50 epochs",
+      "fifty",
+      "fifty epochs"
+    ],
+    "source": "Liu et al., CVPR 2022, supplemental Appendix A.1"
+  },
+  {
+    "id": "SN1",
+    "group": "ShuffleNetV1",
+    "depth": 1,
+    "kind": "text",
+    "prompt": "In the original ShuffleNet paper, what named operation lets information pass between groups of channels across successive group convolutions?",
+    "answers": [
+      "channel shuffle",
+      "channel shuffling",
+      "channel shuffle operation",
+      "channel permutation",
+      "shuffling the channels",
+      "shuffle",
+      "channel shuffle (channel permutation)"
+    ],
+    "source": "Zhang et al., CVPR 2018, Section 3.1"
+  },
+  {
+    "id": "SN2",
+    "group": "ShuffleNetV1",
+    "depth": 2,
+    "kind": "text",
+    "prompt": "In the original ShuffleNet V1 stride-2 unit, what operation merges the pooled shortcut and residual branches?",
+    "answers": [
+      "channel concatenation",
+      "concatenation",
+      "concat",
+      "concatenate",
+      "concatenate along the channel dimension",
+      "concatenation along the channel dimension",
+      "concatenation across channels",
+      "channel-wise concatenation",
+      "concatenation (along the channel dimension)",
+      "channel concat"
+    ],
+    "source": "Zhang et al., CVPR 2018, Figure 2(c) and Section 3.2"
+  },
+  {
+    "id": "SN3",
+    "group": "ShuffleNetV1",
+    "depth": 3,
+    "kind": "text",
+    "prompt": "The original ShuffleNet architecture table notes an exception to grouping the pointwise convolutions. For that exception, give the stage number and whether it is the first or second pointwise convolution.",
+    "answers": [
+      "Stage 2, first pointwise convolution",
+      "Stage 2, first",
+      "Stage 2: first",
+      "Stage 2: first pointwise convolution",
+      "2, first",
+      "2, 1",
+      "Stage 2, 1st",
+      "Stage 2, 1st pointwise convolution",
+      "First pointwise convolution in Stage 2",
+      "the first pointwise convolution in stage 2",
+      "Stage 2, the first pointwise convolution",
+      "first in stage 2"
+    ],
+    "source": "Zhang et al., CVPR 2018, Table 1 caption"
+  },
+  {
+    "id": "SN4",
+    "group": "ShuffleNetV1",
+    "depth": 4,
+    "kind": "sequence",
+    "prompt": "In Table 1 of the original ShuffleNet paper, what are the output channel counts of stages 2, 3, and 4 in the 1× network with four groups? Give the three counts in that order.",
+    "answers": [
+      "272, 544, 1088",
+      "272, 544, and 1088",
+      "272, 544 and 1088",
+      "272-544-1088",
+      "272, 544, 1,088"
+    ],
+    "source": "Zhang et al., CVPR 2018, Table 1, g=4"
+  },
+  {
+    "id": "SN5",
+    "group": "ShuffleNetV1",
+    "depth": 5,
+    "kind": "number",
+    "prompt": "In the original ShuffleNet paper’s ImageNet group-count ablation, which number of groups gave the lowest classification error for the half-width (0.5×) model?",
+    "answers": [
+      "4",
+      "4 groups",
+      "g = 4",
+      "g=4 (41.6%)",
+      "4 (41.6%)",
+      "four",
+      "four groups"
+    ],
+    "source": "Zhang et al., CVPR 2018, Table 2, ShuffleNet 0.5× row"
+  }
+]

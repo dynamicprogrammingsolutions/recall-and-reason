@@ -1,0 +1,4 @@
+{
+  "AN2": ["convolutional layer 3 (conv3)"],
+  "SN2": ["channel-wise concatenation (concatenation)"]
+}

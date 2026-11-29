@@ -1,0 +1,18 @@
+{
+  "models": [
+    "glm-5.3",
+    "glm-5.3-flash"
+  ],
+  "repeats": 3,
+  "batch_size": 1,
+  "concurrency": 6,
+  "timeout": 180,
+  "attempts": 3,
+  "requests_per_minute": 54,
+  "request_overrides": {
+    "request_options__reasoning_effort": "high",
+    "system_message": "Answer closed-book factual questions concisely from memory.",
+    "mcp_enabled": false,
+    "show_usage": true
+  }
+}

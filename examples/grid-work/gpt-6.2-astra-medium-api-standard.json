@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.2-astra",
+  "agent": "api-standard-reason",
+  "timeout": 900,
+  "concurrency": 25,
+  "requests_per_minute": 60,
+  "stage_call_cap": 40,
+  "order_seed": 34,
+  "required_auth_mode": "api",
+  "required_service_tier": "standard"
+}

@@ -1,0 +1,11 @@
+{
+  "seed": 42076,
+  "modulus": 7,
+  "sizes": [4, 5, 6, 7, 8, 9],
+  "calculations_per_cell": [1, 2],
+  "operations_edges": [100, 142, 200, 283, 401],
+  "live_edges": [12, 17, 24, 34, 48, 68],
+  "per_band": 2,
+  "anchor_high_corner": true,
+  "sample": {"size": 2, "calculations": 1, "repeat": 2, "modulus": 7}
+}

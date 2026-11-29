@@ -1,0 +1,9 @@
+{
+  "matrix": {"families": ["registers", "dependency", "constraints", "planning", "rulebook"], "depths": [3, 7], "widths": [2, 5], "seeds": [49321]},
+  "models": ["gpt-6-luna"],
+  "efforts": ["low", "medium", "high"],
+  "repeats": 1,
+  "concurrency": 10,
+  "timeout": 125,
+  "attempts": 2
+}

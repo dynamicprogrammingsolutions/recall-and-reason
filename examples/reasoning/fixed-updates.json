@@ -1,0 +1,18 @@
+{
+  "matrix": {
+    "families": ["registers", "dependency"],
+    "shapes": [
+      {"depth": 12, "width": 1}, {"depth": 6, "width": 2}, {"depth": 3, "width": 4},
+      {"depth": 24, "width": 1}, {"depth": 12, "width": 2}, {"depth": 6, "width": 4},
+      {"depth": 48, "width": 1}, {"depth": 24, "width": 2}, {"depth": 12, "width": 4}
+    ],
+    "seeds": [78139, 96371, 124087],
+    "variants": {"registers": "round_offsets"}
+  },
+  "models": ["gpt-6-luna", "gpt-6.1-terra"],
+  "efforts": ["medium", "high", "xhigh"],
+  "repeats": 1,
+  "concurrency": 10,
+  "timeout": 150,
+  "attempts": 2
+}

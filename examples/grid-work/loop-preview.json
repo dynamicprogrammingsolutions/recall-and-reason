@@ -1,0 +1,7 @@
+{
+  "seed": 42076,
+  "modulus": 7,
+  "sizes": [3, 4, 5, 6],
+  "calculations_per_cell": [1, 2],
+  "operation_range": [100, 199]
+}

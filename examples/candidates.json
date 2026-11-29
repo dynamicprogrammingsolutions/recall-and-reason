@@ -1,0 +1,453 @@
+[
+  {
+    "id": "Q29",
+    "prompt": "What CIFAR-10 test error percentage did the original ResNet paper report for the non-ResNet network-in-network (NIN) baseline in Table 6?",
+    "answers": [
+      "8.81%"
+    ],
+    "group": "He et al.",
+    "source": "He et al., arXiv:1512.03385, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q37",
+    "prompt": "In Table 3 of Attention Is All You Need, what English-to-German development BLEU was reported for the one-head ablation?",
+    "answers": [
+      "24.9"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q40",
+    "prompt": "In Table 6 of the original BERT paper, what masked language model perplexity is listed for the 6-layer configuration with 768 hidden units and 3 attention heads?",
+    "answers": [
+      "5.24"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q42",
+    "prompt": "In Table 5 of the original LoRA paper, what WikiSQL accuracy percentage is reported when applying rank-8 adaptation to the key projections only?",
+    "answers": [
+      "70.0"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "Q02",
+    "prompt": "Who produced the ambient album Early Man, released in 2000?",
+    "answers": [
+      "Steve Roach"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 3974408",
+    "kind": "text"
+  },
+  {
+    "id": "Q06",
+    "prompt": "Who is credited as the screenwriter of the Desperate Housewives episode Fear No More?",
+    "answers": [
+      "Adam Barr"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5471141",
+    "kind": "text"
+  },
+  {
+    "id": "Q03",
+    "prompt": "Who composed the classical work Images for solo piano published by Oxford University Press?",
+    "answers": [
+      "Howard Skempton",
+      "Howard While Skempton"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 4549280",
+    "kind": "text"
+  },
+  {
+    "id": "Q19",
+    "prompt": "Who composed the score for the Tom and Jerry short Cue Ball Cat?",
+    "answers": [
+      "Scott Bradley",
+      "Walter Scott Bradley"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 3807464",
+    "kind": "text"
+  },
+  {
+    "id": "Q05",
+    "prompt": "Who wrote the book O dia das calças roladas?",
+    "answers": [
+      "Germano Almeida",
+      "Germano de Almeida"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 5321532",
+    "kind": "text"
+  },
+  {
+    "id": "Q35",
+    "prompt": "In the original ResNet paper’s ImageNet 10-crop comparison, what top-5 validation error percentage is listed for the plain 34-layer network?",
+    "answers": [
+      "10.02"
+    ],
+    "group": "He et al.",
+    "source": "He et al., arXiv:1512.03385, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q24",
+    "prompt": "Who wrote the screenplay for the Iranian short film Féminin, masculin?",
+    "answers": [
+      "Kiarash Anvari"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 4177164",
+    "kind": "text"
+  },
+  {
+    "id": "Q20",
+    "prompt": "Who produced the 1922 Our Gang short Saturday Morning?",
+    "answers": [
+      "Hal Roach"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5698467",
+    "kind": "text"
+  },
+  {
+    "id": "Q08",
+    "prompt": "Who directed the 1915 silent film The Resolve?",
+    "answers": [
+      "Henry Otto"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5951347",
+    "kind": "text"
+  },
+  {
+    "id": "Q21",
+    "prompt": "Who directed the 1999 Dutch television film Mates, also known as Maten?",
+    "answers": [
+      "Pieter Verhoeff"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 2082032",
+    "kind": "text"
+  },
+  {
+    "id": "Q01",
+    "prompt": "Who wrote the stage play Khubsurat Bala?",
+    "answers": [
+      "Agha Hashar Kashmiri"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 4854072",
+    "kind": "text"
+  },
+  {
+    "id": "Q09",
+    "prompt": "Who directed the Australian silent film The Pioneers, released in 1916?",
+    "answers": [
+      "Franklyn Barrett",
+      "Walter Franklyn Barrett"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5948000",
+    "kind": "text"
+  },
+  {
+    "id": "Q15",
+    "prompt": "Who wrote the Scobie Malone novel Endpeace?",
+    "answers": [
+      "Jon Cleary",
+      "Jon Stephen Cleary"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 4037342",
+    "kind": "text"
+  },
+  {
+    "id": "Q30",
+    "prompt": "In the original BERT paper's Table 3, what exact-match score did the single BERT Large model achieve on the SQuAD v2.0 test split?",
+    "answers": [
+      "80.0%"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q27",
+    "prompt": "In the original VGG paper's evaluation-technique comparison, what top-5 validation error percentage did configuration D get when combining dense evaluation and multi-crop evaluation?",
+    "answers": [
+      "7.2%"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "Q23",
+    "prompt": "Who produced the 1913 silent film The Trap?",
+    "answers": [
+      "Pat Powers"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 2935301",
+    "kind": "text"
+  },
+  {
+    "id": "Q34",
+    "prompt": "What top-5 test error percentage did the original VGG paper report for its original seven-network ILSVRC submission, before the later two-model fusion?",
+    "answers": [
+      "7.3"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q43",
+    "prompt": "In Table 6 of the original LoRA paper, what MultiNLI matched accuracy percentage is reported for rank-one adaptation of the query and value projection matrices?",
+    "answers": [
+      "91.3"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q28",
+    "prompt": "In the original ResNet paper, what CIFAR-10 test error percentage was reported for the 1,202-layer model?",
+    "answers": [
+      "7.93%"
+    ],
+    "group": "He et al.",
+    "source": "He et al., arXiv:1512.03385, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q22",
+    "prompt": "Who wrote the children’s novel Gowie Corby Plays Chicken?",
+    "answers": [
+      "Gene Kemp"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 4270722",
+    "kind": "text"
+  },
+  {
+    "id": "Q11",
+    "prompt": "Who wrote the poetry collection Witt?",
+    "answers": [
+      "Patti Smith",
+      "Patricia Lee Smith"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6207928",
+    "kind": "text"
+  },
+  {
+    "id": "Q25",
+    "prompt": "In Table 1 of the original VGG paper, what are the output channel counts of the 1-by-1 convolution layers in configuration C, in order?",
+    "answers": [
+      "256, 512, 512"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 1",
+    "kind": "sequence"
+  },
+  {
+    "id": "Q38",
+    "prompt": "In Table 3 of Attention Is All You Need, how many million parameters are listed for the d_model = 256 variant of the Transformer?",
+    "answers": [
+      "28"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q10",
+    "prompt": "Who directed the 1958 British film On the Run?",
+    "answers": [
+      "Ernest Morris"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 309956",
+    "kind": "text"
+  },
+  {
+    "id": "Q31",
+    "prompt": "In the original BERT paper's depth ablation, what masked language model perplexity is listed for the 3-layer configuration with 768 hidden units and 12 attention heads?",
+    "answers": [
+      "5.84"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q13",
+    "prompt": "Who wrote Visionseeker: Shared Wisdom from the Place of Refuge?",
+    "answers": [
+      "Hank Wesselman",
+      "Henry Barnard Wesselman"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6113335",
+    "kind": "text"
+  },
+  {
+    "id": "Q44",
+    "prompt": "In Table 7 of the original LoRA paper, what is the Frobenius norm of the rank-4 value weight update, as reported in the last row?",
+    "answers": [
+      "3.57"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 7",
+    "kind": "number"
+  },
+  {
+    "id": "Q26",
+    "prompt": "In Table 3 of the original VGG paper, for configuration C trained and tested at the fixed scale 256, what top-5 validation error percentage is reported?",
+    "answers": [
+      "9.4%"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q07",
+    "prompt": "Who directed the Mexican film La Rival, released in 1955?",
+    "answers": [
+      "Chano Urueta",
+      "Santiago Eduardo Urueta Sierra"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 4903474",
+    "kind": "text"
+  },
+  {
+    "id": "Q04",
+    "prompt": "Who composed the music for the nineteenth-century British song To the West?",
+    "answers": [
+      "Henry Russell"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6001724",
+    "kind": "text"
+  },
+  {
+    "id": "Q16",
+    "prompt": "Who wrote the science fiction novel Trust Territory?",
+    "answers": [
+      "Janet Morris",
+      "Janet Ellen Morris",
+      "Janet E. Morris"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6039152",
+    "kind": "text"
+  },
+  {
+    "id": "Q39",
+    "prompt": "In the original Transformer paper’s architecture ablations, what development BLEU did the model with learned positional embeddings instead of sinusoids achieve?",
+    "answers": [
+      "25.7"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q17",
+    "prompt": "Who composed the solo piano Prelude in F major, Op. 49, No. 2?",
+    "answers": [
+      "Alexander Scriabin"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 5485599",
+    "kind": "text"
+  },
+  {
+    "id": "Q18",
+    "prompt": "Who directed the 1914 silent film A Helpful Sisterhood?",
+    "answers": [
+      "Van Dyke Brooke",
+      "Stewart McKerrow"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 2726873",
+    "kind": "text"
+  },
+  {
+    "id": "Q12",
+    "prompt": "Who wrote the fantasy novel Warrior, the first book in the Wolfblade trilogy?",
+    "answers": [
+      "Jennifer Fallon"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6146167",
+    "kind": "text"
+  },
+  {
+    "id": "Q32",
+    "prompt": "In Table 5 of the original LoRA paper, with the budget fixed at 18 million trainable parameters, what rank was used when adapting all four attention projection matrices at once?",
+    "answers": [
+      "2"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "Q41",
+    "prompt": "In the original BERT paper’s CoNLL-2003 feature extraction results, what development F1 percentage did concatenating the final four hidden layers yield?",
+    "answers": [
+      "96.1"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 7",
+    "kind": "number"
+  },
+  {
+    "id": "Q33",
+    "prompt": "In the VGG paper’s multi-scale evaluation, what was the top-5 validation error percentage for configuration C when trained with scale jitter over 256–512 and tested at 256, 384 and 512?",
+    "answers": [
+      "8.2"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 4",
+    "kind": "number"
+  },
+  {
+    "id": "Q36",
+    "prompt": "In the original ResNet paper, what CIFAR-10 test error percentage does Table 6 give for the 44-layer ResNet?",
+    "answers": [
+      "7.17"
+    ],
+    "group": "He et al.",
+    "source": "He et al., arXiv:1512.03385, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q14",
+    "prompt": "Who wrote the crime novel Skinner’s Rules?",
+    "answers": [
+      "Quintin Jardine"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 5773566",
+    "kind": "text"
+  }
+]
