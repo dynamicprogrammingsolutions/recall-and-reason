@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "use": "stages/archive.py:import_archive",
+      "options": {
+        "suites": [
+          "../../../results/grid-work/loop-render-suite-eager",
+          "../../../results/grid-work/loop-shuffled-low-preview"
+        ],
+        "runs": [
+          "../../../results/grid-work/loop-js-luna-medium",
+          "../../../results/grid-work/loop-js-luna-medium-low"
+        ],
+        "run_tree": "../../../results/grid-work/loop-js-cutoff-models-medium/runs",
+        "historical_scores": "../../../results/grid-work/loop-js-cutoff-models-medium/all-scores.csv",
+        "historical_bands": "../../../results/grid-work/loop-js-cutoff-models-medium/workload-bands.csv"
+      }
+    },
+    "analyze": {
+      "use": "gridbench.workflow:analyze",
+      "options": {}
+    },
+    "report": {
+      "use": "gridbench.workflow_report:cutoff",
+      "options": {
+        "historical_edges": [
+          12,
+          19,
+          29,
+          44,
+          67,
+          90,
+          108,
+          142,
+          200,
+          283,
+          401,
+          566,
+          801,
+          1132
+        ],
+        "effective_min": 8
+      }
+    },
+    "publish": {
+      "options": {
+        "destination": "../../../runs/task-240/review-task-180"
+      }
+    }
+  }
+}

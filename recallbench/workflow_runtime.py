@@ -1,0 +1,216 @@
+"""Crystal Lattice execution and allowlisted scored exports for workflows."""
+
+from __future__ import annotations
+
+import shutil
+from dataclasses import dataclass
+from importlib.metadata import PackageNotFoundError, version
+
+from .crystal import CrystalBackend, connect
+from .runner import SessionUsage, read_attempts, run_jobs
+from .workflow import Context, digest, implementation
+
+USAGE_FIELDS = tuple(SessionUsage.__dataclass_fields__) + ("observed_effort",)
+SCORE_FIELDS = (
+    "id",
+    "sample_id",
+    "prompt_sha256",
+    "model",
+    "effort",
+    "repeat",
+    "attempt",
+    "invocation",
+    "status",
+    "correct",
+    "seconds",
+    *USAGE_FIELDS,
+)
+
+
+def frozen_index(rows: list[dict]) -> dict[str, dict]:
+    index = {}
+    for row in rows:
+        key = row["id"]
+        if key in index or digest(row["prompt"].encode("utf8")) != row["prompt_sha256"]:
+            raise ValueError(f"Invalid frozen sample identity or prompt: {key}")
+        index[key] = row
+    return index
+
+
+def checked_scores(rows: list[dict], samples: dict[str, dict]) -> list[dict]:
+    result = []
+    identities = set()
+    for row in rows:
+        sample = samples[row["sample_id"]]
+        if row["prompt_sha256"] != sample["prompt_sha256"] or row["id"] in identities:
+            raise ValueError(f"Invalid score identity: {row['id']}")
+        if row["correct"] is not None and type(row["correct"]) is not bool:
+            raise ValueError(f"Invalid scored outcome: {row['id']}")
+        identities.add(row["id"])
+        result.append({key: row.get(key) for key in SCORE_FIELDS})
+    return result
+
+
+@dataclass(frozen=True)
+class Job:
+    key: str
+    prompt: str
+    model: str
+    repeat: int
+    batch: int = 1
+
+
+def jobs_for(samples: dict, ids: list[str], model: str, effort: str, repeats: int):
+    if not ids or len(set(ids)) != len(ids) or type(repeats) is not int or repeats < 1:
+        raise ValueError("Execution requires unique sample IDs and positive repeats")
+    return [
+        Job(f"{model}/{effort}/{key}/{repeat}", samples[key]["prompt"], model, repeat)
+        for key in ids
+        for repeat in range(1, repeats + 1)
+    ]
+
+
+def execute(
+    ctx: Context,
+    *,
+    crystal: str,
+    agent: str,
+    model: str,
+    effort: str,
+    repeats: int,
+    concurrency: int,
+    requests_per_minute: int,
+    timeout: int,
+    auth_mode: str | None = None,
+    service_tier: str | None = None,
+):
+    if not effort or any(
+        type(n) is not int or n < 1 for n in (concurrency, requests_per_minute, timeout)
+    ):
+        raise ValueError("Set effort, positive concurrency, request rate, and timeout")
+    samples = frozen_index(ctx.input("samples.lock"))
+    ids = ctx.input("selection")
+    jobs = jobs_for(samples, ids, model, effort, repeats)
+    config = ctx.path(crystal)
+    try:
+        runtime_version = version("crystal-lattice-cli")
+    except PackageNotFoundError:
+        runtime_version = None
+    manifest = {
+        "model": model,
+        "effort": effort,
+        "agent": agent,
+        "repeats": repeats,
+        "concurrency": concurrency,
+        "requests_per_minute": requests_per_minute,
+        "timeout": timeout,
+        "auth_mode": auth_mode,
+        "service_tier": service_tier,
+        "runtime_version": runtime_version,
+        "crystal_sha256": digest(config.read_bytes()),
+        "plan_sha256": digest(ctx.config.read_bytes()),
+        "samples": ids,
+        "sample_sha256": digest((ctx.workspace / "samples.lock.json").read_bytes()),
+        "jobs": [job.key for job in jobs],
+    }
+    log = ctx.workspace / "requests.jsonl"
+    saved_manifest = ctx.workspace / "invocation.json"
+    if saved_manifest.exists() and ctx.input("invocation") != manifest:
+        raise ValueError("Invocation inputs changed. Select a fresh workspace.")
+    if log.exists() and not saved_manifest.exists():
+        raise ValueError("Request journal requires its invocation manifest")
+    ctx.output("invocation", manifest)
+    attempts = read_attempts(log)
+    by_key = {job.key: job for job in jobs}
+    if any(
+        row["key"] not in by_key or row["prompt"] != by_key[row["key"]].prompt
+        for row in attempts
+    ):
+        raise ValueError("Request journal differs from the frozen jobs")
+    seen = {row["key"] for row in attempts}
+    pending = [job for job in jobs if job.key not in seen]
+    if pending:
+        with connect(config, ctx.workspace / "sessions") as runtime:
+            backend = CrystalBackend(
+                runtime,
+                agent,
+                timeout,
+                {"reasoning_effort": effort},
+                auth_mode,
+                service_tier,
+            )
+            run_jobs(
+                pending,
+                backend,
+                log,
+                concurrency=concurrency,
+                attempts=1,
+                requests_per_minute=requests_per_minute,
+            )
+    return {"scheduled": len(jobs), "submitted": len(pending)}
+
+
+def score(ctx: Context, *, grader: str):
+    grade, _ = implementation(grader, ctx)
+    samples = frozen_index(ctx.input("samples.lock"))
+    plan = ctx.input("invocation")
+    jobs = jobs_for(
+        samples, plan["samples"], plan["model"], plan["effort"], plan["repeats"]
+    )
+    sample_ids = [key for key in plan["samples"] for _ in range(plan["repeats"])]
+    by_key = {job.key: row_id for job, row_id in zip(jobs, sample_ids, strict=True)}
+    rows = []
+    for attempt in read_attempts(ctx.workspace / "requests.jsonl"):
+        sample = samples[by_key[attempt["key"]]]
+        if digest(attempt["prompt"].encode("utf8")) != sample["prompt_sha256"]:
+            raise ValueError(f"Journal prompt mismatch: {attempt['key']}")
+        correct, status = None, attempt["status"]
+        if status == "succeeded":
+            correct, status = grade(attempt["response"], sample["answer"])
+        rows.append(
+            {
+                **(attempt.get("usage") or {}),
+                "id": f"{attempt['key']}/{attempt['attempt']}",
+                "sample_id": sample["id"],
+                "prompt_sha256": sample["prompt_sha256"],
+                "model": plan["model"],
+                "effort": plan["effort"],
+                "repeat": attempt["repeat"],
+                "attempt": attempt["attempt"],
+                "invocation": ctx.workspace.name,
+                "correct": correct,
+                "status": status,
+                "seconds": attempt.get("seconds"),
+            }
+        )
+    ctx.output("scores", checked_scores(rows, samples))
+    return {"records": len(rows)}
+
+
+def publish(ctx: Context, *, destination: str):
+    from .workflow_import import IMPORTS_FILE, read_scored_run
+
+    samples, scores = read_scored_run(ctx.workspace)
+    target = ctx.path(destination)
+    source = ctx.workspace / "report"
+    if not (source / "report.md").is_file():
+        raise ValueError("Generate the report before publication")
+    target.mkdir(parents=True, exist_ok=False)
+    public = Context(ctx.config, target)
+    public.output("samples.lock", list(samples.values()))
+    public.output("scores", scores)
+    for name in (
+        IMPORTS_FILE,
+        "metrics.json",
+        "coverage.json",
+        "memberships.json",
+        "provenance.json",
+        "invocation.json",
+    ):
+        artifact = ctx.workspace / name
+        if artifact.is_file():
+            shutil.copyfile(artifact, target / name)
+    for artifact in sorted(ctx.workspace.glob("stage-*.json")):
+        shutil.copyfile(artifact, target / artifact.name)
+    shutil.copytree(source, target / "report")
+    return {"samples": len(samples), "records": len(scores)}

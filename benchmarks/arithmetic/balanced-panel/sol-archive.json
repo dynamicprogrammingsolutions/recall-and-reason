@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "use": "stages/replay.py:import_sol_archive",
+      "options": {
+        "runs": [
+          {
+            "id": "sol-chatgpt",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/runs/shuffled-sols-and-ordered-terra",
+            "manifest": "manifest.json",
+            "crystal": "../../../examples/reasoning/crystal.json",
+            "effort": "medium"
+          },
+          {
+            "id": "sol-xhigh",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/xhigh/api-standard/batch",
+            "manifest": "provenance.json",
+            "frozen_inputs": "../../../results/grid-work/loop-js-sol-and-ordered-medium/xhigh/api-standard/all-inputs.json",
+            "crystal": "../../../examples/reasoning/crystal-api-standard.json",
+            "effort": "xhigh"
+          }
+        ],
+        "suites": [
+          "../../../results/grid-work/loop-render-suite-eager",
+          "../../../results/grid-work/loop-shuffled-low-preview"
+        ]
+      }
+    },
+    "analyze": {
+      "use": "gridbench.workflow:analyze"
+    }
+  }
+}

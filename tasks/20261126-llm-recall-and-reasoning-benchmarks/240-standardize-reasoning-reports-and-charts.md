@@ -37,10 +37,10 @@ while preserving evidence and allowing experiment-specific reports.
   retrievals, dependency depth, exact point/raw outcomes, correct/all
   reasoning tokens, and estimated cost. Keep full metric tables and
   per-attempt evidence available and linked rather than replacing them.
-- [ ] Produce the [primary charts](#primary-charts) with one panel per
+- [ ] Produce the [primary charts](../../benchmarks/arithmetic/specification/product-spec.md#primary-charts) with one panel per
   direction, separate shuffled and ordered views, and Task 180 shuffled
   results as the mixed-control cohort.
-- [ ] Produce or preserve the [secondary diagnostics](#secondary-diagnostics)
+- [ ] Produce or preserve the [secondary diagnostics](../../benchmarks/arithmetic/specification/product-spec.md#secondary-and-historical-charts)
   according to the applicability and retention guidance for each view.
 - [ ] For every x/y chart, document x, y, x×y, numerator/denominator
   scope, model effort and route, measured versus inferred treatment, and
@@ -85,93 +85,25 @@ Depends On:
 
 ## Supporting details
 
-### Report tables and comparisons
+### Benchmark and reporting contracts
 
-The compact setting/model table includes puzzle parameters, listed,
-traced, and effective calculation counts, normative action work,
-cumulative open formulas, cache retrievals, dependency depth,
-point and per-attempt outcomes, correct-only and all-scored reasoning
-usage, and estimated cost. Link full tables from the report. In a
-workload-band comparison, carry forward correct/scored and mean reported
-reasoning tokens per band, an overall row, and estimated total cost
-with usage coverage for each model and effort. Use correct-attempt
-reasoning tokens for efficiency analysis and all-scored usage as a
-separate diagnostic. Split wide model comparisons into readable groups.
-
-Report exact correct/scored attempts and the unscored count separately
-from solved/total seed points. The six-direction and ordered Luna
-sweeps define a solved point as at least two exact answers in three
-attempts. Single-attempt pilots use that attempt's score. Preserve the
-scorer's recorded distinction between a scored miss and an unscored
-request, such as a timeout or route failure. For cutoff reports, retain
-sampled lower and upper bounds and the midpoint where available. Keep
-missing or provisional endpoints visible.
-
-Average reasoning tokens over scored attempts with reported usage for
-the historical band table. Include reported zeros and give the number
-of attempts with usage. Apply the same rule to the correct-only subset
-for efficiency. Label whether each cost total covers scored responses or
-all recorded attempts, including retries with estimates. Give coverage
-with each total. Leave missing usage and cost estimates blank.
-
-Use shared scales for comparable panels and document log transforms.
-Calculate x×y from the underlying values. Mark ratios with a zero
-or missing denominator as unavailable. For each direction, compare
-accuracy against x, y, and x×y where the product has a workload
-interpretation. Report the statistic, unit of analysis, and sample
-counts. Show measured-only correlations and label results that include
-inferred outcomes separately. Identify the cohort, model, effort,
-presentation, and attempt coverage with the analysis.
-
-### Primary charts
-
-**Effective calculations** is the report label for the existing
-answer-consequential operation count. A step qualifies when substituting
-at least one other legal residue at that step changes the final answer.
-**Traced calculations** counts the binary operations reached from the
-requested outputs. Cumulative open formulas sums the number of open
-formulas over traced calculation steps. Normative action work counts
-arithmetic and bookkeeping under the recorded reference strategy.
-Use the historical mean as y in the first chart to preserve its baseline.
-
-| View | x | y | x×y or reading |
-| --- | --- | --- | --- |
-| Historical open-formula burden | Effective calculations | Mean open formulas over traced steps | Cumulative open formulas weighted by effective/traced calculations |
-| Retrieval intensity | Effective calculations | Traced cache retrievals / traced calculations | Traced cache retrievals weighted by effective/traced calculations |
-| Action-work intensity | Effective calculations | Normative action work / traced calculations | Normative action work weighted by effective/traced calculations. Record the reference strategy and whether the numerator covers listed or traced actions. |
-| Dependency structure | Effective calculations | Dependency depth | Depth-weighted effective work. Treat the product as a heuristic. |
-| Exact accuracy | Effective calculations or the declared workload metric | Exact correct/scored rate | Show sample counts and separate model and direction series. |
-| Reasoning efficiency | Effective calculations or normative action work | Reasoning tokens from correct attempts | Show the successful-attempt coverage and use the accuracy chart for settings without a correct answer. |
-
-### Secondary diagnostics
-
-| View | x | y | x×y or reading | Use |
-| --- | --- | --- | --- | --- |
-| Traced-work state | Traced calculations | Cumulative open formulas / traced calculations | Cumulative open formulas | Diagnostic for the full reachable trace and the effect of masking on effective workload |
-| Normative-work state | Normative action work | Cumulative open formulas / normative action work | Cumulative open formulas | Diagnostic when bookkeeping contributes differently across formats or directions |
-| Pure DAG reuse | Computed-result reads in the traced graph | Repeated cache retrievals / traced computed-result reads | Repeated cache retrievals | Use the memoized output-first strategy. This shows the share of computed-value reads served from cache. |
-| Effective-only state | Effective calculations | Cumulative open formulas over effective steps / effective calculations | Cumulative open formulas over effective steps | Compare selectively with the historical all-traced mean |
-| Effective-only retrieval | Effective calculations | Retrieved-result count over effective steps / effective calculations | Retrieved-result count over effective steps | Use the retrieved-result sum from the effective-step trace. Backfill the sum if the old export lacks it. |
-| Controlled parameter | The deliberately varied parameter, such as height, repeat, width, or a combined setting | Exact accuracy and, in a companion panel, correct-only reasoning tokens | Read with the measured workload and structural metrics in the setting table | Use for designed sweeps |
-| Controlled source/context | Mean source span, prompt size, or height | Exact accuracy and, in a companion panel, correct-only reasoning tokens | Compare prompts with controlled or matched workload | Use for the natural-height comparison and the planned source-span experiment where their controls apply. Keep cumulative retrieval distance as its own diagnostic. |
-| Procedural depth/width | Dependency Graph or Rulebook depth | Width | Read observed and inferred outcomes by model | Keep this view separate from depth/evaluations |
-| Procedural depth/evaluations | Dependency Graph or Rulebook depth | Gate evaluations or update count | Read observed and inferred outcomes by model | Retain the eval count defined by each task family |
-| Historical liveness | Listed binary operations | Peak live computed values, or individually sensitive live values when measured | Historical comparison with the same liveness definition | Preserve the existing views |
-| Reference density | Listed binary operations | Reference density | Read with the original density definition | Preserve as a generation diagnostic |
-| Arithmetic profile structure | Effective calculations | Formula depth, arithmetic depth, or peak dependency breadth in separate views | Read each structure metric against effective workload | Preserve the Task 220 profile views with neutral points for the offline samples |
-
-Preserve raw normative action work × cumulative open formulas as an
-archive-only view. The two cumulative axes describe absolute scale.
-For historical files, record the original metric definition and indicate
-whether a view is current, diagnostic, historical, or invalidated.
+The [Arithmetic Grid Benchmark product specification](../../benchmarks/arithmetic/specification/product-spec.md)
+owns the definitions for the compact and band tables, primary and secondary
+charts, outcome coverage, and historical views. Its
+[technical specification](../../benchmarks/arithmetic/specification/technical-spec.md)
+owns analyzer formulas, trace scope, and the arithmetic stage contracts.
+The [Task 180 experiment](../../benchmarks/arithmetic/shuffled-cutoff/experiment.md)
+records its actual cohort, example bands, and proposed pilot choices.
 
 ### Report coverage and historical comparisons
 
 Compare the six focused shuffled directions with Task 180's mixed
 shuffled control in separate panels with shared scales over their common
-workload range. Assess how sharply accuracy falls and compare reasoning
-usage on correct answers where model, effort, and route permit. Use
-prompt identity for paired comparisons. Where the cohorts contain
+workload range. Compare the width and overlap of the pass/fail transition
+and the reasoning usage on correct answers near it, where model, effort,
+and route permit. Use the listed/traced/effective counts to check whether
+masking helps explain a difference. Use prompt identity for paired
+comparisons. Where the cohorts contain
 different puzzles, compare them by workload and show the coverage.
 Task 180's original bands use listed calculations. Label any rebuilt
 bands that use effective calculations as a separate view. Use its 230
@@ -379,24 +311,25 @@ Propose three maintained pages under
 | `requirements.md` | Approved outcomes and their implementation, verification, documentation, and primary evidence. |
 
 The existing results and family guides document current behavior and
-evidence. The shared specification defines the workflow target.
+evidence. The shared specification defines the workflow target. The
+arithmetic family maintains its approved product and technical
+specification and requirements under `benchmarks/arithmetic/specification/`.
 Keep Task 180's cohort, thresholds, chart selections, and scientific
-interpretation with that benchmark's report and reproduction notes.
+interpretation with its experiment and report.
 
 ### Execution order and review points
 
 1. **Confirm the plan scope.** Review this execution order, the shared
    specification's scope and file set, and the proposal to use Task 180
    as the first historical report alongside the six-direction pilot.
-2. **Draft the specification and the concrete report plan.** Use the two
-   real cohorts to check required fields and provenance. Draft the
-   product and technical pages and initialize requirements from the
-   approved outcomes. Prepare a Task 180 report outline with an example
-   band table, chart and panel choices, coverage rules, and handling of
-   measured, inferred, skipped, and unscored points. Show both the
-   historical listed-work view and the proposed effective-work view.
-   **Review and confirm the pilot plan and report plan before carrying
-   them into implementation.** Refine them from review feedback.
+2. **Draft the specifications and Task 180 experiment documentation.** Use
+   the two real cohorts to check required fields and provenance. Draft the
+   shared workflow and arithmetic product and technical pages, with
+   requirements traced to approved outcomes. Keep the report conventions
+   in the arithmetic product specification and the example band tables,
+   workload views, and cohort choices in the Task 180 experiment.
+   **Review and confirm the concrete pilot and report choices before
+   carrying them into implementation.** Refine them from review feedback.
 3. **Implement the pilot and backfill Task 180.** Use the corrected
    six-direction waves to verify frozen inputs, run configuration, and
    shared and custom stage behavior. Import the archived Task 180 scores
@@ -458,7 +391,7 @@ reviewed work that does not depend on that decision.
 
 ### Documentation
 
-Maintain the workflow specification pages set out above. Document the
+Maintain both specifications and their requirements as the workflow and benchmark are refined. Document the
 implemented workflow from a benchmark entry page, including sample
 regeneration, starting outside Git, running and resuming, publication,
 reproduction, and backfill. Show how to select a custom stage and its
@@ -472,12 +405,13 @@ experiment's interpretation and comparisons with its canonical report.
 - [x] Propose ownership, committed configs, local run layout, and the
   publication and backfill workflow.
 - [x] Confirm the execution order and shared specification scope.
-- [ ] Draft the specification and Task 180 report plan, then review
-  and obtain confirmation on the concrete pilot and report plans.
-- [ ] Implement the pilot workflow, import Task 180, and verify its
+- [x] Draft the shared and arithmetic specifications and document Task 180.
+- [x] Review and obtain confirmation on the concrete pilot and report
+  plans.
+- [x] Implement the pilot workflow, import Task 180, and verify its
   score reconciliation and offline backfill coverage.
-- [ ] Produce and refine the draft Task 180 and focused-direction
-  reports. Confirm the reviewed reports for canonical publication.
+- [x] Produce drafts of the Task 180 and focused-direction reports.
+- [ ] Review and refine the drafts for canonical publication.
 - [ ] Publish the approved reports and update benchmark, task, and
   historical evidence links. Complete the remaining report coverage.
 - [ ] Verify provenance, rerendering, chart normalization, and cost
@@ -513,3 +447,44 @@ experiment's interpretation and comparisons with its canonical report.
 - Check that the product and technical specifications match the reviewed
   contracts and that each requirement has a status and direct evidence.
   Record the user's review of the Task 180 and focused-direction reports.
+
+
+## Implementation Notes
+
+- Drafted the [product specification](../../docs/development/specifications/benchmark-workflow/product-spec.md),
+  [technical specification](../../docs/development/specifications/benchmark-workflow/technical-spec.md),
+  and [requirements](../../docs/development/specifications/benchmark-workflow/requirements.md).
+  The [Task 180 experiment](../../benchmarks/arithmetic/shuffled-cutoff/experiment.md)
+  contains actual example bands and the proposed choices for review.
+- Drafted the [arithmetic product specification](../../benchmarks/arithmetic/specification/product-spec.md),
+  [technical specification](../../benchmarks/arithmetic/specification/technical-spec.md),
+  and [requirements](../../benchmarks/arithmetic/specification/requirements.md).
+  Moved the benchmark reporting definitions into the product specification
+  and retained the historical inputs and preview in the Task 180 experiment.
+- Replayed the archived JavaScript trace locally and reconciled all 230
+  Task 180 observations and all 52 historical model-band rows. The 228
+  scored observations report ChatGPT authentication and the default
+  tier. Keep this visible beside the API Flex focused cohort. A local
+  figure preview is at `results/task-240-review/listed-and-effective-work.png`.
+
+- The approved pilot uses measured outcomes, gray for unresolved repeat
+  points, and per-prompt Spearman correlations. The
+  [six-direction workflow](../../benchmarks/arithmetic/six-directions/README.md)
+  matched 162 regenerated renderings to archived IDs and recovered 100
+  correct attempts out of 243. The Task 180 import verified 77 renderings
+  and 230 observations against the saved journal and reconciled 52 band rows.
+  The local drafts are `runs/task-240/task-180/report/report.md` and
+  `runs/task-240/six-directions/report/report.md`. Each links source tables.
+- The outside-Git workflow test exercised the production adapter with a
+  simulated runtime and verified resume, scoring, and publication. A direct
+  Crystal Lattice echo request returned `interrupted`. Hosted verification
+  remains open. These reports use the recorded model attempts.
+
+- Added the seven-model matched [balanced-panel workflow](../../benchmarks/arithmetic/balanced-panel/README.md) and the
+  corrected state-efficiency and natural-height follow-ups to the
+  [six-direction report workflow](../../benchmarks/arithmetic/six-directions/README.md).
+  The balanced panel replay verifies 280 attempts on 40 prompts. The two
+  follow-ups each preserve 216 attempts on 18 matched prompts. The reports
+  now use model-specific band tables with the compact setting columns,
+  circular markers, and prompt-level correct reasoning against effective
+  calculations.

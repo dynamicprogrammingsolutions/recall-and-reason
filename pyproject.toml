@@ -17,6 +17,7 @@ plots = ["matplotlib>=3.8"]
 recall-bench = "recallbench.cli:main"
 reason-bench = "reasonbench.cli:main"
 grid-bench = "gridbench.cli:main"
+benchmark-workflow = "recallbench.workflow:main"
 
 [tool.setuptools.packages.find]
 include = ["recallbench*", "reasonbench*", "gridbench*"]

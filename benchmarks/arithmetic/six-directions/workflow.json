@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "stages": {
+    "generate": {
+      "use": "gridbench.workflow:generate_suite",
+      "options": {
+        "plan": "settings.json"
+      }
+    },
+    "render": {
+      "use": "gridbench.workflow:render_suite",
+      "options": {}
+    },
+    "select": {
+      "use": "stages/replay.py:keep_presentation",
+      "options": {
+        "presentation": "shuffled-compact-js"
+      }
+    },
+    "run": {
+      "options": {
+        "crystal": "crystal.json",
+        "agent": "api-flex-reason",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "repeats": 3,
+        "concurrency": 25,
+        "requests_per_minute": 60,
+        "timeout": 900,
+        "auth_mode": "api",
+        "service_tier": "flex"
+      }
+    },
+    "score": {
+      "options": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "import": {
+      "use": "stages/replay.py:import_waves",
+      "options": {
+        "suite": "../../../results/grid-work/loop-shape-six-directions-suite",
+        "waves": [
+          "../../../results/grid-work/loop-shape-six-directions-luna-medium/wave1",
+          "../../../results/grid-work/loop-shape-six-directions-luna-medium/wave2",
+          "../../../results/grid-work/loop-shape-six-directions-luna-medium/wave3"
+        ],
+        "crystal": "crystal.json",
+        "followups": [
+          {
+            "id": "state-efficiency",
+            "label": "State-efficiency follow-up",
+            "source": "../../../results/grid-work/loop-state-efficiency-models/main-source",
+            "runs": [
+              {
+                "directory": "../../../results/grid-work/loop-state-efficiency-models/luna",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-state-efficiency-models/gpt-5.2",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-state-efficiency-models/gpt-6.1-sol",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-state-efficiency-models/gpt-6.2-sol",
+                "crystal": "../../../examples/reasoning/crystal-api-standard.json"
+              }
+            ]
+          },
+          {
+            "id": "natural-height",
+            "label": "Natural height at matched work",
+            "source": "../../../results/grid-work/loop-natural-height-matched-work-models/source",
+            "runs": [
+              {
+                "directory": "../../../results/grid-work/loop-natural-height-matched-work-models/gpt-6-luna",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-natural-height-matched-work-models/gpt-5.2",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-natural-height-matched-work-models/gpt-6.1-sol",
+                "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+              },
+              {
+                "directory": "../../../results/grid-work/loop-natural-height-matched-work-models/gpt-6.2-sol",
+                "crystal": "../../../examples/reasoning/crystal-api-standard.json"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "analyze": {
+      "use": "gridbench.workflow:analyze",
+      "options": {}
+    },
+    "report": {
+      "use": "gridbench.workflow_report:focused",
+      "options": {
+        "control": "../../../runs/task-240/task-180",
+        "band_edges": [
+          8,
+          24,
+          48,
+          80,
+          128,
+          200,
+          320,
+          512,
+          800,
+          1280,
+          2048,
+          4096
+        ]
+      }
+    },
+    "publish": {
+      "options": {
+        "destination": "../../../runs/task-240/review-six-directions"
+      }
+    }
+  }
+}

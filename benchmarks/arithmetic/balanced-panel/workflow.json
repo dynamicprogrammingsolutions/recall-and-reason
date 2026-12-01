@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "use": "stages/replay.py:import_panel",
+      "options": {
+        "presets": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/presets.json",
+        "suites": [
+          "../../../results/grid-work/loop-render-suite-eager",
+          "../../../results/grid-work/loop-shuffled-low-preview"
+        ],
+        "effort": "medium",
+        "band_edges": [
+          8,
+          24,
+          48,
+          80,
+          128,
+          200,
+          320,
+          512,
+          800
+        ],
+        "prompts_per_band": 5,
+        "runs": [
+          {
+            "model": "gpt-5.2",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-5.2",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-5.4",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-5.4",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-5.4-mini",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-5.4-mini",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-5.5",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-5.5",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-6-sol",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-6-sol",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-6-astra",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-6-astra",
+            "route": "flex",
+            "crystal": "../../../examples/reasoning/crystal-api-flex.json"
+          },
+          {
+            "model": "gpt-6.2-astra",
+            "directory": "../../../results/grid-work/loop-js-sol-and-ordered-medium/shuffled-balanced-five/explicit-medium-reruns/gpt-6.2-astra",
+            "route": "default",
+            "crystal": "../../../examples/reasoning/crystal-api-standard.json"
+          }
+        ]
+      }
+    },
+    "analyze": {
+      "use": "gridbench.workflow:analyze"
+    },
+    "report": {
+      "use": "gridbench.workflow_report:balanced",
+      "options": {
+        "band_edges": [
+          8,
+          24,
+          48,
+          80,
+          128,
+          200,
+          320,
+          512,
+          800
+        ],
+        "prompts_per_band": 5
+      }
+    },
+    "publish": {
+      "options": {
+        "destination": "../../../runs/task-240/review-balanced-panel"
+      }
+    }
+  }
+}

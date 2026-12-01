@@ -39,6 +39,29 @@ def load_catalog(suites: list[Path]) -> dict:
     return catalog
 
 
+def resolve_frozen_spec(point: dict, catalog: dict) -> LoopSpec:
+    name, seed = point["pair"], point["seed"]
+    meta = catalog.get((name, seed))
+    if meta is not None:
+        if (meta["generator"], meta["renderer"]) != (VERSION, RENDERER_VERSION):
+            raise ValueError("unsupported frozen generator/renderer version")
+        spec = LoopSpec(**meta["spec"])
+    else:
+        # Two saved supplements used this preset identity to persist all
+        # generation inputs; both used the default modulus and rule rows.
+        m = re.fullmatch(r"(?:new|high)-s(\d+)-k(\d+)-n(\d+)-([0-9a-f]{13})", name)
+        if not m or int(m[4], 16) != seed:
+            raise ValueError("missing structured generator inputs")
+        size, calculations, steps = map(int, m.groups()[:3])
+        if not size:
+            raise ValueError("invalid archived preset size")
+        rep, tail = divmod(steps, size)
+        spec = LoopSpec(size, calculations, rep, tail=tail)
+    if spec.updates != point["spec"]["rows"]:
+        raise ValueError("frozen row-count mismatch")
+    return spec
+
+
 def replay(point: dict, catalog: dict, cache: dict) -> tuple[str, Trace]:
     name, seed = point["pair"], point["seed"]
     variant = point["condition"]
@@ -47,23 +70,7 @@ def replay(point: dict, catalog: dict, cache: dict) -> tuple[str, Trace]:
     key = name, seed, variant, digest
     if key not in cache:
         meta = catalog.get((name, seed))
-        if meta is not None:
-            if (meta["generator"], meta["renderer"]) != (VERSION, RENDERER_VERSION):
-                raise ValueError("unsupported frozen generator/renderer version")
-            spec = LoopSpec(**meta["spec"])
-        else:
-            # Two saved supplements used this preset identity to persist all
-            # generation inputs; both used the default modulus and rule rows.
-            m = re.fullmatch(r"(?:new|high)-s(\d+)-k(\d+)-n(\d+)-([0-9a-f]{13})", name)
-            if not m or int(m[4], 16) != seed:
-                raise ValueError("missing structured generator inputs")
-            size, calculations, steps = map(int, m.groups()[:3])
-            if not size:
-                raise ValueError("invalid archived preset size")
-            rep, tail = divmod(steps, size)
-            spec = LoopSpec(size, calculations, rep, tail=tail)
-        if spec.updates != point["spec"]["rows"]:
-            raise ValueError("frozen row-count mismatch")
+        spec = resolve_frozen_spec(point, catalog)
         program = expand(generate(spec, seed))
         defer = variant == "shuffled-compact-js"
         layout = shuffle(program, seed) if defer else program.definitions
@@ -267,7 +274,7 @@ def analyze_archive(
         for score in _json(run / "scores.json"):
             if score["condition"] not in FORMATS:
                 continue
-            key = f'{score["model"]}/{score["effort"]}/{score["id"]}'
+            key = f"{score['model']}/{score['effort']}/{score['id']}"
             row = {
                 "run": str(run),
                 "observation_key": key,

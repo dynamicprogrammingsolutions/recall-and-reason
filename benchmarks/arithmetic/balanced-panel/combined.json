@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "options": {}
+    },
+    "analyze": {
+      "use": "gridbench.workflow:analyze"
+    },
+    "report": {
+      "use": "gridbench.workflow_report:combined",
+      "options": {
+        "band_edges": [
+          8,
+          24,
+          48,
+          80,
+          128,
+          200,
+          320,
+          512,
+          800,
+          1280,
+          2048
+        ],
+        "reference_source": "balanced-panel",
+        "shared_sources": [
+          "balanced-sol-archive",
+          "task-180"
+        ],
+        "conditions": {
+          "task-180": {
+            "label": "ChatGPT \u00b7 requested effort"
+          },
+          "balanced-sol-archive/sol-chatgpt": {
+            "label": "ChatGPT \u00b7 requested effort"
+          },
+          "balanced-sol-archive/sol-xhigh": {
+            "label": "API Standard \u00b7 explicit effort"
+          },
+          "balanced-panel": {
+            "label": "API \u00b7 explicit effort",
+            "show_service_tier": true
+          }
+        }
+      }
+    },
+    "publish": {
+      "options": {
+        "destination": "../../../runs/task-240/review-combined-shuffled"
+      }
+    }
+  }
+}
