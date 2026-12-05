@@ -1,116 +1,234 @@
 # Benchmark workflow technical specification
 
-Status: Draft for review
+Status: Target refined for staged implementation and review
 
-The workflow connects the existing family generators, renderers, and scorers
-to a shared stage dispatcher, execution adapter, publication boundary, and
-reporting interface. The [product specification](product-spec.md) describes
-the contributor and reader workflows.
+The shared workflow connects family generators, renderers, scorers, runtime
+execution, reporting, and publication. The [product specification](product-spec.md)
+defines the reader and contributor outcomes. The [requirements](requirements.md)
+track implementation; target contracts below are not all implemented by the pilot.
 
-## Ownership and file layout
+## Ownership and target file layout
 
-| Location | Owns |
-| --- | --- |
-| Installed Python packages | Shared workflow types, scheduling, providers, export checks, and reporting primitives. Existing family packages own their reusable task logic. |
-| `benchmarks/<family>/<benchmark>/` | Generation config, frozen sample manifest, credential-free Crystal Lattice configs, and any stage code reused within the benchmark. |
-| `benchmarks/<family>/<benchmark>/experiments/<experiment>/` | Run config, experiment-local stages, reviewed scored data and metrics, canonical `report.md`, and charts. |
-| Explicit local workspace or ignored `runs/` | Invocation manifest, generated working files, attempt journal, and runtime sessions. |
-| Local scratch space | Exploratory configs, stage code, and optional one-off scripts. |
+```text
+benchmarks/<family>/<benchmark>/
+  README.md
+  stages/                              # optional benchmark-owned code
+  experiments/<experiment>/
+    experiment.json
+    generation.json
+    samples.lock.json
+    groups.json
+    plans/<plan>.json
+    executions/<execution>.json
+    analysis/
+      metrics.json
+      provenance.json
+    reports/
+      per-model.json
+      summary.json
+    stages/                            # optional experiment-owned code
+    evaluations/<evaluation>/
+      evaluation.json
+      crystal.json
+      runs/<run>/
+        manifest.json
+        selection.json
+        scores.json
+        provenance.json
+        report.md
+        charts/
+    comparisons/<comparison>/
+      comparison.json
+      inferred-outcomes.json
+      report.md
+      tables/
+      charts/
+runs/<experiment>/<evaluation>/<run>/    # ignored raw execution storage
+archive/pre-cleanup/                    # ignored original historical layouts
+scratch/                               # ignored exploration
+```
 
-Published paths resolve from the config that declares them. The standard
-workflow accepts explicit config and output paths, including a workspace
-outside the repository. Existing family entry points remain usable for their
-current commands while the new workflow is introduced.
+This describes file responsibilities; optional directories are created only
+when needed. Installed packages own reusable scheduling, export validation,
+provider adapters, analysis, and report components. Benchmark and experiment
+stage code own specialized behavior. Published run directories contain scored
+exports; ignored execution directories contain raw journals and sessions.
+
+The experiment identifies complete frozen inputs, group definitions, analysis
+inputs, stages, and default report profiles. Evaluation and comparison files
+reference these inputs rather than duplicating authoritative copies. A run
+pins the resolved configuration used for that execution even if a reusable
+evaluation definition is edited later.
 
 ## Configuration and stage boundaries
 
-The proposed common command exposes preparation, execution, scoring, analysis,
-report generation, and publication. It also exposes historical import and
-metric backfill for saved runs. One stage interface connects shared and custom
-implementations at each boundary. The stage declaration selects an
-implementation and supplies an `options` object. The common layer validates
-the declaration and passes the options to the stage for validation.
+Use one callable stage interface for shared and custom implementations at
+preparation, rendering, selection, execution, scoring, import, analysis,
+reporting, and publication. The dispatcher owns stage resolution and common
+provenance. Each implementation validates its own options. Shared code must
+not acquire permanent fields for individual experiment logic.
 
-The pilot proposes named references for shared implementations and explicit
-config-relative Python file and callable references for benchmark-owned stages.
-Custom stages use the same input and output contracts as their shared
-counterparts and can call shared functions. Python stage code runs locally
-with the permissions of the workflow process. Published configs refer to
-reviewed code included with the experiment or its installed dependencies.
+The existing pilot uses `benchmark-workflow STAGE --config PATH --workspace PATH`
+and the equivalent `python -m recallbench.workflow` entry point. Its version 1
+JSON has `stages` declarations containing `use` and `options`. References use
+`package.module:callable` or a config-relative Python file and callable. A stage
+accepts `Context` and implementation-owned keyword options. Keep that extension
+boundary while introducing the target experiment, evaluation, and comparison
+contracts.
 
-| Stage responsibility | Contract to verify in the pilot |
-| --- | --- |
-| Generate, render, and select | Structured sample inputs produce a frozen cohort with rendered prompt identities and expected answers. A selection stage can name exact IDs and waves. |
-| Execute | The frozen cohort and resolved runtime settings produce a local invocation manifest and per-attempt journal. The Crystal Lattice adapter records requested settings and available provider-reported metadata. Each evaluation uses an isolated tool-free session. |
-| Score | Local attempts and frozen answer keys produce structured outcomes and usage records. Reporters consume scored data. |
-| Import, analyze, and backfill | Historical or current inputs and score identities produce versioned metric records and coverage, preserving the observed outcomes. |
-| Report and publish | Scored data, metrics, and configuration produce Markdown, tables, figures, and provenance. The publication boundary validates the scored export and navigation links. |
+The final command interface must provide a simple way to select an experiment,
+a run or comparison, an optional report profile, and an optional output path.
+Exact new flags and JSON field names are reviewed in the structure checkpoint;
+examples in planning are not implemented CLI guarantees.
 
-The pilot entry point is `benchmark-workflow STAGE --config PATH --workspace PATH`.
-The module command `python -m recallbench.workflow` exposes the same interface.
-A version 1 JSON config has `stages` whose declarations may specify `use`
-and `options`. Use `package.module:callable` for installed code or
-`relative/stage.py:callable` for a config-relative stage file. A stage accepts
-`Context` as its first parameter and its own keyword options. It reads and
-writes stage artifacts in the workspace. Shared stages cover Crystal Lattice
-execution, score export with a selected grader, and copying reviewed artifacts.
-The pilot's arithmetic stages define the sample, metrics, and report artifacts.
-Family-specific option validation stays with the selected implementation.
+Resolve references from the owning configuration, not the current shell
+directory. Selecting a copied report profile must not rebind the experiment's
+input paths. Persist resolved references and input hashes with generated output.
+A report command performs no model execution. An analysis refresh it requires
+must be explicit in its provenance.
 
-## Identity and evidence
+## Plan orchestration
 
-- A generated sample has an identifier, resolved parameters, and an answer
-  key. Its presentation has a separate identity and a hash of the exact prompt
-  bytes. Freeze the selected seeds and IDs, generator and renderer versions,
-  and configuration and code references. Keep available frozen prompt bytes
-  or a checksum-addressed archive when regeneration differs.
-- An invocation records its selected samples, requested conditions, runtime
-  configuration and revision, stage implementations, and resolved options.
-  Each attempt links the invocation, sample and presentation, condition, and
-  repeat or retry identity. Before resuming, check the saved invocation against
-  the resolved inputs. Record requested effort and service tier separately
-  from provider-reported metadata. Preserve unavailable metadata as missing.
-- Historical imports preserve original IDs or provide a documented mapping
-  after verifying prompt hashes, presentations, and answer keys. Distinguish
-  verification against frozen prompts from verification against saved request
-  journals. Preserve unmatched and excluded rows with coverage reasons.
-- Published score rows carry identity, outcome and status, recorded token
-  counts, estimated cost, and available route and effort evidence. Keep an
-  explicit field allowlist for this export. Publication copies the reviewed
-  results of an invocation. Its input boundary includes frozen benchmark
-  prompts and keys, and raw attempt journals and provider messages remain in
-  run storage.
+A versioned evaluation plan references one experiment and named evaluation
+configurations. A plan execution pins its plan revision and associates entries
+with concrete run IDs or pending state. Entry selectors use evaluation IDs so
+the same model at different efforts/routes can be selected independently.
+Executing remaining entries preserves completed runs; failed or incomplete
+work follows an explicit resume/retry decision. Extending a plan preserves
+previous run manifests and published comparison selections.
 
-## Combine scored runs
+Merging independent executions verifies experiment/cohort, presentation, scoring,
+and evaluation conditions. Preserve source observation identities. Deduplicate
+identical observations imported twice, while keeping independent overlapping
+measurements distinct. A comparison specifies any aggregation of those
+measurements. Merging imports neither overwrites original runs nor chooses the
+best answer. Plan selection and merge commands are implemented in later
+checkpoints; checkpoint 2a first makes references and selections inspectable.
 
-The standard import stage accepts `--from-run PATH` multiple times. It
-copies each scored export and the frozen prompts used by that export into
-`imported-runs.json` in a new workspace. Additional imports can target the
-same workspace. Source IDs default to the source directory name. The stage
-also accepts a `sources` mapping from explicit IDs to config-relative paths.
+## Evaluation and execution contracts
 
-Observations retain their source, invocation, and score identity. A repeated
-import can add rows and preserves identical rows as a single observation.
-Conflicting changes to an existing row are rejected before saving. The
-readers join prompts by presentation and prompt hash and verify the answer
-key. A combined report reads this workspace without opening its source runs.
-Its config controls any matched subset or model-condition grouping.
+An evaluation records a stable ID, display title, Crystal Lattice configuration,
+agent, arbitrary supported Crystal Lattice overrides, requested model and effort,
+repeat policy, pacing, timeout, and applicable expected route checks. Execution
+must pass the resolved overrides through the production adapter. Runtime setting
+validation follows the configured Crystal Lattice agent's supported settings.
+Do not silently replace explicit overrides with benchmark defaults.
 
-## Report reproduction and metric versions
+A run manifest preserves the resolved evaluation and runtime configuration,
+requested settings, stage implementations and options, code/dependency versions,
+input hashes, execution time, and available observed model/route/effort metadata.
+Configuration exports are credential-free. Preserve the effective system message
+and tool restrictions and make requested/observed discrepancies inspectable.
+Historical missing evidence remains unavailable.
 
-Published reports read committed scored data and analysis inputs. A metric
-backfill records the analyzer version, source identities, join and exclusion
-counts, and any missing metadata. It adds metric data independently of
-rescoring. Rescoring uses the local attempt evidence and records the scoring
-configuration used for the resulting export.
+The selection record identifies requested sample/presentation IDs, the
+comparison cohort, repeat policy, selected execution jobs, skipped instances,
+and any supporting inference-policy reference. Retain the resolved selection
+for rerunning the same requests. A new selection calculation records its own
+identity. Resume verifies the run and job manifest; a deliberate rerun gets a
+new run ID. Attempts preserve repeat and retry identities, including outcomes
+and costs of actual requests.
 
-The pilot proposes a small sidecar manifest for generated chart definitions.
-Record the axes and units, numerator and denominator scopes, scale transforms,
-cohort and aggregation, outcome treatment, source references, and status. Use
-raw values when computing products of axes. Reports give coverage for missing
-or undefined ratios. Benchmark-local report code or configuration supplies
-its own chart selections and analysis settings. Preserve the chosen statistic
-and unit of analysis with each comparison.
+## Frozen instance and grouping contracts
 
-The [requirements record](requirements.md) identifies the pilot acceptance
-evidence for these contracts.
+The frozen manifest covers the complete chosen experiment cohort, not just
+samples with scores. Each instance records resolved generation inputs, seed,
+underlying sample ID, presentation ID, exact prompt hash, answer key, generator
+and renderer versions, and group memberships. Frozen prompt bytes or a verified
+archive reference support historical reproduction.
+
+Group definitions have dimension and group IDs, labels, order, and any rule,
+source metric, analyzer revision, and interval convention used to classify
+instances. Resolved memberships are frozen with the instance manifest. Group
+rules and memberships must reconcile at freeze time. Backfilling metrics leaves
+the classification intact unless a new grouping revision is explicitly selected.
+
+Membership is many-to-many. Report profiles map selected dimensions to sections,
+tables, rows, columns, panels, or filters. Aggregate each selected instance once
+within a view and once in the declared overall cohort. Reuse an observation
+across views without scheduling it again. Keep sample points separate from
+attempt populations when repeats or retries exist.
+
+## Scored evidence, imports, and inference
+
+Published scored rows carry source, evaluation, run, sample/presentation, attempt,
+outcome/status, recorded usage, cost, and available observed conditions. Use an
+explicit export allowlist. Keep raw provider messages and attempt journals local.
+
+The pilot collector accepts repeated `--from-run` inputs and snapshots samples
+and scores in `imported-runs.json`. It preserves source IDs and verifies prompt
+and answer identity. This is migration evidence, not the final ownership model:
+normalize snapshots into independent evaluations and runs, preserve their
+provenance/configuration bundles, and let comparisons select exact run IDs.
+Repeated imports must not duplicate the same source observation. Reject
+conflicting evidence under an existing source identity before modifying it.
+
+A comparison pins selected runs, cohort, grouping/analysis revision, report
+profile, and any inference-policy version. Its derived outcome records point
+to the original measured observations. An inference records target evaluation,
+instance/presentation, inferred pass or fail, rule and supporting measured
+reference evidence. Preserve unknown, skipped, and unresolved states. Never
+synthesize measured attempts or usage from an inference.
+
+Inference eligibility must explicitly name model relationships and compatible
+conditions. Range boundaries, required reference coverage, contradictory
+outcomes, and incomplete repeats require a reviewed concrete policy before
+inferences are applied. Keep this policy outside generic model-name ordering.
+Measured target evidence takes precedence. Do not silently use inferred
+outcomes as reference evidence for further inferences.
+
+## Report profiles and statistics
+
+Per-model and summary profiles are independent stage-owned configurations.
+They select metric identifiers, visible fields and labels, aggregation and
+outcome populations, grouping roles and order, chart definitions, and selected
+shared/custom report components. Concrete field schemas are introduced with
+the corresponding implementation checkpoint. Do not require custom Python for
+normal field, grouping, or chart selection.
+
+Publish the resolved profile and input references/hashes with report artifacts.
+Chart metadata records axes/units, numerator and denominator scopes, raw x*y
+interpretation, transforms, panel cohort, point aggregation, outcome treatment,
+and diagnostic/historical/current status. Compute products before display
+transforms. Undefined ratios and missing usage stay unavailable.
+
+Measured attempt accuracy is correct scored attempts divided by scored attempts.
+Measured instance accuracy uses the declared point-resolution policy. Combined
+instance success count adds measured-pass points and inferred-pass points over
+the declared unique comparison cohort. Record unknown and unresolved coverage;
+being in the denominator does not label such a point a failure. Profiles can
+choose measured-only or combined statistics but must label that choice and
+retain full counts. Do not apply a point inference to every notional repeat.
+
+Reasoning statistics use actual reported tokens, preserve reported zeroes, and
+identify their population. Correct-only efficiency uses successful measured
+attempts. Actual request costs sum available estimates with coverage and their
+pricing basis. Inferred points have no observed tokens or request costs.
+
+A standalone model report and comparison report can be rebuilt with a selected
+profile, including a copied profile and a separate output directory, without
+executing requests or modifying original score evidence.
+
+## Migration, publication, and verification
+
+Preserve the original mixed raw/report layouts in an ignored archive. Copy raw
+journals into final ignored evaluation/run storage; export normalized scored
+data into publication paths. Reconcile source-to-destination IDs, prompts,
+keys, scores, usage/cost coverage, and exclusions before retiring duplicates.
+Invalidated results retain their exclusion reasons; uncertain historical effort
+must not be relabeled as confirmed. Review the migration inventory before bulk
+copying or retiring anything.
+
+A publication includes the complete cohort and groups, required code and config,
+analysis revision, evaluation definitions, selected resolved run manifests,
+scored exports, comparison/inference records, report profiles, and linked
+artifacts. Validate that no credentials, transcripts, or sessions enter the
+published export. A dependency/code version record and reproduction instructions
+support rerunning the configured requests. Model nondeterminism or later provider
+changes do not weaken the separate requirement to rebuild saved reports.
+
+Verify the final boundary with a small hosted evaluation through Crystal Lattice,
+explicit requested settings, scoring, and both report types. Select the cheap
+model and request scope before starting. Inventory missing historical coverage
+separately, distinguishing inferred points from requests to be complemented.
+Canonical publication follows report review and clean-checkout reproduction.

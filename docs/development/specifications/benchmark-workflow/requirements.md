@@ -1,8 +1,8 @@
 # Benchmark workflow requirements
 
-This review draft records the outcomes authorized in Task 240. The pilot will
-supply evidence for the workflow as a whole. Existing family tools and a local
-archive replay provide inputs for that work.
+This record tracks the approved outcomes in Task 240. Existing pilot evidence
+does not establish completion of the refined organization and reporting target.
+The next implementation is reviewed in small dependent checkpoints.
 
 | ID | Required outcome | Implementation | Verification | Documentation | Primary evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -12,6 +12,15 @@ archive replay provide inputs for that work.
 | BWF-004 | A contributor can publish a scored export, provenance, and a canonical linked report from an existing run, with local storage for raw requests, messages, sessions, and credentials. | Pilot implemented | Local review export and artifact-only rebuild | Pilot documented | Task 240 review bundles. Canonical publication and clean-checkout verification pending. |
 | BWF-005 | A historical import and offline metric backfill preserve recorded outcomes, verify available sample evidence, and report covered, unmatched, and excluded rows. | Pilot implemented | Archived cohorts reconciled | Pilot documented | Task 180 original counts and replay coverage, corrected wave manifest comparison |
 | BWF-006 | Reports present the selected statistics and charts with their inputs, metric definitions, coverage, and measured or inferred status. Historical and invalidated evidence retains the applicable publication status. | Draft reports generated | Pending user report review | Pilot documented | Task 180 and six-direction report drafts |
+| BWF-007 | A contributor can add an independently configured model evaluation with a standalone run report and select it in a comparison without modifying earlier measured evidence. | Target; pilot retains sources | Pending final-layout verification | Specified | Product specification: concepts and ownership |
+| BWF-008 | Published evaluations define their title, Crystal Lattice configuration, agent, overrides, and execution settings. Runs preserve resolved configuration and available observed settings so readers can reproduce the procedure or create another evaluation. | Partial pilot settings | General overrides and config-bundle export pending | Specified | Technical specification: evaluation and execution contracts |
+| BWF-009 | Separate experiment-owned per-model and summary profiles select table fields, charts, grouping, and statistics. A copied profile can regenerate reports into another directory without model calls or score changes. | Target; pilot charts mostly code-selected | Pending configured report rebuild | Specified | Product specification: configurable reports |
+| BWF-010 | The complete frozen cohort supports named, ordered, overlapping group memberships. Reports reuse observations across views and count overall instance totals without duplication; metric backfills preserve frozen memberships unless explicitly revised. | Partial family memberships | General frozen-group contract pending | Specified | Technical specification: frozen instance and grouping contracts |
+| BWF-011 | Comparisons and selection records distinguish measured, inferred, unknown, and unresolved outcomes, with traceable inference evidence and separately defined measured and combined statistics. Profiles can select their presentation without discarding full data. | Target; pilot measured-only | Concrete inference policy and verification pending | Specified | Product specification: measured and inferred outcomes |
+| BWF-012 | Historical migration retains original mixed evidence in an ignored archive, copies raw evidence into ignored final run storage, and reconciles normalized per-evaluation exports and provenance before duplicate cleanup. | Pilot replay only | Final migration reconciliation pending | Specified | Technical specification: migration, publication, and verification |
+| BWF-013 | A reproducible multi-model plan presets evaluation conditions, supports executing selected entries and later remaining entries, and regenerates full-plan reports without silently rerunning completed entries. | Target | Plan selection/execution verification pending | Specified | Product specification: multi-model evaluation plans |
+| BWF-014 | A plan can gain new model/effort entries while existing runs retain their resolved plan/configuration revision and published comparisons retain exact run selections. | Target | Extension verification pending | Specified | Technical specification: plan orchestration |
+| BWF-015 | Independent executions can be combined with identity and compatibility checks. Reimported identical observations count once; independent overlapping measurements remain distinct and require explicit aggregation. Original runs are preserved. | Partial pilot import | Final execution-merge verification pending | Specified | Technical specification: plan orchestration |
 
 The [product specification](product-spec.md) defines the workflow for users.
 The [technical specification](technical-spec.md) records the proposed

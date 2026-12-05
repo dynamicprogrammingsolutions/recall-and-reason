@@ -1,6 +1,6 @@
 # Arithmetic Grid Benchmark product specification
 
-Status: Draft for review
+Status: Target refined for staged implementation and review
 
 The benchmark asks a model to compute an exact answer from a frozen arithmetic
 puzzle in an isolated, tool-free attempt. It compares how listed work,
@@ -9,8 +9,11 @@ usage. A **setting** is a combination of generator parameters. A **seed** select
 a reproducible instance at that setting. A **presentation** is the text or code
 shown to the model for that instance.
 
-Experiment configuration selects the settings, seeds, presentations, models,
-and attempts. The shared workflow covers execution, provenance, and publication.
+Experiment configuration freezes the settings, seeds, presentations, group
+memberships, and default report profiles. Each model condition has an independent
+evaluation and one or more run records; comparisons select those runs. The shared
+workflow covers execution, provenance, and publication. The existing pilot has
+not yet implemented every part of the refined organization.
 [Benchmark workflow product specification](../../../docs/development/specifications/benchmark-workflow/product-spec.md)
 
 ## Task families and comparisons
@@ -107,12 +110,19 @@ configuration references, full scored data, detailed metrics, and chart inputs.
 When an experiment shifts several parameters at once, the setting label names
 those parameters and the supporting data preserves the actual values.
 
-Use the compact table for each puzzle setting and model. `L/T/S` stands for
-listed, traced, and effective calculations. `Cum. open` is cumulative open
+The experiment supplies independently configurable per-model and summary report
+profiles. The tables and charts below define the arithmetic defaults, not a
+mandatory visible column set for every customized report. A profile can select
+fields, labels, grouping, charts, scales, and outcome treatment without changing
+the stored data or formulas. Keep full scored and metric evidence linked even
+when a publication profile displays only measured accuracy.
+
+Use the default compact table for each puzzle setting and model. `L/T/S` stands
+for listed, traced, and effective calculations. `Cum. open` is cumulative open
 formulas. `Cache reads` uses the declared retrieval convention. `Depth` is
 arithmetic dependency depth.
 
-| Parameters | L/T/S | Normative work | Cum. open | Cache reads | Depth | Result points/raw | Reasoning correct/all | Cost |
+| Width × height, calculations, repeat | L/T/S | Normative work | Cum. open | Cache reads | Depth | Result points/raw | Reasoning correct/all | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 - **Result points/raw** gives solved seed points and exact correct/scored
@@ -145,6 +155,38 @@ Report sampled lower and upper cutoff bounds and the midpoint where supported.
 Show missing or provisional endpoints. Treat sampled cutoffs as descriptions
 of the observed cohort. Split wide tables into readable model groups.
 
+## Frozen groupings and comparison outcomes
+
+The complete frozen cohort includes points skipped by some model evaluations.
+Record effective-work bands, experimental directions, presentations, and control
+or treatment cohorts as named grouping dimensions. A profile can select a table
+per direction and rows per band, or use these dimensions for chart panels.
+Instances can belong to multiple directions and reuse their recorded answers
+without another model call. Overall statistics deduplicate instance identity;
+attempt statistics preserve actual repeats and retries.
+
+Freeze each instance's resolved band alongside the metric definition, analyzer
+revision, and half-open interval rule. For example, `[8, 24)` has label `8–23`.
+Preserve the historical listed-calculation grouping separately from a new
+effective-calculation grouping. Reanalyzing an instance does not silently move
+it to another frozen band. A regrouped analysis is explicitly selected.
+
+The full comparison data distinguishes measured pass/fail, inferred pass/fail,
+and unknown or unresolved outcomes. Apply cross-model inference only under a
+reviewed policy with measured supporting evidence. The intended selection can
+skip lower ranges solved entirely by a designated reference and upper ranges
+failed entirely by another designated reference. The eligible models, effort,
+route, coverage requirements, and ranges remain explicit policy decisions.
+
+Measured attempt accuracy uses correct/scored attempts. Measured point accuracy
+uses the declared repeated-attempt resolution rule. A combined result counts
+measured-pass points plus inferred-pass points over the unique selected cohort,
+with unknown and unresolved coverage retained. For 70 single-attempt points,
+10 measured passes, 40 measured fails, 10 inferred passes, and 10 inferred fails
+give `20/70` combined and `10/50` measured. No reasoning tokens, costs, or raw
+attempts are invented for inferred points. A profile may show either statistic
+or their breakdown with explicit labels; full data retains them all.
+
 ## Reporting charts
 
 ### Primary charts
@@ -167,10 +209,11 @@ keep separate depth × width and depth × gate evaluations or updates views.
 Use circular dots for observations. Outcome colors are dark green for
 measured pass, red for measured fail, light
 green for inferred pass, orange for inferred fail, and gray for unknown or
-unscored. When approved inferences apply, show measured-only and separately
-labeled combined views and correlations. Record each inference's evidence and
-policy. Additional quantitative metrics normally use their own panels. Use a
-common marker outline scale if a third encoding is needed in a panel.
+unscored. When approved inferences apply, support measured-only and separately
+labeled combined views and correlations. The selected profile decides which to
+show and records its choice. Record each inference's evidence and policy.
+Additional quantitative metrics normally use their own panels. Use a common
+marker outline scale if a third encoding is needed in a panel.
 
 Compare the association of accuracy with x, y, and their product per cohort,
 model, effort, presentation, and direction where applicable. Use the declared

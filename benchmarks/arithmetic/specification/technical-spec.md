@@ -1,6 +1,6 @@
 # Arithmetic Grid Benchmark technical specification
 
-Status: Draft for review
+Status: Target refined for staged implementation and review
 
 The [product specification](product-spec.md) defines the benchmark and the
 reporting conventions. This page specifies the generator, scoring, analysis,
@@ -163,8 +163,23 @@ charts. Report zero denominators as unavailable.
 
 ## Aggregation and report implementation
 
-Group scored attempts by the frozen settings and conditions selected in the
-report configuration. Accuracy is exact correct divided by scored attempts.
+The experiment's per-model and summary report profiles select fields and charts
+by metric identity. The arithmetic reporter owns their option schema and
+normalization formulas; shared workflow code does not gain arithmetic-specific
+configuration fields. The model run retains its own title, configuration, score
+evidence, and report. A comparison joins selected run exports without altering
+them. Rebuilds can select a copied profile and another output directory without
+model execution.
+
+Group scored attempts by frozen memberships and conditions selected in the
+profile. Group definitions retain IDs, labels, order, interval boundaries, source
+metric identity, and analyzer revision; instance memberships retain the resolved
+classification. A workload grouping can select rows while a direction grouping
+selects tables. Overlapping memberships reuse the same score; overall counts and
+metric means deduplicate sample/presentation identity, and actual repeat/retry
+identities remain distinct. Analyzer backfills do not rewrite frozen membership.
+
+Measured attempt accuracy is exact correct divided by scored attempts.
 Keep the unscored count and record the applicable repeat rule alongside
 solved point totals. Band membership uses the workload metric and the
 recorded edges, with intervals `[lower, upper)` where consecutive edges
@@ -186,6 +201,25 @@ legacy archive's within-band separation counts a correct/wrong pair as full
 credit when the correct instance has the smaller metric, half credit for a
 tie, and zero otherwise. This proposal is for review with the pilot.
 
+### Comparison statistics and inference populations
+
+For a selected unique instance cohort `C`, let `MP` and `MF` be measured pass and
+fail points resolved by the experiment's repeat policy; let `IP` and `IF` be
+inferred pass and fail points. Keep unknown and unresolved points distinct.
+Measured instance accuracy is `MP / (MP + MF)` when that denominator is positive.
+Combined instance success is `(MP + IP) / |C|`, with coverage for points that
+have neither a resolved measured nor an inferred result. This does not classify
+unknowns as failures. Attempt accuracy remains a separate `correct/scored`
+statistic and uses no synthetic attempts.
+
+Store inference provenance in comparison data, not measured `scores.json`.
+The selection record can link to the same policy/evidence for skipped requests.
+A profile explicitly chooses measured-only or combined outcome fields, plot
+colors, and correlation populations. Measured target results take precedence.
+Concrete eligibility, reference ranges, evidence completeness, and conflicting
+results must be reviewed before enabling this policy for the historical cohort.
+Reasoning and cost statistics always use actual request evidence.
+
 ## Code and evidence ownership
 
 | Responsibility | Current code or evidence |
@@ -195,7 +229,7 @@ tie, and zero otherwise. This proposal is for review with the pilot.
 | Verify and measure | `gridbench.analyze`, `gridbench.loop_analyze`, `gridbench.loop_trace`, and the rectangular shape measurement in `gridbench.rectangle`. |
 | Stage, execute, and score | `gridbench.loop_shape_matrix_stage`, `gridbench.loop_shape_evaluate`, and `gridbench.sweep` contain existing entry points. They use the Crystal Lattice adapter and shared runner in `recallbench`. |
 | Import and backfill | `gridbench.loop_trace_archive` replays frozen samples, checks the prompt and answer, and when local journals are available checks the logged prompt. Join new metrics using verified prompt identity and preserve original scored outcomes. Record analyzer version and backfill coverage. |
-| Report | `gridbench.loop_bands`, `gridbench.loop_shape_matrix_report`, and `gridbench.loop_model_compare_report` contain current aggregation and rendering functions. Published experiment configuration declares report variants, scope, axes, and statistic. |
+| Report | Existing family reporters and `gridbench.workflow_report` provide the pilot. The target uses experiment-owned per-model and summary profiles with field/chart choices, grouping roles, and statistics. These configuration contracts are introduced in the staged cleanup rather than assumed implemented. |
 
 The shared workflow can dispatch these functions through common stage contracts.
 The arithmetic benchmark owns reusable stage code. An experiment owns any

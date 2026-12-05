@@ -28,9 +28,12 @@ models and reasoning settings.
   reasoning usage across the legacy and rectangular scaling profiles.
   Owner:
   `tasks/20261126-llm-recall-and-reasoning-benchmarks/230-compare-models-across-arithmetic-scaling-profiles.md`.
-- [ ] **Reasoning benchmark reporting cleanup:** Standardize compact
-  summary tables and primary/secondary chart atlases across current and
-  historical results while retaining detailed evidence. Owner:
+- [ ] **Reasoning benchmark workflow and reporting cleanup:** Organize
+  independent model evaluations and comparison reports, freeze reusable instance
+  groups, and support configurable per-model/summary reports across current and
+  historical results while retaining detailed evidence and reproducibility.
+  Publish the finalized setup and instructions, per-model results, and cross-model
+  summary; keep raw request/response evidence private. Owner:
   `tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md`.
 - [x] **Standalone repository:** Move both benchmark workstreams and their
   evidence, documentation, and tasks to Recall & Reason. Verify the

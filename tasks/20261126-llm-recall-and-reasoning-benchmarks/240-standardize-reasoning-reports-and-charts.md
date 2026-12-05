@@ -58,10 +58,43 @@ while preserving evidence and allowing experiment-specific reports.
   other fields required by the selected atlases. Preserve family-specific
   dimensions for Dependency Graph and Rulebook instead of forcing the
   arithmetic work vector onto them.
-- [ ] Exclude implicit-effort or otherwise invalidated results from
-  current indexes and comparisons while retaining clearly marked archive
-  evidence. Use correct-attempt reasoning tokens for successful-work
+- [ ] Exclude invalidated implicit-effort and other superseded results from
+  current comparisons while retaining clearly marked archive evidence.
+  Label historical requested-but-unverified conditions without claiming
+  explicit delivery. Use correct-attempt reasoning tokens for successful-work
   comparisons and keep failed-answer tokens diagnostic only.
+- [ ] Keep model evaluations independently configured and stored, with
+  standalone reports and comparison-selected runs. Adding a model preserves
+  earlier measured evidence and published run identity.
+- [ ] Published evaluations include a title, credential-free Crystal Lattice
+  config, agent, supported overrides, and execution settings. Runs preserve
+  resolved inputs and available observed settings for procedural reproduction.
+- [ ] Experiment-owned per-model and summary profiles configure fields, charts,
+  grouping roles, and statistics. A copied profile rebuilds reports into an
+  alternative directory without model calls or original score changes.
+- [ ] Freeze the complete selected cohort, including skipped points, with
+  named/ordered overlapping group memberships. Reuse scores across views,
+  deduplicate overall instance totals, and preserve classifications under
+  metric backfill unless a new grouping revision is explicitly selected.
+- [ ] Keep inference/selection evidence separate from measured scores. Support
+  separately labeled measured and combined results under an approved concrete
+  policy, preserve unknowns, and never fabricate tokens/costs or attempts.
+- [ ] Copy historical raw evidence into ignored final run storage, preserve
+  original mixed layouts/reports in an ignored archive, and reconcile normalized
+  exports and provenance before retiring duplicate working copies.
+
+- [ ] A reproducible multi-model evaluation plan presets model/effort conditions,
+  executes selected entries and then remaining entries, and supports full-plan
+  reports without silently repeating completed work.
+- [ ] Extend a plan with new model conditions while preserving prior run inputs,
+  plan revisions, and published comparison selections.
+- [ ] Combine independent executions with identity/compatibility checks, deduplicate
+  reimported observations, and preserve independent overlapping measurements
+  until an explicit aggregation is selected.
+- [ ] Publish the finalized reproducible setup and instructions, final per-model
+  results, and cross-model summary. Keep raw responses, request journals, provider
+  messages, and sessions private; publish scored/statistical exports sufficient
+  for offline report rebuilding and configuration sufficient for new execution.
 
 ## Scope and open design questions
 
@@ -72,10 +105,13 @@ use it as the first historical publication through the workflow. Keep
 benchmark-specific methods, cohorts, and report choices in the owning
 benchmark's documentation, or in a separate specification if the
 benchmark needs a durable design of its own. Apply the shared file roles
-to recall and other procedural runs as they are published. Task 220's unevaluated profiles remain offline sample
-measurements. Select a cross-model inference rule only for eligible
-matched observations with exact prompt, presentation, effort, and
-scoring identity. Keep uncertain points gray pending that decision.
+to recall and other procedural runs as they are published. Task 220's unevaluated
+profiles remain offline sample measurements. Select a cross-model inference rule
+only for eligible matched instances with
+exact prompt/presentation/scoring identity and explicitly reviewed compatible
+execution conditions. Keep uncertain points gray pending that decision. The
+full historical view must include all selected Terra and Sol models and the
+final seven-model complement, with exact cohort coverage visible.
 
 Depends On:
 
@@ -166,288 +202,244 @@ evidence for inferred points, including legacy procedural predictions.
 ## Execution plan
 Status: Approved
 
-### Proposed organization
+The user approved the cleanup sequence, the five explicit plan workflows, and
+starting implementation after committing the updated specifications. Execute
+2a first and present its artifacts for review before the next dependent
+checkpoint. Completed pilot work remains completed; it does not prove the new
+layout or contracts. Bulk migration, hosted test scope, missing coverage, and
+inference activation retain the review gates below.
 
-```text
-benchmarks/
-  arithmetic/
-    six-directions/
-      README.md
-      generation.json
-      samples.lock.json
-      stages/                   # optional code shared within this benchmark
-      crystal/
-        api-flex.json
-      experiments/
-        luna-medium/
-          run.json
-          stages/               # optional code specific to this experiment
-          report.md
-          data/
-            provenance.json
-            scores.csv
-            metrics.csv
-            summary.json
-          charts/
-  README.md
-runs/                         # ignored local execution and staging
-  arithmetic/six-directions/<invocation>/
-    samples/
-    requests.jsonl
-    sessions/
-scratch/                      # ignored exploratory plans and scripts
-```
+### Design and ownership
 
-A benchmark defines the task given to the model, the sample source,
-its supported presentations, and the scoring rule. An experiment
-selects specific frozen samples, presentations, model settings, and
-comparisons from that definition. Each experiment can have several
-run invocations. A resumed invocation keeps its existing journal.
+Use the benchmark → experiment → evaluation → run → comparison hierarchy in
+the [shared product specification](../../docs/development/specifications/benchmark-workflow/product-spec.md).
+An experiment owns complete frozen inputs and grouping memberships, analysis,
+stage choices, and separate per-model and summary report profiles. An evaluation
+owns its stable ID/title, Crystal Lattice config, agent, overrides, and execution
+settings. Its run owns resolved configuration, selection decisions, attempts,
+scored export, provenance, and a standalone report. A comparison selects exact
+runs and a cohort, derives approved inferences, and owns the summary report.
 
-`generation.json` selects the generation and preparation implementations
-and supplies their options. Seeds, selection filters,
-and presentation choices live with the implementation that uses them.
-`samples.lock.json` records the selected IDs, params, presentations,
-prompt hashes, answer keys, and generation and rendering versions.
-Keep exact frozen inputs alongside the manifest or in a checksum-addressed
-archive when the current generator cannot recreate them. For fixed recall
-sets, use a committed question and answer manifest as the sample source.
-Historical imports preserve the original sample identities and explicitly
-record missing provenance.
+Use the [target file layout](../../docs/development/specifications/benchmark-workflow/technical-spec.md#ownership-and-target-file-layout)
+as the initial concrete proposal. Keep installed code shared, optional custom
+stages with their owning benchmark or experiment, published scored evidence
+under `benchmarks/`, and raw execution evidence in ignored `runs/`. Keep the
+original mixed historical layouts in an ignored archive. Existing pilot paths
+remain evidence until reviewed migration maps them to final locations.
 
-`run.json` references the sample manifest and committed, credential-free
-Crystal Lattice config and selects the remaining stage implementations.
-Its options record the actual cohort or waves, model, effort, agent,
-expected route, repeats, pacing, and timeout where the selected
-implementations use those settings. Retain the resolved stage references
-and options with the benchmark code revision, runtime revision, config
-and sample hashes, and required environment versions in provenance.
-Capture requested options and provider-reported metadata with the
-results. A rerun uses the same inputs and starts a new invocation.
-Resume applies to the matching invocation and job manifest.
+Freeze the complete selected cohort, including model-skipped instances.
+Named grouping dimensions hold ordered labels/rules and resolved many-to-many
+memberships. A report can map direction to separate tables and effective-work
+band to rows. Reuse an observation across tables without executing it again;
+count unique instances in overall totals. Metric backfill preserves frozen
+memberships unless a new grouping/analysis revision is explicitly selected.
 
-Each published experiment owns one canonical `report.md`. Put the
-primary compact table, findings, and relevant charts there and link to
-full scored, cost, and correlation tables beside it. Keep per-attempt
-status, recorded usage and cost, and prompt identity in the scored
-export. Keep provider transcripts and raw journals in the local run
-folder. The top-level benchmark index links benchmark pages and
-canonical reports. Use a customizable report for each experiment with
-shared metric, table, and chart generation. Prefer publishable charts
-linked beside their owning report and record the axis definitions and
-normalizations with the chart-generation inputs.
+Report profiles choose visible fields, charts, scales, groups, and outcome
+populations independently for model and summary reports. Keep full scored and
+metric evidence even when a profile shows only measured accuracy. A copied
+profile and alternative output path rebuild reports without model calls.
+Runtime overrides go through Crystal Lattice's configured setting contract;
+requested conditions remain distinct from observed evidence and display titles.
 
-### Benchmark families and presentations
+Inference records belong to comparisons, not measured scores. Keep the resolved
+selection so procedural reruns can repeat the original request set. A measured
+point overrides an inference. Concrete cross-model/range eligibility remains a
+review decision; do not activate an implicit ordering from model names.
 
-Keep benchmark definitions and published experiments grouped by family,
-for example `benchmarks/recall/` and `benchmarks/arithmetic/`. Recall can
-use fixed question sets and its answer scorer. Arithmetic can use a grid
-generator, renderers, and its grid answer scorer. Both can use the same
-Crystal Lattice adapter, scheduler, and scored export workflow.
+### Execution order and review checkpoints
 
-For arithmetic, define JavaScript and mathematical notation as
-presentations of the same benchmark when they ask for the same answer
-under the same scoring rule. Define ordered and shuffled prompts as
-separate presentation choices for each renderer that supports both.
-Presentations of the same puzzle share an underlying sample ID and answer
-key. Each rendered prompt has its own presentation ID and hash. A matched
-experiment selects several presentations of the same frozen puzzles.
-Use a separate benchmark definition for a materially different task,
-such as asking the model to write a program instead of predicting grid
-values. Such a benchmark can still use the same grid generator.
+1. **Refine and review specifications.** Update both specifications,
+   requirements, and this plan for the approved direction. Preserve source
+   facts and pilot evidence. Present unresolved material choices before work
+   that depends on them. Review this revision before phase 2 begins.
+2. **Implement one complete path in five small checkpoints.** Each substep
+   delivers working, inspectable artifacts and its focused verification.
+   Show the result and obtain user review before the next dependent substep.
+   Record feedback in the specification and requirements as it is resolved.
 
-### Local experiments and publication
+   **2a — Structure and configuration references.** Create one small working
+   pilot in the target experiment/evaluation/run/comparison layout using
+   existing verified evidence. Introduce the minimum configuration loading
+   and explicit input/output references needed by it, including a named
+   multi-model plan and selected-entry inspection; keep shared/custom stage
+   selection. Show the real directory tree, file roles, configuration
+   references, and a resolved local plan. No bulk move or hosted calls.
+   **Review:** usability of the ownership and paths, naming, configuration
+   boundaries, and exact new command/JSON contracts.
 
-Allow the standard workflow to start from a user-selected directory
-outside Git or from ignored `scratch/`. The run can read local generation
-and run configs, a local Crystal Lattice config, and custom stage files
-relative to the config that names them. Generate, run, resume, and preview
-reports in that workspace. Record the actual inputs and code provenance
-at execution time so a selected run can be published later. Publication
-brings the final configs, frozen manifest, necessary stage code, scored
-export, and report into the repo. The raw attempt journal and sessions
-stay in their local workspace. Publish scored data from the existing run
-and preserve the sample and attempt identities.
+   **2b — Complete cohort and frozen groupings.** Introduce the full selected
+   instance manifest and named group definitions/memberships, including points
+   skipped by a model and overlapping direction membership. Preserve band
+   rules and historical classifications. Show a small membership table and
+   which views reuse each score. Verify unique cohort totals and repeated
+   attempt identity without implementing unrelated report customization.
+   **Review:** cohort selection, grouping semantics/order, and the behavior of
+   frozen classifications under metric backfill.
 
-### Stage implementations and configuration
+   **2c — Independent evaluation and run configuration.** Wire title, Crystal
+   config, agent, general supported overrides, execution options, resolved
+   selection, run identity/resume, and configuration/provenance export. Show
+   a resolved request plan and evidence bundle using existing scores. Verify
+   settings through the production adapter with local boundary tests; do not
+   call that proof of hosted delivery. **Review:** the configuration needed to
+   rerun the model or create another evaluation, and requested versus observed
+   metadata. The real hosted boundary remains phase 5.
 
-Use the same command and stage interface for shared defaults and custom
-implementations. Each stage declaration supplies an implementation
-reference and an `options` object. The workflow validates the reference
-and passes the options to that implementation for validation. Keep the
-common config limited to workflow concerns such as stage selection,
-input and output references, and provenance. Place fields such as a
-particular generator's bounds or a report's chart definitions in the
-option schema owned by that implementation. Custom implementations can
-reuse or wrap shared functions and mix with defaults in the same plan.
-A wrapper can pass part of its options to a shared implementation.
+   **2d — Standalone model report profile.** Generate one real model report
+   using configurable table fields, charts, and grouping roles. Demonstrate a
+   second profile, for example measured accuracy only, rebuilt to a separate
+   output directory with unchanged scores. Retain the agreed arithmetic
+   defaults and links to full metrics, usage, and costs. **Review:** the actual
+   report, configuration ergonomics, field labels, and alternate-output use.
 
-Apply this pattern to generation, rendering and cohort selection,
-execution, scoring, analysis and backfill, and reporting and publication.
-Give each stage documented inputs and outputs so a custom implementation
-can feed the following shared or custom stage. For example, a custom
-cohort selector can supply frozen sample IDs to the shared runner, and a
-custom analyzer can add its own metric columns for the report. The
-workflow carries the run identity, paths, and provenance through each
-stage. It uses the agreed boundaries for private request journals and
-publishable scored data regardless of which implementation is selected.
+   **2e — Summary comparison and inference presentation.** Select independently
+   stored runs and generate the summary with its separate profile. Demonstrate
+   adding an evaluation without rewriting earlier evidence. Verify selection,
+   missing/unscored coverage, distinct point/attempt statistics, and model totals.
+   Apply inferred pass/fail only after the concrete policy is approved; otherwise
+   keep unknowns gray. Show the lighter inference colors and measured/combined
+   table choices with traceable evidence once enabled. **Review:** summary
+   organization, selected runs/cohort, inference eligibility and labeling.
 
-Keep family-level generators, renderers, and scorers in `gridbench`,
-`recallbench`, and `reasonbench`. Commit custom code a published experiment
-needs in the benchmark's `stages/` directory or the experiment's
-`stages/` directory according to where it is reused. The run selects that code through configuration and
-uses the standard commands from a clean checkout. Put optional one-off
-scripts in ignored scratch space as needed.
+3. **Copy and normalize historical evidence.** Present the source-to-final
+   inventory before bulk copying. Split mixed model batches into evaluations
+   and runs, copy raw evidence into ignored final execution storage, preserve
+   the original mixed trees/reports in an ignored archive, and normalize scored
+   exports. Reconcile prompt/key identities, outcomes, repeats/retries, usage,
+   costs, exclusions, and incomplete provenance. Keep original IDs or verified
+   mappings. Review reconciliation before retiring any duplicate working copy.
+4. **Regenerate and review historical reports.** Use final configs to generate
+   per-model reports and the cross-model shuffled comparison, plus focused and
+   follow-up views in their proper experiments. Preserve ordered evidence as
+   separate views. Show the agreed default tables/charts and full-data links;
+   refine profiles from feedback. Obtain review before canonical publication.
+5. **Verify a small hosted evaluation.** Select a cheap API model, explicit
+   effort/route, frozen samples, and bounded request/cost scope with the user.
+   Exercise the real Crystal Lattice execution, resume, scoring, configuration
+   evidence, standalone report, and addition to the comparison. A simulated
+   adapter test or old archived request does not complete this verification.
+6. **Inventory and complement missing coverage.** Show missing instances by
+   evaluation/group, distinguish inference-eligible points from actual requests,
+   and propose conditions and estimated scope. Obtain the concrete execution
+   approval before calls. Record new runs/results independently; regenerate
+   comparisons without changing existing measured evidence.
+7. **Publish and verify from a clean checkout.** Publish reviewed configuration,
+   complete inputs/groups, analysis, scored exports, selected manifests and
+   comparisons, inference evidence, report profiles, and canonical artifacts.
+   Verify offline report rebuilding and sample regeneration, document procedural
+   reruns and changed-model use, and update indexes/links. Retire only reconciled
+   redundant working copies; preserve the historical archive and report which
+   artifacts remain local. Complete requirements with direct evidence.
 
-### Specification scope and ownership
-
-Propose three maintained pages under
-`docs/development/specifications/benchmark-workflow/`.
-
-| Page | Scope |
-| --- | --- |
-| `product-spec.md` | How contributors define an experiment, run it locally, publish scored results, and reproduce or backfill a report. Define the public and local evidence boundaries. |
-| `technical-spec.md` | Configuration and stage interfaces, sample and run identity, storage, provenance, historical import, and report generation contracts. |
-| `requirements.md` | Approved outcomes and their implementation, verification, documentation, and primary evidence. |
-
-The existing results and family guides document current behavior and
-evidence. The shared specification defines the workflow target. The
-arithmetic family maintains its approved product and technical
-specification and requirements under `benchmarks/arithmetic/specification/`.
-Keep Task 180's cohort, thresholds, chart selections, and scientific
-interpretation with its experiment and report.
-
-### Execution order and review points
-
-1. **Confirm the plan scope.** Review this execution order, the shared
-   specification's scope and file set, and the proposal to use Task 180
-   as the first historical report alongside the six-direction pilot.
-2. **Draft the specifications and Task 180 experiment documentation.** Use
-   the two real cohorts to check required fields and provenance. Draft the
-   shared workflow and arithmetic product and technical pages, with
-   requirements traced to approved outcomes. Keep the report conventions
-   in the arithmetic product specification and the example band tables,
-   workload views, and cohort choices in the Task 180 experiment.
-   **Review and confirm the concrete pilot and report choices before
-   carrying them into implementation.** Refine them from review feedback.
-3. **Implement the pilot and backfill Task 180.** Use the corrected
-   six-direction waves to verify frozen inputs, run configuration, and
-   shared and custom stage behavior. Import the archived Task 180 scores
-   and backfill compatible frozen prompts offline. Reconcile the
-   original band rows, verify prompt identities and keys, and write
-   scored exports and a coverage report. Keep the archived evidence
-   accessible throughout the transition.
-4. **Generate and review the reports.** Produce a standalone Task 180
-   report and the focused-direction comparison using its reviewed data.
-   Show the agreed primary tables and charts and the applicable secondary
-   views. Review the actual tables, charts, and interpretation with the
-   user. Refine the generators, report configuration, and relevant
-   specification sections from feedback. **Confirm the reviewed reports
-   before making them canonical.**
-5. **Complete publication and verification.** Publish the approved
-   reports, reproducibility inputs, and scored exports in the repository.
-   Fill the remaining agreed report coverage in the new structure and
-   update the benchmark index and task links. Verify from a clean
-   checkout that the reports rebuild and Task 180's historical counts
-   and backfill coverage reconcile. Finish the specification and
-   requirements with implementation, verification, and documentation
-   evidence.
-
-Update the product and technical specifications and requirements during
-each step as the design is refined. When evidence calls for a new
-requirement or a material decision about the shared workflow or report,
-record the proposal and its effect for user confirmation. Apply it to the
-specification and the affected execution step once confirmed. Continue
-reviewed work that does not depend on that decision.
+Do not batch several phase-2 checkpoints into one implementation delivery.
+Each checkpoint is a review boundary, not a separate task: they all complete
+this task's end-to-end reporting/workflow outcome. Update specifications as
+facts and decisions emerge. A material change requires review before dependent
+work; independent approved work can continue.
 
 ### Implementation decisions and open questions
 
-- Recommend experiment-owned config, scored data, and Markdown reports
-  under `benchmarks/`, with `runs/` and `scratch/` ignored. Keep common
-  code in the installed packages and benchmark-specific stage code with
-  the benchmark or experiment that owns it.
-- Recommend a single callable interface per stage, with the implementation
-  owning option validation. Choose the reference syntax and concrete
-  input and output types during the pilot.
-- Recommend a single scored-attempt export contract, preserving family
-  metrics in separate tables. Preserve missing and unscored states and
-  report coverage. Decide the minimal fields for public analysis and the
-  compatibility mapping for existing CSV and JSON exports during the pilot.
-- Choose the correlation statistic and aggregation for the common chart
-  comparisons. The existing six-direction report uses rank correlation,
-  and Task 200 uses within-band pass/miss ordering. Preserve those named
-  historical statistics. Decide how to handle incomplete repeated points
-  in outcome plots and which cross-model comparisons, if any, may infer
-  an outcome. Pending that choice, use gray for unknown observations.
-- Historical runs with incomplete provenance can supply published results
-  and metrics wherever prompt identity and scored evidence can be joined.
-  Their old identifiers remain authoritative for those results. Record
-  backfill coverage for verified, unmatched, and excluded rows and which
-  checks used a journal. Document which cohorts can be regenerated and
-  which require frozen input files.
-- Decide where to emit the chart metadata and how much detailed trace
-  data can be regenerated on demand. Keep the existing release available
-  for artifacts outside the compact export.
+- **Approved direction:** separate experiment, evaluation, run, and comparison
+  ownership; configuration-driven per-model/summary reports; complete frozen
+  cohort with overlapping groups; private raw evidence and published scored
+  exports; original archive preserved.
+- **Decision at 2a:** review exact file/config/CLI contracts using the target
+  layout and one working example. Preserve the existing stage-owned options
+  boundary. No new generation algorithm is part of this cleanup.
+- **Decision at 2b:** choose the final historical comparison cohort and group
+  revisions. Existing evidence offers the 80-prompt combined union, the
+  40-prompt balanced panel, and the 37-prompt shared subset. They have distinct
+  roles; do not silently make them one equally covered cohort. Recommend a
+  declared full view plus an explicitly matched view, pending review.
+- **Decision before inference in 2e:** define eligible model/effort/route
+  relationships and pass/fail range evidence. Options include per-instance
+  transfer with explicit reference relationships, or approved whole-band
+  lower/upper rules. Specify required measured coverage, incomplete repeats,
+  exceptions/contradictions, and boundaries before activating either. Keep
+  inference off until approved; preserve the user's desired skip/infer behavior.
+- **Decision before phase 5:** select the cheap hosted model and bounded samples,
+  effort, route, request limit, and cost scope. Existing echo smoke was
+  interrupted; the archived pilot does not close that gap.
+- **Decision before phase 6:** approve exact missing-coverage execution after
+  the inventory. Adding inferred points does not authorize requests for them.
+- **Preserved contracts:** exact prompt/presentation/scoring identity, original
+  source mappings and invalidation reasons, correct-only reasoning for
+  efficiency, missing usage as missing, and distinct measured/combined results.
+  The approved 70-point example is 20/70 combined and 10/50 measured; never
+  synthesize reasoning/costs or repeated attempts for inferred points.
 
 ### Documentation
 
-Maintain both specifications and their requirements as the workflow and benchmark are refined. Document the
-implemented workflow from a benchmark entry page, including sample
-regeneration, starting outside Git, running and resuming, publication,
-reproduction, and backfill. Show how to select a custom stage and its
-options. Document shared metric and chart conventions once. Keep each
-experiment's interpretation and comparisons with its canonical report.
+Maintain shared workflow and arithmetic product/technical specifications and
+requirements during each checkpoint. Keep the report fields, arithmetic
+formulas, default charts, and scope definitions in the arithmetic specification.
+Keep generic grouping, runtime, provenance, and publication contracts shared.
+Document implemented commands only after verification, including alternate
+profiles/output, adding a model, reruns/resume, outside-Git work, migration,
+backfill, and final reproduction. Mark target-only behavior clearly. Link
+standalone reports and comparisons from the owning experiment/benchmark.
 
 ### Task checklist
 
-- [x] Trace the six-direction benchmark and verify sample generation,
-  report replay, and one historical single-run backfill.
-- [x] Propose ownership, committed configs, local run layout, and the
-  publication and backfill workflow.
-- [x] Confirm the execution order and shared specification scope.
-- [x] Draft the shared and arithmetic specifications and document Task 180.
-- [x] Review and obtain confirmation on the concrete pilot and report
-  plans.
-- [x] Implement the pilot workflow, import Task 180, and verify its
-  score reconciliation and offline backfill coverage.
-- [x] Produce drafts of the Task 180 and focused-direction reports.
-- [ ] Review and refine the drafts for canonical publication.
-- [ ] Publish the approved reports and update benchmark, task, and
-  historical evidence links. Complete the remaining report coverage.
-- [ ] Verify provenance, rerendering, chart normalization, and cost
-  coverage. Finish the specification and requirements with evidence.
+- [x] Trace existing generation, replay, and historical backfill boundaries.
+- [x] Implement the initial stage-dispatch, import, scored-export, and report pilot.
+- [x] Reconcile Task 180's 230 observations and 52 historical model-band rows.
+- [x] Generate draft historical, balanced-panel, focused-direction, and follow-up reports.
+- [x] Preserve the current pilot in a commit before this design revision.
+- [x] Draft the refined shared/arithmetic specifications and requirements with phase-2 checkpoints.
+- [x] Approve the refined sequence and plan workflows and authorize implementation.
+- [ ] Complete and review 2a: one working target structure and configuration references.
+- [ ] Complete and review 2b: complete cohort and overlapping frozen groupings.
+- [ ] Complete and review 2c: evaluation/run settings, general overrides, and provenance.
+- [ ] Complete and review 2d: configurable standalone model reports and alternate outputs.
+- [ ] Complete and review 2e: summary selection, incremental model addition, and approved inference.
+- [ ] Review the historical migration inventory and reconcile copied evidence.
+- [ ] Regenerate and review the full selected historical reports in the final structure.
+- [ ] Complete the approved small hosted test through the production runtime.
+- [ ] Review missing coverage and perform only the approved complement requests.
+- [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
 ### Requirement verification
 
-- From a clean checkout, regenerate the pilot prompts and keys and
-  match the stored manifest. Check that the resolved runtime config
-  hash and staged cohort match their saved run plan and result metadata.
-- Exercise shared and benchmark-specific stage implementations through
-  the same commands. In the pilot, load custom code and stage-owned
-  options from committed config, mix it with shared implementations,
-  and verify that each subsequent stage accepts the output with the
-  existing workflow schema and dispatch code. Cover
-  custom generation, execution, analysis, and reporting, including
-  option validation at the selected implementation.
-- Run a bounded end-to-end smoke through the normal job runner from
-  a directory outside Git. Publish its scored export with the final
-  config, sample identities, and provenance, and verify the journal
-  remains in the local run directory. Check the exported data preserves
-  requested settings, observed routing, score states, and usage.
-- Rebuild the pilot and Task 180 canonical reports from committed
-  scored data and selected configs. Verify Task 180's original band
-  rows against its archived scores. Check offline backfill coverage
-  and provenance against the frozen inputs and preserve the historical
-  measured outcomes.
-- Verify full-detail links, the declared axes and products, measured and
-  inferred colors, correct-only token coverage, and valid comparisons
-  within each format and effort. Check the secondary views against the
-  applicable source metrics and note any coverage gaps. Show archive and
-  historical labels at the report entry point.
-- Check that the product and technical specifications match the reviewed
-  contracts and that each requirement has a status and direct evidence.
-  Record the user's review of the Task 180 and focused-direction reports.
-
+- **BWF-001/004/008; task frozen-input/publication outcomes:** from a clean
+  checkout, regenerate or recover the frozen cohort and keys, reconcile hashes,
+  locate credential-free evaluation/runtime configs and pinned run snapshots,
+  and rebuild reports. Separate offline report reproduction from new model
+  answers. Verify private journals/sessions are absent from published exports.
+- **BWF-002/003/008; task stage extensibility:** exercise shared and custom
+  stages through standard commands, including configuration outside Git.
+  Verify general overrides/resume against the production adapter locally, then
+  close hosted delivery with phase 5's real API execution. Record agent,
+  requested settings, observed route/effort, outcomes, and usage.
+- **BWF-007/009; task independent evaluations and reporting profiles:** add a
+  second evaluation to a comparison, preserve original score/config hashes,
+  and generate both standalone reports and summary. Rebuild with a copied
+  profile and separate output; verify selected fields/charts and unchanged data.
+- **BWF-010/011; task grouping/inference:** include skipped instances and
+  overlapping group memberships. Demonstrate row/table/panel grouping and
+  distinct overall totals. Backfill metrics without moving frozen groups.
+  Verify measured/combined denominators, unknown/unscored coverage, actual-only
+  token/cost statistics, and approved inference provenance/colors. Check the
+  70-point example and repeated-attempt resolution without invented attempts.
+- **BWF-005/012 and AGB-004/006; historical cleanup:** reconcile normalized
+  exports with original score, prompt/key, usage, cost, and exclusion evidence.
+  Retain Task 180's original 230-observation/52-row reconciliation, corrected
+  seven-model and xhigh sources, all selected Terra/Sol results, and focused
+  follow-ups. Preserve ordered/shuffled conditions and original archived files.
+- **BWF-006 and AGB-003/005; arithmetic reports:** inspect default compact/band
+  tables, every selected chart's axes/products/denominators and scope, and full
+  evidence links. Verify group overlap handling, point/attempt totals,
+  correct-only usage and cost coverage, historical/invalidation labels, and
+  model-effort totals. Obtain human report review before canonical publication.
+- **BWF-013/014/015; plan orchestration:** run selected preset entries, complete
+  the remaining entries without rerunning finished work, extend the plan with
+  another condition, and rebuild full-plan reports. Merge complementary
+  independent executions; deduplicate the same imported observation and retain
+  independent overlapping attempts without an implicit outcome rule. Pin plan
+  revisions and selected runs in publication evidence.
+- Keep implementation, verification, and documentation statuses separate.
+  Do not mark the hosted check, historical migration, final layout, or user
+  report review complete based solely on pilot tests.
 
 ## Implementation Notes
 
@@ -488,3 +480,20 @@ experiment's interpretation and comparisons with its canonical report.
   now use model-specific band tables with the compact setting columns,
   circular markers, and prompt-level correct reasoning against effective
   calculations.
+
+- Preserved the workflow/reporting pilot in commit `86db9bc` (`Preserve benchmark
+  workflow pilot`) before refining the design. The combined local draft contains
+  802 observations on 80 prompts across 14 models and 15 conditions; its matched
+  view uses 37 prompts. These are pilot baselines, not evidence that the final
+  per-evaluation structure, reporting profiles, or inference policy exists.
+- Updated both specifications and requirements for independent evaluations,
+  comparison-selected runs, complete frozen groups, configurable report profiles,
+  and evidence-preserving migration. The user approved the overall cleanup
+  sequence and requested small implementation checkpoints. The revised concrete
+  plan remains Draft for review; 2a–2e are dependent deliveries within this task.
+
+- The user approved the five plan workflows (preset conditions, selected entries,
+  remaining entries, plan extension, and merging independent executions), asked
+  to record the final reproducible-setup/per-model/summary publication goal,
+  and authorized a commit followed by implementation. The plan is Approved;
+  checkpoint 2a is the first implementation delivery, with review before 2b.

@@ -1,56 +1,173 @@
 # Benchmark workflow product specification
 
-Status: Draft for review
+Status: Target refined for staged implementation and review
 
-A contributor can design an experiment locally, publish its scored results, and
-rebuild the report from a checkout. A reader can identify the evaluated inputs,
-see how the results were measured, and distinguish those results from diagnostics
-and inferred outcomes. The workflow serves both factual recall and procedural
-reasoning.
+A contributor can design an experiment locally, evaluate additional models
+independently, publish the results, and rebuild reports from a checkout. A
+reader can identify the inputs, execution conditions, and evidence behind each
+report. This workflow serves factual recall and procedural reasoning. The
+[requirements](requirements.md) distinguish the implemented pilot from this
+target; the reorganized layout and configurable reporting are not yet complete.
 
-## Contributor workflow
+## Concepts and ownership
 
-A **benchmark** defines a task, sample source, presentations, and scoring rule.
-An **experiment** selects a version of those inputs and the conditions to evaluate.
-A **run** records one invocation, including its execution plan and attempts.
-Presentations of the same sample can share the expected answer while keeping
-separate prompt identities.
+| Concept | Meaning and ownership |
+| --- | --- |
+| Benchmark | Defines the task, sample sources, presentations, analysis, and scoring. |
+| Experiment | Freezes an instance cohort and its groupings, selects experimental directions, and supplies default report profiles and stage choices. |
+| Evaluation | Names one model condition: its display title, Crystal Lattice config and agent, overrides, and execution settings. |
+| Run | Records one execution of an evaluation, its resolved configuration, selection decisions, attempts, scores, and provenance. Resume continues that run; a deliberate rerun creates another run. |
+| Comparison | Selects exact runs and a declared cohort, inference policy, and summary report profile. Adding a model adds another selected run without replacing earlier evidence. |
 
-1. Choose shared or custom implementations for the stages that the experiment
-   needs. Keep the benchmark's options with the implementation that uses them.
-2. Freeze the selected inputs and verify their identities and answer keys. Run
-   or resume the experiment from an explicit workspace, including a directory
-   outside Git. Save the effective plan and the available execution evidence.
-3. Preview the report locally. Publish the final inputs, required code, scored
-   data, provenance, and canonical report when the experiment is ready for
-   review. Keep raw requests, provider transcripts, and sessions in local run
-   storage. Supply credentials through the runtime's normal local mechanism.
-4. Rebuild a published report from the frozen inputs and scored export. Use an
-   offline backfill to add new metrics to an existing run, preserving its scores
-   and recording which inputs and rows support the new analysis.
+Presentations of one sample can share the answer key while retaining separate
+prompt identities. An experiment can contain several presentations; reports
+keep their evidence distinguishable.
 
-An exploratory workspace may hold local configs and custom stage files. The
-same workflow can later publish those results. A fresh invocation records its
-own observations. Resume continues the invocation that owns the saved journal.
+## Prepare and extend an experiment
 
-## Reader workflow
+Use shared or benchmark-owned implementations at every stage. Keep custom
+options with the implementation that consumes them. Local configurations and
+custom code may start outside Git or in ignored scratch space and later be
+published through the same workflow.
 
-A benchmark entry links its canonical reports and reproduction instructions.
-The report describes the observed cohort and requested settings, shows the
-recorded route and effort evidence where available, and links the data used for
-its tables and charts. Reports can use different presentation and analysis
-choices per experiment while keeping the evidence and metric definitions
-inspectable.
+Freeze the complete selected experiment cohort, including instances that
+particular evaluations will skip. Preserve generation inputs, seeds, sample
+and presentation identities, prompt hashes, answer keys, and versions. Model
+selection operates on this cohort rather than redefining it from completed
+requests.
 
-Scored misses, unscored requests, skipped points, and inferred outcomes have
-distinct meanings. Reports state which observations contribute to accuracy,
-reasoning usage, costs, and comparisons. Usage and cost coverage accompany
-estimates. Charts record the units, source metrics, normalization, and cohort
-selection. Shared chart conventions support comparison across reports.
+Add a model by creating an evaluation with its own configuration and run
+storage. Give every published run a standalone model report. Select that run
+in a comparison to regenerate the summary. Do not mix the new model's measured
+observations into another model's run. A run can contribute to several
+comparisons.
 
-Historical imports retain their observed outcomes and source provenance. A
-reader can trace the canonical report back to its evidence and see why any
-superseded source or unmatched row was excluded or kept as a historical view.
+An evaluation's title is presentation metadata, not evidence that its requested
+settings reached the provider. Preserve requested settings and available
+observed metadata separately. Report discrepancies and unavailable evidence.
+Historical conditions retain their original uncertainty.
 
-See [approved outcomes and their status](requirements.md) and the
-[proposed technical contracts](technical-spec.md).
+## Multi-model evaluation plans
+
+An **evaluation plan** lists the preset model-condition evaluations for an
+experiment. An **execution of the plan** records which concrete run fulfills
+each entry. This adds orchestration without changing the independent ownership
+of model configurations and results.
+
+A contributor can run selected evaluation IDs, later run the remaining entries,
+and regenerate reports for the full plan. Completed entries are not silently
+rerun. Retry/resume and deliberate repetitions remain explicit operations.
+Extend a plan with another model or effort condition and execute only that
+entry; preserve the plan revision used by previous runs and publications.
+
+Independent executions of the same evaluation plan can be combined after
+checking experiment, frozen inputs, conditions, and scoring identities.
+Complementary model or instance coverage can contribute to one comparison.
+Importing the same observation twice counts it once. Independently obtained
+answers to the same instance retain separate run/attempt identities; their
+aggregation requires an explicit policy rather than implicit majority voting
+or selection of the better answer. Original executions remain available.
+
+## Frozen groups and overlapping membership
+
+An experiment defines named grouping dimensions and freezes their resolved
+memberships. Examples include workload band, experimental direction,
+presentation, and control or treatment cohort. A group has a stable identity,
+label, and display order. An instance may belong to several groups within or
+across dimensions.
+
+Grouping carries membership; the report profile assigns a use. A direction can
+select one table or chart panel while a workload band selects its rows. The
+same recorded result can appear in multiple tables without another request.
+Overall totals count the selected instances once; totals of overlapping views
+are not additive. Attempt totals retain actual repeat and retry identities.
+
+Retain the rule behind a calculated group and its frozen membership. For
+example, an effective-calculation band may use the interval `[8, 24)` and label
+`8–23`. A later metric backfill does not silently reassign that frozen band.
+An explicit analysis/grouping revision can provide a different classification.
+
+## Configurable reports
+
+The experiment supplies separate default profiles for per-model and summary
+reports. Each profile selects tables, visible fields, labels, grouping and
+ordering, charts, scales, panels, and measured or combined outcome treatment.
+The selected reporting implementation owns those options and may reuse shared
+report components or benchmark-specific code. Normal work does not require a
+one-off script.
+
+The full data preserves measured pass/fail, inferred pass/fail, measured
+accuracy, combined comparison results, unknowns, usage, and costs. A profile
+may show only measured accuracy or another selected subset. Hiding fields does
+not change their definitions or discard the underlying data. Identify the
+statistics used and link to the full evidence and coverage.
+
+A contributor can edit or copy a report profile and rebuild reports without
+model calls. A simple report command selects experiment, run or comparison,
+and an optional profile and output directory. The default profile and output
+produce the canonical report. An alternative output can preview changes
+without replacing it. Keep report input selection independent of the profile
+file's location.
+
+## Measured and inferred outcomes
+
+Scored misses, operationally unscored requests, skipped points, and inferred
+outcomes have distinct meanings. A comparison may use an explicitly configured
+policy to skip points expected to pass or fail from measured reference
+results. It records the reference runs, instances, supporting outcomes, and
+rule. Unknown points remain unknown. Inferences do not become model answers or
+fabricated scored attempts, reasoning tokens, or request costs.
+
+The policy can support skipping a lower range solved entirely by a designated
+reference evaluation, or an upper range failed entirely by a designated
+reference evaluation. Model relationships, eligible conditions, range rules,
+and conflicting evidence need an approved concrete policy. A model's name or
+market position alone does not establish that relationship. Measured evidence
+for a target instance takes precedence over an inferred classification.
+
+For a fixed comparison cohort of 70 instances, 10 measured passes, 40 measured
+fails, 10 inferred passes, and 10 inferred fails give a combined result of
+`20/70` and measured instance accuracy of `10/50`. Show unknown and unresolved
+coverage when present; they are not inferred failures. Repeated-attempt and
+instance statistics keep separate units and declared resolution rules.
+
+Measured-only and combined views are independently selectable. Standard outcome
+colors distinguish measured pass/fail, inferred pass/fail, and unknown. Report
+reasoning and costs only where actual request evidence exists.
+
+## Publication, migration, and reproduction
+
+The publication goal is a reproducible final setup with instructions and final
+results for every selected model and the cross-model summary. Publish the
+credential-free configuration needed to rerun it and the scored/statistical
+exports needed to rebuild its reports. Raw model responses, provider messages,
+request journals, and sessions are not published; new execution can produce
+new raw evidence, but is not expected to reproduce identical model answers.
+
+Publish final generation inputs, complete frozen cohort and groups, required
+stage code, credential-free runtime configurations, evaluation definitions,
+selected run exports, provenance, report profiles, and comparisons. Keep raw
+requests, provider transcripts, runtime sessions, and exploratory storage
+ignored. Authentication comes from the user's local environment or provider
+store.
+
+Preserve original mixed historical layouts in an ignored archive. Copy their
+raw evidence to the final local execution layout and normalize scored exports
+into separate evaluation/run directories. Retain mappings and reconcile
+outcomes, request counts, usage, costs, and exclusions before retiring duplicate
+working copies. Missing historical configuration is disclosed rather than
+reconstructed as confirmed evidence.
+
+There are two reproduction promises: rebuilding a report uses frozen scored
+and analysis inputs; rerunning an evaluation reproduces its configured inputs
+and procedure, not identical model answers. Preserve the resolved request
+selection for exact procedural reproduction. Recalculating adaptive selection
+from reference results is an explicit new selection operation.
+
+A benchmark entry links model reports, summary reports, definitions, and
+reproduction instructions. A reader can rerun the published evaluations or
+create another evaluation with a different model, agent, or runtime override.
+
+See the [technical contracts](technical-spec.md) and
+[Task 240](../../../../tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md)
+for the staged implementation and review checkpoints.
