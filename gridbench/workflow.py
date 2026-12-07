@@ -150,3 +150,52 @@ def analyze(ctx: Context):
         )
     ctx.output("metrics", results)
     return {"verified_renderings": len(results)}
+
+
+def render_instances(ctx: Context, *, instances: list[dict], node: str = "node"):
+    """Reproduce explicitly selected native grid instances with frozen identities."""
+    import subprocess
+
+    records = []
+    for item in instances:
+        spec = LoopSpec(**item["spec"])
+        puzzle = generate(spec, item["seed"])
+        program = expand(puzzle)
+        variant = item["variant"]
+        if variant not in VARIANTS:
+            raise ValueError(f"Unknown grid presentation: {variant}")
+        layout = (
+            shuffle(program, item["seed"])
+            if variant == "shuffled"
+            else program.definitions
+        )
+        rendered = javascript_prompt(program, layout, defer=variant == "shuffled")
+        answer = analyze_loop(puzzle).answer
+        result = subprocess.run(
+            [node, "-"],
+            input=rendered.text.split("\n\n", 1)[1],
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=30,
+        )
+        if result.stdout.strip() != ",".join(map(str, answer)):
+            raise ValueError(f"JavaScript answer mismatch: {item['id']}")
+        records.append(
+            sample_record(
+                item["id"],
+                item["setting"],
+                item["seed"],
+                spec,
+                variant,
+                rendered.text,
+                answer,
+            )
+        )
+    from recallbench.workflow_runtime import frozen_index
+
+    frozen_index(records)
+    if not records:
+        raise ValueError("Select at least one grid instance")
+    ctx.output("samples.lock", records)
+    return {"verified_renderings": len(records)}

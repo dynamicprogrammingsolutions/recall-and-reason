@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "evaluation-run",
+  "id": "imported",
+  "evaluation": "../../evaluation.json",
+  "evaluation_sha256": "700d3930f7dfa3f1dea89d0a7f978e1902171ce7d98b8e60e8145f264634e1a7",
+  "experiment": "../../../../experiment.json",
+  "samples_sha256": "4e3cb402ddb80ac70117ec803c753ae790983b5cbb49b693aa7d96cb2155739c",
+  "plan_sha256": "0471f7e616b565204798d7077228f2b012c7e0a14f8f033c3fffb04f7dd4da0b",
+  "scores": "scores.json",
+  "provenance": "provenance.json",
+  "origin": "Imported subset of archived measurements; no new model requests."
+}

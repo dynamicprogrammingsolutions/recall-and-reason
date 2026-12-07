@@ -24,6 +24,7 @@ measured metrics. Both commands run locally.
 - [Crystal Lattice setup for hosted runs](docs/crystal-lattice.md)
 - [Procedural reasoning](docs/reasoning.md)
 - [Arithmetic grids and JavaScript presentations](docs/grid-work.md)
+- [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)
 - [Contributor documentation guide](docs/development/documentation.md)
 

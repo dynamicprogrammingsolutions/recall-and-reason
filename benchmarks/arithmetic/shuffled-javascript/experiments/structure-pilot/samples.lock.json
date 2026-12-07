@@ -1,0 +1,78 @@
+[
+  {
+    "id": "s4-k1-n4--shuffled-compact-js",
+    "setting": "s4-k1-n4",
+    "seed": 42076,
+    "spec": {
+      "size": 4,
+      "calculations": 1,
+      "repeat": 1,
+      "modulus": 7,
+      "rule_rows": null,
+      "tail": 0,
+      "width": null,
+      "height": null
+    },
+    "presentation": "shuffled-compact-js",
+    "prompt": "What does this JavaScript print? Return only the comma-separated integers.\n\nconst F=(a,b)=>(a+b)%7,G=(a,b)=>a*b%7;\nconst M=f=>{let x;return ()=>x??(x=f());};\nconst y9=4;\nconst m4=5;\nconst l7=M(()=>F(w6,h8));\nconst r2=5;\nconst w6=6;\nconst c5=6;\nconst f3=M(()=>G(h2(),a5));\nconst h2=M(()=>G(l5,c5));\nconst i2=5;\nconst x5=3;\nconst k1=1;\nconst u5=3;\nconst h8=1;\nconst h6=0;\nconst l0=2;\nconst a5=5;\nconst x9=5;\nconst j9=M(()=>G(m4,u5));\nconst t2=M(()=>F(z5(),l0));\nconst q7=M(()=>F(u5,m4));\nconst z6=M(()=>F(k1,x5));\nconst b6=M(()=>F(l0,k1));\nconst z5=M(()=>G(l0,w6));\nconst y6=M(()=>G(q7(),l7()));\nconst y1=M(()=>F(r2,i2));\nconst g9=6;\nconst l5=0;\nconst g6=M(()=>F(k1,a5));\nconst m0=M(()=>G(z6(),y6()));\nconst x0=M(()=>F(l7(),j9()));\nconst v7=M(()=>F(q7(),y1()));\nconst t3=M(()=>G(h2(),a5));\nconsole.log(m0()+\",\"+x0()+\",\"+v7()+\",\"+t3());\n",
+    "prompt_sha256": "5988730b302bdd770cd525fb3cb1a914e6fc6df2c35e6d5b7aec2cfdd62b2930",
+    "answer": [
+      0,
+      1,
+      4,
+      0
+    ],
+    "generator": "loop-grid-v1",
+    "renderer": "positional-matrix-v4"
+  },
+  {
+    "id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "setting": "new-s2-k1-n46-729955b292513",
+    "seed": 2016046293263635,
+    "spec": {
+      "size": 2,
+      "calculations": 1,
+      "repeat": 23,
+      "modulus": 7,
+      "rule_rows": null,
+      "tail": 0,
+      "width": null,
+      "height": null
+    },
+    "presentation": "shuffled-compact-js",
+    "prompt": "What does this JavaScript print? Return only the comma-separated integers.\n\nconst F=(a,b)=>(a+b)%7,G=(a,b)=>a*b%7;\nconst M=f=>{let x;return ()=>x??(x=f());};\nconst v9=M(()=>F(g9(),e3()));\nconst i3=5;\nconst p7=M(()=>G(j0(),l8()));\nconst p9=M(()=>F(y6(),v8()));\nconst i4=M(()=>F(k8(),n4()));\nconst n0=M(()=>F(c0(),v0()));\nconst n3=M(()=>F(l6(),q7()));\nconst u0=M(()=>F(j5(),u8()));\nconst k7=M(()=>F(v7(),u9()));\nconst k4=M(()=>G(g3(),n3()));\nconst e3=M(()=>F(i4(),j0()));\nconst k9=M(()=>G(m0(),p6()));\nconst c7=M(()=>F(i1(),k7()));\nconst g2=M(()=>G(u9(),a2()));\nconst v7=M(()=>F(k9(),l2()));\nconst v8=M(()=>F(b1(),y5()));\nconst k1=M(()=>F(r3(),q1()));\nconst h7=M(()=>F(h2(),q8()));\nconst t0=6;\nconst j7=M(()=>F(y1(),v9()));\nconst t2=M(()=>F(p7(),n4()));\nconst r3=M(()=>G(v8(),b1()));\nconst a2=M(()=>F(k4(),n7()));\nconst b2=M(()=>F(r6(),n0()));\nconst m9=M(()=>G(c7(),i1()));\nconst o3=M(()=>F(g2(),l2()));\nconst f3=M(()=>G(v2(),u0()));\nconst k8=M(()=>G(p9(),y6()));\nconst k5=M(()=>F(m9(),v1()));\nconst f0=M(()=>F(a5(),s2()));\nconst d0=M(()=>G(e3(),i4()));\nconst b1=M(()=>F(a5(),f0()));\nconst s2=M(()=>F(o9(),u4()));\nconst r6=M(()=>F(w7(),o7()));\nconst j5=M(()=>G(j7(),y1()));\nconst o2=M(()=>F(f3(),q7()));\nconst q8=M(()=>F(x5(),t0));\nconst i7=M(()=>F(m4(),t9()));\nconst g9=M(()=>F(p7(),t2()));\nconst q5=M(()=>F(h4(),b0()));\nconst x8=6;\nconst j0=M(()=>F(l8(),p9()));\nconst y5=M(()=>F(a8(),w4()));\nconst q0=M(()=>G(q8(),x5()));\nconst b0=M(()=>F(h4(),k5()));\nconst w4=M(()=>F(d8(),h7()));\nconst f1=M(()=>F(k6(),j7()));\nconst l6=M(()=>G(f1(),k6()));\nconst x5=M(()=>F(c6,x8));\nconst l2=M(()=>F(k9(),n7()));\nconst c0=M(()=>F(z1(),i0()));\nconst p6=M(()=>F(f3(),o2()));\nconst c6=1;\nconst r8=M(()=>F(d6(),x8));\nconst a4=M(()=>F(m9(),k5()));\nconst a5=M(()=>G(w4(),d8()));\nconst y0=M(()=>F(x6(),c7()));\nconst y6=M(()=>F(w6(),q1()));\nconst v0=M(()=>F(q5(),i9()));\nconst i9=M(()=>F(a4(),y0()));\nconst u9=M(()=>F(a2(),m0()));\nconst q7=M(()=>F(l6(),u8()));\nconst u1=M(()=>F(t4(),o8()));\nconst r9=M(()=>G(k7(),v7()));\nconst h2=M(()=>F(d6(),r8()));\nconst h4=M(()=>G(y0(),x6()));\nconst t4=M(()=>G(n0(),c0()));\nconst d9=M(()=>G(b2(),r6()));\nconst m4=M(()=>G(v9(),g9()));\nconst k6=M(()=>F(m4(),i7()));\nconst x6=M(()=>F(r9(),v1()));\nconst n4=M(()=>F(k8(),k1()));\nconst q1=M(()=>F(w6(),f0()));\nconst v1=M(()=>F(r9(),o3()));\nconst m0=M(()=>F(p6(),g3()));\nconst w7=M(()=>G(v0(),q5()));\nconst y1=M(()=>F(d0(),t9()));\nconst i0=M(()=>F(z1(),b0()));\nconst u4=M(()=>F(q0(),r8()));\nconst n7=M(()=>F(k4(),o2()));\nconst o7=M(()=>F(w7(),i0()));\nconst o8=M(()=>F(t4(),o7()));\nconst u8=M(()=>F(j5(),i7()));\nconst d8=M(()=>F(q0(),u4()));\nconst l8=M(()=>F(r3(),k1()));\nconst i1=M(()=>F(g2(),o3()));\nconst v2=M(()=>F(u0(),f1()));\nconst g3=M(()=>F(n3(),v2()));\nconst a8=M(()=>F(o9(),s2()));\nconst o9=M(()=>G(h7(),h2()));\nconst d6=M(()=>G(t0,i3));\nconst w6=M(()=>G(y5(),a8()));\nconst t9=M(()=>F(d0(),t2()));\nconst z1=M(()=>G(i9(),a4()));\nconst v6=M(()=>F(u1(),b2()));\nconst g8=M(()=>F(d9(),o8()));\nconsole.log(v6()+\",\"+g8());\n",
+    "prompt_sha256": "bde994c710375623752c68b9cc562468715a38e96a3d7a4fbdff19c5d7928ae2",
+    "answer": [
+      6,
+      2
+    ],
+    "generator": "loop-grid-v1",
+    "renderer": "positional-matrix-v4"
+  },
+  {
+    "id": "s4-k1-n56--shuffled-compact-js",
+    "setting": "s4-k1-n56",
+    "seed": 42076,
+    "spec": {
+      "size": 4,
+      "calculations": 1,
+      "repeat": 14,
+      "modulus": 7,
+      "rule_rows": null,
+      "tail": 0,
+      "width": null,
+      "height": null
+    },
+    "presentation": "shuffled-compact-js",
+    "prompt": "What does this JavaScript print? Return only the comma-separated integers.\n\nconst F=(a,b)=>(a+b)%7,G=(a,b)=>a*b%7;\nconst M=f=>{let x;return ()=>x??(x=f());};\nconst b1=M(()=>F(p5(),y3()));\nconst w5=M(()=>F(y6(),b6()));\nconst y5=M(()=>G(d2(),j7()));\nconst x2=M(()=>F(j7(),w0()));\nconst d5=M(()=>G(d8(),u0()));\nconst s4=M(()=>G(y8(),t7()));\nconst u3=M(()=>G(z3(),p7()));\nconst y2=M(()=>G(c8(),l2()));\nconst d4=M(()=>F(s6(),g2()));\nconst p6=M(()=>F(g0(),s4()));\nconst v8=M(()=>F(z6(),v7()));\nconst m0=M(()=>G(z6(),y6()));\nconst n5=M(()=>G(n0(),i6()));\nconst d7=M(()=>F(j0(),r0()));\nconst s8=M(()=>F(u0(),j8()));\nconst p0=M(()=>G(w1(),u4()));\nconst r1=M(()=>G(r9(),b9()));\nconst m5=M(()=>G(x1(),i7()));\nconst j5=M(()=>F(f1(),q3()));\nconst a9=M(()=>F(i0(),v9()));\nconst s2=M(()=>F(c0(),e2()));\nconst w9=M(()=>G(z9(),y7()));\nconst y7=M(()=>G(c6(),t9()));\nconst l5=0;\nconst m4=5;\nconst l0=2;\nconst q8=M(()=>F(i5(),l8()));\nconst r5=M(()=>G(o0(),q4()));\nconst m1=M(()=>G(e8(),n9()));\nconst h2=M(()=>G(l5,c5));\nconst z4=M(()=>G(i3(),s8()));\nconst k8=M(()=>G(u1(),d1()));\nconst c5=6;\nconst w1=M(()=>F(n9(),e8()));\nconst h8=1;\nconst l1=M(()=>G(j3(),w9()));\nconst k9=M(()=>G(s4(),s3()));\nconst i8=M(()=>F(i6(),n6()));\nconst c2=M(()=>F(r7(),r1()));\nconst y4=M(()=>F(w1(),n3()));\nconst u5=3;\nconst j2=M(()=>G(m8(),z7()));\nconst k5=M(()=>F(b3(),s6()));\nconst i1=M(()=>F(m7(),s0()));\nconst t7=M(()=>G(r9(),b9()));\nconst o9=M(()=>F(p0(),d4()));\nconst x9=5;\nconst y9=4;\nconst b9=M(()=>G(j2(),a6()));\nconst i3=M(()=>F(t8(),o4()));\nconst w4=M(()=>F(u1(),d2()));\nconst k2=M(()=>G(o6(),c4()));\nconst o4=M(()=>G(v8(),n7()));\nconst j4=M(()=>G(u3(),z2()));\nconst s1=M(()=>G(l3(),i5()));\nconst i2=5;\nconst u4=M(()=>F(e3(),t5()));\nconst j0=M(()=>F(c0(),y4()));\nconst p2=M(()=>F(z6(),t3()));\nconst r9=M(()=>G(u6(),j2()));\nconst h9=M(()=>F(q0(),y5()));\nconst d6=M(()=>G(k6(),t3()));\nconst e2=M(()=>G(b5(),z8()));\nconst o0=M(()=>G(d7(),p9()));\nconst o6=M(()=>F(a1(),q9()));\nconst t9=M(()=>G(e9(),m5()));\nconst l9=M(()=>F(f9(),n8()));\nconst u6=M(()=>G(q9(),a1()));\nconst a5=5;\nconst t3=M(()=>G(h2(),a5));\nconst c0=M(()=>F(g2(),j5()));\nconst v5=M(()=>F(x8(),b1()));\nconst f1=M(()=>F(z2(),u3()));\nconst r3=M(()=>F(e7(),p5()));\nconst h3=M(()=>F(v4(),z3()));\nconst m6=M(()=>F(d7(),m5()));\nconst v2=M(()=>F(u4(),m1()));\nconst o2=M(()=>G(s0(),m7()));\nconst j8=M(()=>F(x0(),l7()));\nconst c9=M(()=>G(m1(),b5()));\nconst d2=M(()=>F(n0(),b4()));\nconst j7=M(()=>G(d0(),q8()));\nconst r4=M(()=>G(k5(),v2()));\nconst x3=M(()=>F(a7(),w5()));\nconst t0=M(()=>F(o6(),v1()));\nconst i6=M(()=>G(m9(),l8()));\nconst o5=M(()=>G(x8(),r6()));\nconst w2=M(()=>F(b1(),b9()));\nconst r6=M(()=>F(c4(),u6()));\nconst r2=5;\nconst n3=M(()=>F(i4(),h3()));\nconst h4=M(()=>G(c7(),f5()));\nconst q7=M(()=>F(u5,m4));\nconst p9=M(()=>G(o3(),g3()));\nconst n9=M(()=>G(k9(),h7()));\nconst f9=M(()=>F(n8(),u7()));\nconst t5=M(()=>F(p6(),g0()));\nconst i7=M(()=>G(c9(),e2()));\nconst g6=M(()=>F(k1,a5));\nconst j6=M(()=>F(b0(),f2()));\nconst c8=M(()=>G(j0(),k3()));\nconst a2=M(()=>F(g2(),z8()));\nconst t1=M(()=>F(k0(),j0()));\nconst m2=M(()=>G(h9(),n8()));\nconst h1=M(()=>F(t7(),y8()));\nconst g4=M(()=>F(h1(),h5()));\nconst j9=M(()=>G(m4,u5));\nconst q9=M(()=>G(p5(),z4()));\nconst v7=M(()=>F(q7(),y1()));\nconst q4=M(()=>G(x1(),i7()));\nconst a0=M(()=>G(x4(),s9()));\nconst i0=M(()=>F(r6(),c4()));\nconst c4=M(()=>F(x7(),s8()));\nconst e6=M(()=>F(k5(),c0()));\nconst b4=M(()=>F(m9(),p1()));\nconst k1=1;\nconst w8=M(()=>F(j0(),i7()));\nconst a6=M(()=>G(z7(),d6()));\nconst y3=M(()=>F(i3(),q5()));\nconst f5=M(()=>G(z9(),y7()));\nconst p7=M(()=>G(h1(),g0()));\nconst m7=M(()=>G(b5(),z8()));\nconst e0=M(()=>F(m2(),w4()));\nconst q5=M(()=>F(n7(),q6()));\nconst g9=6;\nconst v0=M(()=>G(n5(),g8()));\nconst a7=M(()=>F(f3(),m0()));\nconst x4=M(()=>F(f4(),k0()));\nconst c7=M(()=>G(u7(),z9()));\nconst g2=M(()=>F(z3(),g4()));\nconst e8=M(()=>G(g2(),i4()));\nconst e9=M(()=>G(y2(),x1()));\nconst b8=M(()=>F(d8(),v8()));\nconst x0=M(()=>F(l7(),j9()));\nconst q0=M(()=>G(c6(),t9()));\nconst y1=M(()=>F(r2,i2));\nconst i4=M(()=>G(f1(),t5()));\nconst b0=M(()=>G(j2(),a6()));\nconst g3=M(()=>F(r8(),i9()));\nconst g0=M(()=>F(a9(),i0()));\nconst m9=M(()=>F(q4(),o0()));\nconst v1=M(()=>F(z4(),b8()));\nconst z5=M(()=>G(l0,w6));\nconst h6=0;\nconst t4=M(()=>G(a4(),a9()));\nconst g1=M(()=>F(k2(),r3()));\nconst a8=M(()=>F(h9(),x2()));\nconst z7=M(()=>G(u8(),k6()));\nconst b6=M(()=>F(l0,k1));\nconst o3=M(()=>F(l2(),c8()));\nconst b3=M(()=>G(s6(),e3()));\nconst v6=M(()=>G(j6(),i0()));\nconst d8=M(()=>F(n2(),t2()));\nconst x7=M(()=>F(s8(),m8()));\nconst f3=M(()=>G(h2(),a5));\nconst c6=M(()=>G(r5(),e9()));\nconst v4=M(()=>F(t4(),a4()));\nconst q3=M(()=>F(p7(),k7()));\nconst z6=M(()=>F(k1,x5));\nconst h5=M(()=>F(v6(),v5()));\nconst w3=M(()=>F(h0(),a8()));\nconst n8=M(()=>F(d1(),q8()));\nconst n4=M(()=>F(j6(),g1()));\nconst d0=M(()=>F(g8(),n5()));\nconst z3=M(()=>F(r7(),n4()));\nconst a1=M(()=>G(z7(),d6()));\nconst r8=M(()=>F(i9(),o2()));\nconst f2=M(()=>G(b1(),k2()));\nconst d1=M(()=>F(q8(),v0()));\nconst i5=M(()=>F(l8(),r5()));\nconst h7=M(()=>G(s3(),r1()));\nconst p4=M(()=>F(o3(),e4()));\nconst l3=M(()=>F(a0(),x4()));\nconst l4=M(()=>F(d0(),i8()));\nconst a3=M(()=>F(w9(),j3()));\nconst y8=M(()=>G(r7(),v6()));\nconst e1=M(()=>F(d2(),y7()));\nconst y0=M(()=>F(z3(),h7()));\nconst b2=M(()=>F(v8(),d6()));\nconst r0=M(()=>F(i1(),o9()));\nconst v9=M(()=>G(f2(),b0()));\nconst p3=M(()=>G(f8(),f9()));\nconst e3=M(()=>F(t5(),j4()));\nconst r7=M(()=>F(b1(),t0()));\nconst e5=M(()=>F(h0(),f5()));\nconst n7=M(()=>G(a7(),j8()));\nconst p1=M(()=>F(p9(),t1()));\nconst w6=6;\nconst g8=M(()=>G(e9(),m5()));\nconst s0=M(()=>G(c0(),p0()));\nconst u0=M(()=>F(j8(),u8()));\nconst a4=M(()=>F(o5(),x8()));\nconst s6=M(()=>F(p8(),v4()));\nconst n0=M(()=>F(d7(),p4()));\nconst y6=M(()=>G(q7(),l7()));\nconst b5=M(()=>G(j4(),k9()));\nconst p5=M(()=>F(v8(),x3()));\nconst s3=M(()=>G(v9(),r9()));\nconst l7=M(()=>F(w6,h8));\nconst k3=M(()=>G(i1(),i9()));\nconst q6=M(()=>F(t2(),z6()));\nconst x1=M(()=>G(o2(),c9()));\nconst f4=M(()=>G(k0(),r8()));\nconst u1=M(()=>F(s1(),l3()));\nconst g7=M(()=>F(f8(),h0()));\nconst x5=3;\nconst u7=M(()=>G(y5(),q0()));\nconst k6=M(()=>G(j9(),h2()));\nconst f8=M(()=>F(k8(),u1()));\nconst s9=M(()=>F(g3(),y2()));\nconst u8=M(()=>G(m0(),f3()));\nconst e4=M(()=>F(k3(),e6()));\nconst z9=M(()=>G(v0(),c6()));\nconst e7=M(()=>F(d5(),d8()));\nconst w0=M(()=>F(l3(),n0()));\nconst j3=M(()=>G(h0(),m2()));\nconst t8=M(()=>G(k6(),t3()));\nconst z8=M(()=>G(k9(),h7()));\nconst p8=M(()=>G(v4(),p6()));\nconst d3=M(()=>G(a3(),l9()));\nconst l2=M(()=>G(c9(),e2()));\nconst h0=M(()=>F(d2(),l4()));\nconst k7=M(()=>F(a4(),r7()));\nconst o7=M(()=>F(p5(),a6()));\nconst t2=M(()=>F(z5(),l0));\nconst z0=M(()=>F(n0(),t9()));\nconst n6=M(()=>F(x4(),d7()));\nconst i9=M(()=>F(v2(),u4()));\nconst m8=M(()=>G(o4(),t8()));\nconst z2=M(()=>G(s3(),r1()));\nconst l6=M(()=>F(p3(),f8()));\nconst l8=M(()=>F(s9(),g3()));\nconst x8=M(()=>F(f0(),e7()));\nconst n2=M(()=>G(t2(),x0()));\nconst k0=M(()=>F(r4(),k5()));\nconst f0=M(()=>G(e7(),x7()));\nconst x6=M(()=>G(w3(),d3()));\nconst z1=M(()=>F(l9(),l1()));\nconst s7=M(()=>F(a3(),e0()));\nconst n1=M(()=>G(c7(),f5()));\nconsole.log(x6()+\",\"+z1()+\",\"+s7()+\",\"+n1());\n",
+    "prompt_sha256": "4f9c8aa1e92366418af5e07602d458ea242c33f91d1aa031f110b09ec70940a7",
+    "answer": [
+      0,
+      1,
+      4,
+      0
+    ],
+    "generator": "loop-grid-v1",
+    "renderer": "positional-matrix-v4"
+  }
+]

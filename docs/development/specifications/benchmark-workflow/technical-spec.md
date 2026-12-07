@@ -87,6 +87,35 @@ input paths. Persist resolved references and input hashes with generated output.
 A report command performs no model execution. An analysis refresh it requires
 must be explicit in its provenance.
 
+## Checkpoint 2a inspection interface
+
+The implemented reference inspector is `benchmark-workflow inspect --plan PATH`
+(or `python -m recallbench.workflow inspect`). It accepts optional `--execution`,
+`--comparison`, repeatable `--evaluation`, and `--output` flags. It writes no
+execution evidence and makes no provider calls. Its output lists resolved
+experiment/evaluation references, selected entries, recorded runs, and input
+hashes. The [working example](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
+can be copied outside Git. This is inspection, not the later plan scheduler.
+
+The initial version 1 document contracts use `kind` and a stable `id`:
+
+| Kind | Reference fields used by the inspector |
+| --- | --- |
+| `experiment` | `inputs.samples` names the frozen sample manifest; `workflows` names stage-dispatch configurations. |
+| `evaluation-plan` | `experiment` identifies the experiment; `evaluations` maps entry IDs to evaluation files. |
+| `evaluation` | `title`, declared `conditions` (model/effort), `runtime` (Crystal config, agent, opaque overrides), and `execution` settings. |
+| `plan-execution` | `plan` plus `plan_sha256` pins the plan revision; `runs` maps entry IDs to lists of exact run manifests. Missing entries have no recorded run. |
+| `evaluation-run` | `evaluation` and `experiment` references, input/evaluation hashes, `scores`, and `provenance` identify the imported measured evidence. |
+| `comparison` | `experiment` and a `runs` mapping select exact run manifests independently of original executions. |
+
+Every reference resolves relative to its owner. The inspector verifies frozen
+prompt identities, linked config/cohort hashes, declared agent existence, and
+score model/effort identities. It rejects duplicate selections, duplicate run
+references, and output paths that overwrite inputs. Runtime override validation
+against provider descriptors, immutable runtime snapshots, full grouping,
+selection/resume, merge aggregation, and report profiles remain later contracts.
+The `recorded` evidence label is not a completion or inference claim.
+
 ## Plan orchestration
 
 A versioned evaluation plan references one experiment and named evaluation

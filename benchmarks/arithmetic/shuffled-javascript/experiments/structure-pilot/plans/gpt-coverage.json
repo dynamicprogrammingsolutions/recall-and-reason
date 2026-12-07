@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "gpt-coverage",
+  "experiment": "../experiment.json",
+  "evaluations": {
+    "gpt-6-astra-medium-flex": "../evaluations/gpt-6-astra-medium-flex/evaluation.json",
+    "gpt-6-sol-medium-flex": "../evaluations/gpt-6-sol-medium-flex/evaluation.json"
+  }
+}

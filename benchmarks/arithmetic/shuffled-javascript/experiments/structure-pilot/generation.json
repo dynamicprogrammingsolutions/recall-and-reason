@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "stages": {
+    "render": {
+      "use": "gridbench.workflow:render_instances",
+      "options": {
+        "instances": [
+          {
+            "id": "s4-k1-n4--shuffled-compact-js",
+            "setting": "s4-k1-n4",
+            "seed": 42076,
+            "spec": {
+              "size": 4,
+              "calculations": 1,
+              "repeat": 1,
+              "modulus": 7,
+              "rule_rows": null,
+              "tail": 0,
+              "width": null,
+              "height": null
+            },
+            "variant": "shuffled"
+          },
+          {
+            "id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "setting": "new-s2-k1-n46-729955b292513",
+            "seed": 2016046293263635,
+            "spec": {
+              "size": 2,
+              "calculations": 1,
+              "repeat": 23,
+              "modulus": 7,
+              "rule_rows": null,
+              "tail": 0,
+              "width": null,
+              "height": null
+            },
+            "variant": "shuffled"
+          },
+          {
+            "id": "s4-k1-n56--shuffled-compact-js",
+            "setting": "s4-k1-n56",
+            "seed": 42076,
+            "spec": {
+              "size": 4,
+              "calculations": 1,
+              "repeat": 14,
+              "modulus": 7,
+              "rule_rows": null,
+              "tail": 0,
+              "width": null,
+              "height": null
+            },
+            "variant": "shuffled"
+          }
+        ]
+      }
+    }
+  }
+}

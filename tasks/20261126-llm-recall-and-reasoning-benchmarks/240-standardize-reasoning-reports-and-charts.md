@@ -388,7 +388,8 @@ standalone reports and comparisons from the owning experiment/benchmark.
 - [x] Preserve the current pilot in a commit before this design revision.
 - [x] Draft the refined shared/arithmetic specifications and requirements with phase-2 checkpoints.
 - [x] Approve the refined sequence and plan workflows and authorize implementation.
-- [ ] Complete and review 2a: one working target structure and configuration references.
+- [x] Implement 2a: one working target structure and configuration references.
+- [ ] Review 2a with the user before starting 2b.
 - [ ] Complete and review 2b: complete cohort and overlapping frozen groupings.
 - [ ] Complete and review 2c: evaluation/run settings, general overrides, and provenance.
 - [ ] Complete and review 2d: configurable standalone model reports and alternate outputs.
@@ -497,3 +498,26 @@ standalone reports and comparisons from the owning experiment/benchmark.
   to record the final reproducible-setup/per-model/summary publication goal,
   and authorized a commit followed by implementation. The plan is Approved;
   checkpoint 2a is the first implementation delivery, with review before 2b.
+
+- Checkpoint 2a provides a working three-instance
+  [structure pilot](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
+  with independent Astra/Sol presets, one imported Astra run, an execution
+  ledger, and an exact-run comparison. `benchmark-workflow inspect` resolves
+  references and selected entries, verifies input/score identities, and does
+  not schedule requests. The reusable `gridbench.workflow:render_instances`
+  stage regenerated all three archived records exactly; Node verified every
+  JavaScript answer. The three samples are a structure example, not a decision
+  on the final 80/40/37 historical cohorts.
+- Structure inspection and generation work on a copied experiment outside Git.
+  Changed plan/evaluation hashes, unknown selections, and attempts to overwrite
+  an inspected input are rejected. Raw responses and journals were not copied
+  into the pilot; source provenance retains checksums. Per-model reports,
+  frozen group contracts, runtime execution, and summary report profiles remain
+  the later checkpoints. User review of 2a is pending before 2b.
+
+- Checkpoint 2a verification: all 78 unit/integration tests passed, including
+  four public-command/generation checks for copied outside-Git experiments,
+  selected-entry inspection, frozen-record reproduction, and drift rejection.
+  The installed console command and module command both work. Documentation
+  links, JSON files, the source runtime checksum, and the scored export boundary
+  were checked. No hosted requests were made. User review is the next boundary.

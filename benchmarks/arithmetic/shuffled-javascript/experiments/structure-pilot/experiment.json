@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "shuffled-structure-pilot",
+  "title": "Shuffled JavaScript workflow structure pilot",
+  "inputs": {
+    "samples": "samples.lock.json"
+  },
+  "workflows": {
+    "generation": "generation.json"
+  },
+  "purpose": "Checkpoint 2a: three saved prompts and one imported model run; not the final coverage cohort."
+}

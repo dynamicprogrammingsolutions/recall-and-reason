@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "structure-review",
+  "experiment": "../../experiment.json",
+  "runs": {
+    "gpt-6-astra-medium-flex": [
+      "../../evaluations/gpt-6-astra-medium-flex/runs/imported/manifest.json"
+    ]
+  }
+}
