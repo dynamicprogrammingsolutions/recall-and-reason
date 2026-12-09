@@ -113,13 +113,18 @@ def run_stage(config: Path, workspace: Path, stage: str, *, from_runs=()):
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["execute"]:
+        from .workflow_execute import execute_main
+
+        execute_main(sys.argv[2:])
+        return
     if sys.argv[1:2] == ["inspect"]:
         from .workflow_plan import inspect_main
 
         inspect_main(sys.argv[2:])
         return
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=(*STAGES, "inspect"))
+    parser.add_argument("stage", choices=(*STAGES, "inspect", "execute"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(

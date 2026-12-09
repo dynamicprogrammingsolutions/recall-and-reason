@@ -23,6 +23,7 @@ SCORE_FIELDS = (
     "status",
     "correct",
     "seconds",
+    "started_at_unix",
     *USAGE_FIELDS,
 )
 
@@ -83,6 +84,10 @@ def execute(
     timeout: int,
     auth_mode: str | None = None,
     service_tier: str | None = None,
+    overrides: dict | None = None,
+    retry_unscored: bool = False,
+    selected_jobs: list[str] | None = None,
+    attempt_offsets: dict | None = None,
 ):
     if not effort or any(
         type(n) is not int or n < 1 for n in (concurrency, requests_per_minute, timeout)
@@ -91,11 +96,27 @@ def execute(
     samples = frozen_index(ctx.input("samples.lock"))
     ids = ctx.input("selection")
     jobs = jobs_for(samples, ids, model, effort, repeats)
+    if selected_jobs is not None:
+        selected = set(selected_jobs)
+        jobs = [job for job in jobs if job.key in selected]
+        if len(jobs) != len(selected_jobs):
+            raise ValueError("Unknown or duplicate job in selection")
     config = ctx.path(crystal)
     try:
         runtime_version = version("crystal-lattice-cli")
     except PackageNotFoundError:
         runtime_version = None
+    request = {"reasoning_effort": effort, **(overrides or {})}
+    for key, value in (
+        ("model", model),
+        ("reasoning_effort", effort),
+        ("disable_all_tools", True),
+        ("enable_web_search", False),
+    ):
+        if key in request and request[key] != value:
+            raise ValueError(
+                f"Request override conflicts with execution condition: {key}"
+            )
     manifest = {
         "model": model,
         "effort": effort,
@@ -113,6 +134,13 @@ def execute(
         "sample_sha256": digest((ctx.workspace / "samples.lock.json").read_bytes()),
         "jobs": [job.key for job in jobs],
     }
+    if overrides is not None:
+        manifest["overrides"] = {
+            **request,
+            "model": model,
+            "disable_all_tools": True,
+            "enable_web_search": False,
+        }
     log = ctx.workspace / "requests.jsonl"
     saved_manifest = ctx.workspace / "invocation.json"
     if saved_manifest.exists() and ctx.input("invocation") != manifest:
@@ -127,7 +155,15 @@ def execute(
         for row in attempts
     ):
         raise ValueError("Request journal differs from the frozen jobs")
-    seen = {row["key"] for row in attempts}
+    seen = {
+        row["key"]
+        for row in attempts
+        if not retry_unscored or row["status"] == "succeeded"
+    }
+    offsets = {
+        **(attempt_offsets or {}),
+        **{row["key"]: row["attempt"] for row in attempts},
+    }
     pending = [job for job in jobs if job.key not in seen]
     if pending:
         with connect(config, ctx.workspace / "sessions") as runtime:
@@ -135,7 +171,7 @@ def execute(
                 runtime,
                 agent,
                 timeout,
-                {"reasoning_effort": effort},
+                request,
                 auth_mode,
                 service_tier,
             )
@@ -146,6 +182,7 @@ def execute(
                 concurrency=concurrency,
                 attempts=1,
                 requests_per_minute=requests_per_minute,
+                attempt_offsets=offsets,
             )
     return {"scheduled": len(jobs), "submitted": len(pending)}
 
@@ -181,6 +218,7 @@ def score(ctx: Context, *, grader: str):
                 "correct": correct,
                 "status": status,
                 "seconds": attempt.get("seconds"),
+                "started_at_unix": attempt.get("started_at_unix"),
             }
         )
     ctx.output("scores", checked_scores(rows, samples))

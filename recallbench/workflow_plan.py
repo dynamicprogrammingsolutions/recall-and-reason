@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import re
+from importlib.util import find_spec
 from pathlib import Path
 
 from .runner import json_write
 from .workflow import digest, read_json
+from .workflow_groups import coverage, group_coverage, validate_groups
 from .workflow_runtime import checked_scores, frozen_index
+from .workflow_results import (
+    configured_paths,
+    manifest_scores,
+    condition_record,
+    matching_rows,
+    measurement_slots,
+    missing_slots,
+    read_scores,
+    score_digest,
+)
 
 
 def identifier(value, label):
@@ -73,7 +85,13 @@ class Documents:
 
 
 def inspect_plan(
-    plan_path: Path, *, evaluation_ids=(), execution_path=None, comparison_path=None
+    plan_path: Path,
+    *,
+    evaluation_ids=(),
+    execution_path=None,
+    comparison_path=None,
+    results_dir=None,
+    discover_results=True,
 ):
     documents = Documents()
     plan_path = plan_path.resolve()
@@ -82,6 +100,13 @@ def inspect_plan(
     experiment = documents.document(experiment_path, "experiment")
     sample_path = documents.file(experiment_path, experiment["inputs"]["samples"])
     samples = frozen_index(read_json(sample_path))
+    groups = None
+    group_path = None
+    if "groups" in experiment["inputs"]:
+        group_path = documents.file(experiment_path, experiment["inputs"]["groups"])
+        groups = validate_groups(
+            read_json(group_path), samples, documents.files[str(sample_path)]
+        )
     workflows = documents.workflows(experiment_path, experiment.get("workflows", {}))
     entries = plan["evaluations"]
     if not isinstance(entries, dict) or not entries:
@@ -105,7 +130,7 @@ def inspect_plan(
         ):
             raise ValueError("Execution references evaluations outside the plan")
 
-    def read_run(owner, reference, evaluation_path, evaluation):
+    def read_run(owner, reference, evaluation_path, evaluation, cohort):
         path = documents.file(owner, reference)
         manifest = documents.document(path, "evaluation-run")
         if documents.file(path, manifest["evaluation"]) != evaluation_path:
@@ -117,7 +142,7 @@ def inspect_plan(
         if manifest["evaluation_sha256"] != documents.files[str(evaluation_path)]:
             raise ValueError(f"Run evaluation changed: {path}")
         scores_path = documents.file(path, manifest["scores"])
-        scores = checked_scores(read_json(scores_path), samples)
+        scores = checked_scores(manifest_scores(scores_path, manifest), samples)
         conditions = evaluation["conditions"]
         if any(
             (row["model"], row["effort"]) != (conditions["model"], conditions["effort"])
@@ -131,15 +156,93 @@ def inspect_plan(
         ) != len(scores):
             raise ValueError(f"Duplicate attempt identities: {path}")
         provenance = documents.file(path, manifest["provenance"])
+        subset = [row for row in scores if row["sample_id"] in cohort]
         return {
             "id": manifest["id"],
             "manifest": str(path),
             "scores": str(scores_path),
             "provenance": str(provenance),
-            "observations": len(scores),
-            "recorded_instances": len({row["sample_id"] for row in scores}),
-        }
+            **coverage(cohort, subset),
+            **(
+                {"group_coverage": group_coverage(groups, subset, cohort)}
+                if groups
+                else {}
+            ),
+        }, scores
 
+    scoring = experiment.get("scoring")
+    grader_path = None
+    if scoring:
+        module, _, _ = scoring["grader"].rpartition(":")
+        grader_path = (
+            (experiment_path.parent / module).resolve()
+            if module.endswith(".py")
+            else Path(find_spec(module).origin)
+        )
+    elif not discover_results:
+        raise ValueError("An executable experiment requires a scorer")
+
+    def runs_from_scores(key, references, owner, cohort):
+        entry = evaluations[key]
+        if references is not None and not isinstance(references, list):
+            raise ValueError(f"Expected run references for {key}")
+        if references and len(set(references)) != len(references):
+            raise ValueError(f"Duplicate run reference for {key}")
+        path = Path(entry["results_dir"]) / "scores.json"
+        raw = (
+            source_rows[key]
+            if references is None
+            else [row for row in source_rows[key] if row["invocation"] in references]
+        )
+        rows = matching_rows(raw, entry["condition_revision"], samples)
+        reports = []
+        known = {
+            r["invocation"]
+            for r in matching_rows(
+                raw, entry["condition_revision"], samples, include_superseded=True
+            )
+        }
+        for ref in references if references is not None else sorted(known):
+            # Explicit paths in older published comparisons use the original manifest.
+            if ref.endswith(".json"):
+                config = Path(entry["config"])
+                report, legacy = read_run(owner, ref, config, read_json(config), cohort)
+                reports.append(report)
+                rows.extend(legacy)
+                continue
+            if ref not in known:
+                raise ValueError(
+                    f"Run evaluation changed or no compatible score rows for {key}/{ref}"
+                )
+            selected_rows = [
+                r for r in rows if r["invocation"] == ref and r["sample_id"] in cohort
+            ]
+            if len(
+                {
+                    (r.get("evaluation"), r["sample_id"], r["repeat"], r["attempt"])
+                    for r in selected_rows
+                }
+            ) != len(selected_rows):
+                raise ValueError(f"Duplicate attempt identities: {key}/{ref}")
+            reports.append(
+                {
+                    "id": ref,
+                    "scores": str(path),
+                    **coverage(cohort, selected_rows),
+                    **(
+                        {
+                            "group_coverage": group_coverage(
+                                groups, selected_rows, cohort
+                            )
+                        }
+                        if groups
+                        else {}
+                    ),
+                }
+            )
+        return reports, rows
+
+    source_rows = {}
     evaluations = {}
     for key, reference in entries.items():
         identifier(key, "evaluation entry ID")
@@ -165,44 +268,74 @@ def inspect_plan(
             for field in ("model", "effort")
         ):
             raise ValueError(f"Declare model and effort conditions: {key}")
-        references = execution["runs"].get(key, []) if execution else []
-        if not isinstance(references, list):
-            raise ValueError(f"Expected run references for {key}")
-        runs = [read_run(execution_path, ref, path, evaluation) for ref in references]
-        if len({row["manifest"] for row in runs}) != len(runs):
-            raise ValueError(f"Execution includes a run twice: {key}")
+        scratch, destination = configured_paths(
+            experiment, experiment_path, plan["id"], key, results_dir=results_dir
+        )
+        condition = (
+            condition_record(evaluation, crystal_config, scoring, grader_path)
+            if scoring
+            else None
+        )
+        revision = score_digest(condition) if condition is not None else None
+        scores_file = destination / "scores.json"
+        source_rows[key] = []
+        if scores_file.exists() and discover_results:
+            documents.file(plan_path, str(scores_file))
+            source_rows[key] = read_scores(destination)
         evaluations[key] = {
             "id": key,
             "title": evaluation["title"],
             "config": str(path),
             "conditions": conditions,
+            "run_dir": str(scratch),
+            "results_dir": str(destination),
             "runtime": {**runtime, "crystal": str(crystal)},
             "execution": evaluation["execution"],
             "selected": key in selected,
-            "evidence": "recorded" if runs else "not-recorded",
-            "runs": runs,
+            "grader_path": str(grader_path),
+            "condition_revision": revision,
+            "condition": condition,
         }
+        if discover_results:
+            refs = execution["runs"].get(key, []) if execution else None
+            runs, relevant = runs_from_scores(
+                key, refs, execution_path or plan_path, samples
+            )
+            target = measurement_slots(samples, evaluation["execution"]["repeats"])
+            pending = missing_slots(target, relevant)
+            evaluations[key].update(
+                evidence="recorded" if runs else "not-recorded",
+                runs=runs,
+                coverage=coverage(samples, relevant),
+                target_measurements=len(target),
+                missing_measurements=[
+                    {"sample_id": sample_id, "repeat": repeat}
+                    for sample_id, repeat in pending
+                ],
+            )
     comparison = None
     if comparison_path is not None:
         comparison_path = Path(comparison_path).resolve()
         definition = documents.document(comparison_path, "comparison")
         if documents.file(comparison_path, definition["experiment"]) != experiment_path:
             raise ValueError("Comparison references another experiment")
+        requested_samples = definition.get("sample_ids", list(samples))
+        if (
+            len(set(requested_samples)) != len(requested_samples)
+            or set(requested_samples) - samples.keys()
+        ):
+            raise ValueError("Invalid comparison sample selection")
+        cohort = {key: samples[key] for key in requested_samples}
         linked = {}
-        for key, references in definition["runs"].items():
-            if key not in evaluations or not isinstance(references, list):
-                raise ValueError(f"Invalid comparison run selection: {key}")
-            path = Path(evaluations[key]["config"])
-            evaluation = read_json(path)
-            linked[key] = [
-                read_run(comparison_path, ref, path, evaluation) for ref in references
-            ]
-            if len({row["manifest"] for row in linked[key]}) != len(linked[key]):
-                raise ValueError(f"Comparison includes a run twice: {key}")
+        for key, refs in definition.get("runs", dict.fromkeys(entries)).items():
+            if key not in evaluations:
+                raise ValueError(f"Unknown comparison evaluation: {key}")
+            linked[key], _ = runs_from_scores(key, refs, comparison_path, cohort)
         comparison = {
             "id": definition["id"],
             "config": str(comparison_path),
             "runs": linked,
+            "sample_ids": requested_samples,
         }
     return {
         "version": 1,
@@ -212,6 +345,7 @@ def inspect_plan(
             "config": str(experiment_path),
             "samples": str(sample_path),
             "instances": len(samples),
+            **({"groups": {"file": str(group_path), **groups}} if groups else {}),
             "workflows": workflows,
         },
         "selected_evaluations": selected,
@@ -230,6 +364,11 @@ def inspect_main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--execution", type=Path)
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        help="Inspect results from an alternative destination",
+    )
     parser.add_argument("--comparison", type=Path)
     parser.add_argument("--evaluation", action="append", default=[])
     parser.add_argument(
@@ -240,6 +379,7 @@ def inspect_main(argv):
         args.plan,
         evaluation_ids=args.evaluation,
         execution_path=args.execution,
+        results_dir=args.results_dir,
         comparison_path=args.comparison,
     )
     if args.output:

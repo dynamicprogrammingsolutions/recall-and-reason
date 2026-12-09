@@ -6,6 +6,10 @@ program. Generation, rendering, scoring, and analyzer metrics are defined in the
 
 The [structure pilot](experiments/structure-pilot/README.md) is a working preview
 of experiment, evaluation-plan, execution, model-run, and comparison ownership.
-It contains three frozen instances and saved Astra scores. Its commands inspect
-references and reproduce prompts offline; executing the multi-model plan and
-configurable report generation are later cleanup checkpoints.
+The pilot contains four frozen instances, five grouping dimensions, and three
+saved Astra observations for offline inspection. The live example runs Luna and
+Terra against the same four prompts. Model reports and the cross-model view
+are the following review checkpoints.
+
+Each experiment under `experiments/` owns its own cohort and reports. The
+historical cross-model study currently uses the [balanced-panel workflow](../balanced-panel/README.md).

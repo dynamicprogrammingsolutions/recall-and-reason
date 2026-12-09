@@ -47,6 +47,14 @@ settings reached the provider. Preserve requested settings and available
 observed metadata separately. Report discrepancies and unavailable evidence.
 Historical conditions retain their original uncertainty.
 
+The experiment config supplies paths for disposable run state and durable
+results. An evaluation's `results/scores.json` accumulates actual attempts from
+independent runs. Each row identifies its originating invocation. A shared condition record gives
+the applicable configuration and scoring revision.
+A contributor can override either location for a local experiment and can delete
+the entire run workspace after export. Offline inspection and publication use
+the durable results and experiment definitions.
+
 ## Multi-model evaluation plans
 
 An **evaluation plan** lists the preset model-condition evaluations for an
@@ -67,6 +75,13 @@ Importing the same observation twice counts it once. Independently obtained
 answers to the same instance retain separate run/attempt identities; their
 aggregation requires an explicit policy rather than implicit majority voting
 or selection of the better answer. Original executions remain available.
+
+Coverage applies to measurements within an evaluation. Increasing the repeat
+target requests the additional repeats. Extending the cohort requests the new
+prompts. Editing the plan to add a model preserves compatible measurements of
+all earlier models. A comparison may omit points without removing their saved
+observations. Explicit replacements name an earlier observation, preserve its
+evidence, and never select an answer based on whether it was correct.
 
 ## Frozen groups and overlapping membership
 

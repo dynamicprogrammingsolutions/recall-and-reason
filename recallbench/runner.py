@@ -142,6 +142,7 @@ def run_jobs(
     concurrency: int,
     attempts: int,
     requests_per_minute: int | None = None,
+    attempt_offsets: dict[str, int] | None = None,
 ) -> dict[str, dict]:
     limiter = (
         RequestStartLimiter(requests_per_minute)
@@ -166,7 +167,7 @@ def run_jobs(
                     "model": job.model,
                     "repeat": job.repeat,
                     "batch": job.batch,
-                    "attempt": try_no,
+                    "attempt": try_no + (attempt_offsets or {}).get(job.key, 0),
                     "started_at_unix": started_at,
                     "requests_per_minute": requests_per_minute,
                     "seconds": round(time.monotonic() - start, 3),
@@ -189,9 +190,10 @@ def run_jobs(
         raise ValueError(
             "Recorded prompt differs from the current prompt; use a new output directory"
         )
-    with ThreadPoolExecutor(max_workers=concurrency) as pool, log.open(
-        "a", encoding="utf-8"
-    ) as f:
+    with (
+        ThreadPoolExecutor(max_workers=concurrency) as pool,
+        log.open("a", encoding="utf-8") as f,
+    ):
         for fut in as_completed(pool.submit(worker, job) for job in pending):
             history = fut.result()
             for attempt in history:
@@ -229,7 +231,9 @@ def score_jobs(jobs: list[Job], records: dict[str, dict]) -> list[dict]:
                     "status": (
                         "answered"
                         if answer
-                        else "missing_answer" if row else "missing_run"
+                        else "missing_answer"
+                        if row
+                        else "missing_run"
                     ),
                 }
             )

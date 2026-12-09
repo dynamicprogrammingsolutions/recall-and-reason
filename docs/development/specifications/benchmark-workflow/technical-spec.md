@@ -30,20 +30,18 @@ benchmarks/<family>/<benchmark>/
     evaluations/<evaluation>/
       evaluation.json
       crystal.json
-      runs/<run>/
-        manifest.json
-        selection.json
-        scores.json
-        provenance.json
+      results/
+        scores.json                    # append-only observation identities
+        conditions.json                # once per distinct condition/scorer revision
         report.md
         charts/
+    runs/<plan>/                       # ignored, disposable local execution state
     comparisons/<comparison>/
       comparison.json
       inferred-outcomes.json
       report.md
       tables/
       charts/
-runs/<experiment>/<evaluation>/<run>/    # ignored raw execution storage
 archive/pre-cleanup/                    # ignored original historical layouts
 scratch/                               # ignored exploration
 ```
@@ -51,8 +49,8 @@ scratch/                               # ignored exploration
 This describes file responsibilities; optional directories are created only
 when needed. Installed packages own reusable scheduling, export validation,
 provider adapters, analysis, and report components. Benchmark and experiment
-stage code own specialized behavior. Published run directories contain scored
-exports; ignored execution directories contain raw journals and sessions.
+stage code own specialized behavior. Evaluation results directories hold the scored exports and invocation records.
+The entire execution workspace is disposable after results have been saved.
 
 The experiment identifies complete frozen inputs, group definitions, analysis
 inputs, stages, and default report profiles. Evaluation and comparison files
@@ -95,25 +93,25 @@ The implemented reference inspector is `benchmark-workflow inspect --plan PATH`
 execution evidence and makes no provider calls. Its output lists resolved
 experiment/evaluation references, selected entries, recorded runs, and input
 hashes. The [working example](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
-can be copied outside Git. This is inspection, not the later plan scheduler.
+can be copied outside Git. Use `execute` to submit the named conditions.
 
 The initial version 1 document contracts use `kind` and a stable `id`:
 
 | Kind | Reference fields used by the inspector |
 | --- | --- |
-| `experiment` | `inputs.samples` names the frozen sample manifest; `workflows` names stage-dispatch configurations. |
+| `experiment` | `inputs.samples` names the frozen sample manifest; optional `inputs.groups` names frozen groups; `workflows` names stage-dispatch configurations. |
 | `evaluation-plan` | `experiment` identifies the experiment; `evaluations` maps entry IDs to evaluation files. |
 | `evaluation` | `title`, declared `conditions` (model/effort), `runtime` (Crystal config, agent, opaque overrides), and `execution` settings. |
-| `plan-execution` | `plan` plus `plan_sha256` pins the plan revision; `runs` maps entry IDs to lists of exact run manifests. Missing entries have no recorded run. |
-| `evaluation-run` | `evaluation` and `experiment` references, input/evaluation hashes, `scores`, and `provenance` identify the imported measured evidence. |
-| `comparison` | `experiment` and a `runs` mapping select exact run manifests independently of original executions. |
+| `plan-execution` | `plan` plus `plan_sha256` pins the plan revision; `runs` maps entry IDs to invocation IDs in scored data. Missing entries have no recorded run. |
+| Historical `evaluation-run` | The inspector can still follow explicit older manifest references for archived selections. |
+| `comparison` | `experiment`, optional `runs` (evaluation to invocation IDs), and optional `sample_ids` select from saved measurements. |
 
 Every reference resolves relative to its owner. The inspector verifies frozen
 prompt identities, linked config/cohort hashes, declared agent existence, and
 score model/effort identities. It rejects duplicate selections, duplicate run
 references, and output paths that overwrite inputs. Runtime override validation
-against provider descriptors, immutable runtime snapshots, full grouping,
-selection/resume, merge aggregation, and report profiles remain later contracts.
+against provider descriptors and the remaining report profiles retain their
+separate verification checkpoints.
 The `recorded` evidence label is not a completion or inference claim.
 
 ## Plan orchestration
@@ -124,15 +122,53 @@ with concrete run IDs or pending state. Entry selectors use evaluation IDs so
 the same model at different efforts/routes can be selected independently.
 Executing remaining entries preserves completed runs; failed or incomplete
 work follows an explicit resume/retry decision. Extending a plan preserves
-previous run manifests and published comparison selections.
+earlier measurements and published comparison selections.
 
 Merging independent executions verifies experiment/cohort, presentation, scoring,
 and evaluation conditions. Preserve source observation identities. Deduplicate
 identical observations imported twice, while keeping independent overlapping
 measurements distinct. A comparison specifies any aggregation of those
 measurements. Merging imports neither overwrites original runs nor chooses the
-best answer. Plan selection and merge commands are implemented in later
-checkpoints; checkpoint 2a first makes references and selections inspectable.
+best answer. Merge and summary verification is a subsequent checkpoint.
+
+The plan references an experiment whose `paths` object sets `run_dir` and
+`results_dir`. Config paths resolve relative to the experiment. The defaults are
+`runs/{plan}` and `evaluations/{evaluation}/results`. A literal results path
+can collect multiple evaluations. `--run-dir` and `--results-dir` override either
+path independently. The older `--workspace` option aliases `--run-dir`.
+
+`benchmark-workflow execute --plan PATH` uses these defaults. `--evaluation ID`
+selects entries, `--remaining` completes the plan, and `--new-run` starts an
+independent execution in the same workspace and results directory. Each new
+execution has a distinct ID regardless of the workspace name. Use
+`--retry-unscored` to retain and retry operationally unscored attempts.
+
+The entire `runs/` tree is disposable. Durable scoring uses `scores.json` and
+a content-addressed condition catalog `conditions.json`. Each attempt includes
+its stable ID, originating invocation and evaluation, frozen prompt and answer
+hashes, condition revision, repeat, attempt, outcome, and reported usage. The
+condition hash covers the selected agent and provider configuration, shared
+Crystal settings, tool restrictions, model/effort and other request overrides,
+required route, and the scoring definition and scorer module fingerprint. Store
+recoverable Git source references when available, otherwise retain the source
+contents once per revision. Repeat targets, plan membership, group membership,
+report filters and scheduling parameters are independent of this identity.
+
+For each selected evaluation, `--remaining` subtracts the distinct scored
+(prompt, answer, condition, repeat) measurements from the current target.
+Reconcile even after plan edits or loss of the execution workspace. Open slots
+have no active scored answer; both correct and wrong scored answers satisfy
+the target. An independent replicate remains separate. `--replace` targets
+one scored observation and records `supersedes` on a successful replacement.
+Both original and replacement remain inspectable. A comparison can select
+invocation IDs before applying replacements within its selected population
+and can restrict sample IDs without altering scores or scheduling requests.
+
+Serialize lookup and submission for each shared destination so two `--remaining`
+processes do not purchase the same open slots. Append scores by atomic file
+replacement. Save the condition before its scores; temporary scheduling and
+journal state allow an interrupted export to be recovered. Published Git
+revisions can pin the complete input, comparison, and scored dataset together.
 
 ## Evaluation and execution contracts
 
@@ -143,27 +179,25 @@ must pass the resolved overrides through the production adapter. Runtime setting
 validation follows the configured Crystal Lattice agent's supported settings.
 Do not silently replace explicit overrides with benchmark defaults.
 
-A run manifest preserves the resolved evaluation and runtime configuration,
-requested settings, stage implementations and options, code/dependency versions,
-input hashes, execution time, and available observed model/route/effort metadata.
-Configuration exports are credential-free. Preserve the effective system message
-and tool restrictions and make requested/observed discrepancies inspectable.
-Historical missing evidence remains unavailable.
+The condition catalog and score rows preserve the configuration and measured
+evidence. Credential-free Crystal configuration includes the system instructions
+and tool restrictions. Rows preserve the available route, time, runtime version,
+repeat/attempt, usage, and cost. Historical missing evidence remains unavailable.
+A condition can pin a scoring revision when the grader depends on external data.
 
-The selection record identifies requested sample/presentation IDs, the
-comparison cohort, repeat policy, selected execution jobs, skipped instances,
-and any supporting inference-policy reference. Retain the resolved selection
-for rerunning the same requests. A new selection calculation records its own
-identity. Resume verifies the run and job manifest; a deliberate rerun gets a
-new run ID. Attempts preserve repeat and retry identities, including outcomes
-and costs of actual requests.
+The local invocation and job manifest are recovery artifacts. The published
+cohort, comparison selection and adaptive inference evidence specify the
+population when needed. The durable rows show which requests produced measured
+outcomes. Independent answer observations retain distinct IDs and explicit
+replacements retain a reference to the original row.
 
 ## Frozen instance and grouping contracts
 
 The frozen manifest covers the complete chosen experiment cohort, not just
 samples with scores. Each instance records resolved generation inputs, seed,
-underlying sample ID, presentation ID, exact prompt hash, answer key, generator
-and renderer versions, and group memberships. Frozen prompt bytes or a verified
+underlying sample ID, presentation ID, exact prompt hash, answer key, and
+generator and renderer versions. The experiment binds resolved memberships to
+the complete manifest using the manifest checksum. Frozen prompt bytes or a verified
 archive reference support historical reproduction.
 
 Group definitions have dimension and group IDs, labels, order, and any rule,
@@ -177,6 +211,21 @@ tables, rows, columns, panels, or filters. Aggregate each selected instance once
 within a view and once in the declared overall cohort. Reuse an observation
 across views without scheduling it again. Keep sample points separate from
 attempt populations when repeats or retries exist.
+
+The 2b pilot freezes memberships in `groups.json`, referenced by
+`experiment.json`. An ordered `dimensions` array holds ordered `groups` with
+IDs, labels, and resolved `sample_ids`. Shared stage `freeze_groups` accepts
+explicit memberships or numeric metric bands. Numeric band rules use disjoint
+half-open intervals covering the cohort, and retain the metrics checksum and
+analyzer implementation fingerprint. The stage validates exact ID/hash joins
+and refuses to replace an existing grouping snapshot with different content.
+Analysis writes metrics independently. A new grouping revision is prepared in
+a separate workspace and selected explicitly.
+
+The inspector validates the grouping manifest against the frozen prompts and
+lists unique instances, recorded and missing instances, and counts of correct,
+incorrect, and unscored attempts per run and group. Repeat/retry identity remains
+separate. Reporting profiles will map group dimensions to views in 2d–2e.
 
 ## Scored evidence, imports, and inference
 
@@ -249,7 +298,7 @@ must not be relabeled as confirmed. Review the migration inventory before bulk
 copying or retiring anything.
 
 A publication includes the complete cohort and groups, required code and config,
-analysis revision, evaluation definitions, selected resolved run manifests,
+analysis revision, evaluation definitions, selected condition revisions,
 scored exports, comparison/inference records, report profiles, and linked
 artifacts. Validate that no credentials, transcripts, or sessions enter the
 published export. A dependency/code version record and reproduction instructions

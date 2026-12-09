@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6.1-terra-medium-flex",
+  "title": "gpt-6.1-terra · medium (API · explicit effort · Flex)",
+  "conditions": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium"
+  },
+  "runtime": {
+    "crystal": "crystal.json",
+    "agent": "api-flex-reason",
+    "overrides": {
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium",
+      "enable_flex_processing": true
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 2,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900,
+    "expected_auth_mode": "api",
+    "expected_service_tier": "flex"
+  }
+}

@@ -1,13 +1,13 @@
 [
   {
-    "id": "gpt-6-astra/medium/s4-k1-n4--shuffled-compact-js",
+    "id": "imported/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n4--shuffled-compact-js",
     "sample_id": "s4-k1-n4--shuffled-compact-js",
     "prompt_sha256": "5988730b302bdd770cd525fb3cb1a914e6fc6df2c35e6d5b7aec2cfdd62b2930",
     "model": "gpt-6-astra",
     "effort": "medium",
     "repeat": 1,
     "attempt": 1,
-    "invocation": "gpt-6-astra",
+    "invocation": "imported",
     "status": "answered",
     "correct": true,
     "seconds": 4.897,
@@ -19,17 +19,22 @@
     "reasoning_tokens": 61,
     "auth_mode": "api",
     "service_tier": "flex",
-    "observed_effort": null
+    "observed_effort": null,
+    "source_score_id": "gpt-6-astra/medium/s4-k1-n4--shuffled-compact-js",
+    "evaluation": "gpt-6-astra-medium-flex",
+    "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+    "answer_sha256": "efba0f45fc2d5898d67897abb83ffbeeb15d8dd24f40ea747a86b8a40d08cc02",
+    "started_at_unix": 1795910126.688643
   },
   {
-    "id": "gpt-6-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "id": "imported/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "prompt_sha256": "bde994c710375623752c68b9cc562468715a38e96a3d7a4fbdff19c5d7928ae2",
     "model": "gpt-6-astra",
     "effort": "medium",
     "repeat": 1,
     "attempt": 1,
-    "invocation": "gpt-6-astra",
+    "invocation": "imported",
     "status": "answered",
     "correct": true,
     "seconds": 9.023,
@@ -41,17 +46,22 @@
     "reasoning_tokens": 981,
     "auth_mode": "api",
     "service_tier": "flex",
-    "observed_effort": null
+    "observed_effort": null,
+    "source_score_id": "gpt-6-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "evaluation": "gpt-6-astra-medium-flex",
+    "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+    "answer_sha256": "553ebf728dc0653dc2c591bb13c321d84cb6c71f662f7a7a10dca39054d4fde8",
+    "started_at_unix": 1795910146.7459688
   },
   {
-    "id": "gpt-6-astra/medium/s4-k1-n56--shuffled-compact-js",
+    "id": "imported/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n56--shuffled-compact-js",
     "sample_id": "s4-k1-n56--shuffled-compact-js",
     "prompt_sha256": "4f9c8aa1e92366418af5e07602d458ea242c33f91d1aa031f110b09ec70940a7",
     "model": "gpt-6-astra",
     "effort": "medium",
     "repeat": 1,
     "attempt": 1,
-    "invocation": "gpt-6-astra",
+    "invocation": "imported",
     "status": "answered",
     "correct": false,
     "seconds": 12.821,
@@ -63,6 +73,11 @@
     "reasoning_tokens": 1404,
     "auth_mode": "api",
     "service_tier": "flex",
-    "observed_effort": null
+    "observed_effort": null,
+    "source_score_id": "gpt-6-astra/medium/s4-k1-n56--shuffled-compact-js",
+    "evaluation": "gpt-6-astra-medium-flex",
+    "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+    "answer_sha256": "efba0f45fc2d5898d67897abb83ffbeeb15d8dd24f40ea747a86b8a40d08cc02",
+    "started_at_unix": 1795910148.750735
   }
 ]

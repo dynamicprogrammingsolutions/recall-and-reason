@@ -1,101 +1,157 @@
 # Evaluation structure pilot
 
-Inspect a real experiment layout without running a model. This checkpoint uses
-three archived shuffled JavaScript instances and their Astra medium/Flex scores.
-The plan also declares a Sol medium/Flex evaluation with no recorded run. These
-three instances demonstrate file ownership; they are not the final comparison
-cohort or a model-accuracy claim.
+This example freezes four shuffled JavaScript prompts. Use Luna and Terra to
+try the execution workflow. An earlier offline inspection example includes
+three saved Astra answers and an empty Sol entry. The fourth prompt comes from
+Task 180 and was outside the imported Astra batch.
+
+## Run the four-prompt example
+
+The runnable plan is `plans/luna-terra.json`. It presets GPT-6 Luna and GPT-6.1
+Terra, medium effort, API Flex, tool-free sessions, and one attempt per prompt.
+The earlier `gpt-coverage.json` plan and imported Astra scores serve the offline
+inspection example. Use the same frozen inputs for both shape tables. Overlap
+in the tables does not schedule another request.
+
+From the repository root, inspect the saved results offline:
+
+```bash
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+plan="$pilot/plans/luna-terra.json"
+benchmark-workflow inspect --plan "$plan"
+```
+
+With the [Crystal Lattice API setup](../../../../../docs/crystal-lattice.md),
+fill the plan's missing measurements with:
+
+```bash
+benchmark-workflow execute --plan "$plan" --remaining
+```
+
+This is a no-op on the saved Luna/Terra pilot. `inspect` lists each evaluation's
+`target_measurements` and `missing_measurements` before any requests. The
+runner matches the model condition, exact prompt and expected answer, grader,
+and repeat number against `results/scores.json`. A scored wrong answer fills a
+repeat. An operational failure leaves it open; a successful retry fills that
+same repeat.
+
+| To change the pilot | Edit | Requests with `--remaining` |
+| --- | --- | --- |
+| Add GPT-6.1 Sol | Add its evaluation and reference its ID in the plan. | Four at one repeat, all for Sol. |
+| Increase Luna and Terra to three repeats | Set `execution.repeats` to `3` in both evaluations. | Sixteen, covering repeats 2 and 3. |
+| Add a prompt | Extend the generation recipe and freeze the extended cohort and group revision. | Nine for a plan with three models at three repeats each. |
+| Report on selected points | Put the desired `sample_ids` in the comparison config and inspect that comparison. | Zero. All original observations remain saved. |
+
+Use `--evaluation ID --remaining` to fill just one condition. Use `--new-run`
+to deliberately collect independent answers for the full selection. Those
+answers coexist. To replace a particular answer, identify the observation:
+
+```bash
+benchmark-workflow execute --plan "$plan" --evaluation gpt-6-luna-medium-flex \
+  --replace OBSERVATION_ID
+```
+
+A scored replacement carries `supersedes` and the original row stays in the
+file. A failed request cannot replace an answer. Comparisons selecting only
+the original invocation can still inspect its original measurements. A published
+Git revision pins the data and profile used for a particular report.
 
 ## Files and ownership
 
 ```text
 structure-pilot/
-  experiment.json                     # experiment ID, frozen inputs, workflows
-  samples.lock.json                    # three exact prompts, seeds and keys
-  generation.json                      # stage-owned generation parameters
-  plans/gpt-coverage.json              # named model-condition presets
-  executions/structure-review.json     # plan revision and recorded run references
-  evaluations/
-    gpt-6-astra-medium-flex/
-      evaluation.json                  # title, conditions, runtime and execution
-      crystal.json                     # credential-free Crystal Lattice config
-      runs/imported/
-        manifest.json                  # frozen input and evaluation hashes
-        scores.json                    # scored outcomes/usage, no raw answers
-        provenance.json                # archived source and checksums
-    gpt-6-sol-medium-flex/
-      evaluation.json
-      crystal.json
-  comparisons/structure-review/
-    comparison.json                    # explicit run selection
+  experiment.json                     # input references, grader, and path defaults
+  samples.lock.json                    # four exact prompts, seeds and keys
+  groups.json                          # frozen group rules and memberships
+  generation.json                      # render, analyze and group-freeze options
+  plans/luna-terra.json                # live four-prompt example
+  plans/gpt-coverage.json              # earlier offline review
+  evaluations/<evaluation>/
+    evaluation.json                    # model, effort, agent, overrides and execution
+    crystal.json                       # credential-free runtime config
+    results/
+      scores.json                      # all scored attempts, including operational failures
+      conditions.json                  # recoverable sources once per condition revision
+  runs/luna-terra/                      # disposable, ignored execution workspace
+    execution.json                     # active execution and resume state
+    <id>/<evaluation>/                 # disposable job batches, journals and sessions
+  executions/structure-review.json     # historical inspection example
+  comparisons/structure-review/comparison.json
 ```
 
-References resolve relative to the file that contains them. Model evaluation
-configuration stays separate from the plan selecting it. Changing a recorded
-evaluation or frozen input causes inspection to reject the mismatched run;
-resolved runtime snapshots and rerun/resume handling are the later execution
-checkpoint.
+The `paths` object in `experiment.json` sets `run_dir` to `runs/{plan}` and
+`results_dir` to `evaluations/{evaluation}/results`. Config paths resolve from
+that file. CLI overrides resolve from the shell's working directory. For example:
 
-Each version 1 document has `kind` and a stable `id`. A plan maps evaluation IDs
-to files; an execution maps those IDs to lists of run manifests. Comparisons
-also select lists of exact run manifests, leaving overlapping independent runs
-distinct. Runtime `overrides` is passed through as data during inspection, not
-interpreted as a reporting label or provider-validation result.
+```bash
+benchmark-workflow execute --plan "$plan" --new-run \
+  --run-dir /tmp/pilot-work --results-dir /tmp/pilot-results
+benchmark-workflow inspect --plan "$plan" --results-dir /tmp/pilot-results
+```
 
-## Inspect the plan
+A literal results override allows multiple evaluations to append to one
+`scores.json`. Include `{evaluation}` in the path for separate destinations.
+Each score identifies its evaluation, invocation, prompt and answer hashes,
+condition revision, repeat, and attempt. `conditions.json` records the runtime
+settings and grader once per condition. A commit and path recover an identical
+tracked source; uncommitted source bytes are retained when needed. Repeat
+targets, cohort membership, concurrency, and report selection do not change the
+condition revision. A different instruction, model override, or scoring
+implementation does. Changing an expected answer affects that prompt alone.
 
-Install the repository package using the root README, then run from the
-repository root. These commands do not load Crystal Lattice or contact a model.
+The `runs/` tree holds disposable request journals and in-progress recovery
+state. `inspect` and `--remaining` can use the durable observations without this
+tree. The inspector's `--comparison PATH` previews the comparison population;
+configurable Markdown reports are the following checkpoint.
+
+## Groups and coverage
+
+Each dimension lists its groups in display order. Effective-work and historical
+listed-work bands use their respective source ranges. A range includes its
+lower edge and excludes its upper edge. The two illustrative shape groups show
+how membership can overlap. The `Increase square size` group includes a change
+in both width and height.
+
+| Setting | Effective calculations → band | Listed calculations → historical band | Illustrative shape group | Astra observation |
+| --- | --- | --- | --- | --- |
+| 4×4, 1 calculation, repeat 1 | 10 → 8–23 | 16 → 12–18 | Increase repeat and increase square size | Correct |
+| 2×2, 1 calculation, repeat 23 | 92 → 80–127 | 92 → 90–107 | — | Correct |
+| 4×4, 1 calculation, repeat 14 | 164 → 128–199 | 224 → 200–282 | Increase repeat | Incorrect |
+| 5×5, 1 calculation, repeat 1 | 13 → 8–23 | 25 → 19–28 | Increase square size | No recorded result |
+
+The 4×4 baseline's answer appears under both shape groups. Across the complete
+cohort it contributes one instance and one observation. The inspector shows the
+cohort counts and per-run, per-group coverage. It also exposes `presentation`
+and `source-cohort` groups. Repeats and retries still count as distinct actual
+observations. The fourth prompt remains in the denominators for coverage and
+has no measured or inferred outcome.
+
+`groups.json` is tied to `samples.lock.json` by checksum. It records the metric
+file checksum and analyzer implementation used to derive numeric bands. The
+inspector reads frozen memberships directly without consulting current metrics.
+The `analyze` stage can refresh metrics independently. To intentionally regroup,
+generate a new grouping revision in a fresh workspace and review it before
+selecting it for a report.
+
+## Verify frozen prompt and group regeneration
+
+With Node.js on `PATH`, run these three offline stages from the repository root.
+Each stage reads its options from `generation.json`. The `cmp` commands verify
+that the regenerated artifacts match the pilot's frozen files byte for byte.
 
 ```bash
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
-python -m recallbench.workflow inspect \
-  --plan "$pilot/plans/gpt-coverage.json" \
-  --execution "$pilot/executions/structure-review.json" \
-  --comparison "$pilot/comparisons/structure-review/comparison.json" \
-  --output runs/task-240/structure-review/resolved-plan.json
+workspace=runs/task-240/grouping-review
+
+benchmark-workflow render --config "$pilot/generation.json" --workspace "$workspace" &&
+benchmark-workflow analyze --config "$pilot/generation.json" --workspace "$workspace" &&
+benchmark-workflow select --config "$pilot/generation.json" --workspace "$workspace" &&
+cmp "$pilot/samples.lock.json" "$workspace/samples.lock.json" &&
+cmp "$pilot/groups.json" "$workspace/groups.json"
 ```
 
-The JSON output gives three frozen instances, both evaluation titles and
-runtime settings, three saved observations under Astra, and no recorded Sol
-run. `recorded` means scored evidence was found and verified; it does not claim
-all planned execution work is complete. It also lists input paths and hashes.
-
-Inspect only the Sol entry while retaining visibility into the full plan:
-
-```bash
-python -m recallbench.workflow inspect \
-  --plan "$pilot/plans/gpt-coverage.json" \
-  --execution "$pilot/executions/structure-review.json" \
-  --evaluation gpt-6-sol-medium-flex \
-  --output runs/task-240/structure-review/selected-sol.json
-```
-
-Repeat `--evaluation` to select several entries, or omit it to select all.
-The installed `benchmark-workflow inspect` entry point accepts the same flags.
-`--output` is optional; the command also prints the resolved JSON. Inspection
-can read an experiment copied outside Git and rejects overwriting an input.
-Selection inspection does not schedule requests or implement "run remaining."
-
-## Reproduce the frozen instances
-
-Have Node.js on `PATH`. The normal stage dispatcher uses a reusable arithmetic
-renderer with explicit instance parameters in `generation.json`.
-
-```bash
-python -m recallbench.workflow render \
-  --config "$pilot/generation.json" \
-  --workspace runs/task-240/structure-review/generated
-cmp "$pilot/samples.lock.json" runs/task-240/structure-review/generated/samples.lock.json
-```
-
-`cmp` exits successfully with no output when the frozen records match.
-The renderer independently executes each generated program in Node and verifies
-its answer. The resulting records preserve the archived IDs and reproduce the
-exact prompt bytes, parameters, seeds, and answer keys. It neither rescored nor
-reran the archived model responses.
-
-Group memberships, report profiles, model execution, and the historical bulk
-migration are subsequent checkpoints. The final publication will contain the
-reproducible setup and instructions, scored results, standalone model reports,
-and the cross-model summary. Raw responses and request journals stay private.
+`render` recreates the prompts and checks their answers in Node. `analyze`
+computes the metrics. `select` freezes the band assignments and explicit
+memberships. An existing grouping snapshot that differs from a new freeze is
+preserved and the command reports the conflict. Inspection can read the saved
+frozen files directly; regenerating them is an optional verification step.

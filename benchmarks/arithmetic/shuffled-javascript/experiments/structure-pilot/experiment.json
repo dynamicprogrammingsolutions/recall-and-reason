@@ -4,10 +4,18 @@
   "id": "shuffled-structure-pilot",
   "title": "Shuffled JavaScript workflow structure pilot",
   "inputs": {
-    "samples": "samples.lock.json"
+    "samples": "samples.lock.json",
+    "groups": "groups.json"
   },
   "workflows": {
     "generation": "generation.json"
   },
-  "purpose": "Checkpoint 2a: three saved prompts and one imported model run; not the final coverage cohort."
+  "purpose": "Structure and grouping pilot with four frozen prompts and one imported model run.",
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  },
+  "paths": {
+    "run_dir": "runs/{plan}",
+    "results_dir": "evaluations/{evaluation}/results"
+  }
 }

@@ -223,7 +223,7 @@ runs and a cohort, derives approved inferences, and owns the summary report.
 Use the [target file layout](../../docs/development/specifications/benchmark-workflow/technical-spec.md#ownership-and-target-file-layout)
 as the initial concrete proposal. Keep installed code shared, optional custom
 stages with their owning benchmark or experiment, published scored evidence
-under `benchmarks/`, and raw execution evidence in ignored `runs/`. Keep the
+in evaluation `results/` directories under `benchmarks/`, and disposable execution state in ignored `runs/`. Keep the
 original mixed historical layouts in an ignored archive. Existing pilot paths
 remain evidence until reviewed migration maps them to final locations.
 
@@ -276,14 +276,12 @@ review decision; do not activate an implicit ordering from model names.
    **Review:** cohort selection, grouping semantics/order, and the behavior of
    frozen classifications under metric backfill.
 
-   **2c — Independent evaluation and run configuration.** Wire title, Crystal
-   config, agent, general supported overrides, execution options, resolved
-   selection, run identity/resume, and configuration/provenance export. Show
-   a resolved request plan and evidence bundle using existing scores. Verify
-   settings through the production adapter with local boundary tests; do not
-   call that proof of hosted delivery. **Review:** the configuration needed to
-   rerun the model or create another evaluation, and requested versus observed
-   metadata. The real hosted boundary remains phase 5.
+   **2c — Independent evaluation and run configuration.** Exercise the four
+   frozen prompts using a two-entry Luna/Terra API Flex plan at explicit
+   medium effort. Run a selected entry and then the remaining entry. Check
+   the actual route, scores, usage and resolved overrides; check completion
+   and resume without submitting duplicate requests. Review the small scored
+   runs and their provenance before moving to 2d.
 
    **2d — Standalone model report profile.** Generate one real model report
    using configurable table fields, charts, and grouping roles. Demonstrate a
@@ -301,23 +299,28 @@ review decision; do not activate an implicit ordering from model names.
    table choices with traceable evidence once enabled. **Review:** summary
    organization, selected runs/cohort, inference eligibility and labeling.
 
-3. **Copy and normalize historical evidence.** Present the source-to-final
+3. **Verify the complete small example before historical migration.** Reuse
+   the saved Luna/Terra measurements to exercise the standalone and summary
+   profiles, selected/remaining execution, extension, and complementary and
+   overlapping imports. Verify the published setup and offline report rebuild
+   with the small pilot first. Review any inference policy before activating it.
+   These mechanics precede migration of historical experiments and their runs.
+4. **Copy and normalize historical evidence.** Give the historical publication
+   experiment its own directory alongside `experiments/structure-pilot/`, with
+   its own experiment ID, cohort, plans, and comparisons. Resolve inputs from
+   the historical sources in the migration inventory. Keep `structure-pilot/`
+   available as the small workflow example. Present the source-to-final
    inventory before bulk copying. Split mixed model batches into evaluations
    and runs, copy raw evidence into ignored final execution storage, preserve
    the original mixed trees/reports in an ignored archive, and normalize scored
    exports. Reconcile prompt/key identities, outcomes, repeats/retries, usage,
    costs, exclusions, and incomplete provenance. Keep original IDs or verified
    mappings. Review reconciliation before retiring any duplicate working copy.
-4. **Regenerate and review historical reports.** Use final configs to generate
+5. **Regenerate and review historical reports.** Use final configs to generate
    per-model reports and the cross-model shuffled comparison, plus focused and
    follow-up views in their proper experiments. Preserve ordered evidence as
    separate views. Show the agreed default tables/charts and full-data links;
    refine profiles from feedback. Obtain review before canonical publication.
-5. **Verify a small hosted evaluation.** Select a cheap API model, explicit
-   effort/route, frozen samples, and bounded request/cost scope with the user.
-   Exercise the real Crystal Lattice execution, resume, scoring, configuration
-   evidence, standalone report, and addition to the comparison. A simulated
-   adapter test or old archived request does not complete this verification.
 6. **Inventory and complement missing coverage.** Show missing instances by
    evaluation/group, distinguish inference-eligible points from actual requests,
    and propose conditions and estimated scope. Obtain the concrete execution
@@ -346,20 +349,22 @@ work; independent approved work can continue.
 - **Decision at 2a:** review exact file/config/CLI contracts using the target
   layout and one working example. Preserve the existing stage-owned options
   boundary. No new generation algorithm is part of this cleanup.
-- **Decision at 2b:** choose the final historical comparison cohort and group
-  revisions. Existing evidence offers the 80-prompt combined union, the
-  40-prompt balanced panel, and the 37-prompt shared subset. They have distinct
-  roles; do not silently make them one equally covered cohort. Recommend a
-  declared full view plus an explicitly matched view, pending review.
+- **Decision during historical report review:** choose the views to publish.
+  The 80-prompt union shows full historical coverage, the 40-prompt panel shows
+  the balanced five-per-band batch, and the 37-prompt intersection supports
+  shared-prompt comparison with per-model coverage. These are existing cohorts.
+  The runtime checkpoint can use the four-prompt pilot independently of this
+  publication choice.
 - **Decision before inference in 2e:** define eligible model/effort/route
   relationships and pass/fail range evidence. Options include per-instance
   transfer with explicit reference relationships, or approved whole-band
   lower/upper rules. Specify required measured coverage, incomplete repeats,
   exceptions/contradictions, and boundaries before activating either. Keep
   inference off until approved; preserve the user's desired skip/infer behavior.
-- **Decision before phase 5:** select the cheap hosted model and bounded samples,
-  effort, route, request limit, and cost scope. Existing echo smoke was
-  interrupted; the archived pilot does not close that gap.
+- **Pilot scope:** the user approved Luna/Terra and overlapping table membership.
+  Use the four existing prompts and one measured attempt per model and prompt,
+  explicit medium effort and the Flex API. Keep previous Astra archive scores
+  identifiable as earlier structure-review evidence.
 - **Decision before phase 6:** approve exact missing-coverage execution after
   the inventory. Adding inferred points does not authorize requests for them.
 - **Preserved contracts:** exact prompt/presentation/scoring identity, original
@@ -389,14 +394,16 @@ standalone reports and comparisons from the owning experiment/benchmark.
 - [x] Draft the refined shared/arithmetic specifications and requirements with phase-2 checkpoints.
 - [x] Approve the refined sequence and plan workflows and authorize implementation.
 - [x] Implement 2a: one working target structure and configuration references.
-- [ ] Review 2a with the user before starting 2b.
-- [ ] Complete and review 2b: complete cohort and overlapping frozen groupings.
-- [ ] Complete and review 2c: evaluation/run settings, general overrides, and provenance.
+- [x] Review 2a with the user before starting 2b.
+- [x] Implement 2b: complete pilot cohort and overlapping frozen groupings.
+- [x] Review the 2b grouping contract before 2c.
+- [x] Implement 2c and exercise the real Luna/Terra runtime on the four-prompt cohort.
+- [ ] Review the 2c execution and provenance before starting the standalone report profile.
 - [ ] Complete and review 2d: configurable standalone model reports and alternate outputs.
 - [ ] Complete and review 2e: summary selection, incremental model addition, and approved inference.
+- [ ] Review the complete small pilot through execution, reporting, and merging.
 - [ ] Review the historical migration inventory and reconcile copied evidence.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
-- [ ] Complete the approved small hosted test through the production runtime.
 - [ ] Review missing coverage and perform only the approved complement requests.
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
@@ -410,7 +417,7 @@ standalone reports and comparisons from the owning experiment/benchmark.
 - **BWF-002/003/008; task stage extensibility:** exercise shared and custom
   stages through standard commands, including configuration outside Git.
   Verify general overrides/resume against the production adapter locally, then
-  close hosted delivery with phase 5's real API execution. Record agent,
+  close hosted delivery with the pilot's real API execution. Record agent,
   requested settings, observed route/effort, outcomes, and usage.
 - **BWF-007/009; task independent evaluations and reporting profiles:** add a
   second evaluation to a comparison, preserve original score/config hashes,
@@ -521,3 +528,54 @@ standalone reports and comparisons from the owning experiment/benchmark.
   The installed console command and module command both work. Documentation
   links, JSON files, the source runtime checksum, and the scored export boundary
   were checked. No hosted requests were made. User review is the next boundary.
+
+- The user approved the pilot layout and explicit plan membership, then asked
+  to continue. Checkpoint 2b extends the pilot to four prompts using a verified
+  Task 180 prompt outside the Astra source batch. The three original Astra
+  score rows are unchanged. Frozen `groups.json` keeps effective and historical
+  listed bands, overlapping illustrative shape directions, presentation, and
+  source cohorts. One baseline belongs to both shape views and contributes one
+  observation overall. Missing coverage remains explicit: Astra has three
+  recorded instances and Sol has no pilot run. The current cohort is a preview
+  for the grouping review. Decide the roles of the existing 80/40/37 cohorts
+  during historical report review.
+- Verified exact frozen group regeneration and the recorded cohort/band joins.
+  The regression checks preserve unique instance counts with repeats/retries,
+  reject duplicate attempt identities, and reject rewriting the frozen grouping
+  after metric classification changes. No hosted calls were made.
+
+- Checkpoint 2c: the user approved overlapping table membership and a small
+  Luna/Terra pilot to test the mechanics before historical migration. The
+  [live plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json)
+  uses a fixed four-prompt selection per model and explicit medium effort.
+  The selected Luna entry and the remaining Terra entry submitted independent
+  runs. Both scored 3/4. The long 4×4 repeat-14 case was solved by Luna only;
+  the 2×2 repeat-23 case by Terra only. All eight scored responses recorded
+  API authentication and Flex service tier. One Luna capacity error required
+  a single operational retry. A subsequent `--remaining` submitted zero jobs.
+  Scored exports, resolved configs, selection, and provenance are under
+  `runs/task-240/luna-terra-pilot/evaluations/`. The private journals stay
+  under `private/`. Luna had $0.0038343 in recorded estimates (4/5 attempts);
+  Terra had no cost estimates (0/4). Use the same evidence in 2d–2e and test
+  the complete small example before migrating historical runs.
+
+- Checkpoint 2c storage refinement: the experiment config now supplies the default
+  disposable run directory and durable results destination. Each evaluation
+  appends independent observations to `results/scores.json`; the invocation
+  metadata pins its own attempt IDs and input identities. Preserve the Luna,
+  Terra and imported Astra pilot scores there and consume them for 2d–2e.
+  A fresh run can reuse the same results destination, and offline inspection
+  is independent of the run directory. The previous checkpoint's paths describe
+  its initial implementation.
+
+- Checkpoint 2c incremental coverage: the four-prompt pilot's 12 saved attempt
+  rows now drive both planning and result discovery. Verified all historical
+  outcomes against their raw journals before removing the pilot's redundant
+  invocation sidecars. Keep stable observation IDs and one configuration/scorer
+  record per revision. The user approved extending model, repeat, and point
+  coverage independently, filtering report points without deleting observations,
+  and explicit observation replacement. `--remaining` computes open measurement
+  slots; comparisons can select points and invocations without rewriting scores.
+  The simulated four-prompt scenario verifies 16 extra calls for two models at
+  two additional repeats, four to add a model at one repeat, and nine for a new
+  prompt with three models and three repeats. Report rendering remains 2d–2e.

@@ -74,5 +74,32 @@
     ],
     "generator": "loop-grid-v1",
     "renderer": "positional-matrix-v4"
+  },
+  {
+    "id": "s5-k1-n5--shuffled-compact-js",
+    "setting": "s5-k1-n5",
+    "seed": 42076,
+    "spec": {
+      "size": 5,
+      "calculations": 1,
+      "repeat": 1,
+      "modulus": 7,
+      "rule_rows": null,
+      "tail": 0,
+      "width": null,
+      "height": null
+    },
+    "presentation": "shuffled-compact-js",
+    "prompt": "What does this JavaScript print? Return only the comma-separated integers.\n\nconst F=(a,b)=>(a+b)%7,G=(a,b)=>a*b%7;\nconst M=f=>{let x;return ()=>x??(x=f());};\nconst e0=M(()=>F(f4,s5));\nconst p6=0;\nconst s8=M(()=>F(b8,e9()));\nconst e1=M(()=>G(f5,s5));\nconst q5=5;\nconst v6=M(()=>G(i7,v7()));\nconst e7=3;\nconst c0=4;\nconst u8=6;\nconst u2=M(()=>G(v7(),f4));\nconst e3=4;\nconst b4=4;\nconst d5=M(()=>F(o1,q2));\nconst w8=5;\nconst o1=5;\nconst v7=M(()=>G(o5,s6));\nconst w5=0;\nconst a5=M(()=>G(q3,c0));\nconst e9=M(()=>F(b4,g0));\nconst f2=5;\nconst g3=M(()=>F(e0(),y4()));\nconst h6=6;\nconst o0=M(()=>G(e0(),w8));\nconst b8=2;\nconst q1=3;\nconst s6=4;\nconst o9=M(()=>F(u6,i0()));\nconst f4=3;\nconst f9=M(()=>F(e2(),u8));\nconst u6=2;\nconst o5=0;\nconst s5=0;\nconst u3=M(()=>F(p6,v6()));\nconst f5=1;\nconst q6=M(()=>F(s8(),e2()));\nconst q3=3;\nconst y8=M(()=>G(u8,b8));\nconst i7=2;\nconst e2=M(()=>F(w8,w5));\nconst c5=2;\nconst t5=M(()=>F(v7(),d5()));\nconst y4=M(()=>G(o5,e1()));\nconst g0=3;\nconst q2=1;\nconst i0=M(()=>F(f4,g0));\nconst i2=M(()=>G(a5(),s5));\nconst z1=M(()=>F(u6,u3()));\nconst n6=M(()=>F(e0(),v7()));\nconst r5=M(()=>F(t5(),o9()));\nconst l0=M(()=>G(v6(),f9()));\nconsole.log(i2()+\",\"+z1()+\",\"+n6()+\",\"+r5()+\",\"+l0());\n",
+    "prompt_sha256": "f414745e04a46afd07fdebe93861efa6bf028039911159f9de3a393718086c58",
+    "answer": [
+      0,
+      2,
+      3,
+      0,
+      0
+    ],
+    "generator": "loop-grid-v1",
+    "renderer": "positional-matrix-v4"
   }
 ]
