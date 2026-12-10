@@ -30,6 +30,17 @@ options with the implementation that consumes them. Local configurations and
 custom code may start outside Git or in ignored scratch space and later be
 published through the same workflow.
 
+An experiment selects a source of items and one or more presentations independently.
+A source may generate a seeded puzzle or load reviewed questions and answer keys.
+Two presentations can share an underlying item and key while producing distinct
+model requests. Every normal workflow command uses the implementations selected by
+the experiment. Their options belong to the implementation that interprets them.
+
+A request can carry one item or an ordered batch of items. Preserve the exact
+request and publish an outcome per scored item. Report tokens and costs for the
+actual request once, even when several of its answers appear in the same table.
+Reproducing a historical evaluation preserves its batching and scoring rules.
+
 Freeze the complete selected experiment cohort, including instances that
 particular evaluations will skip. Preserve generation inputs, seeds, sample
 and presentation identities, prompt hashes, answer keys, and versions. Model
@@ -111,6 +122,11 @@ The selected reporting implementation owns those options and may reuse shared
 report components or benchmark-specific code. Normal work does not require a
 one-off script.
 
+A profile can put a grouping dimension in separate tables, rows, or chart panels
+and supply titles and accompanying commentary. Authors can attach reviewed static
+text. A statement that depends on results must come from the selected statistic
+or report implementation so it updates when the underlying observations change.
+
 The full data preserves measured pass/fail, inferred pass/fail, measured
 accuracy, combined comparison results, unknowns, usage, and costs. A profile
 may show only measured accuracy or another selected subset. Hiding fields does
@@ -182,6 +198,27 @@ from reference results is an explicit new selection operation.
 A benchmark entry links model reports, summary reports, definitions, and
 reproduction instructions. A reader can rerun the published evaluations or
 create another evaluation with a different model, agent, or runtime override.
+
+## Reader and contributor documentation
+
+User documentation explains how to set up and run an existing benchmark, inspect
+coverage, rerun selected models, and reproduce published reports offline.
+Developer documentation under `docs/development/` explains how to create a
+benchmark or change one, choose shared or custom stages, and verify a change
+without invalidating earlier evidence. Small runnable examples accompany that
+guide. Each benchmark and published experiment owns standalone instructions in
+its own directory. A reader starting there can identify the inputs, prerequisites,
+commands, outputs, and interpretation without reading a task or another
+experiment's README.
+
+## Historical studies
+
+After the simplified examples demonstrate the workflow end to end, migrate
+selected historical studies with substantial, useful results. Their publications
+show the stages of benchmark development. Record what question each study asked,
+what changed from an earlier study where documented, and how to read its original
+results. Use the archived report as the baseline for the substantive comparison
+and label later corrections or analyses separately.
 
 See the [technical contracts](technical-spec.md) and
 [Task 240](../../../../tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md)

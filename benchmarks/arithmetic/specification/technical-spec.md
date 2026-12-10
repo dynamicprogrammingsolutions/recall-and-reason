@@ -54,6 +54,16 @@ selection depends on measured work, liveness, density, or a cycle filter.
 
 ## Rendering and scoring
 
+The plan-facing target exposes family generation separately from the choice of
+renderer. `gridbench.loop.generate` produces the puzzle, `gridbench.loop_render`
+expands it and renders tables or JavaScript, and the reference evaluator supplies
+the expected answer. Keep the same seed and parameters for the paired example.
+Record each presentation's exact bytes, layout, and applicable source mapping.
+Verify table references against the program and JavaScript output with Node.
+The current `gridbench.workflow:render_instances` always selects JavaScript;
+the current analyzer reconstructs that presentation. Route both through the
+selected presentation before using this adapter for older table experiments.
+
 The chronological representation and the reference evaluator share the same
 program. Unrolled positional tables rewrite references using the displayed row
 and column of each definition. Shuffling uses a seeded permutation of givens

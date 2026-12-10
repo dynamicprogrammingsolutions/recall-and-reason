@@ -65,6 +65,13 @@ with the generator parameter.
 | Ordered compact JavaScript | Unrolled declarations with numeric assignments evaluated in chronological order, followed by the output statement. |
 | Shuffled compact JavaScript | Permuted declarations with deferred, cached formulas that resolve forward references when the output is requested. |
 
+An experiment selects a grid family and its parameters independently of the
+presentation. The small migration example uses one frozen sliding-window puzzle
+in both positional-table and JavaScript form. Its report identifies the shared
+puzzle and the distinct renderings, and shows the original work units and cohort
+for each comparison. Historical grid studies retain the presentation labels
+and complexity dimensions that motivated each stage of the experiments.
+
 Renderings of a matched puzzle share the expected ordered answer and retain
 separate prompt identities. The table pair changes placement and addresses.
 The current JavaScript pair changes declaration order and evaluation style.

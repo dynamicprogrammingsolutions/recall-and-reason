@@ -5,7 +5,8 @@ Parent Task: tasks/20261126-llm-recall-and-reasoning-benchmarks/000-main.md
 Organize benchmark definitions, execution, results, and reporting so a
 checkout can regenerate a published sample set and rebuild its report.
 Standardize reporting for current and historical reasoning experiments
-while preserving evidence and allowing experiment-specific reports.
+while preserving evidence and allowing experiment-specific reports. Use small
+grid and recall examples to qualify the workflow for later historical migration.
 
 ## Requirements checklist
 
@@ -31,6 +32,17 @@ while preserving evidence and allowing experiment-specific reports.
   implementation reads and validates its own options, so publishing a
   benchmark with custom logic requires only benchmark-owned code and
   config. One-off scripts remain available for exploratory work.
+- [ ] Small runnable examples demonstrate independently selected item sources,
+  presentations and benchmark-owned stages through the normal workflow. The
+  grid example preserves the puzzle across table and JavaScript presentations.
+  The recall example preserves a multi-question request, per-item grading,
+  and once-per-request token/cost accounting through per-model and summary reports.
+- [ ] Maintain development documentation for creating and changing benchmarks
+  and user documentation for running existing ones. Each benchmark and published
+  experiment has standalone instructions in its own directory.
+- [ ] After the examples are reviewed, migrate selected earlier recall and grid
+  studies with substantial, useful results. Their publications preserve the
+  substance of the original reports and explain the stages of benchmark development.
 - [ ] Publish a compact primary setting/model table containing the
   parameters needed to identify the puzzle, listed/traced/effective
   calculations, normative action work, cumulative open formulas, cache
@@ -99,8 +111,9 @@ while preserving evidence and allowing experiment-specific reports.
 ## Scope and open design questions
 
 The shared specification covers both benchmark workstreams. Establish
-its contracts with the six-direction arithmetic benchmark and Task 180's
-shuffled control. Carry out the Task 180 report cleanup in this task and
+its contracts first with the small paired-grid and batched-recall examples.
+The six-direction arithmetic benchmark and Task 180's shuffled control supply
+historical reporting baselines. Carry out the Task 180 report cleanup in this task and
 use it as the first historical publication through the workflow. Keep
 benchmark-specific methods, cohorts, and report choices in the owning
 benchmark's documentation, or in a separate specification if the
@@ -160,6 +173,23 @@ to identify superseded and invalidated results. Retain an archive link
 and the reason for exclusion. Keep measured, inferred, skipped, and
 unscored states explicit in the published inputs. Record the reason and
 evidence for inferred points, including legacy procedural predictions.
+
+### Historical migration candidates
+
+Task 180 remains the first historical arithmetic publication. For the later
+inventory, use the [historical results catalog](../../docs/results.md) to find
+original reports, scored exports, and available provenance. Starting candidates:
+
+| Earlier study | What its reproduction should demonstrate |
+| --- | --- |
+| [Mixed factual recall](../../examples/final.json) and [paper-depth recall](../../examples/paper-depth-strict/plan.json) | The mixed plan batches ten questions; the strict plan uses one per request. Preserve the request format, paper/depth groups where recorded, reviewed aliases, per-question and repeat statistics, and usage counted by request. |
+| [Shuffled cutoff](../../benchmarks/arithmetic/shuffled-cutoff/experiment.md) and [balanced cross-model panel](../../benchmarks/arithmetic/balanced-panel/README.md) | Reconcile the cutoff sweep and later model additions. Preserve cohort and band differences, measured coverage and comparable per-model views. |
+| [Focused grid directions](../../benchmarks/arithmetic/six-directions/README.md) and earlier grid presentations | Show how changes to shape, presentation and dependency metrics altered the experimental question. Use the actual format, axes and metrics of each retained study. |
+
+Select additional historical cohorts during the inventory review based on the
+scientific result, recoverable evidence and usefulness in explaining a change
+of method. Keep simplified examples and migrated studies independently named.
+Record any irrecoverable inputs or differences before claiming equivalence.
 
 ### Verified current workflow
 
@@ -289,6 +319,8 @@ review decision; do not activate an implicit ordering from model names.
    output directory with unchanged scores. Retain the agreed arithmetic
    defaults and links to full metrics, usage, and costs. **Review:** the actual
    report, configuration ergonomics, field labels, and alternate-output use.
+   Show where a dimension becomes a table, row or panel, where titles and static
+   notes are specified, and where a computed finding obtains its statistic.
 
    **2e — Summary comparison and inference presentation.** Select independently
    stored runs and generate the summary with its separate profile. Demonstrate
@@ -299,18 +331,36 @@ review decision; do not activate an implicit ordering from model names.
    table choices with traceable evidence once enabled. **Review:** summary
    organization, selected runs/cohort, inference eligibility and labeling.
 
-3. **Verify the complete small example before historical migration.** Reuse
-   the saved Luna/Terra measurements to exercise the standalone and summary
-   profiles, selected/remaining execution, extension, and complementary and
-   overlapping imports. Verify the published setup and offline report rebuild
-   with the small pilot first. Review any inference policy before activating it.
-   These mechanics precede migration of historical experiments and their runs.
+3. **Prove the workflow with small examples before historical migration.** Keep
+   the Luna/Terra pilot for selected/remaining execution, extensions, complementary
+   and overlapping imports, alternate profiles and offline rebuilds. Review
+   inference policy before activation. Deliver the following as reviewable examples:
+
+   - **Paired grid.** Through ordinary experiment configuration, generate one
+     frozen puzzle and render it as a positional table and JavaScript. Check the
+     prompt bytes against reference renderings, verify each against the common
+     answer key, and carry the distinct presentation IDs into analysis, a model
+     report and a summary. Reuse an existing archived measurement where available;
+     mark a rendering with missing measured evidence accordingly.
+   - **Batched recall.** Load a small curated set and preserve the original order
+     and exact prompt of a saved multi-question request. Replay its response
+     through the recall parser and grader with the applicable reviewed aliases.
+     Compare every item outcome and request-level token/cost totals to the
+     archived evidence. Rebuild a model report and summary without hosted calls.
+   - **Review both.** Verify that the normal plan commands actually call the
+     selected shared or custom stages. Compare the tables, group populations,
+     statistics, chart series/axes and substantive commentary available in the
+     reference reports. Inspect differences with the user before bulk migration.
+     Use these same examples as walkthroughs in the authoring guide.
 4. **Copy and normalize historical evidence.** Give the historical publication
    experiment its own directory alongside `experiments/structure-pilot/`, with
    its own experiment ID, cohort, plans, and comparisons. Resolve inputs from
    the historical sources in the migration inventory. Keep `structure-pilot/`
    available as the small workflow example. Present the source-to-final
-   inventory before bulk copying. Split mixed model batches into evaluations
+   inventory before bulk copying. Include subsequent batches for the selected
+   earlier grid and recall studies, with owning directories, original references,
+   the scientific question, and the evidence available for report parity.
+   Split mixed model batches into evaluations
    and runs, copy raw evidence into ignored final execution storage, preserve
    the original mixed trees/reports in an ignored archive, and normalize scored
    exports. Reconcile prompt/key identities, outcomes, repeats/retries, usage,
@@ -320,7 +370,11 @@ review decision; do not activate an implicit ordering from model names.
    per-model reports and the cross-model shuffled comparison, plus focused and
    follow-up views in their proper experiments. Preserve ordered evidence as
    separate views. Show the agreed default tables/charts and full-data links;
-   refine profiles from feedback. Obtain review before canonical publication.
+   refine profiles from feedback. For subsequent recall/grid publications, show
+   the methods in sequence and link related studies. Compare each report with
+   its own archived populations, outcomes, aggregates and chart meanings. Record
+   deliberate differences, corrections and evidence gaps. Obtain review before
+   canonical publication.
 6. **Inventory and complement missing coverage.** Show missing instances by
    evaluation/group, distinguish inference-eligible points from actual requests,
    and propose conditions and estimated scope. Obtain the concrete execution
@@ -384,6 +438,15 @@ profiles/output, adding a model, reruns/resume, outside-Git work, migration,
 backfill, and final reproduction. Mark target-only behavior clearly. Link
 standalone reports and comparisons from the owning experiment/benchmark.
 
+Write the authoring guide under `docs/development/`. Walk a contributor through
+creating a benchmark, then changing a source, renderer, grouping, grader or
+report profile and checking the effect on prior measurements. Keep general user
+guidance focused on setup, running an existing evaluation and reproducing its
+reports. Put benchmark-specific methods and interpretation in the benchmark's
+own directory. Put experiment-specific inputs, prerequisites, commands, outputs,
+report links and known limitations in that experiment's directory. Each README
+must work as a reader's first entry point; shared installation details can be linked.
+
 ### Task checklist
 
 - [x] Trace existing generation, replay, and historical backfill boundaries.
@@ -401,9 +464,16 @@ standalone reports and comparisons from the owning experiment/benchmark.
 - [ ] Review the 2c execution and provenance before starting the standalone report profile.
 - [ ] Complete and review 2d: configurable standalone model reports and alternate outputs.
 - [ ] Complete and review 2e: summary selection, incremental model addition, and approved inference.
-- [ ] Review the complete small pilot through execution, reporting, and merging.
+- [ ] Route normal plan operations through the selected stages and review any
+  material configuration or persistent-data decisions before dependent changes.
+- [ ] Review the small paired-presentation and batched-recall examples, including
+  report parity, request accounting and the existing pilot's merge checks.
+- [ ] Verify the authoring guide, general user workflow and standalone instructions
+  by following their commands from the documented starting points.
 - [ ] Review the historical migration inventory and reconcile copied evidence.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
+- [ ] Migrate the reviewed historical recall and earlier grid cohorts in later
+  batches and publish the stages of development with source-to-report comparisons.
 - [ ] Review missing coverage and perform only the approved complement requests.
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
@@ -445,6 +515,15 @@ standalone reports and comparisons from the owning experiment/benchmark.
   independent executions; deduplicate the same imported observation and retain
   independent overlapping attempts without an implicit outcome rule. Pin plan
   revisions and selected runs in publication evidence.
+- **BWF-002, BWF-009, BWF-016, and AGB-001:** execute the two phase-3 examples through the
+  regular command path. Check frozen inputs, per-item and per-request evidence,
+  and configured report output against the references named there.
+- **BWF-017:** follow the developer guide from a new or changed example through a
+  rebuilt report. Independently follow the benchmark/experiment instructions
+  from a clean checkout to inspect coverage and reproduce a published report.
+- **BWF-018:** present an archived-versus-rebuilt comparison for each selected
+  study. Verify cohort sizes, review numeric tables and chart data, and document
+  any differences and their effect on interpretation before publication.
 - Keep implementation, verification, and documentation statuses separate.
   Do not mark the hosted check, historical migration, final layout, or user
   report review complete based solely on pilot tests.
@@ -579,3 +658,11 @@ standalone reports and comparisons from the owning experiment/benchmark.
   The simulated four-prompt scenario verifies 16 extra calls for two models at
   two additional repeats, four to add a model at one repeat, and nine for a new
   prompt with three models and three repeats. Report rendering remains 2d–2e.
+
+- Checkpoint `3228364` (`Support incremental benchmark measurements`) preserves
+  the working pilot before the cross-family specification update. Approved next
+  scope includes independently selectable sources/presentations, configured
+  stages on the plan path, batched scoring and report composition. Phase 3 and
+  the historical candidate inventory above define the examples and migration
+  evidence. Their implementation, authoring documentation, report review and
+  bulk migration remain pending.

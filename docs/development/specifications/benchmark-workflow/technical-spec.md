@@ -74,6 +74,24 @@ accepts `Context` and implementation-owned keyword options. Keep that extension
 boundary while introducing the target experiment, evaluation, and comparison
 contracts.
 
+The experiment selects the item source separately from the presentation. The
+source supplies item identity, data or a reproducible reference, and the answer
+key. Each renderer supplies its presentation identity and exact prompt. Request
+construction can assemble one or several rendered items in a recorded order.
+Persist the request-to-item mapping, request identity, and answer/scorer revision
+so a parser can emit a scored result for each requested item. Reuse an observation
+only with compatible request context, including batch membership and order. Join
+usage, cost, and operational failures by request attempt. A report that selects
+some items from a batch must label the scope of any request-level usage it shows.
+
+The plan-level entry points must honor the configured implementation for each
+stage they invoke, including execution, response parsing, scoring, analysis, and
+reporting. Shared adapters provide the ordinary path. Benchmark- or experiment-
+owned functions receive their own options through the same dispatch contract.
+The current low-level dispatcher supports this selection. The plan executor still
+calls its shared run and score stages directly, with a configurable grader. The
+multi-item contract and plan-level dispatch remain implementation targets.
+
 The final command interface must provide a simple way to select an experiment,
 a run or comparison, an optional report profile, and an optional output path.
 Exact new flags and JSON field names are reviewed in the structure checkpoint;
@@ -264,6 +282,14 @@ shared/custom report components. Concrete field schemas are introduced with
 the corresponding implementation checkpoint. Do not require custom Python for
 normal field, grouping, or chart selection.
 
+A profile assigns frozen grouping dimensions independently to tables, rows and
+panels, and selects fields, titles, charts, static commentary, and derived
+statistics. Benchmark code supplies metric definitions, units and specialized
+formatting. A custom reporter may compute result-dependent commentary from the
+selected evidence. The reporter consumes the selected presentation and cohort;
+a presentation filter embedded in a historical reporter must be made explicit
+when that reporter is reused.
+
 Publish the resolved profile and input references/hashes with report artifacts.
 Chart metadata records axes/units, numerator and denominator scopes, raw x*y
 interpretation, transforms, panel cohort, point aggregation, outcome treatment,
@@ -288,6 +314,15 @@ profile, including a copied profile and a separate output directory, without
 executing requests or modifying original score evidence.
 
 ## Migration, publication, and verification
+
+Before bulk migration, exercise both generated and curated sources through the
+normal commands with small examples and an offline replay of measured evidence.
+Compare exact rendered prompts, answer keys, item-to-request mappings, scored
+outcomes, and cost coverage to their source. Generate both per-model and summary
+reports and compare their populations, denominators, table values, and chart
+series with the historical reference. Preserve the axes, units, scales, and
+outcome semantics that affect interpretation. Typography and placement may
+change. Record intentional differences and missing evidence for report review.
 
 Preserve the original mixed raw/report layouts in an ignored archive. Copy raw
 journals into final ignored evaluation/run storage; export normalized scored
