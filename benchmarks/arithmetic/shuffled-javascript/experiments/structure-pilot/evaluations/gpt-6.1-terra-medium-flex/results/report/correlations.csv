@@ -1,0 +1,37 @@
+chart,panel,outcome,axis,n,spearman
+open-formulas,All prompts,accuracy,x,4,-0.7745966692414834
+open-formulas,All prompts,accuracy,y,4,-0.2581988897471611
+open-formulas,All prompts,accuracy,xy,4,-0.2581988897471611
+open-formulas,All prompts,correct_reasoning,x,3,1.0
+open-formulas,All prompts,correct_reasoning,y,3,1.0
+open-formulas,All prompts,correct_reasoning,xy,3,1.0
+retrieval-intensity,All prompts,accuracy,x,4,-0.7745966692414834
+retrieval-intensity,All prompts,accuracy,y,4,-0.2581988897471611
+retrieval-intensity,All prompts,accuracy,xy,4,-0.7745966692414834
+retrieval-intensity,All prompts,correct_reasoning,x,3,1.0
+retrieval-intensity,All prompts,correct_reasoning,y,3,1.0
+retrieval-intensity,All prompts,correct_reasoning,xy,3,1.0
+action-intensity,All prompts,accuracy,x,4,-0.7745966692414834
+action-intensity,All prompts,accuracy,y,4,-0.2581988897471611
+action-intensity,All prompts,accuracy,xy,4,-0.7745966692414834
+action-intensity,All prompts,correct_reasoning,x,3,1.0
+action-intensity,All prompts,correct_reasoning,y,3,1.0
+action-intensity,All prompts,correct_reasoning,xy,3,1.0
+dependency-depth,Increase repeat,accuracy,x,2,-1.0
+dependency-depth,Increase repeat,accuracy,y,2,-1.0
+dependency-depth,Increase repeat,accuracy,xy,2,-1.0
+dependency-depth,Increase repeat,correct_reasoning,x,1,
+dependency-depth,Increase repeat,correct_reasoning,y,1,
+dependency-depth,Increase repeat,correct_reasoning,xy,1,
+dependency-depth,Increase square size,accuracy,x,2,
+dependency-depth,Increase square size,accuracy,y,2,
+dependency-depth,Increase square size,accuracy,xy,2,
+dependency-depth,Increase square size,correct_reasoning,x,2,1.0
+dependency-depth,Increase square size,correct_reasoning,y,2,1.0
+dependency-depth,Increase square size,correct_reasoning,xy,2,1.0
+accuracy,All prompts,accuracy,x,4,-0.7745966692414834
+accuracy,All prompts,accuracy,y,4,1.0
+accuracy,All prompts,accuracy,xy,4,0.7745966692414834
+accuracy,All prompts,correct_reasoning,x,3,1.0
+accuracy,All prompts,correct_reasoning,y,3,
+accuracy,All prompts,correct_reasoning,xy,3,1.0

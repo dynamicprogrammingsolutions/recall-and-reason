@@ -33,8 +33,10 @@ benchmarks/<family>/<benchmark>/
       results/
         scores.json                    # append-only observation identities
         conditions.json                # once per distinct condition/scorer revision
-        report.md
-        charts/
+        report/                        # generated standalone report bundle
+          report.md
+          report-inputs.json
+          charts/
     runs/<plan>/                       # ignored, disposable local execution state
     comparisons/<comparison>/
       comparison.json
@@ -289,6 +291,20 @@ formatting. A custom reporter may compute result-dependent commentary from the
 selected evidence. The reporter consumes the selected presentation and cohort;
 a presentation filter embedded in a historical reporter must be made explicit
 when that reporter is reused.
+
+The standalone entry point is `benchmark-workflow report --plan PATH`. It
+selects the experiment's `reports.per_model` stage configuration, resolves
+frozen samples/groups and analysis paths from the owning experiment, and calls
+the configured `stages.report.use` with a `ModelReportContext` and its options.
+`--profile` overrides the stage configuration and owns any config-relative
+Python callable. `--evaluation` and `--run` can narrow the measured population.
+Results live alongside scores in a replaceable `report/` bundle. `--output DIR`
+writes `DIR/<evaluation>/` instead. A report failure before promotion preserves
+the previously generated bundle. `report-inputs.json` records the report stage,
+source hashes, condition revision and measured invocations. The public input
+files remain available relative to the generated Markdown and provenance.
+The `report --config ... --workspace ...` stage interface remains available
+for older workflows. Cross-model report generation is checkpoint 2e.
 
 Publish the resolved profile and input references/hashes with report artifacts.
 Chart metadata records axes/units, numerator and denominator scopes, raw x*y

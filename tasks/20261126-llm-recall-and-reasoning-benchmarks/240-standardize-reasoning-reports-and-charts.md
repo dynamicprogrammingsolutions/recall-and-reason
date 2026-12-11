@@ -461,8 +461,9 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Implement 2b: complete pilot cohort and overlapping frozen groupings.
 - [x] Review the 2b grouping contract before 2c.
 - [x] Implement 2c and exercise the real Luna/Terra runtime on the four-prompt cohort.
-- [ ] Review the 2c execution and provenance before starting the standalone report profile.
-- [ ] Complete and review 2d: configurable standalone model reports and alternate outputs.
+- [x] Review the 2c execution and provenance; the user authorized proceeding after the specification update.
+- [x] Implement 2d and regenerate the Luna/Terra standalone reports and separate alternate-profile preview.
+- [ ] Review the 2d reports, grouping roles, and profile configuration before 2e.
 - [ ] Complete and review 2e: summary selection, incremental model addition, and approved inference.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
@@ -666,3 +667,16 @@ must work as a reader's first entry point; shared installation details can be li
   the historical candidate inventory above define the examples and migration
   evidence. Their implementation, authoring documentation, report review and
   bulk migration remain pending.
+
+- Checkpoint 2d follows specification commit `4aa72f5`. Each evaluation owns a
+  replaceable `results/report/` directory alongside its durable scores and
+  condition records. The public plan command dispatches the selected standalone
+  report profile. Review the [default and alternate profiles](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/reports/),
+  [Luna report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium-flex/results/report/report.md)
+  and [Terra report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6.1-terra-medium-flex/results/report/report.md).
+  The alternate Luna preview is `runs/task-240/2d-accuracy/gpt-6-luna-medium-flex/report.md`.
+  The analysis stage reproduced the frozen grouping metric checksum. Real saved
+  scores drive the tables and charts; no new model measurements were needed.
+  Tests cover copied profiles and custom report code, overlapping group counts,
+  unscored attempts, missing cost, zero reasoning, superseded scores, explicit
+  invocation selection and failed rebuilds. Standalone review and 2e remain open.

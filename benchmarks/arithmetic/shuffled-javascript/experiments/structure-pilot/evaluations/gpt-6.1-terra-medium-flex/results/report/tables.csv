@@ -1,0 +1,15 @@
+table,section,label,sample_ids,work_listed,work_traced,work_sensitive,shuffled_work_estimated_total_work,all_open_formulas_sum,shuffled_work_cache_retrievals,dependency_depth,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,points,passed_points,unresolved_points,cost_attempts
+Puzzle settings,All prompts,"4×4, 1, 1",s4-k1-n4--shuffled-compact-js,16,11,10,79,20,2,3,1,1,0,1.0,99.0,1,99.0,1,,0,1,1,1,0,1
+Puzzle settings,All prompts,"2×2, 1, 23",new-s2-k1-n46-729955b292513--shuffled-compact-js,92,92,92,732,1645,88,46,1,1,0,1.0,837.0,1,837.0,1,,0,1,1,1,0,1
+Puzzle settings,All prompts,"4×4, 1, 14",s4-k1-n56--shuffled-compact-js,224,204,164,1617,2032,189,42,0,1,0,0.0,1803.0,1,,0,,0,1,1,0,0,1
+Puzzle settings,All prompts,"5×5, 1, 1",s5-k1-n5--shuffled-compact-js,25,16,13,115,33,3,4,1,1,0,1.0,142.0,1,142.0,1,,0,1,1,1,0,1
+Puzzle settings,All prompts,Overall,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,89.25,80.75,69.75,635.75,932.5,70.5,23.75,3,4,0,0.75,720.25,4,359.3333333333333,3,,0,4,4,3,0,4
+Effective calculation bands,All prompts,"8–23<br>4×4, 1, 1; 5×5, 1, 1",s4-k1-n4--shuffled-compact-js s5-k1-n5--shuffled-compact-js,20.5,13.5,11.5,97,26.5,2.5,3.5,2,2,0,1.0,120.5,2,120.5,2,,0,2,2,2,0,2
+Effective calculation bands,All prompts,"80–127<br>2×2, 1, 23",new-s2-k1-n46-729955b292513--shuffled-compact-js,92,92,92,732,1645,88,46,1,1,0,1.0,837.0,1,837.0,1,,0,1,1,1,0,1
+Effective calculation bands,All prompts,"128–199<br>4×4, 1, 14",s4-k1-n56--shuffled-compact-js,224,204,164,1617,2032,189,42,0,1,0,0.0,1803.0,1,,0,,0,1,1,0,0,1
+Effective calculation bands,All prompts,Overall,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,89.25,80.75,69.75,635.75,932.5,70.5,23.75,3,4,0,0.75,720.25,4,359.3333333333333,3,,0,4,4,3,0,4
+Effective bands by direction,Increase repeat,"8–23<br>4×4, 1, 1",s4-k1-n4--shuffled-compact-js,16,11,10,79,20,2,3,1,1,0,1.0,99.0,1,99.0,1,,0,1,1,1,0,1
+Effective bands by direction,Increase repeat,"128–199<br>4×4, 1, 14",s4-k1-n56--shuffled-compact-js,224,204,164,1617,2032,189,42,0,1,0,0.0,1803.0,1,,0,,0,1,1,0,0,1
+Effective bands by direction,Increase repeat,Overall,s4-k1-n4--shuffled-compact-js s4-k1-n56--shuffled-compact-js,120,107.5,87,848,1026,95.5,22.5,1,2,0,0.5,951.0,2,99.0,1,,0,2,2,1,0,2
+Effective bands by direction,Increase square size,"8–23<br>4×4, 1, 1; 5×5, 1, 1",s4-k1-n4--shuffled-compact-js s5-k1-n5--shuffled-compact-js,20.5,13.5,11.5,97,26.5,2.5,3.5,2,2,0,1.0,120.5,2,120.5,2,,0,2,2,2,0,2
+Effective bands by direction,Increase square size,Overall,s4-k1-n4--shuffled-compact-js s5-k1-n5--shuffled-compact-js,20.5,13.5,11.5,97,26.5,2.5,3.5,2,2,0,1.0,120.5,2,120.5,2,,0,2,2,2,0,2

@@ -1,0 +1,129 @@
+[
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "open-formulas.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Mean open formulas and effective calculations",
+    "panel_dimension": null,
+    "interpretation": "The ordinate is cumulative open formulas divided by traced calculations. The raw product weights that cumulative count by effective/traced work.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  },
+  {
+    "chart": "retrieval-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_cache_retrievals",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "retrieval-intensity.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Cache reads per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The raw product weights cumulative traced cache reads by effective/traced work.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  },
+  {
+    "chart": "action-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_estimated_total_work",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "action-intensity.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Normative work per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The raw product weights shuffled-strategy normative work by effective/traced work.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  },
+  {
+    "chart": "dependency-depth",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "dependency_depth",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "dependency-depth.csv",
+    "panels": [
+      "Increase repeat",
+      "Increase square size"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Dependency depth by direction",
+    "panel_dimension": "direction",
+    "interpretation": "The raw product gives depth-weighted effective work. Panels use the frozen illustrative shape memberships.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  },
+  {
+    "chart": "accuracy",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "accuracy",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "accuracy.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Measured accuracy by prompt",
+    "panel_dimension": null,
+    "interpretation": "The ordinate is correct/scored attempts. The raw product is effective work weighted by measured accuracy.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  },
+  {
+    "chart": "reasoning-vs-effective",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "mean_correct_reasoning",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "reasoning-vs-effective.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 1,
+    "title": "Reasoning on correct answers",
+    "panel_dimension": null,
+    "interpretation": "Each dot represents a prompt with reasoning usage on a correct attempt. The raw product is effective work times mean correct-answer reasoning tokens.",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+  }
+]

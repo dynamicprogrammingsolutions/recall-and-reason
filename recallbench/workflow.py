@@ -80,6 +80,10 @@ def implementation(reference: str, context: Context):
 
 def run_stage(config: Path, workspace: Path, stage: str, *, from_runs=()):
     context = Context(config.resolve(), workspace.resolve())
+    return dispatch_stage(context, stage, from_runs=from_runs)
+
+
+def dispatch_stage(context: Context, stage: str, *, from_runs=()):
     plan = read_json(context.config)
     if plan.get("version") != 1 or set(plan) - {"version", "stages"}:
         raise ValueError("Expected a version 1 workflow with stage declarations")
@@ -117,6 +121,13 @@ def main() -> None:
         from .workflow_execute import execute_main
 
         execute_main(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["report"] and any(
+        arg.split("=", 1)[0] == "--plan" for arg in sys.argv[2:]
+    ):
+        from .workflow_report import report_main
+
+        report_main(sys.argv[2:])
         return
     if sys.argv[1:2] == ["inspect"]:
         from .workflow_plan import inspect_main

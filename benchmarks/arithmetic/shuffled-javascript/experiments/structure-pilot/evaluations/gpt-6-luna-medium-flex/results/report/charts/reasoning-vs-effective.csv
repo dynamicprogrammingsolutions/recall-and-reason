@@ -1,0 +1,4 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+All prompts,s4-k1-n4--shuffled-compact-js,10.0,257.0,2570.0,Pass,1,1,1.0,257.0,1
+All prompts,s4-k1-n56--shuffled-compact-js,164.0,11189.0,1834996.0,Pass,1,1,1.0,11189.0,1
+All prompts,s5-k1-n5--shuffled-compact-js,13.0,417.0,5421.0,Pass,1,1,1.0,417.0,1

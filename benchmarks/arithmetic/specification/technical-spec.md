@@ -211,6 +211,18 @@ legacy archive's within-band separation counts a correct/wrong pair as full
 credit when the correct instance has the smaller metric, half credit for a
 tie, and zero otherwise. This proposal is for review with the pilot.
 
+The four-prompt model report uses `gridbench.model_report:render`. Its profile
+selects field IDs and display labels, frozen grouping roles, and named chart
+views with axis scales. The default uses the shuffled trace strategy. Each
+point needs a strict majority of the larger of the requested repeat target and
+the number of active scored attempts. An undecided point is gray. Structural
+means count distinct frozen prompts, including prompts with missing scores.
+Accuracy and reasoning use active scored evidence. Costs include all selected
+compatible attempts with reported estimates, including operational failures and
+superseded observations. Selecting an invocation restricts the evidence before
+resolving replacements. Full metrics and score data remain linked in the
+accuracy-only profile.
+
 ### Comparison statistics and inference populations
 
 For a selected unique instance cohort `C`, let `MP` and `MF` be measured pass and

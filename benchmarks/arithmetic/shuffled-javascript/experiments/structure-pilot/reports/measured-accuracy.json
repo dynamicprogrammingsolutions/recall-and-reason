@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.model_report:render",
+      "options": {
+        "coverage_note": false,
+        "fields": {
+          "setting": "Effective calculations and settings",
+          "accuracy": "Measured accuracy"
+        },
+        "tables": [
+          {
+            "title": "Measured accuracy by effective band",
+            "rows": "effective-work"
+          }
+        ],
+        "charts": []
+      }
+    }
+  }
+}

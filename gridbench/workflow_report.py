@@ -259,7 +259,17 @@ def plotter():
     return plt
 
 
-def scatter(out, panels, view, metadata):
+def scatter(
+    out,
+    panels,
+    view,
+    metadata,
+    *,
+    x_scale="auto",
+    y_scale="linear",
+    title=None,
+    unresolved="Unscored",
+):
     plt = plotter()
     name, x_key, y_key, denominator, x_label, y_label = view
     columns = min(4, len(panels))
@@ -276,13 +286,18 @@ def scatter(out, panels, view, metadata):
     colors = {
         "Pass": "#18754b",
         "Fail": "#b32936",
-        "Unscored": "#777c84",
+        unresolved: "#777c84",
     }
     data, correlations = [], []
-    log_x = all(
-        row[x_key] is not None and row[x_key] > 0
-        for _, points_ in panels
-        for row in points_
+    if x_scale not in {"auto", "log", "linear"} or y_scale not in {"log", "linear"}:
+        raise ValueError("Unsupported chart scale")
+    log_x = x_scale == "log" or (
+        x_scale == "auto"
+        and all(
+            row[x_key] is not None and row[x_key] > 0
+            for _, points_ in panels
+            for row in points_
+        )
     )
     for ax, (panel, records) in zip(axes.flat, panels):
         valid = []
@@ -290,6 +305,8 @@ def scatter(out, panels, view, metadata):
             x, y = axis_values(row, x_key, y_key, denominator)
             if x is None or y is None:
                 continue
+            if (log_x and x <= 0) or (y_scale == "log" and y <= 0):
+                raise ValueError(f"A log axis requires positive values: {name}")
             valid.append(
                 {
                     "panel": panel,
@@ -336,6 +353,7 @@ def scatter(out, panels, view, metadata):
                 )
         if log_x:
             ax.set_xscale("log")
+        ax.set_yscale(y_scale)
         ax.set_title(panel, fontsize=10)
         ax.tick_params(labelbottom=True)
         ax.set_xlabel(x_label)
@@ -350,6 +368,8 @@ def scatter(out, panels, view, metadata):
         ncols=3,
         frameon=False,
     )
+    if title:
+        fig.suptitle(title, fontsize=11)
     fig.savefig(out / f"{name}.png", dpi=145)
     plt.close(fig)
     csv_write(out / f"{name}.csv", data)
@@ -359,6 +379,7 @@ def scatter(out, panels, view, metadata):
             "x": x_key,
             "x_scale": "log" if log_x else "linear",
             "y": y_key,
+            "y_scale": y_scale,
             "y_denominator": denominator,
             "product": "raw x × raw y",
             "outcomes": "measured only",
@@ -404,9 +425,9 @@ def token_label(value):
     return f"{value:,.0f}" if value is not None else "—"
 
 
-def cost_label(stats):
+def cost_label(stats, precision=4):
     amount = (
-        f"${stats['estimated_cost_usd']:.4f}"
+        f"${stats['estimated_cost_usd']:.{precision}f}"
         if stats["estimated_cost_usd"] is not None
         else "—"
     )

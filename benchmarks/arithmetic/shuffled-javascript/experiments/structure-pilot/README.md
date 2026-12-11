@@ -5,6 +5,42 @@ try the execution workflow. An earlier offline inspection example includes
 three saved Astra answers and an empty Sol entry. The fourth prompt comes from
 Task 180 and was outside the imported Astra batch.
 
+## Read or rebuild the model reports
+
+The published examples give each model its own [Luna report](evaluations/gpt-6-luna-medium-flex/results/report/report.md) and [Terra report](evaluations/gpt-6.1-terra-medium-flex/results/report/report.md). Both use the same four frozen prompts. Links below each chart open its plotted points.
+
+From the repository root, install the plotting extra and rebuild offline:
+
+```bash
+python -m pip install -e '.[plots]'
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+plan="$pilot/plans/luna-terra.json"
+benchmark-workflow report --plan "$plan"
+```
+
+This writes `results/report/report.md` and its data and chart files in each
+evaluation. `--evaluation ID` picks a model. `--run ID` restricts observations
+to specific invocations and can be repeated. The default uses all compatible
+measurements. The report lists the actual input hashes and resolved profile in
+`report-inputs.json`. All output in the generated report directory is replaced
+on rebuild. Inputs and measurements are outside that directory.
+
+To preview the two-column accuracy profile in a separate location:
+
+```bash
+benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium-flex \
+  --profile "$pilot/reports/measured-accuracy.json" --output runs/accuracy-preview
+```
+
+Open `runs/accuracy-preview/gpt-6-luna-medium-flex/report.md`. It shows
+measured accuracy for each effective-work band and links the full evidence.
+The [default profile](reports/per-model.json) specifies table fields and labels,
+tables, charts, scales, and accompanying text. `rows` assigns group members to
+rows, `sections` produces a table per group, and `panels` assigns groups to
+subplots. Frozen direction memberships overlap. The overall cohort counts each
+prompt once. The computed coverage note includes unscored attempts and cost
+coverage; missing estimates are displayed with a dash.
+
 ## Run the four-prompt example
 
 The runnable plan is `plans/luna-terra.json`. It presets GPT-6 Luna and GPT-6.1
@@ -64,6 +100,8 @@ structure-pilot/
   samples.lock.json                    # four exact prompts, seeds and keys
   groups.json                          # frozen group rules and memberships
   generation.json                      # render, analyze and group-freeze options
+  analysis/                            # full metrics and verified analysis revision
+  reports/                             # default and accuracy-only report profiles
   plans/luna-terra.json                # live four-prompt example
   plans/gpt-coverage.json              # earlier offline review
   evaluations/<evaluation>/
@@ -72,6 +110,7 @@ structure-pilot/
     results/
       scores.json                      # all scored attempts, including operational failures
       conditions.json                  # recoverable sources once per condition revision
+      report/                          # generated model report and its supporting data
   runs/luna-terra/                      # disposable, ignored execution workspace
     execution.json                     # active execution and resume state
     <id>/<evaluation>/                 # disposable job batches, journals and sessions
@@ -101,8 +140,8 @@ implementation does. Changing an expected answer affects that prompt alone.
 
 The `runs/` tree holds disposable request journals and in-progress recovery
 state. `inspect` and `--remaining` can use the durable observations without this
-tree. The inspector's `--comparison PATH` previews the comparison population;
-configurable Markdown reports are the following checkpoint.
+tree. The inspector's `--comparison PATH` previews the comparison population.
+The `report` command produces standalone model reports.
 
 ## Groups and coverage
 

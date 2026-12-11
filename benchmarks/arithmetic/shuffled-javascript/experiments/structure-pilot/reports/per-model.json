@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.model_report:render",
+      "options": {
+        "fields": {
+          "setting": "Width × height, calculations, repeat",
+          "work": "L/T/S",
+          "normative": "Normative work",
+          "open": "Cum. open",
+          "cache": "Cache reads",
+          "depth": "Depth",
+          "result": "Result points/raw",
+          "reasoning": "Reasoning correct/all",
+          "cost": "Cost"
+        },
+        "note": "This four-prompt pilot demonstrates grouping and reporting. Its few observations do not establish a model cutoff.",
+        "tables": [
+          {
+            "title": "Puzzle settings",
+            "rows": "setting",
+            "note": "L/T/S gives listed, traced, and effective calculations. Normative work and cache reads use the shuffled reference strategy. Results show solved/selected prompts followed by correct/scored attempts. A point requires a strict majority of the larger of target repeats and scored attempts. Reasoning shows mean tokens for correct/all scored attempts with usage; n gives their counts. Cost coverage includes retries."
+          },
+          {
+            "title": "Effective calculation bands",
+            "rows": "effective-work",
+            "note": "Structure columns are means over distinct prompts in each frozen band."
+          },
+          {
+            "title": "Effective bands by direction",
+            "sections": "direction",
+            "rows": "effective-work",
+            "note": "The starting puzzle belongs to both directions. Each overall row covers its direction; the puzzle-settings table counts each prompt once."
+          }
+        ],
+        "charts": [
+          {
+            "view": "open-formulas",
+            "title": "Mean open formulas and effective calculations",
+            "x_scale": "log",
+            "note": "The ordinate is cumulative open formulas divided by traced calculations. The raw product weights that cumulative count by effective/traced work."
+          },
+          {
+            "view": "retrieval-intensity",
+            "title": "Cache reads per traced calculation",
+            "x_scale": "log",
+            "note": "The raw product weights cumulative traced cache reads by effective/traced work."
+          },
+          {
+            "view": "action-intensity",
+            "title": "Normative work per traced calculation",
+            "x_scale": "log",
+            "note": "The raw product weights shuffled-strategy normative work by effective/traced work."
+          },
+          {
+            "view": "dependency-depth",
+            "title": "Dependency depth by direction",
+            "panels": "direction",
+            "x_scale": "log",
+            "note": "The raw product gives depth-weighted effective work. Panels use the frozen illustrative shape memberships."
+          },
+          {
+            "view": "accuracy",
+            "title": "Measured accuracy by prompt",
+            "x_scale": "log",
+            "note": "The ordinate is correct/scored attempts. The raw product is effective work weighted by measured accuracy."
+          },
+          {
+            "view": "reasoning-vs-effective",
+            "title": "Reasoning on correct answers",
+            "x_scale": "log",
+            "note": "Each dot represents a prompt with reasoning usage on a correct attempt. The raw product is effective work times mean correct-answer reasoning tokens."
+          }
+        ]
+      }
+    }
+  }
+}

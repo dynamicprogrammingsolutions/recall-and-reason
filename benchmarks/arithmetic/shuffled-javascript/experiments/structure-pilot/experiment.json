@@ -17,5 +17,12 @@
   "paths": {
     "run_dir": "runs/{plan}",
     "results_dir": "evaluations/{evaluation}/results"
+  },
+  "analysis": {
+    "metrics": "analysis/metrics.json",
+    "analysis_provenance": "analysis/provenance.json"
+  },
+  "reports": {
+    "per_model": "reports/per-model.json"
   }
 }

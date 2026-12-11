@@ -1,0 +1,5 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+Increase repeat,s4-k1-n4--shuffled-compact-js,10.0,3.0,30.0,Pass,1,1,1.0,257.0,1
+Increase repeat,s4-k1-n56--shuffled-compact-js,164.0,42.0,6888.0,Pass,1,1,1.0,11189.0,1
+Increase square size,s4-k1-n4--shuffled-compact-js,10.0,3.0,30.0,Pass,1,1,1.0,257.0,1
+Increase square size,s5-k1-n5--shuffled-compact-js,13.0,4.0,52.0,Pass,1,1,1.0,417.0,1
