@@ -1,6 +1,6 @@
 # Arithmetic Grid Benchmark technical specification
 
-Status: Target refined for staged implementation and review
+Implementation scope: current grid generators, renderers, analyzer and report adapters, with the paired structured-input adapter marked as proposed.
 
 The [product specification](product-spec.md) defines the benchmark and the
 reporting conventions. This page specifies the generator, scoring, analysis,
@@ -54,15 +54,7 @@ selection depends on measured work, liveness, density, or a cycle filter.
 
 ## Rendering and scoring
 
-The plan-facing target exposes family generation separately from the choice of
-renderer. `gridbench.loop.generate` produces the puzzle, `gridbench.loop_render`
-expands it and renders tables or JavaScript, and the reference evaluator supplies
-the expected answer. Keep the same seed and parameters for the paired example.
-Record each presentation's exact bytes, layout, and applicable source mapping.
-Verify table references against the program and JavaScript output with Node.
-The current `gridbench.workflow:render_instances` always selects JavaScript;
-the current analyzer reconstructs that presentation. Route both through the
-selected presentation before using this adapter for older table experiments.
+For the proposed paired workflow, persist the program with seed, parameters, puzzle identity, ordered output cells and reference key, or a verified equivalent representation. Factor the current JavaScript-only adapter at the structured puzzle boundary. An analysis stage can operate once on the program. Attach layout-dependent spans and prompt hashes to the specific render. A reused archived measurement must match both the actual rendering and its measured condition. [Puzzle identity](requirements.md#agb-001)
 
 The chronological representation and the reference evaluator share the same
 program. Unrolled positional tables rewrite references using the displayed row
@@ -75,12 +67,7 @@ answer across presentations. Save the display line of each definition for
 source span. The reference solver verifies every frozen answer and an
 independent Node.js execution checks the executable JavaScript presentations.
 
-The arithmetic scorer parses a comma-separated integer tuple and checks its
-length and exact values. The current scorer trims surrounding whitespace and
-accepts optional enclosing parentheses. A completed wrong answer, an invalid
-format, or an explicit `UNKNOWN` is a scored miss with its own status.
-Operational failures such as timeout, missing response, or rejected route
-are unscored. Store the underlying outcome and status before aggregating.
+The shared grid grader is `gridbench.sweep:grade`. Persist its correctness and status separately, so a response that parses successfully but has the wrong values retains its answered status. Handle transport and routing failures before tuple parsing. Keep tests for equal and unequal tuples, arity, abstention and malformed responses at the grading boundary. The public [answer grammar and examples](product-spec.md#score-an-answer) define accepted input.
 
 ## Reference trace and calculation counts
 
@@ -173,13 +160,7 @@ charts. Report zero denominators as unavailable.
 
 ## Aggregation and report implementation
 
-The experiment's per-model and summary report profiles select fields and charts
-by metric identity. The arithmetic reporter owns their option schema and
-normalization formulas; shared workflow code does not gain arithmetic-specific
-configuration fields. The model run retains its own title, configuration, score
-evidence, and report. A comparison joins selected run exports without altering
-them. Rebuilds can select a copied profile and another output directory without
-model execution.
+Dispatch arithmetic rendering and aggregation through the model or comparison adapter. Keep metric normalization, unit labels and chart selection in these adapters. The shared workflow handles selection, scoped output and offline source resolution. [Tables](requirements.md#agb-003) · [Charts](requirements.md#agb-007)
 
 Group scored attempts by frozen memberships and conditions selected in the
 profile. Group definitions retain IDs, labels, order, interval boundaries, source
@@ -261,7 +242,7 @@ cohort view as specified above. Reasoning and cost statistics always use actual 
 | Verify and measure | `gridbench.analyze`, `gridbench.loop_analyze`, `gridbench.loop_trace`, and the rectangular shape measurement in `gridbench.rectangle`. |
 | Stage, execute, and score | `gridbench.loop_shape_matrix_stage`, `gridbench.loop_shape_evaluate`, and `gridbench.sweep` contain existing entry points. They use the Crystal Lattice adapter and shared runner in `recallbench`. |
 | Import and backfill | `gridbench.loop_trace_archive` replays frozen samples, checks the prompt and answer, and when local journals are available checks the logged prompt. Join new metrics using verified prompt identity and preserve original scored outcomes. Record analyzer version and backfill coverage. |
-| Report | Existing family reporters and `gridbench.workflow_report` provide the pilot. The target uses experiment-owned per-model and summary profiles with field/chart choices, grouping roles, and statistics. These configuration contracts are introduced in the staged cleanup rather than assumed implemented. |
+| Report | The pilot uses `gridbench.model_report:render` and `gridbench.comparison_report:render`. `gridbench.workflow_report` supplies shared arithmetic reporting helpers. Definition of the stage-owned analysis report remains part of the paired example. |
 
 The shared workflow can dispatch these functions through common stage contracts.
 The arithmetic benchmark owns reusable stage code. An experiment owns any

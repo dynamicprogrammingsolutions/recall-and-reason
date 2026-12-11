@@ -10,6 +10,13 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Requirements checklist
 
+- [ ] Support mandatory `generation.json` with zero or more ordered stages and
+  evaluation-owned ordered stages. Handlers determine instance shapes, request
+  construction and the completion/resume boundary for a trial.
+- [ ] Expose predictable scoped stage/report directories and optional named
+  reports independent of later stages, without mandatory per-file declarations.
+
+
 - [ ] Maintain a shared product specification, technical specification,
   and requirements for the benchmark workflow and reporting. Update
   them during cleanup and record implementation, verification, and
@@ -18,11 +25,12 @@ grid and recall examples to qualify the workflow for later historical migration.
   benchmark, with frozen inputs, scored data, comparable charts and band
   tables, backfill coverage, and reproduction instructions. Use its
   reviewed results as the historical control for the focused comparison.
-- [ ] A published benchmark has committed generation inputs, a frozen
-  sample manifest, a final run plan, and the Crystal Lattice config used
-  by that plan. A checkout can regenerate the samples and verify the
-  prompt identities and answer keys.
-- [ ] Published runs have committed scored data, usage and cost coverage,
+- [ ] A published benchmark has reproducible instance inputs, a final run
+  plan, and the Crystal Lattice config used by that plan. For frozen-prompt
+  publications, retain the sample manifest and verify the prompt identities
+  and answer keys. For execution-built trials, retain the recipe and verify
+  identities against the requests actually made.
+- [ ] The selected arithmetic and recall publications have committed scored data, usage and cost coverage,
   provenance, and a readable canonical Markdown report with supporting
   tables and charts. Raw attempts, provider messages, local sessions,
   and exploratory runs stay in ignored local storage.
@@ -230,22 +238,20 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-The user approved the cleanup sequence, the five explicit plan workflows, and
-starting implementation after committing the updated specifications. Execute
-2a first and present its artifacts for review before the next dependent
-checkpoint. Completed pilot work remains completed; it does not prove the new
-layout or contracts. Bulk migration, hosted test scope and missing coverage retain the review gates below.
+Checkpoints 2a–2e delivered the approved frozen-prompt pilot. The next review
+covers the phase 3 stage-directory design and the open rerun decision before
+implementation. Bulk migration, hosted tests, and missing-coverage requests
+retain their review points below.
 
 ### Design and ownership
 
 Use the benchmark → experiment → evaluation → run → comparison hierarchy in
 the [shared product specification](../../docs/development/specifications/benchmark-workflow/product-spec.md).
-An experiment owns complete frozen inputs and grouping memberships, analysis,
-stage choices, and separate per-model and summary report profiles. An evaluation
-owns its stable ID/title, Crystal Lattice config, agent, overrides, and execution
-settings. Its run owns resolved configuration, selection decisions, attempts,
-scored export, provenance, and a standalone report. A comparison selects exact
-runs and a cohort, derives approved inferences, and owns the summary report.
+An experiment owns the instance definition and generation stages. Each
+evaluation owns its model condition and its ordered stages. Handlers own their
+artifacts. A stage can host reader reports and a comparison can own a report
+over several evaluations. In the existing pilot, the reports selected for
+publication are the standalone model reports and the cross-model summary.
 
 Use the [target file layout](../../docs/development/specifications/benchmark-workflow/technical-spec.md#ownership-and-target-file-layout)
 as the initial concrete proposal. Keep installed code shared, optional custom
@@ -328,16 +334,24 @@ report consumes that saved output.
    skipped/assumed fail with separate measured and combined counts, light-green
    and orange dots, and no fabricated usage. Review selection and presentation.
 
-3. **Prove the workflow with small examples before historical migration.** Keep
-   the Luna/Terra pilot for selected/remaining execution, extensions, complementary
-   and overlapping imports, alternate profiles and offline rebuilds. Deliver the following as reviewable examples:
+3. **Review the stage-directory design, then prove it with small examples.**
+   Read the revised shared product, technical and requirements files and the
+   grid-specific refinement. Review rerun ownership before implementation.
+   Retain the completed frozen-prompt pilot for compatibility and offline replay.
 
-   - **Paired grid.** Through ordinary experiment configuration, generate one
-     frozen puzzle and render it as a positional table and JavaScript. Check the
-     prompt bytes against reference renderings, verify each against the common
-     answer key, and carry the distinct presentation IDs into analysis, a model
-     report and a summary. Reuse an existing archived measurement where available;
-     mark a rendering with missing measured evidence accordingly.
+   - **Stage directories and pass-through.** Verify that a contributor can
+     locate each stage and report directory from config alone. Use a zero-stage
+     generation recipe with a deterministic two-call evaluator and interrupt it
+     between calls. Verify request order, recovery at the configured trial
+     boundary, and per-call accounting. This exercises the boundary offline.
+   - **Paired grid.** Prepare one structured puzzle and answer. Run a named
+     report after analysis and before any model result exists; also exercise
+     the next stage with all reports skipped. Run two separately configured
+     evaluations against the same puzzle, producing positional-table and
+     JavaScript requests. Compare exact prompt bytes, table addresses and Node
+     output with the common key. Preserve separate presentation identities in
+     scoring and reports, including missing measured coverage. Exercise a
+     handler-owned nested artifact tree with no file declarations or entry.
    - **Batched recall.** Load a small curated set and preserve the original order
      and exact prompt of a saved multi-question request. Replay its response
      through the recall parser and grader with the applicable reviewed aliases.
@@ -391,6 +405,13 @@ facts and decisions emerge. A material change requires review before dependent
 work; independent approved work can continue.
 
 ### Implementation decisions and open questions
+
+- **Open before phase 3 implementation:** review rerun behavior for a stage
+  containing both durable data and independently generated reports. The shared
+  technical spec proposes retaining earlier evidence and reports until an
+  explicit rebuild and describes replacement-on-success for derived data.
+  Record the decision before implementing cleanup or stale-report handling.
+
 
 - **Approved direction:** separate experiment, evaluation, run, and comparison
   ownership; configuration-driven per-model/summary reports; complete frozen
@@ -461,6 +482,8 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Implement the measured 2e summary, including a separate configurable handler, pinned run and cohort selection, incremental model addition, and coverage checks.
 - [x] Demonstrate explicit per-instance skips with both assumed outcomes, measured/combined accounting and distinct chart colors.
 - [x] Review the 2e summary and evaluator-owned skip example. The user accepted the checkpoint for commit.
+- [x] Revise the existing workflow and arithmetic specifications for phase 3 review.
+- [ ] Review the spec and agree on stage-directory rerun behavior before implementation.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -475,6 +498,12 @@ must work as a reader's first entry point; shared installation details can be li
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
 ### Requirement verification
+
+- **BWF-001/002/003/009/016/019 and AGB-001:** exercise the phase 3 checks
+  above through normal commands. Compare the existing pilot's frozen prompts,
+  measured/assumed outcomes, usage, totals, and offline reports with the saved
+  baseline. Report these as distinct from the pending new-workflow evidence.
+
 
 - **BWF-001/004/008; task frozen-input/publication outcomes:** from a clean
   checkout, regenerate or recover the frozen cohort and keys, reconcile hashes,
