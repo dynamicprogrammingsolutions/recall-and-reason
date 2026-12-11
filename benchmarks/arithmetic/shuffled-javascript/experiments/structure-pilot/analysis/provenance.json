@@ -1,9 +1,9 @@
 {
   "implementation": "gridbench.workflow:analyze",
   "options": {},
-  "config_sha256": "8ff25840cf4882fff9caedd9d20cdd950ee63c2e712d5936711c25fe0d5c290f",
-  "implementation_sha256": "9babded4ffe71f908f4933ce6a3d858438edaa9c032490a220e68361c69ab936",
+  "config_sha256": "d7db42c678ecad36576dc3fc244f99647833669a9b39dd6e314dfffbc8bb6c16",
+  "implementation_sha256": "1d069f6b3ee194c192f72ce414b1a5670a56b93be183f74671ab9e65eecace02",
   "python": "3.12.1",
   "metrics_sha256": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
-  "samples_sha256": "95f84efd057cc8745a482a88a3726aff743077a67c75b17c08c00831d8fe876c"
+  "samples_sha256": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9"
 }

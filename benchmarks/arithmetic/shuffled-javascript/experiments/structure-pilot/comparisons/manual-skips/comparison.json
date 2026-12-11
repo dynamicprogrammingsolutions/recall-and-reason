@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "manual-skips",
+  "title": "Explicit skip decisions on four shuffled prompts",
+  "experiment": "../../experiment.json",
+  "profile": "../../reports/manual-skips.json",
+  "runs": {
+    "gpt-6-luna-medium-flex": [
+      "luna-terra-pilot"
+    ],
+    "gpt-6-sol-medium-flex": null
+  }
+}

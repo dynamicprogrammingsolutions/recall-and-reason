@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.comparison_report:render",
+      "options": {
+        "note": "This example assigns two Sol prompts by hand. Light green marks an assumed pass; orange marks an assumed fail. Gray prompts have no assigned outcome. Assumptions add no attempts, usage, or cost. Combined points count measured and assumed passes over all four prompts.",
+        "fields": {
+          "model": "Evaluation",
+          "measured_points": "Measured correct/resolved",
+          "combined_points": "Combined passes/cohort",
+          "inferred_pass": "Assumed pass",
+          "inferred_fail": "Assumed fail",
+          "unknown": "Unknown",
+          "raw": "Correct/scored attempts",
+          "reasoning": "Reasoning correct/all",
+          "cost": "Estimated cost (coverage)"
+        },
+        "tables": [
+          {
+            "title": "Model totals"
+          },
+          {
+            "title": "Per frozen setting",
+            "sections": "setting",
+            "fields": [
+              "model",
+              "measured_points",
+              "combined_points",
+              "inferred_pass",
+              "inferred_fail",
+              "unknown",
+              "raw"
+            ]
+          }
+        ],
+        "charts": [
+          {
+            "view": "open-formulas",
+            "title": "Effective calculations and mean open formulas",
+            "x_scale": "log",
+            "note": "Each circle is one prompt. Mean open formulas divides cumulative open formulas by traced calculations. The raw product is cumulative open formulas weighted by effective/traced work."
+          }
+        ]
+      }
+    }
+  }
+}

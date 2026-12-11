@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import quote
 
@@ -15,13 +15,10 @@ from .workflow_runtime import frozen_index
 
 
 @dataclass(frozen=True)
-class ModelReportContext(Context):
+class ReportContext(Context):
     destination: Path
-    evaluation: dict
     samples: dict
     groups: dict
-    active_scores: list
-    all_attempts: list
     sources: dict
 
     def link(self, label, name):
@@ -31,23 +28,28 @@ class ModelReportContext(Context):
         )
 
 
-def build_reports(
-    plan, *, evaluations=(), invocations=(), profile=None, output=None, results_dir=None
-):
-    plan = Path(plan).resolve()
-    resolved = inspect_plan(
-        plan,
-        evaluation_ids=evaluations,
-        results_dir=results_dir,
-        discover_results=False,
-    )
+@dataclass(frozen=True)
+class ModelReportContext(ReportContext):
+    evaluation: dict
+    active_scores: list
+    all_attempts: list
+
+
+@dataclass(frozen=True)
+class ComparisonReportContext(ReportContext):
+    definition: dict
+    models: dict[str, ModelReportContext]
+
+
+def report_inputs(resolved, profile, role):
+    plan = Path(resolved["plan"]["config"])
     exp = resolved["experiment"]
     experiment_path = Path(exp["config"])
     experiment = read_json(experiment_path)
     profile = (
         Path(profile).resolve()
         if profile
-        else experiment_path.parent / experiment["reports"]["per_model"]
+        else experiment_path.parent / experiment["reports"][role]
     )
     samples = frozen_index(read_json(Path(exp["samples"])))
     inputs = {
@@ -62,6 +64,21 @@ def build_reports(
         groups = {dim["id"]: dim for dim in exp["groups"]["dimensions"]}
     for key, path in experiment.get("analysis", {}).items():
         inputs[key] = (experiment_path.parent / path).resolve()
+    return profile, samples, groups, inputs
+
+
+def build_reports(
+    plan, *, evaluations=(), invocations=(), profile=None, output=None, results_dir=None
+):
+    plan = Path(plan).resolve()
+    resolved = inspect_plan(
+        plan,
+        evaluation_ids=evaluations,
+        results_dir=results_dir,
+        discover_results=False,
+        saved_points_only=True,
+    )
+    profile, samples, groups, inputs = report_inputs(resolved, profile, "per_model")
     paths = {}
     for key in resolved["selected_evaluations"]:
         entry = resolved["evaluations"][key]
@@ -77,6 +94,8 @@ def build_reports(
             "evaluation": Path(entry["config"]),
             "crystal": Path(entry["runtime"]["crystal"]),
         }
+        if entry.get("point_results_path"):
+            sources["point_results"] = Path(entry["point_results_path"])
         for name in ("scores", "conditions"):
             if (results / f"{name}.json").exists():
                 sources[name] = results / f"{name}.json"
@@ -95,7 +114,7 @@ def build_reports(
             or digest(path.read_bytes())
             for path in sources.values()
         }
-        raw = read_scores(results)
+        raw = [r for r in read_scores(results) if r.get("evaluation") == key]
         if invocations:
             raw = [r for r in raw if r["invocation"] in invocations]
         revision = entry["condition_revision"]
@@ -103,61 +122,80 @@ def build_reports(
         active = matching_rows(raw, revision, samples)
         if set(invocations) - {r["invocation"] for r in attempts}:
             raise ValueError(f"Unknown or incompatible selected invocation for {key}")
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
-            staging = Path(tmp) / "report"
-            context = ModelReportContext(
-                profile,
-                staging,
-                destination,
-                entry,
-                samples,
-                groups,
-                active,
-                attempts,
-                sources,
-            )
-            dispatch_stage(context, "report")
-            if not (staging / "report.md").is_file():
-                raise ValueError("The selected report stage must write report.md")
-            stage_record = context.input("stage-report")
-            (staging / "stage-report.json").unlink()
-            context.output(
-                "report-inputs",
-                {
-                    "evaluation": key,
-                    "condition_revision": revision,
-                    "report_stage": stage_record,
-                    "invocations": sorted({r["invocation"] for r in attempts}),
-                    "sources_sha256": source_hashes,
-                },
-            )
-            if any(
-                digest(path.read_bytes())
-                != source_hashes[os.path.relpath(path, destination)]
-                for path in sources.values()
-            ) or ("scores" not in sources and (results / "scores.json").exists()):
-                raise ValueError(
-                    "Report inputs changed during rendering; rerun the report"
-                )
-            # Replace a previously generated report bundle only after staging succeeds.
-            with exclusive_directory(destination.parent):
-                backup = Path(tmp) / "previous"
-                if destination.exists():
-                    if (
-                        any(destination.iterdir())
-                        and not (destination / "report-inputs.json").is_file()
-                    ):
-                        raise ValueError(f"Report output is occupied: {destination}")
-                    destination.rename(backup)
-                try:
-                    staging.rename(destination)
-                except OSError:
-                    if backup.exists():
-                        backup.rename(destination)
-                    raise
+        context = ModelReportContext(
+            profile,
+            destination,
+            destination,
+            samples,
+            groups,
+            sources,
+            entry,
+            active,
+            attempts,
+        )
+        publish_report(
+            context,
+            source_hashes,
+            {
+                "evaluation": key,
+                "condition_revision": revision,
+                "invocations": sorted({r["invocation"] for r in attempts}),
+            },
+            [results / "scores.json"] if "scores" not in sources else [],
+        )
         paths[key] = str(destination / "report.md")
     return paths
+
+
+def publish_report(context, source_hashes, selection, missing_sources):
+    destination, sources = context.destination, context.sources
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        staging = Path(tmp) / "report"
+        context = replace(context, workspace=staging)
+        if isinstance(context, ComparisonReportContext):
+            context = replace(
+                context,
+                models={
+                    key: replace(model, workspace=staging)
+                    for key, model in context.models.items()
+                },
+            )
+        dispatch_stage(context, "report")
+        if not (staging / "report.md").is_file():
+            raise ValueError("The selected report stage must write report.md")
+        stage_record = context.input("stage-report")
+        (staging / "stage-report.json").unlink()
+        context.output(
+            "report-inputs",
+            {
+                **selection,
+                "report_stage": stage_record,
+                "sources_sha256": source_hashes,
+            },
+        )
+        if any(
+            digest(path.read_bytes())
+            != source_hashes[os.path.relpath(path, destination)]
+            for path in sources.values()
+        ) or any(path.exists() for path in missing_sources):
+            raise ValueError("Report inputs changed during rendering; rerun the report")
+        # Replace a previously generated report bundle only after staging succeeds.
+        with exclusive_directory(destination.parent):
+            backup = Path(tmp) / "previous"
+            if destination.exists():
+                if (
+                    any(destination.iterdir())
+                    and not (destination / "report-inputs.json").is_file()
+                ):
+                    raise ValueError(f"Report output is occupied: {destination}")
+                destination.rename(backup)
+            try:
+                staging.rename(destination)
+            except OSError:
+                if backup.exists():
+                    backup.rename(destination)
+                raise
 
 
 def report_main(argv):
@@ -184,7 +222,48 @@ def report_main(argv):
         type=Path,
         help="Read measurements from this alternative destination",
     )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--comparison",
+        type=Path,
+        help="Build the summary from this comparison selection",
+    )
+    mode.add_argument(
+        "--with-summary",
+        action="store_true",
+        help="Rebuild all model reports and the plan’s default comparison",
+    )
     args = parser.parse_args(argv)
+    if args.comparison or args.with_summary:
+        from .workflow_comparison import build_comparison
+
+        if args.evaluation or args.run:
+            parser.error("The comparison file selects evaluations and invocations")
+        if args.with_summary and args.profile:
+            parser.error(
+                "Use --comparison with --profile to override the summary profile"
+            )
+        reference = args.comparison
+        if args.with_summary:
+            configured = read_json(args.plan).get("comparison")
+            if not configured:
+                parser.error("The plan needs a default comparison for --with-summary")
+            reference = args.plan.parent / configured
+        reports = {}
+        if args.with_summary:
+            reports["evaluations"] = build_reports(
+                args.plan, output=args.output, results_dir=args.results_dir
+            )
+        summary = build_comparison(
+            args.plan,
+            reference,
+            profile=args.profile,
+            output=args.output,
+            results_dir=args.results_dir,
+        )
+        reports["summary"] = str(summary)
+        print(json.dumps(reports, indent=2))
+        return
     print(
         json.dumps(
             build_reports(

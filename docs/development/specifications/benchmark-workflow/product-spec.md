@@ -142,19 +142,19 @@ file's location.
 
 ## Measured and inferred outcomes
 
-Scored misses, operationally unscored requests, skipped points, and inferred
-outcomes have distinct meanings. A comparison may use an explicitly configured
-policy to skip points expected to pass or fail from measured reference
-results. It records the reference runs, instances, supporting outcomes, and
-rule. Unknown points remain unknown. Inferences do not become model answers or
-fabricated scored attempts, reasoning tokens, or request costs.
+An experiment may attach custom metadata to frozen instances. An evaluation
+plan can give its run handler options for one model, such as a difficulty label
+or a list of instance IDs. The evaluator interprets those options before
+provider submission. It can emit an assumed pass, assumed fail or unclassified
+point for a given instance and submit the remaining prompts. Its result applies
+to all requested repeats. The experiment owns the meaning of its labels.
 
-The policy can support skipping a lower range solved entirely by a designated
-reference evaluation, or an upper range failed entirely by a designated
-reference evaluation. Model relationships, eligible conditions, range rules,
-and conflicting evidence need an approved concrete policy. A model's name or
-market position alone does not establish that relationship. Measured evidence
-for a target instance takes precedence over an inferred classification.
+A report reads the saved point results. Existing scored answers take precedence,
+including partial repeat evidence. Assumptions contribute to combined point
+statistics and carry no model attempts, reasoning tokens or cost. A contributor
+can change the evaluation choices and re-enable a prompt in a later revision.
+Relabeling a frozen instance preserves compatible measured answers when its
+text, key, and measured condition match.
 
 For a fixed comparison cohort of 70 instances, 10 measured passes, 40 measured
 fails, 10 inferred passes, and 10 inferred fails give a combined result of
@@ -192,8 +192,7 @@ reconstructed as confirmed evidence.
 There are two reproduction promises: rebuilding a report uses frozen scored
 and analysis inputs; rerunning an evaluation reproduces its configured inputs
 and procedure, not identical model answers. Preserve the resolved request
-selection for exact procedural reproduction. Recalculating adaptive selection
-from reference results is an explicit new selection operation.
+selection for exact procedural reproduction. The point results identify the input revision that produced them.
 
 A benchmark entry links model reports, summary reports, definitions, and
 reproduction instructions. A reader can rerun the published evaluations or

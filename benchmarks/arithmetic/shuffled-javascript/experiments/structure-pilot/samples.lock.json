@@ -23,7 +23,10 @@
       0
     ],
     "generator": "loop-grid-v1",
-    "renderer": "positional-matrix-v4"
+    "renderer": "positional-matrix-v4",
+    "metadata": {
+      "difficulty": "easy"
+    }
   },
   {
     "id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
@@ -73,7 +76,10 @@
       0
     ],
     "generator": "loop-grid-v1",
-    "renderer": "positional-matrix-v4"
+    "renderer": "positional-matrix-v4",
+    "metadata": {
+      "difficulty": "hard"
+    }
   },
   {
     "id": "s5-k1-n5--shuffled-compact-js",

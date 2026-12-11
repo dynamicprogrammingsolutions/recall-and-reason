@@ -1,0 +1,9 @@
+table,group,evaluation,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,sample_ids,selected_points,measured_pass,measured_fail,inferred_pass,inferred_fail,unknown,unresolved,measured_point_accuracy,combined_point_success,cost_attempts
+Model totals,All prompts,gpt-6-luna-medium-flex,3,4,1,0.75,3521.75,4,3954.3333333333335,3,0.00383431249999999999,4,5,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,3,1,0,0,0,0,0.75,0.75,5
+Model totals,All prompts,gpt-6.1-terra-medium-flex,3,4,0,0.75,720.25,4,359.3333333333333,3,,0,4,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,3,1,0,0,0,0,0.75,0.75,4
+By effective calculation band,8–23,gpt-6-luna-medium-flex,2,2,1,1.0,337.0,2,337.0,2,0.00022069999999999999,2,3,s4-k1-n4--shuffled-compact-js s5-k1-n5--shuffled-compact-js,2,2,0,0,0,0,0,1.0,1.0,3
+By effective calculation band,8–23,gpt-6.1-terra-medium-flex,2,2,0,1.0,120.5,2,120.5,2,,0,2,s4-k1-n4--shuffled-compact-js s5-k1-n5--shuffled-compact-js,2,2,0,0,0,0,0,1.0,1.0,2
+By effective calculation band,80–127,gpt-6-luna-medium-flex,0,1,0,0.0,2224.0,1,,0,0.0006339,1,1,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,0,1,0,0,0,0,0.0,0.0,1
+By effective calculation band,80–127,gpt-6.1-terra-medium-flex,1,1,0,1.0,837.0,1,837.0,1,,0,1,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
+By effective calculation band,128–199,gpt-6-luna-medium-flex,1,1,0,1.0,11189.0,1,11189.0,1,0.0029797125,1,1,s4-k1-n56--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
+By effective calculation band,128–199,gpt-6.1-terra-medium-flex,0,1,0,0.0,1803.0,1,,0,,0,1,s4-k1-n56--shuffled-compact-js,1,0,1,0,0,0,0,0.0,0.0,1

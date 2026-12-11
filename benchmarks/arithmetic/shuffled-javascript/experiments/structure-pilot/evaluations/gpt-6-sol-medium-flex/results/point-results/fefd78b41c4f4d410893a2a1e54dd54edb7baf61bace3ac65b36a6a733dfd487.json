@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "plan_sha256": "24d483cde3b95c6343e3bb15341ec337e375c457b360f34148e8945bdfb88a85",
+    "samples_sha256": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
+    "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+    "evaluation_sha256": "c6b9c47b8929562c01d9542e49fe47d43b99a614be4ade174fc8e10837f4dd26",
+    "run_stage": {
+      "use": "../stages/evaluate.py:evaluate",
+      "options": {
+        "skip": {
+          "assume_pass": {
+            "difficulty": [
+              "easy"
+            ]
+          },
+          "assume_fail": {
+            "instance_ids": [
+              "s4-k1-n56--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    },
+    "implementation_sha256": "cc27ff7a4e256c61f96edef6e95cb2f43d6b2b4dfd24c019b3906be184b30dce"
+  },
+  "points": [
+    {
+      "sample_id": "s4-k1-n4--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "pass"
+    },
+    {
+      "sample_id": "s4-k1-n56--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    }
+  ]
+}

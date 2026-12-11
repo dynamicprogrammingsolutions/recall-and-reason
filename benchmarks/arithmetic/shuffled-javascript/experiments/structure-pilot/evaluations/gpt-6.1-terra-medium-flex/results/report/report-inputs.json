@@ -1,6 +1,9 @@
 {
   "evaluation": "gpt-6.1-terra-medium-flex",
   "condition_revision": "a6837986e0c474eaf62536657a8614d486b1011029f920897e557ba2dd473e83",
+  "invocations": [
+    "luna-terra-pilot"
+  ],
   "report_stage": {
     "implementation": "gridbench.model_report:render",
     "options": {
@@ -75,20 +78,17 @@
       ]
     },
     "config_sha256": "4041c491af2bd3b414c89682acb15bb1153eb1478e33cb979464aab2adbe660d",
-    "implementation_sha256": "25ce7b6d32d0f0647acfc59bb318745102628db78ebbc807b26132213bb45a19",
+    "implementation_sha256": "84d5004b74fc228685b9c3814938f7d0baadb3dcd2c511b4fb2a781ff12d0722",
     "python": "3.12.1"
   },
-  "invocations": [
-    "luna-terra-pilot"
-  ],
   "sources_sha256": {
-    "../../../../plans/luna-terra.json": "e4a6a89926691ed61e12bef3d0d8a8bbe8d793d5ec80da439286626fd9747f9d",
-    "../../../../experiment.json": "4b560d1d07fa56f814b0f1daf6f4533b7fe378a956a3b5b285bb096a20bf3456",
-    "../../../../samples.lock.json": "95f84efd057cc8745a482a88a3726aff743077a67c75b17c08c00831d8fe876c",
+    "../../../../plans/luna-terra.json": "9200ec3b271d2050d16f0cf9f966315927c02478776cad81f8f5ae0648d6c63a",
+    "../../../../experiment.json": "2228e1668337e5dfdce967b92e58f3c7f34ad8e9fbc9b1f54d40cadfbc5f00c5",
+    "../../../../samples.lock.json": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
     "../../../../reports/per-model.json": "4041c491af2bd3b414c89682acb15bb1153eb1478e33cb979464aab2adbe660d",
-    "../../../../groups.json": "d6ff74856c8bdbfa4cb52a02bc9e08cded547ea1c0561aa6a9227afb91b4f389",
+    "../../../../groups.json": "64b8ee4bdc9d1d433fb2a348436979bce26ba5f30476e174b68569f215cb636d",
     "../../../../analysis/metrics.json": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
-    "../../../../analysis/provenance.json": "12ec3a7fbb98d8300cd9681d3558870c17f3a8ace385dbd6b34c7f5cbfaec66d",
+    "../../../../analysis/provenance.json": "f55ba23ae550dbe56da00feb206a870f127573f54bb65e4575974900ebd30c67",
     "../../evaluation.json": "ea7c176a5746401d76bcf27f38f74d9785526955a24a68a843dc9298869dd8b0",
     "../../crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
     "../scores.json": "6c0e6574ca8cf9114bfd00a79af9216bb29db7ee4a47fa340764653bece27ed1",

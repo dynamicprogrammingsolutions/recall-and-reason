@@ -119,10 +119,8 @@ benchmark-specific methods, cohorts, and report choices in the owning
 benchmark's documentation, or in a separate specification if the
 benchmark needs a durable design of its own. Apply the shared file roles
 to recall and other procedural runs as they are published. Task 220's unevaluated
-profiles remain offline sample measurements. Select a cross-model inference rule
-only for eligible matched instances with
-exact prompt/presentation/scoring identity and explicitly reviewed compatible
-execution conditions. Keep uncertain points gray pending that decision. The
+profiles remain offline sample measurements. Skip decisions are explicit per evaluation and frozen instance; a contributor may
+assign pass, fail or leave the skipped outcome unclassified. The
 full historical view must include all selected Terra and Sol models and the
 final seven-model complement, with exact cohort coverage visible.
 
@@ -236,8 +234,7 @@ The user approved the cleanup sequence, the five explicit plan workflows, and
 starting implementation after committing the updated specifications. Execute
 2a first and present its artifacts for review before the next dependent
 checkpoint. Completed pilot work remains completed; it does not prove the new
-layout or contracts. Bulk migration, hosted test scope, missing coverage, and
-inference activation retain the review gates below.
+layout or contracts. Bulk migration, hosted test scope and missing coverage retain the review gates below.
 
 ### Design and ownership
 
@@ -273,8 +270,9 @@ requested conditions remain distinct from observed evidence and display titles.
 
 Inference records belong to comparisons, not measured scores. Keep the resolved
 selection so procedural reruns can repeat the original request set. A measured
-point overrides an inference. Concrete cross-model/range eligibility remains a
-review decision; do not activate an implicit ordering from model names.
+point overrides an inference. The evaluation's existing run handler interprets its plan options and custom
+instance metadata and exports one classified point per omitted prompt. The
+report consumes that saved output.
 
 ### Execution order and review checkpoints
 
@@ -326,15 +324,13 @@ review decision; do not activate an implicit ordering from model names.
    stored runs and generate the summary with its separate profile. Demonstrate
    adding an evaluation without rewriting earlier evidence. Verify selection,
    missing/unscored coverage, distinct point/attempt statistics, and model totals.
-   Apply inferred pass/fail only after the concrete policy is approved; otherwise
-   keep unknowns gray. Show the lighter inference colors and measured/combined
-   table choices with traceable evidence once enabled. **Review:** summary
-   organization, selected runs/cohort, inference eligibility and labeling.
+   Demonstrate at least one explicitly skipped/assumed pass and one explicitly
+   skipped/assumed fail with separate measured and combined counts, light-green
+   and orange dots, and no fabricated usage. Review selection and presentation.
 
 3. **Prove the workflow with small examples before historical migration.** Keep
    the Luna/Terra pilot for selected/remaining execution, extensions, complementary
-   and overlapping imports, alternate profiles and offline rebuilds. Review
-   inference policy before activation. Deliver the following as reviewable examples:
+   and overlapping imports, alternate profiles and offline rebuilds. Deliver the following as reviewable examples:
 
    - **Paired grid.** Through ordinary experiment configuration, generate one
      frozen puzzle and render it as a positional table and JavaScript. Check the
@@ -376,7 +372,7 @@ review decision; do not activate an implicit ordering from model names.
    deliberate differences, corrections and evidence gaps. Obtain review before
    canonical publication.
 6. **Inventory and complement missing coverage.** Show missing instances by
-   evaluation/group, distinguish inference-eligible points from actual requests,
+   evaluation/group, distinguish explicitly skipped points from outstanding requests,
    and propose conditions and estimated scope. Obtain the concrete execution
    approval before calls. Record new runs/results independently; regenerate
    comparisons without changing existing measured evidence.
@@ -409,12 +405,10 @@ work; independent approved work can continue.
   shared-prompt comparison with per-model coverage. These are existing cohorts.
   The runtime checkpoint can use the four-prompt pilot independently of this
   publication choice.
-- **Decision before inference in 2e:** define eligible model/effort/route
-  relationships and pass/fail range evidence. Options include per-instance
-  transfer with explicit reference relationships, or approved whole-band
-  lower/upper rules. Specify required measured coverage, incomplete repeats,
-  exceptions/contradictions, and boundaries before activating either. Keep
-  inference off until approved; preserve the user's desired skip/infer behavior.
+- **Approved skip behavior:** an author can label frozen instances and pass
+  custom options, including explicit IDs, to the existing evaluation handler.
+  The handler emits assumed or unclassified point results used by the reporter. Exercise both pass and fail
+  cases. No automatic transfer or range policy is needed for this work.
 - **Pilot scope:** the user approved Luna/Terra and overlapping table membership.
   Use the four existing prompts and one measured attempt per model and prompt,
   explicit medium effort and the Flex API. Keep previous Astra archive scores
@@ -463,8 +457,10 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Implement 2c and exercise the real Luna/Terra runtime on the four-prompt cohort.
 - [x] Review the 2c execution and provenance; the user authorized proceeding after the specification update.
 - [x] Implement 2d and regenerate the Luna/Terra standalone reports and separate alternate-profile preview.
-- [ ] Review the 2d reports, grouping roles, and profile configuration before 2e.
-- [ ] Complete and review 2e: summary selection, incremental model addition, and approved inference.
+- [x] Review the 2d reports and handler-owned profile options. The user authorized proceeding.
+- [x] Implement the measured 2e summary, including a separate configurable handler, pinned run and cohort selection, incremental model addition, and coverage checks.
+- [x] Demonstrate explicit per-instance skips with both assumed outcomes, measured/combined accounting and distinct chart colors.
+- [x] Review the 2e summary and evaluator-owned skip example. The user accepted the checkpoint for commit.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -680,3 +676,38 @@ must work as a reader's first entry point; shared installation details can be li
   Tests cover copied profiles and custom report code, overlapping group counts,
   unscored attempts, missing cost, zero reasoning, superseded scores, explicit
   invocation selection and failed rebuilds. Standalone review and 2e remain open.
+
+- Checkpoint 2e follows `9ac3f92` (`Add configurable standalone model reports`).
+  The [comparison selection](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/comparisons/luna-terra/comparison.json)
+  and [summary profile](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/reports/summary.json)
+  rebuild the [two-model summary](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/comparisons/luna-terra/report/report.md)
+  from saved evidence. Both achieved 3/4, with opposite results in the 80–127
+  and 128–199 effective-work bands. A separate local comparison at
+  `runs/task-240/2e-archive-extension/report/report.md` added the three archived
+  Astra answers and preserved both prior totals. Astra resolved 2 passes and
+  1 fail; its remaining prompt is unknown. All reports use measured outcomes.
+  The CLI tests cover copied profiles, distinct raw/point counts, shared result
+  destinations, incremental addition, explicit pooling of independent answers,
+  supersession, selective cohorts and usage coverage. No new requests were made.
+  Inference policy and human review remain open.
+
+- The user clarified that skip decisions are manual per evaluation/instance.
+  The [demonstration plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/manual-skips.json)
+  skips the 4×4 short and long instances for Sol, assigning a pass and a fail.
+  The [comparison](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/comparisons/manual-skips/report/report.md)
+  shows 1/4 combined, zero measured Sol attempts, and two pending prompts.
+  Tests exercise scheduling with two repeats, remaining, independent reruns,
+  re-enabling one instance, input validation, evidence precedence, measured-only
+  presentation and the 20/70 versus 10/50 example. The inference-rule decision
+  recorded earlier is superseded by explicit instance selection.
+
+- The user approved moving interpretation of per-model skip options into the
+  existing `run` stage. `plans/manual-skips.json` selects the local
+  `stages/evaluate.py:evaluate` handler. Its options match one `easy` label
+  and one explicit instance ID. Classifications persist under Sol's
+  `results/point-results/` at a revision addressing the plan, samples,
+  condition, evaluation and handler. The summary links the saved evaluator
+  data. The frozen metadata update reproduced all prompt bytes, keys, metrics
+  and group memberships. A second test handler accepts different options; a
+  report rebuild works with the run handler disabled. Preparing the real demo
+  required zero hosted calls.

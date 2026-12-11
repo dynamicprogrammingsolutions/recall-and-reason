@@ -1,0 +1,132 @@
+[
+  {
+    "evaluation": "gpt-6-luna-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 257.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s4-k1-n4--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s4-k1-n4--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-luna-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Fail",
+    "correct": 0,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 0,
+    "mean_correct_reasoning": null,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-luna-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 11189.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s4-k1-n56--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s4-k1-n56--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-luna-medium-flex",
+    "sample_id": "s5-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 1,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 417.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s5-k1-n5--shuffled-compact-js/1/1",
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s5-k1-n5--shuffled-compact-js/1/2"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s5-k1-n5--shuffled-compact-js/1/1",
+      "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s5-k1-n5--shuffled-compact-js/1/2"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.1-terra-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 99.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s4-k1-n4--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s4-k1-n4--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.1-terra-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 837.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.1-terra-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Fail",
+    "correct": 0,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 0,
+    "mean_correct_reasoning": null,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.1-terra-medium-flex",
+    "sample_id": "s5-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "correct": 1,
+    "scored": 1,
+    "unscored": 0,
+    "correct_reasoning_n": 1,
+    "mean_correct_reasoning": 142.0,
+    "active_score_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s5-k1-n5--shuffled-compact-js/1/1"
+    ],
+    "attempt_ids": [
+      "luna-terra-pilot/gpt-6.1-terra-medium-flex/gpt-6.1-terra/medium/s5-k1-n5--shuffled-compact-js/1/1"
+    ]
+  }
+]

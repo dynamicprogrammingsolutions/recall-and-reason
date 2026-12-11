@@ -181,17 +181,20 @@ def render_instances(ctx: Context, *, instances: list[dict], node: str = "node")
         )
         if result.stdout.strip() != ",".join(map(str, answer)):
             raise ValueError(f"JavaScript answer mismatch: {item['id']}")
-        records.append(
-            sample_record(
-                item["id"],
-                item["setting"],
-                item["seed"],
-                spec,
-                variant,
-                rendered.text,
-                answer,
-            )
+        record = sample_record(
+            item["id"],
+            item["setting"],
+            item["seed"],
+            spec,
+            variant,
+            rendered.text,
+            answer,
         )
+        if "metadata" in item:
+            if not isinstance(item["metadata"], dict):
+                raise ValueError("Instance metadata must be an object")
+            record["metadata"] = item["metadata"]
+        records.append(record)
     from recallbench.workflow_runtime import frozen_index
 
     frozen_index(records)

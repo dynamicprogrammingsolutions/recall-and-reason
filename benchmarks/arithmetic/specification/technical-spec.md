@@ -223,6 +223,16 @@ superseded observations. Selecting an invocation restricts the evidence before
 resolving replacements. Full metrics and score data remain linked in the
 accuracy-only profile.
 
+The pilot summary uses `gridbench.comparison_report:render` with its own
+`fields`, `tables`, `charts` and optional `note`. Each row represents one
+evaluation within the configured group. `measured_points` uses measured passes
+over resolved points, `raw` uses correct/scored attempts, and `combined_points`
+uses passes over the selected cohort. A measured-only comparison has zero
+inferred passes and fails. `points.json` distinguishes unknown and unresolved
+states and links each point to the active and original attempts. A whole-cohort
+chart places the same frozen instances in each evaluation panel; a chart of
+correct-answer reasoning omits undefined ordinates.
+
 ### Comparison statistics and inference populations
 
 For a selected unique instance cohort `C`, let `MP` and `MF` be measured pass and
@@ -234,13 +244,13 @@ have neither a resolved measured nor an inferred result. This does not classify
 unknowns as failures. Attempt accuracy remains a separate `correct/scored`
 statistic and uses no synthetic attempts.
 
-Store inference provenance in comparison data, not measured `scores.json`.
-The selection record can link to the same policy/evidence for skipped requests.
-A profile explicitly chooses measured-only or combined outcome fields, plot
-colors, and correlation populations. Measured target results take precedence.
-Concrete eligibility, reference ranges, evidence completeness, and conflicting
-results must be reviewed before enabling this policy for the historical cohort.
-Reasoning and cost statistics always use actual request evidence.
+The pilot evaluator consumes `metadata.difficulty` and plan-entry `run.options`
+and exports one `basis`/`outcome` record per skipped instance. The comparison
+reads that saved evaluator result; the metadata is descriptive and is excluded
+from prompt bytes and reference answers. Measured evidence takes precedence. Render an assumed pass
+light green and an assumed fail orange on charts with available coordinates.
+Measured correlations use measured accuracy only. Both counts enter the combined
+cohort view as specified above. Reasoning and cost statistics always use actual request evidence.
 
 ## Code and evidence ownership
 

@@ -19,7 +19,10 @@
               "width": null,
               "height": null
             },
-            "variant": "shuffled"
+            "variant": "shuffled",
+            "metadata": {
+              "difficulty": "easy"
+            }
           },
           {
             "id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
@@ -51,7 +54,10 @@
               "width": null,
               "height": null
             },
-            "variant": "shuffled"
+            "variant": "shuffled",
+            "metadata": {
+              "difficulty": "hard"
+            }
           },
           {
             "id": "s5-k1-n5--shuffled-compact-js",

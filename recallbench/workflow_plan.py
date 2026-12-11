@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .runner import json_write
 from .workflow import digest, read_json
+from .workflow_points import point_snapshot
 from .workflow_groups import coverage, group_coverage, validate_groups
 from .workflow_runtime import checked_scores, frozen_index
 from .workflow_results import (
@@ -92,6 +93,8 @@ def inspect_plan(
     comparison_path=None,
     results_dir=None,
     discover_results=True,
+    include_comparison_rows=False,
+    saved_points_only=False,
 ):
     documents = Documents()
     plan_path = plan_path.resolve()
@@ -111,6 +114,10 @@ def inspect_plan(
     entries = plan["evaluations"]
     if not isinstance(entries, dict) or not entries:
         raise ValueError("An evaluation plan must contain named evaluations")
+    if "skip_instances" in plan:
+        raise ValueError(
+            "Move the legacy skip_instances configuration into the run handler options"
+        )
     selected = list(evaluation_ids) or list(entries)
     if len(set(selected)) != len(selected) or set(selected) - entries.keys():
         raise ValueError("Select distinct evaluation IDs from the plan")
@@ -196,19 +203,19 @@ def inspect_plan(
         )
         rows = matching_rows(raw, entry["condition_revision"], samples)
         reports = []
-        known = {
-            r["invocation"]
-            for r in matching_rows(
-                raw, entry["condition_revision"], samples, include_superseded=True
-            )
-        }
+        attempts = matching_rows(
+            raw, entry["condition_revision"], samples, include_superseded=True
+        )
+        known = {r["invocation"] for r in attempts}
         for ref in references if references is not None else sorted(known):
             # Explicit paths in older published comparisons use the original manifest.
             if ref.endswith(".json"):
                 config = Path(entry["config"])
                 report, legacy = read_run(owner, ref, config, read_json(config), cohort)
                 reports.append(report)
+                legacy = [{**r, "invocation": report["id"]} for r in legacy]
                 rows.extend(legacy)
+                attempts.extend(legacy)
                 continue
             if ref not in known:
                 raise ValueError(
@@ -240,12 +247,16 @@ def inspect_plan(
                     ),
                 }
             )
-        return reports, rows
+        return reports, rows, attempts
 
     source_rows = {}
     evaluations = {}
     for key, reference in entries.items():
         identifier(key, "evaluation entry ID")
+        stage = None
+        if isinstance(reference, dict):
+            stage = reference.get("run")
+            reference = reference["evaluation"]
         path = documents.file(plan_path, reference)
         evaluation = documents.document(path, "evaluation")
         if evaluation["id"] != key:
@@ -281,7 +292,9 @@ def inspect_plan(
         source_rows[key] = []
         if scores_file.exists() and discover_results:
             documents.file(plan_path, str(scores_file))
-            source_rows[key] = read_scores(destination)
+            source_rows[key] = [
+                r for r in read_scores(destination) if r.get("evaluation") == key
+            ]
         evaluations[key] = {
             "id": key,
             "title": evaluation["title"],
@@ -292,22 +305,66 @@ def inspect_plan(
             "runtime": {**runtime, "crystal": str(crystal)},
             "execution": evaluation["execution"],
             "selected": key in selected,
+            "point_results": {},
             "grader_path": str(grader_path),
             "condition_revision": revision,
             "condition": condition,
         }
+        if stage is not None:
+            if (
+                not isinstance(stage, dict)
+                or set(stage) - {"use", "options"}
+                or not isinstance(stage.get("options", {}), dict)
+            ):
+                raise ValueError(f"Invalid run stage declaration for {key}")
+            if not isinstance(stage.get("use"), str):
+                raise ValueError(f"Run stage needs a callable for {key}")
+            module, separator, function = stage["use"].rpartition(":")
+            if not separator or not function.isidentifier():
+                raise ValueError(f"Invalid run implementation for {key}")
+            source = documents.file(
+                plan_path,
+                module
+                if module.endswith(".py")
+                else str(Path(find_spec(module).origin).resolve()),
+            )
+            entry = evaluations[key]
+            entry.update(
+                run_stage=stage,
+                run_owner=str(plan_path),
+                run_sha256=documents.files[str(source)],
+            )
+            # Report-only reads never run the evaluator. Unselected models need
+            # no exported point results when building a selected model report.
+            if key in selected or (discover_results and not saved_points_only):
+                entry.update(
+                    point_snapshot(
+                        entry,
+                        samples,
+                        sample_path,
+                        plan_path,
+                        documents.files,
+                        saved_only=saved_points_only,
+                    )
+                )
         if discover_results:
             refs = execution["runs"].get(key, []) if execution else None
-            runs, relevant = runs_from_scores(
+            runs, relevant, _ = runs_from_scores(
                 key, refs, execution_path or plan_path, samples
             )
-            target = measurement_slots(samples, evaluation["execution"]["repeats"])
+            target = measurement_slots(
+                samples,
+                evaluation["execution"]["repeats"],
+                evaluations[key]["point_results"],
+            )
             pending = missing_slots(target, relevant)
             evaluations[key].update(
                 evidence="recorded" if runs else "not-recorded",
                 runs=runs,
                 coverage=coverage(samples, relevant),
                 target_measurements=len(target),
+                skipped_measurements=len(evaluations[key]["point_results"])
+                * evaluation["execution"]["repeats"],
                 missing_measurements=[
                     {"sample_id": sample_id, "repeat": repeat}
                     for sample_id, repeat in pending
@@ -327,15 +384,24 @@ def inspect_plan(
             raise ValueError("Invalid comparison sample selection")
         cohort = {key: samples[key] for key in requested_samples}
         linked = {}
+        observations = {}
         for key, refs in definition.get("runs", dict.fromkeys(entries)).items():
             if key not in evaluations:
                 raise ValueError(f"Unknown comparison evaluation: {key}")
-            linked[key], _ = runs_from_scores(key, refs, comparison_path, cohort)
+            linked[key], active, attempts = runs_from_scores(
+                key, refs, comparison_path, cohort
+            )
+            if include_comparison_rows:
+                observations[key] = {
+                    "active_scores": [r for r in active if r["sample_id"] in cohort],
+                    "all_attempts": [r for r in attempts if r["sample_id"] in cohort],
+                }
         comparison = {
             "id": definition["id"],
             "config": str(comparison_path),
             "runs": linked,
             "sample_ids": requested_samples,
+            **({"observations": observations} if include_comparison_rows else {}),
         }
     return {
         "version": 1,
@@ -384,7 +450,10 @@ def inspect_main(argv):
     )
     if args.output:
         target = args.output.resolve()
-        if str(target) in result["files"]:
+        point_files = {
+            entry.get("point_results_path") for entry in result["evaluations"].values()
+        }
+        if str(target) in result["files"] or str(target) in point_files:
             parser.error("The output must not overwrite an inspected input")
         target.parent.mkdir(parents=True, exist_ok=True)
         json_write(target, result)

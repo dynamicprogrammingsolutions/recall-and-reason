@@ -22,7 +22,8 @@ from .workflow_results import (
     condition_provenance,
     score_digest,
 )
-from .workflow_runtime import execute, frozen_index, score
+from .workflow_runtime import frozen_index, score
+from .workflow_points import invoke_run, save_points
 
 
 def relative(owner: Path, target: Path) -> str:
@@ -57,10 +58,14 @@ def run_evaluation(
     entry = resolved["evaluations"][key]
     samples_path = Path(resolved["experiment"]["samples"])
     samples = frozen_index(read_json(samples_path))
-    all_slots = measurement_slots(samples, entry["execution"]["repeats"])
+    all_slots = measurement_slots(
+        samples, entry["execution"]["repeats"], entry["point_results"]
+    )
     revision = entry["condition_revision"]
     existing = read_scores(results)
-    compatible = matching_rows(existing, revision, samples)
+    compatible = matching_rows(
+        [row for row in existing if row["evaluation"] == key], revision, samples
+    )
     current = [row for row in compatible if row["invocation"] == ledger["id"]]
     entry_dir = workspace / ledger["id"] / key
     pending = entry_dir / "pending.json"
@@ -91,7 +96,7 @@ def run_evaluation(
             slots = [(prior["sample_id"], prior["repeat"])]
             if slots[0] not in all_slots:
                 raise ValueError(
-                    "Replacement is outside the evaluation's requested repeat range"
+                    "Replacement is outside the selected instances or repeat range"
                 )
         elif force:
             slots = all_slots
@@ -130,26 +135,17 @@ def run_evaluation(
     raw_dir = entry_dir / score_digest(batch)
     raw_dir.mkdir(parents=True, exist_ok=True)
     retain(raw_dir / "samples.lock.json", samples_path.read_bytes())
-    context = Context(Path(entry["config"]), raw_dir)
+    context = Context(Path(entry.get("run_owner", entry["config"])), raw_dir)
     context.output(
         "selection", list(dict.fromkeys(sample_id for sample_id, _ in slots))
     )
-    settings = entry["execution"]
-    counts = execute(
+    if entry.get("run_stage"):
+        context.output("prepared-points", entry["point_results"])
+    counts = invoke_run(
         context,
-        crystal=entry["runtime"]["crystal"],
-        agent=entry["runtime"]["agent"],
-        model=requested["model"],
-        effort=requested["effort"],
-        overrides=entry["runtime"]["overrides"],
+        entry,
         selected_jobs=[job_key(*slot) for slot in slots],
         attempt_offsets=batch["prior_attempts"],
-        repeats=settings["repeats"],
-        concurrency=settings["concurrency"],
-        requests_per_minute=settings["requests_per_minute"],
-        timeout=settings["timeout_seconds"],
-        auth_mode=settings.get("expected_auth_mode"),
-        service_tier=settings.get("expected_service_tier"),
     )
     score(context, grader=grader)
     rows = context.input("scores")
@@ -198,9 +194,26 @@ def execute_plan(
     remaining=False,
     retry_unscored=False,
     replace=None,
+    prepare_only=False,
 ):
     plan = plan.resolve()
-    resolved = inspect_plan(plan, evaluation_ids=evaluation_ids, discover_results=False)
+    resolved = inspect_plan(
+        plan,
+        evaluation_ids=evaluation_ids,
+        discover_results=False,
+        results_dir=results_dir,
+    )
+    if prepare_only:
+        if new_run or retry_unscored or replace or remaining:
+            raise ValueError("Preparation cannot be combined with request modes")
+        prepared = {}
+        for key in resolved["selected_evaluations"]:
+            entry = resolved["evaluations"][key]
+            if entry.get("run_stage"):
+                with exclusive_directory(Path(entry["results_dir"])):
+                    save_points(entry)
+                prepared[key] = entry["point_results_path"]
+        return {"evaluations": {}, "point_results": prepared, "submitted": 0}
     if replace and (new_run or len(resolved["selected_evaluations"]) != 1):
         raise ValueError(
             "Replacement requires one selected evaluation and one observation ID"
@@ -254,6 +267,7 @@ def execute_plan(
             # Hold the destination lock across the coverage check and submission so
             # concurrent --remaining executions cannot request the same missing slot.
             with exclusive_directory(destinations[key]):
+                save_points(resolved["evaluations"][key])
                 outcome, contributes = run_evaluation(
                     resolved,
                     key,
@@ -319,6 +333,11 @@ def execute_main(argv):
         action="store_true",
         help="Retry operationally unscored requests once, retaining prior attempts",
     )
+    parser.add_argument(
+        "--prepare-only",
+        action="store_true",
+        help="Export non-measured point results from the configured evaluator without provider requests",
+    )
     args = parser.parse_args(argv)
     result = execute_plan(
         args.plan,
@@ -327,6 +346,7 @@ def execute_main(argv):
         results_dir=args.results_dir,
         new_run=args.new_run,
         replace=args.replace,
+        prepare_only=args.prepare_only,
         remaining=args.remaining,
         retry_unscored=args.retry_unscored,
     )

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "manual-skips",
+  "experiment": "../experiment.json",
+  "evaluations": {
+    "gpt-6-luna-medium-flex": "../evaluations/gpt-6-luna-medium-flex/evaluation.json",
+    "gpt-6-sol-medium-flex": {
+      "evaluation": "../evaluations/gpt-6-sol-medium-flex/evaluation.json",
+      "run": {
+        "use": "../stages/evaluate.py:evaluate",
+        "options": {
+          "skip": {
+            "assume_pass": {
+              "difficulty": [
+                "easy"
+              ]
+            },
+            "assume_fail": {
+              "instance_ids": [
+                "s4-k1-n56--shuffled-compact-js"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparison": "../comparisons/manual-skips/comparison.json"
+}

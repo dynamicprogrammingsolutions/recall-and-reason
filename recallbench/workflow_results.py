@@ -187,10 +187,43 @@ def matching_rows(rows, revision, samples, *, include_superseded=False):
     return selected
 
 
-def measurement_slots(samples, repeats):
+def checked_points(rows, samples):
+    if not isinstance(rows, list):
+        raise ValueError("The run handler must emit a list of point results")
+    indexed = {}
+    for row in rows:
+        if (
+            not isinstance(row, dict)
+            or not {"sample_id", "basis", "outcome"} <= row.keys()
+        ):
+            raise ValueError(f"Incomplete evaluator point result: {row}")
+        key = row["sample_id"]
+        classification = (row["basis"], row["outcome"])
+        if (
+            not isinstance(key, str)
+            or key not in samples
+            or key in indexed
+            or classification
+            not in [("assumed", "pass"), ("assumed", "fail"), ("unclassified", None)]
+        ):
+            raise ValueError(f"Invalid evaluator point result: {row}")
+        indexed[key] = {
+            "sample_id": key,
+            "basis": row["basis"],
+            "outcome": row["outcome"],
+        }
+    return indexed
+
+
+def measurement_slots(samples, repeats, skipped=()):
     if type(repeats) is not int or repeats < 1:
         raise ValueError("Set a positive integer repeat target")
-    return [(key, repeat) for key in samples for repeat in range(1, repeats + 1)]
+    return [
+        (key, repeat)
+        for key in samples
+        if key not in skipped
+        for repeat in range(1, repeats + 1)
+    ]
 
 
 def missing_slots(slots, rows):

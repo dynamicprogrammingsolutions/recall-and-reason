@@ -41,6 +41,100 @@ subplots. Frozen direction memberships overlap. The overall cohort counts each
 prompt once. The computed coverage note includes unscored attempts and cost
 coverage; missing estimates are displayed with a dash.
 
+## Rebuild or extend the cross-model comparison
+
+The [Luna/Terra summary](comparisons/luna-terra/report/report.md) compares both
+evaluations on the four frozen prompts. It includes totals, effective-work
+bands, and charts with aligned model panels. To rebuild both standalone reports
+and this summary from the saved evidence, run from the repository root:
+
+```bash
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+plan="$pilot/plans/luna-terra.json"
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+The plan's `comparison` points to its [default selection](comparisons/luna-terra/comparison.json).
+`runs` maps evaluation IDs to exact invocation IDs. `sample_ids` optionally
+selects a subset of the frozen cohort. To add a model, reference its evaluation
+in the plan and list its saved invocation in the comparison. A selection of
+`[]` includes a model with zero measured coverage. Omitting `runs` follows all
+current plan entries and compatible measurements. Pin the run IDs before
+publishing a particular comparison. The summary records the selected observation
+IDs as well as file hashes. Each prompt counts once per model in the total.
+
+The [summary profile](reports/summary.json) selects its own reporting function,
+columns, sections, and charts. Its `tables[].sections` accepts a frozen group
+dimension; its charts give each evaluation a separate panel and optionally
+subdivide by group. The comparison may select a default `profile` relative to
+`comparison.json`. Use `--profile PATH` for a one-time override. To generate
+only the summary into a fresh output directory:
+
+```bash
+benchmark-workflow report --plan "$plan" \
+  --comparison "$pilot/comparisons/luna-terra/comparison.json" \
+  --profile "$pilot/reports/summary.json" --output runs/summary-preview
+```
+
+Open `runs/summary-preview/comparisons/luna-terra/report.md`. The point data
+records `Unknown` for a prompt without an observation and `Unresolved` for one
+with attempts but insufficient evidence to resolve the point. Both have gray
+markers on the work/structure chart. The reasoning chart includes only prompts
+with reported reasoning on a correct answer. The pilot uses measured evidence;
+`inference` is `off`. When independent selected invocations supply multiple
+scored answers for the same prompt and repeat, select the desired invocation or
+set `overlap` to `pool-attempts` to count the independent answers. A scored
+replacement supersedes its original within the selected invocations. Cost totals
+retain the actual attempts and report coverage when estimates are missing.
+
+## Skip individual prompts
+
+The Sol entry in the [demonstration plan](plans/manual-skips.json) selects the
+[experiment's run handler](stages/evaluate.py) and passes its `options` as
+keyword arguments. The handler understands `skip.assume_pass`, `skip.assume_fail`
+and `skip.unclassified`. A selector can name difficulty labels, exact instance
+IDs, or both. The [generation recipe](generation.json) sets `metadata.difficulty`
+on two instances and preserves it in the [frozen manifest](samples.lock.json).
+The first selector matches `easy`; the second names a specific prompt ID.
+All matching happens on metadata outside the model prompt.
+
+The evaluator produces one point result per skipped instance for all its repeats.
+The [example report](comparisons/manual-skips/report/report.md) reads those saved
+results, applies measured precedence and displays the remaining unmeasured points.
+
+| Sol prompt | Plan decision | Display |
+| --- | --- | --- |
+| 4×4, one calculation, repeat 1 | Skip and assume pass | Light green |
+| 4×4, one calculation, repeat 14 | Skip and assume fail | Orange |
+| 2×2, repeat 23 and 5×5, repeat 1 | Eligible to run | Gray until measured |
+
+From the repository root, inspect the runnable subset and rebuild the example offline:
+
+```bash
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+plan="$pilot/plans/manual-skips.json"
+benchmark-workflow inspect --plan "$plan" --evaluation gpt-6-sol-medium-flex
+benchmark-workflow execute --plan "$plan" --evaluation gpt-6-sol-medium-flex --prepare-only
+benchmark-workflow report --plan "$plan" --comparison "$pilot/comparisons/manual-skips/comparison.json"
+```
+
+The prepared file under `evaluations/gpt-6-sol-medium-flex/results/point-results/`
+contains the evaluator's `basis` and `outcome` for each classified prompt,
+plus the hashes of the plan, frozen samples, execution condition and handler.
+A normal execution saves the same file before provider submission. A published
+copy can rebuild the report directly. After changing options or frozen metadata,
+use `--prepare-only` to produce the new revision offline. Removing a matching
+selector makes the instance runnable again. Existing measured answers remain
+usable when the prompt, key, and measured condition still match.
+
+Sol has two runnable measurements and two explicitly skipped measurements at one
+repeat. A paid `execute --plan "$plan" --evaluation gpt-6-sol-medium-flex --remaining`
+would request only the two runnable prompts. The published demo uses saved evidence.
+The report shows one combined pass out of four, zero measured Sol attempts and
+zero cost estimates. A previously recorded score takes precedence. Set a
+comparison's `inference` to `off` to display measured evidence alone while keeping
+the same scheduling decisions.
+
 ## Run the four-prompt example
 
 The runnable plan is `plans/luna-terra.json`. It presets GPT-6 Luna and GPT-6.1
@@ -101,7 +195,7 @@ structure-pilot/
   groups.json                          # frozen group rules and memberships
   generation.json                      # render, analyze and group-freeze options
   analysis/                            # full metrics and verified analysis revision
-  reports/                             # default and accuracy-only report profiles
+  reports/                             # per-model, accuracy-only and summary profiles
   plans/luna-terra.json                # live four-prompt example
   plans/gpt-coverage.json              # earlier offline review
   evaluations/<evaluation>/
@@ -115,6 +209,8 @@ structure-pilot/
     execution.json                     # active execution and resume state
     <id>/<evaluation>/                 # disposable job batches, journals and sessions
   executions/structure-review.json     # historical inspection example
+  comparisons/luna-terra/comparison.json  # pinned invocation IDs
+  comparisons/luna-terra/report/          # generated summary, charts, point and table data
   comparisons/structure-review/comparison.json
 ```
 

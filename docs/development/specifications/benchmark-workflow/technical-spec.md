@@ -33,6 +33,7 @@ benchmarks/<family>/<benchmark>/
       results/
         scores.json                    # append-only observation identities
         conditions.json                # once per distinct condition/scorer revision
+        point-results/<revision>.json   # optional evaluator-produced classifications
         report/                        # generated standalone report bundle
           report.md
           report-inputs.json
@@ -41,9 +42,12 @@ benchmarks/<family>/<benchmark>/
     comparisons/<comparison>/
       comparison.json
       inferred-outcomes.json
-      report.md
-      tables/
-      charts/
+      report/                          # generated comparison bundle
+        report.md
+        report-inputs.json
+        points.json
+        tables.csv
+        charts/
 archive/pre-cleanup/                    # ignored original historical layouts
 scratch/                               # ignored exploration
 ```
@@ -90,9 +94,10 @@ The plan-level entry points must honor the configured implementation for each
 stage they invoke, including execution, response parsing, scoring, analysis, and
 reporting. Shared adapters provide the ordinary path. Benchmark- or experiment-
 owned functions receive their own options through the same dispatch contract.
-The current low-level dispatcher supports this selection. The plan executor still
-calls its shared run and score stages directly, with a configurable grader. The
-multi-item contract and plan-level dispatch remain implementation targets.
+The current low-level dispatcher supports this selection. The plan executor now dispatches a selected run implementation and retains the
+shared run path for ordinary entries. Scoring still uses the shared score stage
+with the configured grader. Multi-item recall replay and scoring-stage dispatch
+remain implementation targets.
 
 The final command interface must provide a simple way to select an experiment,
 a run or comparison, an optional report profile, and an optional output path.
@@ -245,7 +250,7 @@ a separate workspace and selected explicitly.
 The inspector validates the grouping manifest against the frozen prompts and
 lists unique instances, recorded and missing instances, and counts of correct,
 incorrect, and unscored attempts per run and group. Repeat/retry identity remains
-separate. Reporting profiles will map group dimensions to views in 2d–2e.
+separate. The standalone and comparison profiles map frozen dimensions to tables and chart panels.
 
 ## Scored evidence, imports, and inference
 
@@ -261,19 +266,37 @@ provenance/configuration bundles, and let comparisons select exact run IDs.
 Repeated imports must not duplicate the same source observation. Reject
 conflicting evidence under an existing source identity before modifying it.
 
-A comparison pins selected runs, cohort, grouping/analysis revision, report
-profile, and any inference-policy version. Its derived outcome records point
-to the original measured observations. An inference records target evaluation,
-instance/presentation, inferred pass or fail, rule and supporting measured
-reference evidence. Preserve unknown, skipped, and unresolved states. Never
-synthesize measured attempts or usage from an inference.
+Plan entries accept an evaluation file reference or an object with `evaluation`
+and a `run` declaration. `run.use` names an installed or plan-relative callable,
+and `run.options` contains keyword arguments owned by that implementation.
+The existing run stage receives normal runtime settings and frozen sample
+records, including any experiment-owned `metadata`. The grid pilot uses
+`difficulty` labels or exact IDs. Another handler may use entirely different
+inputs. `execute --prepare-only` invokes the run stage in preparation mode and
+exports its point results before any provider calls. `inspect` can preview the
+same results when the export is absent. Ordinary execution prepares the same
+revision and sends only runnable sample/repeat slots. Unchanged string entries
+continue to use the standard run stage for every eligible sample.
 
-Inference eligibility must explicitly name model relationships and compatible
-conditions. Range boundaries, required reference coverage, contradictory
-outcomes, and incomplete repeats require a reviewed concrete policy before
-inferences are applied. Keep this policy outside generic model-name ordering.
-Measured target evidence takes precedence. Do not silently use inferred
-outcomes as reference evidence for further inferences.
+The run stage can delegate to `recallbench.workflow_runtime.execute` with
+`point_results` and the forwarded execution arguments. In preparation mode it
+returns `point_results` with one record per classified `sample_id`. Supported
+non-measured classifications are `{basis: assumed, outcome: pass|fail}` and
+`{basis: unclassified, outcome: null}`. Absence of a point result makes the
+instance eligible for measurement. During submission the runtime checks that
+the evaluator agrees with its prepared results before contacting the provider.
+One point result covers all repeats. The durable file under
+`results/point-results/<revision>.json` contains the results and provenance
+binding the plan, sample manifest, evaluation, condition and handler source.
+It is independent of provider attempts in `scores.json`. Prior revisions are
+retained. A selection change does not invalidate compatible measured answers.
+
+The normal report paths load the saved evaluator point results and never invoke
+a run handler to classify instances. Measured evidence takes precedence. An
+optional measured-only comparison (`inference: off`) changes presentation.
+Actual attempts alone supply measured accuracy, tokens and cost. A copied
+report profile operates on the same saved evidence. The pilot demonstrates
+both assumed outcomes without any Sol requests.
 
 ## Report profiles and statistics
 
@@ -304,7 +327,30 @@ the previously generated bundle. `report-inputs.json` records the report stage,
 source hashes, condition revision and measured invocations. The public input
 files remain available relative to the generated Markdown and provenance.
 The `report --config ... --workspace ...` stage interface remains available
-for older workflows. Cross-model report generation is checkpoint 2e.
+for older workflows.
+
+`benchmark-workflow report --plan PATH --comparison FILE` builds the comparison
+alone. The experiment selects `reports.summary`. A comparison-local `profile`
+can override it, and an explicit CLI `--profile` takes precedence. The same
+`use`/`options` dispatch passes a `ComparisonReportContext` with the selected
+frozen cohort, its groups, and per-evaluation active scores and all attempts.
+The comparison resolves `runs` and `sample_ids` through the same validated
+references as `inspect`. Empty run lists represent zero measured coverage.
+The summary stage writes `report.md` and its data to a replaceable `report/`
+beside the comparison definition. With `--output DIR`, the destination is
+`DIR/comparisons/<comparison-id>/`. The bundle pins the condition revisions,
+run IDs, selected point and observation IDs, report stage, and input hashes.
+A plan may reference a default `comparison`. `report --plan PATH --with-summary`
+rebuilds the standalone selections and that comparison in one command.
+
+The measured comparison treats distinct scored observations for the same
+prompt and repeat across independent invocations as an overlap. The `overlap`
+selection `pool-attempts` counts each independent answer in point and raw
+statistics. Without an explicit selection the report asks for a run or an
+overlap rule. Superseded measurements remain in cost coverage. A shared results
+directory is filtered by evaluation identity as well as condition revision.
+The manual-skips pilot demonstrates a light-green assumed pass and an orange
+assumed fail alongside measured and unknown points.
 
 Publish the resolved profile and input references/hashes with report artifacts.
 Chart metadata records axes/units, numerator and denominator scopes, raw x*y

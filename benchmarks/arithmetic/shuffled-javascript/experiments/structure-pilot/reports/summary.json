@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.comparison_report:render",
+      "options": {
+        "note": "Each evaluation uses the same frozen cohort. A point needs a strict majority of its target repeats or scored attempts, whichever is larger. Reasoning means use reported tokens on correct/all scored attempts. Cost coverage counts estimates across selected attempts, including retries.",
+        "fields": {
+          "model": "Evaluation",
+          "measured_points": "Measured points correct/resolved",
+          "raw": "Correct/scored attempts",
+          "unknown": "No observations",
+          "unresolved": "Unresolved points",
+          "unscored": "Unscored attempts",
+          "reasoning": "Reasoning correct/all",
+          "cost": "Estimated cost (coverage)"
+        },
+        "tables": [
+          {
+            "title": "Model totals"
+          },
+          {
+            "title": "By effective calculation band",
+            "sections": "effective-work",
+            "fields": [
+              "model",
+              "measured_points",
+              "raw",
+              "unknown",
+              "unresolved",
+              "reasoning",
+              "cost"
+            ]
+          }
+        ],
+        "charts": [
+          {
+            "view": "open-formulas",
+            "title": "Effective calculations and mean open formulas",
+            "x_scale": "log",
+            "note": "Each circle is one prompt. Mean open formulas divides cumulative open formulas by traced calculations. The raw product is cumulative open formulas weighted by effective/traced work."
+          },
+          {
+            "view": "reasoning-vs-effective",
+            "title": "Reported reasoning on correct answers",
+            "x_scale": "log",
+            "note": "Each circle shows mean reasoning tokens for successful answers on one prompt. Prompts without successful reported usage appear only on the outcome chart."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,5 +6,6 @@
   "evaluations": {
     "gpt-6-luna-medium-flex": "../evaluations/gpt-6-luna-medium-flex/evaluation.json",
     "gpt-6.1-terra-medium-flex": "../evaluations/gpt-6.1-terra-medium-flex/evaluation.json"
-  }
+  },
+  "comparison": "../comparisons/luna-terra/comparison.json"
 }

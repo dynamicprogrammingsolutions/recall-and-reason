@@ -9,6 +9,7 @@ from importlib.metadata import PackageNotFoundError, version
 from .crystal import CrystalBackend, connect
 from .runner import SessionUsage, read_attempts, run_jobs
 from .workflow import Context, digest, implementation
+from .workflow_results import checked_points
 
 USAGE_FIELDS = tuple(SessionUsage.__dataclass_fields__) + ("observed_effort",)
 SCORE_FIELDS = (
@@ -88,14 +89,29 @@ def execute(
     retry_unscored: bool = False,
     selected_jobs: list[str] | None = None,
     attempt_offsets: dict | None = None,
+    point_results=(),
+    prepare_only=False,
 ):
     if not effort or any(
         type(n) is not int or n < 1 for n in (concurrency, requests_per_minute, timeout)
     ):
         raise ValueError("Set effort, positive concurrency, request rate, and timeout")
     samples = frozen_index(ctx.input("samples.lock"))
+    points = checked_points(list(point_results), samples)
+    if prepare_only:
+        return {"point_results": list(points.values())}
+    expected = ctx.workspace / "prepared-points.json"
+    if expected.exists() and points != ctx.input("prepared-points"):
+        raise ValueError(
+            "Evaluator point results changed between preparation and execution"
+        )
     ids = ctx.input("selection")
     jobs = jobs_for(samples, ids, model, effort, repeats)
+    if points:
+        omitted = {
+            job.key for job in jobs_for(samples, list(points), model, effort, repeats)
+        }
+        jobs = [job for job in jobs if job.key not in omitted]
     if selected_jobs is not None:
         selected = set(selected_jobs)
         jobs = [job for job in jobs if job.key in selected]

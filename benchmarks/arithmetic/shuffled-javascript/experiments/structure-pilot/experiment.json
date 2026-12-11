@@ -23,6 +23,7 @@
     "analysis_provenance": "analysis/provenance.json"
   },
   "reports": {
-    "per_model": "reports/per-model.json"
+    "per_model": "reports/per-model.json",
+    "summary": "reports/summary.json"
   }
 }

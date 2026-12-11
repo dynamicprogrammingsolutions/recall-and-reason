@@ -288,6 +288,14 @@ def scatter(
         "Fail": "#b32936",
         unresolved: "#777c84",
     }
+    outcomes = {r["outcome"] for _, records in panels for r in records}
+    for label, color in [
+        ("Unknown", "#777c84"),
+        ("Assumed pass", "#9bd686"),
+        ("Assumed fail", "#eb942f"),
+    ]:
+        if label in outcomes:
+            colors[label] = color
     data, correlations = [], []
     if x_scale not in {"auto", "log", "linear"} or y_scale not in {"log", "linear"}:
         raise ValueError("Unsupported chart scale")
@@ -382,7 +390,9 @@ def scatter(
             "y_scale": y_scale,
             "y_denominator": denominator,
             "product": "raw x × raw y",
-            "outcomes": "measured only",
+            "outcomes": "measured and manual assumptions"
+            if outcomes.intersection({"Assumed pass", "Assumed fail"})
+            else "measured only",
             "unit": "one frozen prompt per panel",
             "source": f"{name}.csv",
             "panels": [label for label, _ in panels],

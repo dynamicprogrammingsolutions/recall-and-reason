@@ -1,0 +1,9 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+gpt-6-luna-medium-flex,s4-k1-n4--shuffled-compact-js,10.0,1.8181818181818181,18.18181818181818,Pass,1,1,1.0,257.0,1
+gpt-6-luna-medium-flex,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,17.880434782608695,1645.0,Fail,0,1,0.0,,0
+gpt-6-luna-medium-flex,s4-k1-n56--shuffled-compact-js,164.0,9.96078431372549,1633.5686274509803,Pass,1,1,1.0,11189.0,1
+gpt-6-luna-medium-flex,s5-k1-n5--shuffled-compact-js,13.0,2.0625,26.8125,Pass,1,1,1.0,417.0,1
+gpt-6-sol-medium-flex,s4-k1-n4--shuffled-compact-js,10.0,1.8181818181818181,18.18181818181818,Assumed pass,0,0,,,0
+gpt-6-sol-medium-flex,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,17.880434782608695,1645.0,Unknown,0,0,,,0
+gpt-6-sol-medium-flex,s4-k1-n56--shuffled-compact-js,164.0,9.96078431372549,1633.5686274509803,Assumed fail,0,0,,,0
+gpt-6-sol-medium-flex,s5-k1-n5--shuffled-compact-js,13.0,2.0625,26.8125,Unknown,0,0,,,0

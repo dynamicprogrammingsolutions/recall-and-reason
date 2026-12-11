@@ -178,12 +178,10 @@ Preserve the historical listed-calculation grouping separately from a new
 effective-calculation grouping. Reanalyzing an instance does not silently move
 it to another frozen band. A regrouped analysis is explicitly selected.
 
-The full comparison data distinguishes measured pass/fail, inferred pass/fail,
-and unknown or unresolved outcomes. Apply cross-model inference only under a
-reviewed policy with measured supporting evidence. The intended selection can
-skip lower ranges solved entirely by a designated reference and upper ranges
-failed entirely by another designated reference. The eligible models, effort,
-route, coverage requirements, and ranges remain explicit policy decisions.
+The full comparison distinguishes measured pass/fail, assumed pass/fail, and
+unknown or unresolved outcomes. The author supplies instance metadata and evaluation options. The grid run
+handler emits classified points. Report these assumptions in combined counts
+using the saved point results and their provenance. Preserve measured results for the same prompt.
 
 Measured attempt accuracy uses correct/scored attempts. Measured point accuracy
 uses the declared repeated-attempt resolution rule. A combined result counts

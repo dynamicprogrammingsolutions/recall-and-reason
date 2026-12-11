@@ -44,7 +44,12 @@ FIELDS = dict(
         strict=True,
     )
 )
-FIELDS["accuracy"] = "Measured accuracy"
+FIELDS.update(
+    accuracy="Measured accuracy",
+    combined_points="Combined points",
+    inferred_pass="Assumed passes",
+    inferred_fail="Assumed failures",
+)
 ACCURACY_VIEW = (
     "accuracy",
     EFFECTIVE,
@@ -81,7 +86,7 @@ def grouped_attempts(rows):
     return by_sample
 
 
-def report_points(ctx, metrics, active):
+def report_points(ctx, metrics, active, *, show_assumptions=True):
     points = {}
     target = ctx.evaluation["execution"]["repeats"]
     for key in ctx.samples:
@@ -94,6 +99,12 @@ def report_points(ctx, metrics, active):
             outcome = "Pass"
         elif stats["scored"] - stats["correct"] >= needed:
             outcome = "Fail"
+        elif not stats["scored"] and show_assumptions:
+            result = ctx.evaluation.get("point_results", {}).get(key, {})
+            if result.get("outcome") == "pass":
+                outcome = "Assumed pass"
+            elif result.get("outcome") == "fail":
+                outcome = "Assumed fail"
         points[key] = {**metrics[key], **stats, "sample_id": key, "outcome": outcome}
     return points
 
@@ -127,7 +138,11 @@ def table_row(label, ids, points, active, attempts):
 
     passed = sum(points[key]["outcome"] == "Pass" for key in ids)
     unresolved = sum(points[key]["outcome"] == "Unresolved" for key in ids)
+    assumed_pass = sum(points[key]["outcome"] == "Assumed pass" for key in ids)
+    assumed_fail = sum(points[key]["outcome"] == "Assumed fail" for key in ids)
     result = f"{passed}/{len(ids)} · {scored_stats['correct']}/{scored_stats['scored']}"
+    if assumed_pass or assumed_fail:
+        result = f"{passed + assumed_pass}/{len(ids)} combined · {scored_stats['correct']}/{scored_stats['scored']} measured ({assumed_pass} assumed pass, {assumed_fail} assumed fail)"
     if unresolved:
         result += f" ({unresolved} unresolved)"
     if scored_stats["unscored"]:
@@ -136,6 +151,9 @@ def table_row(label, ids, points, active, attempts):
     accuracy = scored_stats["accuracy"]
     cells = {
         "setting": label,
+        "combined_points": f"{passed + assumed_pass}/{len(ids)}",
+        "inferred_pass": assumed_pass,
+        "inferred_fail": assumed_fail,
         "work": "/".join(show(n) for n in (LISTED, TRACED, EFFECTIVE)),
         "normative": show(WORK),
         "open": show("all_open_formulas_sum"),
@@ -155,6 +173,15 @@ def table_row(label, ids, points, active, attempts):
         **scored_stats,
         "points": len(ids),
         "passed_points": passed,
+        **(
+            {
+                "inferred_pass": assumed_pass,
+                "inferred_fail": assumed_fail,
+                "combined_pass": passed + assumed_pass,
+            }
+            if assumed_pass or assumed_fail
+            else {}
+        ),
         "unresolved_points": unresolved,
         "cost_attempts": cost_stats["attempts"],
         "cost_n": cost_stats["cost_n"],
@@ -199,7 +226,7 @@ def write_tables(ctx, lines, tables, fields, points, active, attempts):
         csv_write(ctx.workspace / "tables.csv", exported)
 
 
-def write_charts(ctx, lines, charts, points):
+def write_charts(ctx, lines, charts, point_sets, *, revisions):
     ids = list(ctx.samples)
     metadata = []
     correlations = []
@@ -210,10 +237,13 @@ def write_charts(ctx, lines, charts, points):
             raise ValueError(f"Unknown or repeated arithmetic chart: {name}")
         seen.add(name)
         view = CHARTS[name]
-        panels = [
-            (label, [points[k] for k in members])
-            for label, members in groups_for(ctx, spec.get("panels"), ids)
-        ]
+        panels = []
+        for model_label, points in point_sets.items():
+            for group, members in groups_for(ctx, spec.get("panels"), ids):
+                label = group if model_label is None else model_label
+                if model_label and spec.get("panels"):
+                    label = f"{model_label} · {group}"
+                panels.append((label, [points[k] for k in members]))
         if not panels:
             raise ValueError(f"No frozen groups for chart: {name}")
         chart_dir = ctx.workspace / "charts"
@@ -234,7 +264,7 @@ def write_charts(ctx, lines, charts, points):
             title=spec["title"],
             panel_dimension=spec.get("panels"),
             interpretation=spec.get("note"),
-            condition_revision=ctx.evaluation["condition_revision"],
+            **revisions,
         )
         lines.extend(
             [
@@ -255,6 +285,27 @@ def write_charts(ctx, lines, charts, points):
     return correlations
 
 
+def verified_metrics(ctx):
+    metrics_path = ctx.sources["metrics"]
+    metric_rows = read_json(metrics_path)
+    metrics = {r["id"]: r for r in metric_rows}
+    provenance = read_json(ctx.sources["analysis_provenance"])
+    if (
+        digest(metrics_path.read_bytes()) != provenance["metrics_sha256"]
+        or digest(ctx.sources["samples"].read_bytes()) != provenance["samples_sha256"]
+        or len(metrics) != len(metric_rows)
+        or metrics.keys() != {s["id"] for s in read_json(ctx.sources["samples"])}
+        or any(
+            metrics[k]["prompt_sha256"] != s["prompt_sha256"]
+            for k, s in ctx.samples.items()
+        )
+    ):
+        raise ValueError(
+            "Analysis differs from the frozen prompt cohort or recorded metric revision"
+        )
+    return metrics
+
+
 def render(
     ctx: ModelReportContext, *, tables, charts, fields, coverage_note=True, note=None
 ):
@@ -265,23 +316,7 @@ def render(
         or not all(isinstance(v, str) and v for v in fields.values())
     ):
         raise ValueError(f"Invalid report fields: {fields}")
-    metrics_path = ctx.sources["metrics"]
-    metric_rows = read_json(metrics_path)
-    metrics = {r["id"]: r for r in metric_rows}
-    provenance = read_json(ctx.sources["analysis_provenance"])
-    if (
-        digest(metrics_path.read_bytes()) != provenance["metrics_sha256"]
-        or digest(ctx.sources["samples"].read_bytes()) != provenance["samples_sha256"]
-        or len(metrics) != len(metric_rows)
-        or metrics.keys() != ctx.samples.keys()
-        or any(
-            metrics[k]["prompt_sha256"] != s["prompt_sha256"]
-            for k, s in ctx.samples.items()
-        )
-    ):
-        raise ValueError(
-            "Analysis differs from the frozen prompt cohort or recorded metric revision"
-        )
+    metrics = verified_metrics(ctx)
     active = grouped_attempts(ctx.active_scores)
     attempts = grouped_attempts(ctx.all_attempts)
     points = report_points(ctx, metrics, active)
@@ -316,7 +351,13 @@ def render(
             f"Requested effort was {ctx.evaluation['conditions']['effort']}. Observed effort: {', '.join(efforts) if efforts else 'unavailable'}."
         ]
     write_tables(ctx, lines, tables, fields, points, active, attempts)
-    correlations = write_charts(ctx, lines, charts, points)
+    correlations = write_charts(
+        ctx,
+        lines,
+        charts,
+        {None: points},
+        revisions={"condition_revision": ctx.evaluation["condition_revision"]},
+    )
     links = [
         ctx.link(label, key)
         for key, label in [
@@ -326,6 +367,7 @@ def render(
             ("metrics", "Full metrics"),
             ("analysis_provenance", "Analysis revision"),
             ("scores", "Full scored attempts and usage"),
+            ("point_results", "Evaluator point results"),
             ("conditions", "Condition revisions"),
             ("evaluation", "Evaluation settings"),
             ("crystal", "Crystal Lattice config"),

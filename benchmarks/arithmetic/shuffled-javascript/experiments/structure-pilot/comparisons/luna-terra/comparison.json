@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "luna-terra",
+  "title": "Luna and Terra on four shuffled JavaScript prompts",
+  "experiment": "../../experiment.json",
+  "runs": {
+    "gpt-6-luna-medium-flex": [
+      "luna-terra-pilot"
+    ],
+    "gpt-6.1-terra-medium-flex": [
+      "luna-terra-pilot"
+    ]
+  },
+  "inference": "off"
+}
