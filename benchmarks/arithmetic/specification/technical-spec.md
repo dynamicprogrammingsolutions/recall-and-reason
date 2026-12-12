@@ -54,7 +54,7 @@ selection depends on measured work, liveness, density, or a cycle filter.
 
 ## Rendering and scoring
 
-For the proposed paired workflow, persist the program with seed, parameters, puzzle identity, ordered output cells and reference key, or a verified equivalent representation. Factor the current JavaScript-only adapter at the structured puzzle boundary. An analysis stage can operate once on the program. Attach layout-dependent spans and prompt hashes to the specific render. A reused archived measurement must match both the actual rendering and its measured condition. [Puzzle identity](requirements.md#agb-001)
+In the paired preparation example, the generation stage persists the program with seed, parameters, puzzle identity, ordered output cells and reference key, or a verified equivalent representation. The example uses `gridbench.loop_render.expand` and an independent `gridbench.loop_analyze.evaluate` key. A second stage reads the saved definitions, checks the key against the reference trace, and emits presentation-independent workload counts and the puzzle checksum. Attach layout-dependent spans and prompt hashes to the specific render. A reused archived measurement must match both the actual rendering and its measured condition. [Puzzle identity](requirements.md#agb-001)
 
 The chronological representation and the reference evaluator share the same
 program. Unrolled positional tables rewrite references using the displayed row

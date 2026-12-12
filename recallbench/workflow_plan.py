@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import re
 from importlib.util import find_spec
 from pathlib import Path
 
 from .runner import json_write
-from .workflow import digest, read_json
+from .workflow import read_json
+from .workflow_documents import Documents, identifier
+from .workflow_generation import GenerationWorkflow
 from .workflow_points import point_snapshot
 from .workflow_groups import coverage, group_coverage, validate_groups
 from .workflow_runtime import checked_scores, frozen_index
@@ -23,68 +24,6 @@ from .workflow_results import (
 )
 
 
-def identifier(value, label):
-    if not isinstance(value, str) or not re.fullmatch(
-        r"[A-Za-z0-9][A-Za-z0-9_.-]*", value
-    ):
-        raise ValueError(f"Invalid {label}: {value!r}")
-    return value
-
-
-class Documents:
-    def __init__(self):
-        self.files = {}
-
-    def file(self, owner: Path, reference: str) -> Path:
-        if not isinstance(reference, str) or not reference:
-            raise ValueError(f"Expected a file reference in {owner}")
-        path = (owner.parent / reference).resolve()
-        if not path.is_file():
-            raise ValueError(f"Missing referenced file: {path}")
-        self.files[str(path)] = digest(path.read_bytes())
-        return path
-
-    def document(self, path: Path, kind: str) -> dict:
-        path = self.file(path, path.name)
-        data = read_json(path)
-        if not isinstance(data, dict) or (data.get("version"), data.get("kind")) != (
-            1,
-            kind,
-        ):
-            raise ValueError(f"Expected a version 1 {kind} in {path}")
-        identifier(data.get("id"), f"{kind} ID")
-        return data
-
-    def workflows(self, owner: Path, references: dict) -> dict:
-        if not isinstance(references, dict):
-            raise ValueError(f"Expected workflow references in {owner}")
-        resolved = {}
-        for name, reference in references.items():
-            path = self.file(owner, reference)
-            workflow = read_json(path)
-            if workflow.get("version") != 1 or not isinstance(
-                workflow.get("stages"), dict
-            ):
-                raise ValueError(f"Invalid stage workflow: {path}")
-            for declaration in workflow["stages"].values():
-                if not isinstance(declaration, dict) or set(declaration) - {
-                    "use",
-                    "options",
-                }:
-                    raise ValueError(f"Invalid stage declaration: {path}")
-                if not isinstance(declaration.get("options", {}), dict):
-                    raise ValueError(f"Invalid stage options: {path}")
-                implementation = declaration.get("use")
-                if implementation is not None:
-                    module, separator, function = implementation.rpartition(":")
-                    if not separator or not function.isidentifier():
-                        raise ValueError(f"Invalid stage implementation: {path}")
-                    if module.endswith(".py"):
-                        self.file(path, module)
-            resolved[name] = {"config": str(path), "stages": workflow["stages"]}
-        return resolved
-
-
 def inspect_plan(
     plan_path: Path,
     *,
@@ -95,12 +34,48 @@ def inspect_plan(
     discover_results=True,
     include_comparison_rows=False,
     saved_points_only=False,
+    require_frozen_samples=False,
 ):
     documents = Documents()
     plan_path = plan_path.resolve()
-    plan = documents.document(plan_path, "evaluation-plan")
-    experiment_path = documents.file(plan_path, plan["experiment"])
-    experiment = documents.document(experiment_path, "experiment")
+    plan, experiment_path, experiment = documents.plan_and_experiment(plan_path)
+
+    generation = GenerationWorkflow.from_experiment(
+        documents, plan, experiment_path, experiment
+    )
+    if generation is not None:
+        if require_frozen_samples or execution_path or comparison_path:
+            raise ValueError(
+                "Evaluation measurements for ordered-stage plans are not implemented yet"
+            )
+        entries = plan.get("evaluations")
+        if not isinstance(entries, dict):
+            raise ValueError("An evaluation plan must declare an evaluations mapping")
+        selected = list(evaluation_ids) or list(entries)
+        if set(selected) - entries.keys() or len(set(selected)) != len(selected):
+            raise ValueError("Select distinct evaluation IDs from the plan")
+        evaluations = {}
+        for key in selected:
+            identifier(key, "evaluation ID")
+            entry = entries[key]
+            reference = entry["evaluation"] if isinstance(entry, dict) else entry
+            path = documents.file(plan_path, reference)
+            evaluation = documents.document(path, "evaluation")
+            if evaluation["id"] != key:
+                raise ValueError(f"Evaluation entry and document IDs differ: {key}")
+            evaluations[key] = {
+                "id": key,
+                "config": str(path),
+                "title": evaluation["title"],
+            }
+        return {
+            "plan": {"id": plan["id"], "config": str(plan_path)},
+            "experiment": {"id": experiment["id"], "config": str(experiment_path)},
+            "generation": generation.description(),
+            "selected_evaluations": selected,
+            "evaluations": evaluations,
+            "files": documents.files,
+        }
     sample_path = documents.file(experiment_path, experiment["inputs"]["samples"])
     samples = frozen_index(read_json(sample_path))
     groups = None

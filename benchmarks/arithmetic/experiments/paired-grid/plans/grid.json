@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "grid",
+  "experiment": "../experiment.json",
+  "evaluations": {}
+}

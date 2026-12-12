@@ -117,6 +117,15 @@ def dispatch_stage(context: Context, stage: str, *, from_runs=()):
 
 
 def main() -> None:
+    operation = sys.argv[1:2]
+    options = {arg.partition("=")[0] for arg in sys.argv[2:]}
+    if operation == ["prepare"] or (
+        operation == ["report"] and options & {"--stage", "--report"}
+    ):
+        from .workflow_generation import generation_main
+
+        generation_main(sys.argv[2:], report=operation == ["report"])
+        return
     if sys.argv[1:2] == ["execute"]:
         from .workflow_execute import execute_main
 
@@ -134,8 +143,11 @@ def main() -> None:
 
         inspect_main(sys.argv[2:])
         return
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=(*STAGES, "inspect", "execute"))
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Ordered preparation: benchmark-workflow prepare --plan PLAN. Inspect its stages with benchmark-workflow inspect --plan PLAN.",
+    )
+    parser.add_argument("stage", choices=(*STAGES, "inspect", "execute", "prepare"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(

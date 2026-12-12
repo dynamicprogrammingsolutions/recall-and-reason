@@ -200,6 +200,7 @@ def execute_plan(
     resolved = inspect_plan(
         plan,
         evaluation_ids=evaluation_ids,
+        require_frozen_samples=True,
         discover_results=False,
         results_dir=results_dir,
     )

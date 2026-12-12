@@ -1,0 +1,16 @@
+{
+  "instance": {
+    "id": "square-4-seed-42076",
+    "seed": 42076,
+    "spec": {"size": 4, "calculations": 1, "repeat": 1, "modulus": 7}
+  },
+  "stages": [
+    {"id": "generate", "use": "stages/grid.py:generate"},
+    {
+      "id": "analyze",
+      "use": "stages/grid.py:analyze",
+      "options": {"source_stage": "generate"},
+      "reports": [{"id": "workload", "use": "stages/grid.py:workload", "options": {"source_stage": "analyze"}}]
+    }
+  ]
+}

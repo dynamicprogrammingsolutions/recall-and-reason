@@ -75,6 +75,7 @@ def build_reports(
         plan,
         evaluation_ids=evaluations,
         results_dir=results_dir,
+        require_frozen_samples=True,
         discover_results=False,
         saved_points_only=True,
     )
@@ -199,7 +200,10 @@ def publish_report(context, source_hashes, selection, missing_sources):
 
 
 def report_main(argv):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="For a named generation report: benchmark-workflow report --plan PLAN --stage generation/STAGE --report ID",
+    )
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument(
         "--evaluation",

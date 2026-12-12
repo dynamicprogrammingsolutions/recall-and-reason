@@ -1,6 +1,6 @@
 # Benchmark workflow product specification
 
-The benchmark workflow defines how an experiment binds versioned inputs to evaluations, records model observations, and publishes reproducible reports. The frozen-prompt contract is implemented. The sections marked **proposed** specify the ordered-stage interface under review. Examples illustrate a particular configuration or handler.
+The benchmark workflow defines how an experiment binds versioned inputs to evaluations, records model observations, and publishes reproducible reports. The frozen-prompt workflow, ordered generation, and named generation reports are implemented. Ordered evaluation execution and its trial-completion interface are proposed. Examples illustrate a particular configuration or handler.
 
 ## Concepts and ownership
 
@@ -34,7 +34,7 @@ A new condition has its own evaluation ID, configuration and evidence. Adding it
 
 ### Path resolution and defaults
 
-A reference in a configuration file resolves relative to that file. A relative CLI path resolves from the working directory. `paths` and its two keys are optional. Each root resolves independently. A CLI override takes precedence over an experiment setting, which in turn takes precedence over the default.
+An experiment can run outside Git. A reference in a configuration file resolves relative to that file. [Outside-Git execution](requirements.md#bwf-023) A relative CLI path resolves from the working directory. `paths` and its two keys are optional. Each root resolves independently. A CLI override takes precedence over an experiment setting, which in turn takes precedence over the default.
 
 | Root | CLI override | Experiment setting | Default relative to the experiment |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ The example plan is `benchmarks/arithmetic/shuffled-javascript/experiments/struc
 
 <a id="configure-generation-and-evaluation-stages--proposed"></a>
 
-## Generation, evaluation and report stages — proposed
+## Generation, evaluation and report stages
 
 | Declaration | Contract |
 | --- | --- |
@@ -121,11 +121,13 @@ The example plan is `benchmarks/arithmetic/shuffled-javascript/experiments/struc
 | Stage `id`, `use`, `options` | The ID identifies the stage within its owner. `use` identifies a callable as `package.module:function` or `relative/file.py:function` relative to the declaring file. The optional `options` object belongs to that callable. |
 | `reports` | A stage or comparison may declare zero or more named reports. A report reads saved stage artifacts independently of execution. All later stages remain runnable when every report is skipped. |
 
-The examples omit a format version pending the compatibility decision. [Configurable stages](requirements.md#bwf-002) · [Request construction](requirements.md#bwf-016) · [Optional reports](requirements.md#bwf-021)
+The plan and experiment retain their version 1 document headers. An array in the generation recipe’s `stages` field selects ordered preparation; existing version 1 stage mappings retain their named low-level dispatch. The recipe version may be omitted or set to `1`. A preparation-only plan may have an empty `evaluations` mapping. `inspect --plan PLAN` lists ordered stage and report directories even before preparation. [Configurable stages](requirements.md#bwf-002) · [Request construction](requirements.md#bwf-016) · [Optional reports](requirements.md#bwf-021)
 
-### Output directories after a staged run — proposed
+<a id="output-directories-after-a-staged-run--proposed"></a>
 
-Preparation and execution place handler-produced files in the owning stage directory. Building a named report produces its own directory. Paths below are relative to the experiment root.
+### Output directories after a staged run
+
+Generation stages and their reports write the generation portion of this layout. Evaluation-stage and comparison-report locations below are the proposed extension. Building a named report produces its own directory. Paths below are relative to the experiment root.
 
 ```text
 <experiment>/
@@ -146,7 +148,7 @@ The handler defines the filenames, formats and nesting within its directory. The
 
 ### Handler interface
 
-A stage or report is a Python callable invoked as `handler(ctx, **options)`. An artifact-producing handler may return `None`. Its files carry the result. A raised exception fails the operation. The proposed context has the following members.
+A stage or report is a Python callable invoked as `handler(ctx, **options)`. An artifact-producing handler may return `None`. Its files carry the result. A raised exception fails the operation. Generation handlers and their reports receive the following context. Evaluation-stage dispatch remains proposed.
 
 | Member | Contract |
 | --- | --- |
@@ -161,18 +163,18 @@ The handler may read multiple saved stages and produce an arbitrary file tree. `
 
 ### Stage and report selectors
 
-| Proposed command form | Observable effect |
+| Command form | Observable effect and availability |
 | --- | --- |
-| `benchmark-workflow prepare --plan PLAN` | Runs the declared generation sequence. |
-| `benchmark-workflow report --plan PLAN --stage generation/STAGE --report REPORT` | Builds the named report from saved generation artifacts, including before any model result exists. |
-| `benchmark-workflow report --plan PLAN --stage evaluations/ID/STAGE --report REPORT` | Builds the report owned by the selected evaluation stage. |
-| `benchmark-workflow report --plan PLAN --comparison FILE --report REPORT` | Builds the named comparison report from its selected evidence. |
+| `benchmark-workflow prepare --plan PLAN` | Runs the declared generation sequence in order. With `stages: []` there are no stage outputs. |
+| `benchmark-workflow report --plan PLAN --stage generation/STAGE --report REPORT` | Builds the named report from saved generation artifacts. With `--output DIR`, the destination is `DIR/generation/STAGE/reports/REPORT/`. |
+| `benchmark-workflow report --plan PLAN --stage evaluations/ID/STAGE --report REPORT` | Proposed. Builds the report owned by the selected evaluation stage. |
+| `benchmark-workflow report --plan PLAN --comparison FILE --report REPORT` | Proposed. Builds the named comparison report from its selected evidence. |
 
-A report rebuild writes its own output. Durable measurement identities survive reruns. The treatment of obsolete derived files and previously generated nested reports when a stage reruns is an open product decision. The selector spellings and context member names are proposals for review.
+A report rebuild writes its own output. Durable measurement identities survive reruns. The treatment of obsolete derived files and previously generated nested reports when a stage reruns is an open product decision. Generation dispatch creates or reuses its output directory and leaves updates to the handler. Reports rebuild on explicit selection. The runner does not delete obsolete files or claim that all existing reports are current.
 
 ### Example — one grid, two presentations
 
-The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, handlers, options, and report names. Its `generation.json` prepares **one** structured puzzle, then analyzes it. The named report can run immediately after analysis.
+The following illustrative target configuration uses benchmark-owned stage names, handlers, options, and report names. The runnable [paired-grid preparation example](../../../../benchmarks/arithmetic/experiments/paired-grid/README.md) implements the generation portion and provides the saved program, analysis and workload report. Its `generation.json` prepares **one** structured puzzle, then analyzes it. The named report can run immediately after analysis.
 
 ```json
 {
@@ -185,10 +187,10 @@ The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, 
 }
 ```
 
-`experiment.json` binds the study to its generation recipe.
+The version 1 `experiment.json` binds the study to its generation recipe.
 
 ```json
-{"kind":"experiment","id":"paired-grid","title":"One grid, two presentations",
+{"version":1,"kind":"experiment","id":"paired-grid","title":"One grid, two presentations",
  "workflows":{"generation":"generation.json"},
  "paths":{"run_dir":"runs/{plan}","results_dir":"evaluations/{evaluation}/results"}}
 ```
@@ -196,7 +198,7 @@ The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, 
 `plans/grid.json` selects the two evaluations.
 
 ```json
-{"kind":"evaluation-plan","id":"grid","experiment":"../experiment.json",
+{"version":1,"kind":"evaluation-plan","id":"grid","experiment":"../experiment.json",
  "evaluations":{"table-medium":"../evaluations/table-medium/evaluation.json",
                 "javascript-medium":"../evaluations/javascript-medium/evaluation.json"},
  "comparison":"../comparisons/table-and-javascript/comparison.json"}
@@ -205,7 +207,7 @@ The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, 
 `comparisons/table-and-javascript/comparison.json` defines a report across the two presentations. This example omits `runs`, so its selection follows compatible plan evidence.
 
 ```json
-{"kind":"comparison","id":"table-and-javascript","title":"One grid, two presentations",
+{"version":1,"kind":"comparison","id":"table-and-javascript","title":"One grid, two presentations",
  "experiment":"../../experiment.json",
  "reports":[{"id":"model-comparison","use":"../../stages/grid.py:compare"}]}
 ```
@@ -214,7 +216,7 @@ The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, 
 
 ```json
 {
-  "kind": "evaluation", "id": "table-medium", "title": "Luna · medium · positional table",
+  "version": 1, "kind": "evaluation", "id": "table-medium", "title": "Luna · medium · positional table",
   "conditions": {"model": "gpt-6-luna", "effort": "medium"},
   "runtime": {"crystal": "crystal.json", "agent": "api-flex-reason", "overrides": {
     "model": "gpt-6-luna", "reasoning_effort": "medium", "enable_flex_processing": true}},
@@ -230,7 +232,7 @@ The proposed arithmetic example `paired-grid` uses benchmark-owned stage names, 
 
 The second evaluation changes its ID and title and sets `options.presentation` to `javascript`. Either can use a different rendering function. Both read `generation/generate/`, and each produces separate prompt identities and scores under its evaluation directory.
 
-**Example — an ordered request pair.** An experiment that constructs requests during execution can use `{"instances": [{"id": "pair-01", "seed": 7}], "stages": []}` as its entire generation file. The evaluation receives the instance configuration unchanged. `instances` in this example is author-defined input. The workflow imposes no frozen prompt, key, parser, or universal scoring record on those stages. [Configurable stages](requirements.md#bwf-002) · [Request construction](requirements.md#bwf-016)
+**Example — an ordered request pair.** An experiment that constructs requests during execution can use `{"instances": [{"id": "pair-01", "seed": 7}], "stages": []}` as its entire generation file. Preparation leaves this instance configuration unchanged. Its delivery to an execution-time trial handler is the proposed evaluation behavior. `instances` in this example is author-defined input. The workflow imposes no frozen prompt, key, parser, or universal scoring record on those stages. [Configurable stages](requirements.md#bwf-002) · [Request construction](requirements.md#bwf-016)
 
 **Example — report handler.** In the paired-grid configuration, `coverage` consumes its owner's `counts.json` and emits one text file per populated label. Given `{"easy": 2}`, its output includes `generation/analyze/reports/difficulty-coverage/bands/easy.txt`. No file declaration is required.
 

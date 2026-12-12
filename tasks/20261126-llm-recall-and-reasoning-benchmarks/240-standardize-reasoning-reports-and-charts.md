@@ -239,8 +239,8 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 Status: Approved
 
 Checkpoints 2a–2e delivered the approved frozen-prompt pilot. The next review
-covers the phase 3 stage-directory design and the open rerun decision before
-implementation. Bulk migration, hosted tests, and missing-coverage requests
+covers the prepared stage directories. The user authorized implementation.
+A policy for removing obsolete derived files is still open. Bulk migration, hosted tests, and missing-coverage requests
 retain their review points below.
 
 ### Design and ownership
@@ -336,7 +336,7 @@ report consumes that saved output.
 
 3. **Review the stage-directory design, then prove it with small examples.**
    Read the revised shared product, technical and requirements files and the
-   grid-specific refinement. Review rerun ownership before implementation.
+   grid-specific refinement. Review rerun ownership before implementing automatic cleanup.
    Retain the completed frozen-prompt pilot for compatibility and offline replay.
 
    - **Stage directories and pass-through.** Verify that a contributor can
@@ -483,7 +483,9 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Demonstrate explicit per-instance skips with both assumed outcomes, measured/combined accounting and distinct chart colors.
 - [x] Review the 2e summary and evaluator-owned skip example. The user accepted the checkpoint for commit.
 - [x] Revise the existing workflow and arithmetic specifications for phase 3 review.
-- [ ] Review the spec and agree on stage-directory rerun behavior before implementation.
+- [x] Review the phase 3 specification and commit the reviewed baseline (`491f583`).
+- [x] Deliver the generation portion of phase 3: model-free ordered preparation,
+  scoped directories, optional analysis reporting, and a reviewable prepared grid.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -740,3 +742,17 @@ must work as a reader's first entry point; shared installation details can be li
   and group memberships. A second test handler accepts different options; a
   report rebuild works with the run handler disabled. Preparing the real demo
   required zero hosted calls.
+
+- Phase 3 generation checkpoint: ordered generation and independent reports are
+  available on the installed CLI. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md)
+  reproduces one structured grid and its answer key. Command-level tests outside
+  Git cover stage order, empty generation, failure propagation, optional reports,
+  nested outputs and separate previews. The complete suite passed (105 tests),
+  including existing frozen-prompt evaluation and report coverage.
+- The version 1 plan and experiment headers remain. An ordered `stages` list
+  in the generation file selects the new preparation format. During this
+  checkpoint handlers update their own directories in place; no general
+  deletion or stale-report detection was introduced. Next are ordered evaluation
+  execution, the handler's completion/resume contract, and the two presentation
+  and batched-recall examples. The prepared grid's report contains workload
+  evidence only.

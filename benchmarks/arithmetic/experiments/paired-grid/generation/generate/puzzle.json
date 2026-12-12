@@ -1,0 +1,271 @@
+{
+  "id": "square-4-seed-42076",
+  "seed": 42076,
+  "spec": {
+    "size": 4,
+    "calculations": 1,
+    "repeat": 1,
+    "modulus": 7,
+    "rule_rows": null,
+    "tail": 0,
+    "width": null,
+    "height": null
+  },
+  "program": {
+    "modulus": 7,
+    "definitions": [
+      {
+        "id": "l5",
+        "constant": 0,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "x9",
+        "constant": 5,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "c5",
+        "constant": 6,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "y9",
+        "constant": 4,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "g9",
+        "constant": 6,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "i2",
+        "constant": 5,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "h6",
+        "constant": 0,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "h8",
+        "constant": 1,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "u5",
+        "constant": 3,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "r2",
+        "constant": 5,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "l0",
+        "constant": 2,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "k1",
+        "constant": 1,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "m4",
+        "constant": 5,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "w6",
+        "constant": 6,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "x5",
+        "constant": 3,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "a5",
+        "constant": 5,
+        "arguments": [],
+        "functions": ""
+      },
+      {
+        "id": "j9",
+        "constant": null,
+        "arguments": [
+          "m4",
+          "u5"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "g6",
+        "constant": null,
+        "arguments": [
+          "k1",
+          "a5"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "h2",
+        "constant": null,
+        "arguments": [
+          "l5",
+          "c5"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "z5",
+        "constant": null,
+        "arguments": [
+          "l0",
+          "w6"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "q7",
+        "constant": null,
+        "arguments": [
+          "u5",
+          "m4"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "b6",
+        "constant": null,
+        "arguments": [
+          "l0",
+          "k1"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "y1",
+        "constant": null,
+        "arguments": [
+          "r2",
+          "i2"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "l7",
+        "constant": null,
+        "arguments": [
+          "w6",
+          "h8"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "f3",
+        "constant": null,
+        "arguments": [
+          "h2",
+          "a5"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "y6",
+        "constant": null,
+        "arguments": [
+          "q7",
+          "l7"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "t2",
+        "constant": null,
+        "arguments": [
+          "z5",
+          "l0"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "z6",
+        "constant": null,
+        "arguments": [
+          "k1",
+          "x5"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "m0",
+        "constant": null,
+        "arguments": [
+          "z6",
+          "y6"
+        ],
+        "functions": "G"
+      },
+      {
+        "id": "x0",
+        "constant": null,
+        "arguments": [
+          "l7",
+          "j9"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "v7",
+        "constant": null,
+        "arguments": [
+          "q7",
+          "y1"
+        ],
+        "functions": "F"
+      },
+      {
+        "id": "t3",
+        "constant": null,
+        "arguments": [
+          "h2",
+          "a5"
+        ],
+        "functions": "G"
+      }
+    ],
+    "outputs": [
+      "m0",
+      "x0",
+      "v7",
+      "t3"
+    ]
+  },
+  "answer": [
+    0,
+    1,
+    4,
+    0
+  ]
+}
