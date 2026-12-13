@@ -2,6 +2,8 @@
 
 An arithmetic evaluation gives a model a grid of numbers and formulas and asks for an ordered tuple of integers. Each measured attempt is tool-free. A **setting** defines generator parameters, a **seed** selects a puzzle at that setting, and a **presentation** determines the text or code the model sees. Each model condition has its own results. A comparison selects which measurements to show.
 
+The grid benchmark adopts the [shared workflow](../../../docs/development/specifications/benchmark-workflow/product-spec.md) for dispatch and the scored facilities for model-backed comparisons. Its generators, keys, workload metrics, repeat rules and charts are arithmetic contracts. A generation-only workload report requires neither model observations nor a score file.
+
 ## Task families and comparisons
 
 An arithmetic grid consists of given values, formulas, and an ordered list of
@@ -24,6 +26,23 @@ comparison matches work while changing the window height. A source-placement
 comparison can vary how far the same definitions appear apart in the prompt.
 Each comparison identifies the properties held fixed and those that change with the generator parameter.
 
+### Sliding-window parameters and bounds
+
+The sliding-window generator accepts integer settings. The following limits apply to this family. They do not constrain other benchmark handlers.
+
+| Configuration | Symbol | Interpretation |
+| --- | --- | --- |
+| `width` | W | Number of columns, 2 through 256 inclusive. |
+| `height` | H | Positive number of starting rows. It must exceed `calculations`. |
+| `size` | — | Square shorthand. An explicit width or height takes precedence for that dimension. If `size` is null, both dimensions are required. |
+| `calculations` | K | Binary operations per cell, with `1 ≤ K < H` so each phase can draw distinct input positions. |
+| `rule_rows` | P | Positive number of rule phases. A null or omitted value uses H. |
+| `repeat` | R | Number of complete cycles, at least zero. This changes the puzzle, independently of model measurement repeats. |
+| `tail` | Q | Additional rows after the complete cycles, default zero, with `0 ≤ Q < P`. |
+| `modulus` | M | Integer from 2 through 2²⁶ inclusive, default 7, preserving exact JavaScript arithmetic. |
+
+The generated row count is `R × P + Q`. The number of generated cells `W × (R × P + Q)` must be between 1 and 10,000. Starting cells are excluded. [Grid identity](requirements.md#agb-001)
+
 ## Presentations
 
 | Presentation | What the model sees |
@@ -35,7 +54,9 @@ Each comparison identifies the properties held fixed and those that change with 
 | Ordered compact JavaScript | Unrolled declarations with numeric assignments evaluated in chronological order, followed by the output statement. |
 | Shuffled compact JavaScript | Permuted declarations with deferred, cached formulas that resolve forward references when the output is requested. |
 
-**Paired-grid example.** The [working generation recipe](../experiments/paired-grid/generation.json) prepares one structured puzzle and answer key. Its optional analysis report can be built from saved metrics before model execution. The two evaluation configurations below are proposed. In `evaluations/table-medium/evaluation.json`, the stage with `id = "render"` sets the grid handler option `presentation = "positional-table"`. The second evaluation sets `presentation = "javascript"`. These names belong to the example grid handler. Each stage reads the same prepared instance, and each score identifies the actual prompt hash. An optional analysis report can render the puzzle's workload before either evaluation sends a request. [Complete proposed configuration](../../../docs/development/specifications/benchmark-workflow/product-spec.md#configure-generation-and-evaluation-stages--proposed)
+**Paired-grid example.** The [generation recipe](../experiments/paired-grid/generation.json) declares one top-level `instance` with `id`, `seed` and `spec`. The `generate` stage saves `puzzle.json`. The `analyze` stage reads it and saves `metrics.json`. The optional `workload` report consumes the stage named by its `source_stage` option and writes `tables/workload.md` inside its report directory. These filenames and options belong to the grid handlers.
+
+**Evaluation extension for review.** Each of two evaluations reads the same saved program and key. One grid handler selects `presentation = "positional-table"` and the other `presentation = "javascript"`. Each result identifies the actual prompt hash. The shared stage interface has no `presentation` field. [Paired-grid configuration and example extension](../../../docs/development/specifications/benchmark-workflow/product-spec.md#example--paired-grid-preparation)
 
 Renderings of a matched puzzle share the expected ordered answer and retain
 separate prompt identities. The table pair changes placement and addresses.
@@ -69,7 +90,7 @@ The four-prompt experiment uses the current frozen-prompt workflow. The followin
 | --- | --- |
 | `generation.json` → `stages.render.use` | `gridbench.workflow:render_instances` reads `options.instances`. Each instance supplies `id`, `setting`, `seed`, `spec`, `variant`, and optional metadata. `variant` selects ordered or shuffled compact JavaScript. |
 | Instance `spec` | Accepts `size` or explicit `width` and `height`, `calculations` per cell, `repeat`, `modulus`, `rule_rows` and `tail`. `repeat` advances through rule cycles. Evaluation `execution.repeats` counts measurements of the same instance. |
-| Evaluation and scoring | The plan ID selects the evaluation document, which names the model, effort, Crystal agent and overrides. The experiment selects `gridbench.sweep:grade`. |
+| Evaluation and scoring | The evaluation ID in the plan selects the evaluation document, which names the model, effort, Crystal agent and overrides. The experiment selects `gridbench.sweep:grade`. |
 | Grouping and reporting | `groups.json` freezes membership. `reports/per-model.json` and `reports/summary.json` each set `stages.report.use` and handler options for fields, tables and charts. In the model profile, `sections` separates groups into tables, `rows` assigns row groups, and `panels` assigns chart groups. |
 
 For the shipped `plans/luna-terra.json`, `benchmark-workflow execute --plan PLAN --evaluation gpt-6-luna-medium-flex --remaining` fills missing measurements for that evaluation. `--new-run` collects independent observations. Durable attempts accumulate in `evaluations/<id>/results/scores.json`, with corresponding revisions in `conditions.json`. Raw journals belong to `runs/<plan-id>/`. `benchmark-workflow report --plan PLAN --with-summary` reads saved evidence offline and writes `evaluations/<id>/results/report/report.md` and `comparisons/luna-terra/report/report.md`. Prerequisites for this example are Python 3.10+ and the `plots` extra, with the configured provider and credentials additionally required for hosted submissions. [Generation configuration](../shuffled-javascript/experiments/structure-pilot/generation.json) · [Pilot instructions and reports](../shuffled-javascript/experiments/structure-pilot/README.md) · [Shared post-run layout](../../../docs/development/specifications/benchmark-workflow/product-spec.md#files-after-execution)
@@ -128,7 +149,7 @@ arithmetic dependency depth. [Table requirement](requirements.md#agb-003)
 - **Result points/raw** gives solved seed points and exact correct/scored
   attempts. Unscored counts appear separately. The experiment's repeat rule determines point resolution.
   For example, the historical three-repeat sweep calls a point solved with two or more correct attempts.
-  A single-attempt point uses that score. Scored misses, unscored requests, skipped observations and inferred outcomes remain distinguishable.
+  A single-attempt point uses that score. Scored misses, unscored requests, skipped observations and assumed outcomes remain distinguishable.
 - **Reasoning correct/all** includes the mean reasoning tokens among correct
   attempts with usage and a labeled diagnostic mean for the applicable set of
   attempts with usage. Each mean identifies its denominator. The historical band mean uses
@@ -157,19 +178,17 @@ it to another frozen band. A regrouped analysis is explicitly selected.
 
 The arithmetic grouping contract is tracked in [AGB-005](requirements.md#agb-005).
 
-The full comparison distinguishes measured pass/fail, assumed pass/fail, and
-unknown or unresolved outcomes. The author supplies instance metadata and evaluation options. The grid run
-handler emits classified points. Combined counts use the saved point results and their provenance. Existing measured evidence for the same prompt takes precedence.
+For the scored grid comparison, a saved `basis: "assumed"` with `outcome: "pass"` or `"fail"` supplies an assumed outcome only when no scored measurement takes precedence. An explicit `basis: "unclassified"` with `outcome: null` records a skipped instance without assigning pass or fail. With no active attempts this appears as **unknown**. Active attempts that fail to decide the point are **unresolved**. The standalone pilot uses the broader label **Unresolved** for undecided points, including those without attempts. Existing `inference` and `inferred_*` configuration and data names refer to assumptions. A measured-only comparison suppresses assumptions in the displayed outcome population.
 
 Measured attempt accuracy uses correct/scored attempts. Measured point accuracy
 uses the declared repeated-attempt resolution rule. In the pilot, a point needs a strict majority of the larger of the requested repeat target and the number of active scored attempts. A point with incomplete or tied evidence can remain unresolved. A combined result counts
-measured-pass points plus inferred-pass points over the unique selected cohort,
+measured-pass points plus assumed-pass points over the unique selected cohort,
 with unknown and unresolved coverage retained.
 
 **Hypothetical counting example.** For 70 single-attempt points,
-10 measured passes, 40 measured fails, 10 inferred passes, and 10 inferred fails
+10 measured passes, 40 measured fails, 10 assumed passes, and 10 assumed fails
 give `20/70` combined and `10/50` measured. No reasoning tokens, costs, or raw
-attempts are invented for inferred points. A profile may show either statistic
+attempts are invented for assumed points. A profile may show either statistic
 or their breakdown with explicit labels; full data retains them all.
 
 <a id="historical-comparison-scope"></a>
@@ -196,12 +215,12 @@ The primary charts use comparable axis scales for the control and each focused d
 
 The default arithmetic charts use circular dots for observations. Outcome colors are dark green for
 measured pass, red for measured fail, light
-green for inferred pass, orange for inferred fail, and gray for unknown or
-unscored. When approved inferences apply, the profiles support measured-only and separately labeled combined views and correlations. The selected profile decides which to
-show and records its choice. Each inference retains its evidence and policy.
+green for assumed pass, orange for assumed fail, and gray for unknown or
+unscored. When approved assumptions apply, the profiles support measured-only and separately labeled combined views and correlations. The selected profile decides which to
+show and records its choice. Each assumption retains its evidence and policy.
 Additional quantitative metrics normally use their own panels. An optional third encoding uses a common marker outline scale.
 
-Association statistics use the raw x and y values and their product, grouped by the applicable cohort, model, effort, presentation and direction. Each view identifies the statistic, analysis unit, counts and unavailable values. Near the sampled transition, the comparison reports pass/fail workload overlap, the role of masking, and reasoning usage among correct attempts. Paired claims require verified matching samples and compatible
+The pilot reports use Spearman rank correlation for eligible series. The statistical method for a historical analysis remains the one specified for that study. The choice of Spearman for newly calculated historical comparisons remains under review. Association statistics use the raw x and y values and their product, grouped by the applicable cohort, model, effort, presentation and direction. Each view identifies the statistic, analysis unit, counts and unavailable values. Near the sampled transition, the comparison reports pass/fail workload overlap, the role of masking, and reasoning usage among correct attempts. Paired claims require verified matching samples and compatible
 conditions. The Task 180 comparison labels the different execution routes.
 
 ### Secondary and historical charts

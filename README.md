@@ -27,6 +27,7 @@ measured metrics. Both commands run locally.
 - [Prepare a structured grid and rebuild its analysis report](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)
+- [Benchmark workflow specification](docs/development/specifications/benchmark-workflow/product-spec.md) and [handler implementations](docs/development/benchmark-handlers.md)
 - [Contributor documentation guide](docs/development/documentation.md)
 
 ## Factual recall

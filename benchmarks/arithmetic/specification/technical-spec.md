@@ -1,11 +1,8 @@
 # Arithmetic Grid Benchmark technical specification
 
-Implementation scope: current grid generators, renderers, analyzer and report adapters, with the paired structured-input adapter marked as proposed.
-
 The [product specification](product-spec.md) defines the benchmark and the
 reporting conventions. This page specifies the generator, scoring, analysis,
-and arithmetic-specific stage contracts. The shared workflow owns stage
-selection, runtime execution, publication, and common provenance.
+and arithmetic-specific stage contracts. The workflow dispatches handlers. The model-backed grid evaluations use shared runtime and scoring facilities.
 [Shared workflow technical specification](../../../docs/development/specifications/benchmark-workflow/technical-spec.md)
 
 ## Frozen program and generator
@@ -21,7 +18,7 @@ without following a dependency back to itself.
 For a sliding-window grid, let `W` be the width, `H` the number of starting and
 lookback rows, `K` the number of calculations per cell, `P` the number of rule
 phases, `R` the full repeats, `Q` the partial-cycle tail, and `M` the modulus.
-Resolve these parameters before generating any instance.
+The [sliding-window parameter contract](product-spec.md#sliding-window-parameters-and-bounds) defines the input names and limits.
 
 - The generator supplies `W × H` givens in `[0, M)` and samples each phase's
   `W × (K + 1)` operand references without replacement from that window.
@@ -179,10 +176,9 @@ reasoning means from the reported values for the selected population, retain
 reported zeroes, and show the count with usage. Estimated cost sums available
 attempt estimates in the declared population, with coverage for the count of
 estimates. Keep unavailable means and totals blank. Charts label the selected
-point aggregation and treatment of skipped, unscored, and inferred outcomes.
+point aggregation and treatment of skipped, unscored, and assumed outcomes.
 
-The Task 180 import and focused comparison propose Spearman correlation per
-model, effort, presentation, and direction, with one point per frozen prompt.
+The pilot scatter plots calculate Spearman correlations for eligible series. The candidate Spearman analysis for newly calculated historical comparisons groups one point per frozen prompt by model, effort, presentation and direction.
 Use ranks with averaged ties and correlate them for each applicable raw axis
 and its product. For repeated observations, use the fraction correct among
 scored attempts for accuracy and mean correct-attempt usage for efficiency.
@@ -190,7 +186,7 @@ Unavailable or constant series yield an unavailable result in the proposed
 view. Preserve the historical statistics with their original method. The
 legacy archive's within-band separation counts a correct/wrong pair as full
 credit when the correct instance has the smaller metric, half credit for a
-tie, and zero otherwise. This proposal is for review with the pilot.
+tie, and zero otherwise. The pilot implementation establishes the computation for that profile only.
 
 The four-prompt model report uses `gridbench.model_report:render`. Its profile
 selects field IDs and display labels, frozen grouping roles, and named chart
@@ -209,23 +205,25 @@ The pilot summary uses `gridbench.comparison_report:render` with its own
 evaluation within the configured group. `measured_points` uses measured passes
 over resolved points, `raw` uses correct/scored attempts, and `combined_points`
 uses passes over the selected cohort. A measured-only comparison has zero
-inferred passes and fails. `points.json` distinguishes unknown and unresolved
+assumed passes and fails. `points.json` distinguishes unknown and unresolved
 states and links each point to the active and original attempts. A whole-cohort
 chart places the same frozen instances in each evaluation panel; a chart of
 correct-answer reasoning omits undefined ordinates.
 
-### Comparison statistics and inference populations
+<a id="comparison-statistics-and-inference-populations"></a>
+
+### Comparison statistics and assumed outcomes
 
 For a selected unique instance cohort `C`, let `MP` and `MF` be measured pass and
 fail points resolved by the experiment's repeat policy; let `IP` and `IF` be
-inferred pass and fail points. Keep unknown and unresolved points distinct.
+assumed pass and fail points. Keep unknown and unresolved points distinct.
 Measured instance accuracy is `MP / (MP + MF)` when that denominator is positive.
 Combined instance success is `(MP + IP) / |C|`, with coverage for points that
-have neither a resolved measured nor an inferred result. This does not classify
+have neither a resolved measured nor an assumed result. This does not classify
 unknowns as failures. Attempt accuracy remains a separate `correct/scored`
 statistic and uses no synthetic attempts.
 
-The pilot evaluator consumes `metadata.difficulty` and plan-entry `run.options`
+The standalone adapter labels an undecided point `Unresolved`. The comparison adapter refines that state to `Unknown` if the active attempt list is empty. An unclassified point retains its null outcome in its selection record. The pilot evaluator consumes `metadata.difficulty` and plan-entry `run.options`
 and exports one `basis`/`outcome` record per skipped instance. The comparison
 reads that saved evaluator result; the metadata is descriptive and is excluded
 from prompt bytes and reference answers. Measured evidence takes precedence. Render an assumed pass
@@ -233,20 +231,8 @@ light green and an assumed fail orange on charts with available coordinates.
 Measured correlations use measured accuracy only. Both counts enter the combined
 cohort view as specified above. Reasoning and cost statistics always use actual request evidence.
 
-## Code and evidence ownership
+<a id="code-and-evidence-ownership"></a>
 
-| Responsibility | Current code or evidence |
-| --- | --- |
-| Generate immutable samples | `gridbench.generate`, `gridbench.loop`, and `gridbench.rectangle`. Portable family settings live in generation configs. |
-| Render and supply source maps | `gridbench.loop_render`, with matched renderings derived from the same program. |
-| Verify and measure | `gridbench.analyze`, `gridbench.loop_analyze`, `gridbench.loop_trace`, and the rectangular shape measurement in `gridbench.rectangle`. |
-| Stage, execute, and score | `gridbench.loop_shape_matrix_stage`, `gridbench.loop_shape_evaluate`, and `gridbench.sweep` contain existing entry points. They use the Crystal Lattice adapter and shared runner in `recallbench`. |
-| Import and backfill | `gridbench.loop_trace_archive` replays frozen samples, checks the prompt and answer, and when local journals are available checks the logged prompt. Join new metrics using verified prompt identity and preserve original scored outcomes. Record analyzer version and backfill coverage. |
-| Report | The pilot uses `gridbench.model_report:render` and `gridbench.comparison_report:render`. `gridbench.workflow_report` supplies shared arithmetic reporting helpers. Definition of the stage-owned analysis report remains part of the paired example. |
+## Evidence identity across renderings
 
-The shared workflow can dispatch these functions through common stage contracts.
-The arithmetic benchmark owns reusable stage code. An experiment owns any
-custom selection, backfill, or reporting stages unique to it and their options.
-Keep archive drivers with their evidence, and use reviewed family or local
-stages to reproduce published results. The Task 180 experiment records its
-legacy scripts, inputs, and verification data. [Shuffled cutoff experiment](../shuffled-cutoff/experiment.md)
+The reusable grid code separates program identity from layout-dependent data. Backfill joins the archived sample to the exact prompt and answer, verifies the request journal when available, and records the analyzer revision and coverage. A renderer or layout change requires a fresh prompt identity check. A new measurement cannot inherit the earlier presentation’s score solely because both reference the same puzzle. [Cutoff evidence](../shuffled-cutoff/experiment.md#inputs-and-coverage) · [Implementation references](../../../docs/development/benchmark-handlers.md)
