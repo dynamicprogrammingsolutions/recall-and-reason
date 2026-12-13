@@ -1,0 +1,14 @@
+F(x,y) = (x+y) mod 7; G(x,y) = (x*y) mod 7.
+r1v1 means row 1, value column 1 in the displayed matrix. References may point to cells that appear later. Integers are given values.
+
+Row | v1 | v2 | v3 | v4
+1 | 4 | 5 | F(r2v1,r4v1) | 5
+2 | 6 | 6 | G(r2v4,r4v4) | G(r7v3,r2v2)
+3 | 5 | 3 | 1 | 3
+4 | 1 | 0 | 2 | 5
+5 | 5 | G(r1v2,r3v4) | F(r6v3,r4v3) | F(r3v4,r1v2)
+6 | F(r3v3,r3v2) | F(r4v3,r3v3) | G(r4v3,r2v1) | G(r5v4,r1v3)
+7 | F(r1v4,r3v1) | 6 | 0 | F(r3v3,r4v4)
+8 | OUT_A = G(r6v1,r6v4) | OUT_B = F(r1v3,r5v2) | OUT_C = F(r5v4,r7v1) | OUT_D = G(r2v4,r4v4)
+
+Return only OUT_A, OUT_B, OUT_C, OUT_D as comma-separated integers in that order.

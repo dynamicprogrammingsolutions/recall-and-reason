@@ -1,0 +1,8 @@
+{
+  "evaluation": "table-medium",
+  "puzzle_id": "square-4-seed-42076",
+  "puzzle_sha256": "73e936f123fa33e185bb6fa1ffd80b3f3082380ff572ed54492bc74ea26dc21c",
+  "presentation": "shuffled-table",
+  "renderer": "positional-matrix-v4",
+  "prompt_sha256": "073f8c92620fd338e51a957357b8a5fc938e608214f22c5d3c5c9128af74e73a"
+}

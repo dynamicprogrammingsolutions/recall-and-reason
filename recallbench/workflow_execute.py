@@ -10,7 +10,8 @@ from uuid import uuid4
 
 from .runner import json_write
 from .workflow import Context, read_json
-from .workflow_plan import inspect_plan
+from .workflow_plan import inspect_plan, resolve_plan
+from .workflow_evaluation import OrderedPlan
 from .workflow_results import (
     configured_paths,
     exclusive_directory,
@@ -197,13 +198,25 @@ def execute_plan(
     prepare_only=False,
 ):
     plan = plan.resolve()
-    resolved = inspect_plan(
+    resolved = resolve_plan(
         plan,
         evaluation_ids=evaluation_ids,
-        require_frozen_samples=True,
+        run_dir=workspace,
         discover_results=False,
         results_dir=results_dir,
     )
+    if isinstance(resolved, OrderedPlan):
+        if (
+            new_run
+            or remaining
+            or retry_unscored
+            or replace is not None
+            or prepare_only
+        ):
+            raise ValueError(
+                "Measurement modes require a scored evaluation. Use execute --plan PLAN for ordered stages."
+            )
+        return resolved.execute()
     if prepare_only:
         if new_run or retry_unscored or replace or remaining:
             raise ValueError("Preparation cannot be combined with request modes")
@@ -286,7 +299,7 @@ def execute_plan(
                 json_write(ledger_path, ledger)
             if not remaining or outcome["submitted"] or outcome["state"] != "complete":
                 outcomes[key] = outcome
-        status = inspect_plan(plan, results_dir=results_dir)
+        status = inspect_plan(plan, run_dir=workspace, results_dir=results_dir)
         return {
             "execution": str(ledger_path),
             "evaluations": outcomes,
@@ -311,7 +324,7 @@ def execute_main(argv):
     parser.add_argument(
         "--results-dir",
         type=Path,
-        help="Override the configured durable score destination",
+        help="Override the configured results directory, optionally with {evaluation}",
     )
     parser.add_argument(
         "--new-run",
@@ -353,7 +366,7 @@ def execute_main(argv):
     )
     print(json.dumps(result, indent=2))
     if any(
-        entry["state"] == "unscored-attempts"
+        entry.get("state") == "unscored-attempts"
         for entry in result["evaluations"].values()
     ):
         raise SystemExit(1)

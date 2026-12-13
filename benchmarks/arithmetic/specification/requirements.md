@@ -6,7 +6,7 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="agb-001"></a>AGB-001 | An author can evaluate different presentations of the same structured grid. Its seed, parameters, puzzle identity, and ordered answer key are shared across the selected mathematical, positional-table, and JavaScript forms. Each result identifies its own presentation and exact request. | In progress | Partial | Partial | [Program and answer key][grid-generation] and [renderers][render-test] checked separately. Two configured evaluations pending. |
+| <a id="agb-001"></a>AGB-001 | An author can evaluate different presentations of the same structured grid. Its seed, parameters, puzzle identity, and ordered answer key are shared across the selected mathematical, positional-table, and JavaScript forms. Each result identifies its own presentation and exact request. | In progress | Partial | Partial | [Prepared key][grid-generation] and [paired CLI renderings][grid-evaluation] verified together, including table references and Node output. Scored comparison pending. |
 | <a id="agb-002"></a>AGB-002 | A reader can distinguish listed, traced, and effective calculations, quantify masking, and reproduce the grid's dependency, state, and action measures for the stated presentation and trace strategy. | Implemented | Automated | Documented | [Worked trace and masking][trace-test] and [metric definitions][metrics]. |
 | <a id="agb-005"></a>AGB-005 | Arithmetic comparisons identify the workload bands, experimental directions, presentations, and control or treatment cohorts to which an instance belongs. Historical listed-work bands remain distinguishable from effective-work bands when metrics are backfilled. Overlap and reuse follow [BWF-010][membership]. | In progress | Partial | Partial | [Frozen groups][groups], [backfill][group-test] and [grouping contract][grouping]. Final historical views pending. |
 
@@ -33,7 +33,7 @@ The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-t
 [tables]: product-spec.md#statistics-and-report-tables
 [primary]: product-spec.md#primary-charts
 [secondary]: product-spec.md#secondary-and-historical-charts
-[render-test]: ../../../tests/test_loop_render_suite.py
+[grid-evaluation]: ../../../tests/test_workflow_evaluation.py
 [trace-test]: ../../../tests/test_loop_trace.py
 [group-test]: ../../../tests/test_workflow_plan.py
 [table-test]: ../../../tests/test_model_reports.py

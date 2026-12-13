@@ -5,6 +5,7 @@ The [workflow specification](specifications/benchmark-workflow/product-spec.md) 
 ## Workflow dispatch
 
 - [`workflow_generation.py`](../../recallbench/workflow_generation.py) resolves ordered generation and named generation reports. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md) runs its [local handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) without any model calls.
+- [`workflow_evaluation.py`](../../recallbench/workflow_evaluation.py) resolves ordered evaluation definitions and their directories for both inspection and execution. [`render`](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) reads the prepared grid through `ctx.stage_dir("generate")` and writes each prompt to `ctx.output_dir`. The example has no model or scoring dependency.
 - [`workflow_execute.py`](../../recallbench/workflow_execute.py) orchestrates the frozen-prompt measurement workflow. [`workflow_points.py`](../../recallbench/workflow_points.py) forwards the configured condition and options to the selected evaluator. The [pilot evaluator](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py) demonstrates explicit skips.
 - [`workflow_report.py`](../../recallbench/workflow_report.py) and [`workflow_comparison.py`](../../recallbench/workflow_comparison.py) resolve standalone and comparison evidence for the frozen-prompt profiles.
 

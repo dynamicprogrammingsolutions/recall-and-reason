@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "javascript-medium",
+  "title": "Shuffled compact JavaScript",
+  "stages": [
+    {
+      "id": "render",
+      "use": "../../stages/grid.py:render",
+      "options": {
+        "presentation": "javascript"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "table-medium",
+  "title": "Shuffled positional table",
+  "stages": [
+    {
+      "id": "render",
+      "use": "../../stages/grid.py:render",
+      "options": {
+        "presentation": "positional-table"
+      }
+    }
+  ]
+}

@@ -1,24 +1,44 @@
-# Paired grid preparation
+# One grid, two presentations
 
-This experiment prepares one reproducible sliding-window grid for a future comparison of positional-table and JavaScript presentations. Its current plan contains generation and analysis only. The saved program and answer key are shared inputs for those presentations. The workload table describes the puzzle before any model calls.
+This example prepares one sliding-window grid and renders it as a [positional table](evaluations/table-medium/results/render/prompt.txt) and [compact JavaScript](evaluations/javascript-medium/results/render/prompt.txt). Both evaluations read the same saved program. The example runs offline and stops after rendering. The evaluation IDs are plan selectors. No model, effort or credentials are needed.
 
-From the repository root in an activated Python 3.10+ environment, install the package with `python -m pip install -e .`. Each command below runs offline.
+## Reproduce the prompts
+
+From the repository root in an activated Python 3.10+ environment, install the package with `python -m pip install -e .`. Then run:
 
 ```bash
 plan=benchmarks/arithmetic/experiments/paired-grid/plans/grid.json
 benchmark-workflow inspect --plan "$plan"
 benchmark-workflow prepare --plan "$plan"
+benchmark-workflow execute --plan "$plan"
+```
+
+Inspection shows the selected evaluations, their stage directories and the optional workload report. Preparation saves the program, key and metrics. Execution reads that program and writes two `prompt.txt` files. Only trusted configurations and Python handlers should be used, including for offline reports.
+
+| File relative to the experiment | Meaning |
+| --- | --- |
+| [generation.json](generation.json) | Seed, grid parameters and ordered generation stages. |
+| [generation/generate/puzzle.json](generation/generate/puzzle.json) | Shared program and ordered answer key. |
+| [generation/analyze/metrics.json](generation/analyze/metrics.json) | Workload measurements and SHA-256 of the prepared puzzle. |
+| [evaluations/table-medium/evaluation.json](evaluations/table-medium/evaluation.json) | Selects the `positional-table` presentation. |
+| [evaluations/javascript-medium/evaluation.json](evaluations/javascript-medium/evaluation.json) | Selects the `javascript` presentation. |
+| [Table metadata](evaluations/table-medium/results/render/presentation.json) and [JavaScript metadata](evaluations/javascript-medium/results/render/presentation.json) | Compare `puzzle_sha256` for the shared input and `prompt_sha256` for each distinct request text. |
+
+## Select an evaluation or output location
+
+The checked-in puzzle is sufficient to rerender a single presentation. This command writes only the table into `preview/table-medium/render/`:
+
+```bash
+benchmark-workflow execute --plan "$plan" --evaluation table-medium \
+  --results-dir 'preview/{evaluation}'
+```
+
+Omit `--evaluation` to render both. This example's [renderer](stages/grid.py) uses one `prompt.txt` per output directory. With a single shared path it refuses to replace the other evaluation’s prompt. Use `{evaluation}` for separate destinations. A custom handler can manage shared files differently.
+
+## Rebuild the optional workload report
+
+```bash
 benchmark-workflow report --plan "$plan" --stage generation/analyze --report workload
 ```
 
-Inspection lists both stage directories and the named report directory. Preparation runs `generate` and then `analyze`. The separate report command reads the saved metrics and writes the workload table. An optional `--output preview` on the report command writes `preview/generation/analyze/reports/workload/tables/workload.md` relative to the working directory.
-
-| File beneath this experiment | Role |
-| --- | --- |
-| [generation.json](generation.json) | Declares the seed, grid parameters, ordered stages and optional report. |
-| [stages/grid.py](stages/grid.py) | Defines the program, metrics and table formats. |
-| [generation/generate/puzzle.json](generation/generate/puzzle.json) | Contains the structured arithmetic definitions, ordered outputs and verified key. |
-| [generation/analyze/metrics.json](generation/analyze/metrics.json) | Records the puzzle file hash and listed, traced and effective work. |
-| [generation/analyze/reports/workload/tables/workload.md](generation/analyze/reports/workload/tables/workload.md) | Displays the counts from the saved analysis. |
-
-Changing the seed or grid parameters and running `prepare` updates the prepared data. Run the report command to update its table. To retain two revisions side by side, copy the experiment directory before editing the recipe. No runtime credentials or plotting dependencies are needed for this example.
+The [workload table](generation/analyze/reports/workload/tables/workload.md) reads saved metrics. `--output preview` writes `preview/generation/analyze/reports/workload/tables/workload.md` instead. Neither evaluation reads this report. After changing the generation recipe, rerun preparation and then the desired evaluations and reports. The runner reuses existing directories and leaves unrelated files intact.

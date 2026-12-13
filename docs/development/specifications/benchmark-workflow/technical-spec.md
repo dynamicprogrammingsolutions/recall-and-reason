@@ -14,7 +14,7 @@ Stage artifacts required for a later operation remain accessible outside the dis
 
 The generation loader distinguishes a version 1 named mapping from an ordered list by the type of `stages`. Ordered declarations are checked for unique local IDs, callable reference syntax and object-valued options before execution. Available local source references can be hashed during inspection without importing them. Only an invoked handler needs executable code. An unavailable optional reporter therefore need not block preparation.
 
-A selected handler is resolved from its installed module or its declaring document’s relative Python path. Dispatch supplies a context plus the implementation’s keyword options. The output directory exists before the call. A raised exception stops the sequence. A generation operation holds an exclusive lock on its experiment directory during dispatch. That lock does not coordinate unrelated experiments targeting a shared store.
+A selected handler is resolved from its installed module or its declaring document’s relative Python path. Dispatch supplies a context plus the implementation’s keyword options. The output directory exists before the call. A raised exception stops the sequence. An ordered generation, evaluation or generation-report operation holds an exclusive lock on its experiment directory during dispatch. That lock does not coordinate unrelated experiments targeting a shared store.
 
 The stage sequence never requires prompt indexing, model access, scoring or a file inventory. Zero-stage generation leaves the input document available as data. The general evaluation path must reach the configured handler before any facility-specific expansion into measurement slots. Report dispatch reads saved artifacts independently of upstream execution. This permits analysis-only reports and evaluators whose request sequence depends on earlier calls. [BWF-002](requirements.md#bwf-002) · [BWF-016](requirements.md#bwf-016) · [BWF-021](requirements.md#bwf-021)
 
@@ -24,9 +24,11 @@ Loading a Python file executes its module body. Function invocation and imports 
 
 ### Evaluation integration decisions
 
-The evaluation owns request construction and the boundary of a repeat. General dispatch carries the selected operation, input definition and evaluation settings. An evaluator that offers incremental execution can reconcile coverage itself or call a reusable measurement facility. Inspection of the configured structure needs no evaluator-specific interpretation. A claim about completed work requires the semantics of the evaluator or of its selected facility.
+The plan resolver branches on the generation declaration before frozen-sample loading. Ordered plans resolve selected evaluation documents and validate stage declarations before dispatch. Each evaluation resolves its runtime workspace and durable root with the same path resolver used by inspection. The stage invocation binds the declaring evaluation file as the origin of local callable and relative file references. `stage_dir` resolves evaluation paths using the original result override so that a template can expand with a different evaluation ID. The dispatcher has no dependency on a Crystal runtime configuration, prepared prompt manifest or score table.
 
-Two interface questions remain for the evaluation design. The first is how the execution context exposes operation flags and the resolved evaluation to custom code. The second is how an evaluator can optionally supply coverage to inspection without submitting requests. These questions do not imply a required `list_instances()` method, trial ledger format or completion callback. The separate scored-store merge command has its own pending CLI decision.
+The handler receives the evaluation document, original generation document, resolved roots and current stage directory. Zero generation stages require no synthetic input artifact. Inspection reports the resolved layout without importing evaluation handlers. Execution reuses the same declarations, invokes each stage in order and returns the resolved evaluation descriptions on success. Measurement-mode requests are rejected for ordered plans until the evaluation-specific semantics are defined.
+
+The remaining design questions concern how execution-specific operations reach the evaluator and how it can optionally provide coverage for inspection. No file-existence test can infer trial completion. Independent scored-store merge syntax is a separate decision.
 
 ### Frozen-prompt compatibility
 

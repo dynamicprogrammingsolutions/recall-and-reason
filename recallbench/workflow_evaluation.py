@@ -1,0 +1,138 @@
+"""Resolve and run ordered evaluation stages without assuming a scoring format."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
+
+from .workflow_documents import Documents, identifier
+from .workflow_generation import (
+    GenerationContext,
+    GenerationWorkflow,
+    Stage,
+    declarations,
+)
+from .workflow_results import configured_paths, exclusive_directory
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    path: Path
+    config: dict
+    stages: dict[str, Stage]
+    run_dir: Path
+    results_dir: Path
+
+    def description(self) -> dict:
+        return {
+            "id": self.config["id"],
+            "title": self.config["title"],
+            "config": str(self.path),
+            "run_dir": str(self.run_dir),
+            "results_dir": str(self.results_dir),
+            "stages": [
+                stage.describe(self.results_dir) for stage in self.stages.values()
+            ],
+        }
+
+
+@dataclass(frozen=True)
+class EvaluationContext(GenerationContext):
+    evaluation: Evaluation
+
+    @property
+    def evaluation_config(self) -> dict:
+        return self.evaluation.config
+
+    @property
+    def results_dir(self) -> Path:
+        return self.evaluation.results_dir
+
+    @property
+    def run_dir(self) -> Path:
+        return self.evaluation.run_dir
+
+
+@dataclass(frozen=True)
+class OrderedPlan:
+    path: Path
+    generation: GenerationWorkflow
+    evaluations: dict[str, Evaluation]
+    files: dict[str, str]
+    results_override: Path | None
+
+    @classmethod
+    def resolve(
+        cls,
+        documents: Documents,
+        plan_path: Path,
+        generation: GenerationWorkflow,
+        evaluation_ids: Iterable[str],
+        run_dir: Path | None,
+        results_dir: Path | None,
+    ) -> OrderedPlan:
+        plan = generation.plan
+        entries = plan.get("evaluations")
+        if not isinstance(entries, dict):
+            raise ValueError("An evaluation plan must declare an evaluations mapping")
+        selected = list(evaluation_ids) or list(entries)
+        if set(selected) - entries.keys() or len(set(selected)) != len(selected):
+            raise ValueError("Select distinct evaluation IDs from the plan")
+        evaluations = {}
+        for key in selected:
+            identifier(key, "evaluation ID")
+            entry = entries[key]
+            reference = entry["evaluation"] if isinstance(entry, dict) else entry
+            path = documents.file(plan_path, reference)
+            config = documents.document(path, "evaluation")
+            if config["id"] != key:
+                raise ValueError(f"Evaluation entry and document IDs differ: {key}")
+            if not isinstance(config.get("title"), str) or not config["title"].strip():
+                raise ValueError(f"Missing evaluation title: {key}")
+            stages = declarations(
+                config.get("stages"), path, documents, allow_reports=True
+            )
+            scratch, results = configured_paths(
+                generation.experiment,
+                generation.experiment_path,
+                plan["id"],
+                key,
+                run_dir,
+                results_dir,
+            )
+            evaluations[key] = Evaluation(path, config, stages, scratch, results)
+        return cls(plan_path, generation, evaluations, documents.files, results_dir)
+
+    def evaluation_descriptions(self) -> dict:
+        return {
+            key: evaluation.description()
+            for key, evaluation in self.evaluations.items()
+        }
+
+    def description(self) -> dict:
+        return {
+            "plan": {"id": self.generation.plan["id"], "config": str(self.path)},
+            "experiment": {
+                "id": self.generation.experiment["id"],
+                "config": str(self.generation.experiment_path),
+            },
+            "generation": self.generation.description(),
+            "selected_evaluations": list(self.evaluations),
+            "evaluations": self.evaluation_descriptions(),
+            "files": self.files,
+        }
+
+    def execute(self) -> dict:
+        with exclusive_directory(self.generation.experiment_path.parent):
+            for evaluation in self.evaluations.values():
+                for stage in evaluation.stages.values():
+                    context = EvaluationContext(
+                        config=evaluation.path,
+                        workspace=evaluation.results_dir / stage.id,
+                        workflow=self.generation,
+                        results_override=self.results_override,
+                        evaluation=evaluation,
+                    )
+                    stage.invoke(context)
+        return {"evaluations": self.evaluation_descriptions()}

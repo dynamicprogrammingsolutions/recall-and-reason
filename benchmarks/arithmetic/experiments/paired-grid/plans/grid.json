@@ -3,5 +3,8 @@
   "kind": "evaluation-plan",
   "id": "grid",
   "experiment": "../experiment.json",
-  "evaluations": {}
+  "evaluations": {
+    "table-medium": "../evaluations/table-medium/evaluation.json",
+    "javascript-medium": "../evaluations/javascript-medium/evaluation.json"
+  }
 }

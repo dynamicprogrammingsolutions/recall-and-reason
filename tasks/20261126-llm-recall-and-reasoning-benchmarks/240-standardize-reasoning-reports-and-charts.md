@@ -238,10 +238,10 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-Checkpoints 2a–2e delivered the approved frozen-prompt pilot. The next review
-covers the prepared stage directories. The user authorized implementation.
-A policy for removing obsolete derived files is still open. Bulk migration, hosted tests, and missing-coverage requests
-retain their review points below.
+Checkpoints 2a–2e delivered the frozen-prompt pilot. The next review covers
+3b, the paired-grid renderings and the ordered evaluation handler contract.
+Model submission, recovery extensions, reporting and migration remain in
+later checkpoints.
 
 ### Design and ownership
 
@@ -406,12 +406,15 @@ work; independent approved work can continue.
 
 ### Implementation decisions and open questions
 
-- **Open before phase 3 implementation:** review rerun behavior for a stage
-  containing both durable data and independently generated reports. The shared
-  technical spec proposes retaining earlier evidence and reports until an
-  explicit rebuild and describes replacement-on-success for derived data.
-  Record the decision before implementing cleanup or stale-report handling.
-
+- **Stage reruns:** the workflow creates or reuses the configured directory.
+  Handlers own their files and any write coordination. There is no implicit
+  cleanup, inventory or rebuild of nested reports. Shared paths are intentional
+  when configured. The grid example preserves the first evaluation's prompt
+  if another evaluation attempts to use that same fixed filename.
+- **Open before 3c:** how execution handlers receive measurement-mode requests
+  and optionally expose trial coverage for inspection. Recovery semantics stay
+  with the evaluator. Named evaluation and comparison reports follow in 3d.
+  Independent scored-store merge syntax remains a separate decision.
 
 - **Approved direction:** separate experiment, evaluation, run, and comparison
   ownership; configuration-driven per-model/summary reports; complete frozen
@@ -486,6 +489,12 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Review the phase 3 specification and commit the reviewed baseline (`491f583`).
 - [x] Deliver the generation portion of phase 3: model-free ordered preparation,
   scoped directories, optional analysis reporting, and a reviewable prepared grid.
+- [x] Commit the reviewed handler and facility contracts (`5a1fb77`).
+- [x] 3b: dispatch and inspect selected evaluation stages, including evaluation
+  configuration, prepared inputs, path overrides and handler-owned output.
+- [x] 3b: verify both renderings of one prepared grid through the public CLI,
+  compare bytes and answers, and document the new working example.
+- [ ] Review 3b before model execution, recovery and reporting extensions.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -756,3 +765,18 @@ must work as a reader's first entry point; shared installation details can be li
   execution, the handler's completion/resume contract, and the two presentation
   and batched-recall examples. The prepared grid's report contains workload
   evidence only.
+
+- Checkpoint 3b dispatches ordered evaluation stages through `execute --plan`
+  and resolves selected paths in `inspect`. The order and scoped directory
+  conventions apply without requiring an agent, job list, or score record.
+  The four focused CLI tests exercise both saved presentations, third-party
+  stage options, zero-stage pass-through, shared and overridden paths, and
+  failure behavior. The grid renderer reads the frozen program directly.
+- 3b verification: 109 tests passed. The table’s displayed addresses mapped
+  to the prepared program, and the independent table evaluator and Node.js
+  both returned `0,1,4,0`. Both prompts matched the reference renderings
+  byte-for-byte, including the earlier JavaScript pilot prompt. The documented
+  CLI commands reproduced all paired artifacts from a temporary copy. The two
+  frozen-prompt model reports, their comparison and the manual-skip comparison
+  rebuilt with identical Markdown. Ruff and whitespace checks passed. No
+  hosted calls were made. Scoring and model execution remain outside 3b.

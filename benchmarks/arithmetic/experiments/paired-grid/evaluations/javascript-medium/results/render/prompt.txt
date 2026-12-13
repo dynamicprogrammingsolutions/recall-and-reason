@@ -1,0 +1,37 @@
+What does this JavaScript print? Return only the comma-separated integers.
+
+const F=(a,b)=>(a+b)%7,G=(a,b)=>a*b%7;
+const M=f=>{let x;return ()=>x??(x=f());};
+const y9=4;
+const m4=5;
+const l7=M(()=>F(w6,h8));
+const r2=5;
+const w6=6;
+const c5=6;
+const f3=M(()=>G(h2(),a5));
+const h2=M(()=>G(l5,c5));
+const i2=5;
+const x5=3;
+const k1=1;
+const u5=3;
+const h8=1;
+const h6=0;
+const l0=2;
+const a5=5;
+const x9=5;
+const j9=M(()=>G(m4,u5));
+const t2=M(()=>F(z5(),l0));
+const q7=M(()=>F(u5,m4));
+const z6=M(()=>F(k1,x5));
+const b6=M(()=>F(l0,k1));
+const z5=M(()=>G(l0,w6));
+const y6=M(()=>G(q7(),l7()));
+const y1=M(()=>F(r2,i2));
+const g9=6;
+const l5=0;
+const g6=M(()=>F(k1,a5));
+const m0=M(()=>G(z6(),y6()));
+const x0=M(()=>F(l7(),j9()));
+const v7=M(()=>F(q7(),y1()));
+const t3=M(()=>G(h2(),a5));
+console.log(m0()+","+x0()+","+v7()+","+t3());

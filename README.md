@@ -24,7 +24,7 @@ measured metrics. Both commands run locally.
 - [Crystal Lattice setup for hosted runs](docs/crystal-lattice.md)
 - [Procedural reasoning](docs/reasoning.md)
 - [Arithmetic grids and JavaScript presentations](docs/grid-work.md)
-- [Prepare a structured grid and rebuild its analysis report](benchmarks/arithmetic/experiments/paired-grid/README.md)
+- [Render one prepared grid as a positional table and JavaScript](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)
 - [Benchmark workflow specification](docs/development/specifications/benchmark-workflow/product-spec.md) and [handler implementations](docs/development/benchmark-handlers.md)

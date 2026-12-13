@@ -12,7 +12,9 @@ from .workflow_documents import Documents, identifier
 from .workflow_results import configured_paths, exclusive_directory
 
 
-def declarations(rows, owner, documents, *, allow_reports=False):
+def declarations(
+    rows: object, owner: Path, documents: Documents, *, allow_reports: bool = False
+) -> dict[str, Stage]:
     if not isinstance(rows, list):
         raise ValueError(f"Expected an ordered list of declarations in {owner}")
     result = {}
@@ -52,6 +54,22 @@ class Stage:
     use: str
     options: dict
     reports: dict[str, Stage]
+
+    def describe(self, root: Path) -> dict:
+        directory = root / self.id
+        return {
+            "id": self.id,
+            "use": self.use,
+            "output_dir": str(directory),
+            "reports": {
+                name: str(directory / "reports" / name) for name in self.reports
+            },
+        }
+
+    def invoke(self, context: Context) -> None:
+        handler, _ = implementation(self.use, context)
+        context.workspace.mkdir(parents=True, exist_ok=True)
+        handler(context, **self.options)
 
 
 @dataclass(frozen=True)
@@ -94,30 +112,15 @@ class GenerationWorkflow:
     def description(self):
         return {
             "config": str(self.config),
-            "stages": [
-                {
-                    "id": stage.id,
-                    "use": stage.use,
-                    "output_dir": str(self.root / stage.id),
-                    "reports": {
-                        name: str(self.root / stage.id / "reports" / name)
-                        for name in stage.reports
-                    },
-                }
-                for stage in self.stages.values()
-            ],
+            "stages": [stage.describe(self.root) for stage in self.stages.values()],
         }
-
-    def invoke(self, stage, directory, results_dir=None):
-        context = GenerationContext(self.config, directory, self, results_dir)
-        handler, _ = implementation(stage.use, context)
-        directory.mkdir(parents=True, exist_ok=True)
-        handler(context, **stage.options)
 
     def prepare(self):
         with exclusive_directory(self.experiment_path.parent):
             for stage in self.stages.values():
-                self.invoke(stage, self.root / stage.id)
+                stage.invoke(
+                    GenerationContext(self.config, self.root / stage.id, self, None)
+                )
         return self.description()
 
     def report(self, selector, name, output=None, results_dir=None):
@@ -130,28 +133,38 @@ class GenerationWorkflow:
         base = self.root if output is None else output.resolve() / "generation"
         directory = base / key / "reports" / name
         with exclusive_directory(self.experiment_path.parent):
-            self.invoke(stage.reports[name], directory, results_dir)
+            stage.reports[name].invoke(
+                GenerationContext(self.config, directory, self, results_dir)
+            )
         return {"report": name, "output_dir": str(directory)}
 
 
 @dataclass(frozen=True)
 class GenerationContext(Context):
     workflow: GenerationWorkflow
-    results_dir: Path | None
+    results_override: Path | None
 
     @property
-    def output_dir(self):
+    def results_dir(self) -> Path | None:
+        return self.results_override
+
+    @property
+    def run_dir(self) -> Path | None:
+        return None
+
+    @property
+    def output_dir(self) -> Path:
         return self.workspace
 
     @property
-    def experiment_dir(self):
+    def experiment_dir(self) -> Path:
         return self.workflow.experiment_path.parent
 
     @property
-    def generation_config(self):
+    def generation_config(self) -> dict:
         return self.workflow.generation_config
 
-    def stage_dir(self, stage_id, *, evaluation=None):
+    def stage_dir(self, stage_id: str, *, evaluation: str | None = None) -> Path:
         identifier(stage_id, "stage ID")
         if evaluation is None:
             if stage_id not in self.workflow.stages:
@@ -165,7 +178,8 @@ class GenerationContext(Context):
             self.workflow.experiment_path,
             self.workflow.plan["id"],
             evaluation,
-            results_dir=self.results_dir,
+            run_dir=self.run_dir,
+            results_dir=self.results_override,
         )
         return root / stage_id
 

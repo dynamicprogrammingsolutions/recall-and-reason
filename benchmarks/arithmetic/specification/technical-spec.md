@@ -53,6 +53,8 @@ selection depends on measured work, liveness, density, or a cycle filter.
 
 In the paired preparation example, the generation stage persists the program with seed, parameters, puzzle identity, ordered output cells and reference key, or a verified equivalent representation. The example uses `gridbench.loop_render.expand` and an independent `gridbench.loop_analyze.evaluate` key. A second stage reads the saved definitions, checks the key against the reference trace, and emits presentation-independent workload counts and the puzzle checksum. Attach layout-dependent spans and prompt hashes to the specific render. A reused archived measurement must match both the actual rendering and its measured condition. [Puzzle identity](requirements.md#agb-001)
 
+The example evaluation handler reads the serialized `Program` from `generation/generate/puzzle.json` and reconstructs its definitions and ordered outputs. It applies the saved seed to the same shuffle for both renderings. `table_prompt` resolves displayed addresses, while `javascript_prompt` emits the compact deferred form. The handler writes UTF-8 bytes to `prompt.txt` and records `evaluation`, `puzzle_id`, `puzzle_sha256`, `presentation`, `renderer` and `prompt_sha256` in `presentation.json`. The two digests cover the prepared file and the exact prompt bytes respectively. Each evaluation owns a separate output directory by default. This renderer checks the existing evaluation ID before replacing fixed-name outputs.
+
 The chronological representation and the reference evaluator share the same
 program. Unrolled positional tables rewrite references using the displayed row
 and column of each definition. Shuffling uses a seeded permutation of givens

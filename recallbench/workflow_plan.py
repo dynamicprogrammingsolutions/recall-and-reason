@@ -9,6 +9,7 @@ from .runner import json_write
 from .workflow import read_json
 from .workflow_documents import Documents, identifier
 from .workflow_generation import GenerationWorkflow
+from .workflow_evaluation import OrderedPlan
 from .workflow_points import point_snapshot
 from .workflow_groups import coverage, group_coverage, validate_groups
 from .workflow_runtime import checked_scores, frozen_index
@@ -24,7 +25,12 @@ from .workflow_results import (
 )
 
 
-def inspect_plan(
+def inspect_plan(plan_path: Path, **options) -> dict:
+    resolved = resolve_plan(plan_path, **options)
+    return resolved.description() if isinstance(resolved, OrderedPlan) else resolved
+
+
+def resolve_plan(
     plan_path: Path,
     *,
     evaluation_ids=(),
@@ -35,7 +41,8 @@ def inspect_plan(
     include_comparison_rows=False,
     saved_points_only=False,
     require_frozen_samples=False,
-):
+    run_dir=None,
+) -> OrderedPlan | dict:
     documents = Documents()
     plan_path = plan_path.resolve()
     plan, experiment_path, experiment = documents.plan_and_experiment(plan_path)
@@ -48,34 +55,9 @@ def inspect_plan(
             raise ValueError(
                 "Evaluation measurements for ordered-stage plans are not implemented yet"
             )
-        entries = plan.get("evaluations")
-        if not isinstance(entries, dict):
-            raise ValueError("An evaluation plan must declare an evaluations mapping")
-        selected = list(evaluation_ids) or list(entries)
-        if set(selected) - entries.keys() or len(set(selected)) != len(selected):
-            raise ValueError("Select distinct evaluation IDs from the plan")
-        evaluations = {}
-        for key in selected:
-            identifier(key, "evaluation ID")
-            entry = entries[key]
-            reference = entry["evaluation"] if isinstance(entry, dict) else entry
-            path = documents.file(plan_path, reference)
-            evaluation = documents.document(path, "evaluation")
-            if evaluation["id"] != key:
-                raise ValueError(f"Evaluation entry and document IDs differ: {key}")
-            evaluations[key] = {
-                "id": key,
-                "config": str(path),
-                "title": evaluation["title"],
-            }
-        return {
-            "plan": {"id": plan["id"], "config": str(plan_path)},
-            "experiment": {"id": experiment["id"], "config": str(experiment_path)},
-            "generation": generation.description(),
-            "selected_evaluations": selected,
-            "evaluations": evaluations,
-            "files": documents.files,
-        }
+        return OrderedPlan.resolve(
+            documents, plan_path, generation, evaluation_ids, run_dir, results_dir
+        )
     sample_path = documents.file(experiment_path, experiment["inputs"]["samples"])
     samples = frozen_index(read_json(sample_path))
     groups = None
@@ -255,7 +237,12 @@ def inspect_plan(
         ):
             raise ValueError(f"Declare model and effort conditions: {key}")
         scratch, destination = configured_paths(
-            experiment, experiment_path, plan["id"], key, results_dir=results_dir
+            experiment,
+            experiment_path,
+            plan["id"],
+            key,
+            run_dir=run_dir,
+            results_dir=results_dir,
         )
         condition = (
             condition_record(evaluation, crystal_config, scoring, grader_path)
@@ -406,6 +393,9 @@ def inspect_main(argv):
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--execution", type=Path)
     parser.add_argument(
+        "--run-dir", type=Path, help="Resolve an alternative execution workspace"
+    )
+    parser.add_argument(
         "--results-dir",
         type=Path,
         help="Inspect results from an alternative destination",
@@ -420,6 +410,7 @@ def inspect_main(argv):
         args.plan,
         evaluation_ids=args.evaluation,
         execution_path=args.execution,
+        run_dir=args.run_dir,
         results_dir=args.results_dir,
         comparison_path=args.comparison,
     )

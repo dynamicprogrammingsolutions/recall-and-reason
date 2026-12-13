@@ -155,7 +155,7 @@ def shuffle(program: Program, seed: int) -> tuple[Definition, ...]:
     return (*prefix, *program.definitions[cut:])
 
 
-def _table(program: Program, definitions: tuple[Definition, ...]) -> str:
+def table_prompt(program: Program, definitions: tuple[Definition, ...]) -> str:
     width = len(program.outputs)
     locations = {
         cell.id: f"r{i // width + 1}v{i % width + 1}"
@@ -258,10 +258,10 @@ def render_variants(puzzle: Puzzle) -> dict[str, str]:
     program = expand(puzzle)
     mixed = shuffle(program, puzzle.seed)
     return {
-        "ordered-table": _table(program, program.definitions),
+        "ordered-table": table_prompt(program, program.definitions),
         "ordered-compact-js": javascript_prompt(
             program, program.definitions, defer=False
         ).text,
-        "shuffled-table": _table(program, mixed),
+        "shuffled-table": table_prompt(program, mixed),
         "shuffled-compact-js": javascript_prompt(program, mixed, defer=True).text,
     }

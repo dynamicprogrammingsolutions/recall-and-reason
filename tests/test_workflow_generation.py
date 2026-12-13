@@ -15,7 +15,7 @@ EXAMPLE = (
 )
 
 
-class GenerationWorkflowTests(unittest.TestCase):
+class OrderedWorkflowCase(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -24,7 +24,9 @@ class GenerationWorkflowTests(unittest.TestCase):
         shutil.copytree(
             EXAMPLE,
             self.root,
-            ignore=shutil.ignore_patterns("generation", "__pycache__"),
+            ignore=shutil.ignore_patterns(
+                "generation", "results", "runs", "__pycache__"
+            ),
         )
         self.plan = self.root / "plans/grid.json"
         self.recipe = self.root / "generation.json"
@@ -52,6 +54,8 @@ class GenerationWorkflowTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         return json.loads(run.stdout)
 
+
+class GenerationWorkflowTests(OrderedWorkflowCase):
     def test_prepared_grid_and_independent_report_from_public_commands(self):
         layout = self.cli("inspect")["generation"]
         self.assertEqual([x["id"] for x in layout["stages"]], ["generate", "analyze"])

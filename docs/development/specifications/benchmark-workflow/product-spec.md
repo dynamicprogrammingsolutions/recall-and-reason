@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-**Implementation note.** Ordered generation, generation reports and the frozen-prompt workflow are available. Ordered evaluation execution, named reports on evaluation stages and comparisons, and the complete independent-store merge are targets. The [requirements](requirements.md) track delivery and verification.
+**Implementation note.** Ordered preparation, evaluation dispatch, generation reports and the frozen-prompt workflow are available. Measurement modes for custom stages, named reports on evaluation stages and comparisons, and the complete independent-store merge are targets. The [requirements](requirements.md) track delivery and verification.
 
 ## Concepts and ownership
 
@@ -34,7 +34,7 @@ Version 1 plan, experiment, evaluation and comparison documents have an `id` and
 
 ### Trust and external effects
 
-A `use` reference can load an installed Python module or a local Python file. Configurations, profiles, and referenced code require the same trust as a Python program run by the caller. The workflow provides no sandbox. An offline operation may execute Python and access local files. The no-provider-call guarantees below assume conforming handlers. The generation inspector reads declarations without running handlers. Frozen-prompt inspection can run an evaluator’s classification logic when a saved classification is absent. Report generation runs the selected reporter.
+A `use` reference can load an installed Python module or a local Python file. Configurations, profiles, and referenced code require the same trust as a Python program run by the caller. The workflow provides no sandbox. An offline operation may execute Python and access local files. The no-provider-call guarantees below assume conforming handlers. Inspection of ordered generation and evaluation stages reads declarations without running handlers. Frozen-prompt inspection can run an evaluator’s classification logic when a saved classification is absent. Report generation runs the selected reporter.
 
 <a id="obtain-fresh-measurements"></a>
 <a id="use-separate-output-locations"></a>
@@ -97,7 +97,15 @@ The invocation is `handler(ctx, **options)`. An artifact-producing handler may r
 
 `inputs`, `outputs`, and `entry` are optional naming conventions. An implementation may accept them in its options. The dispatcher does not require an inventory of files or an entry document.
 
-**Evaluation-specific inputs.** Evaluation handlers need access to the selected evaluation definition, its resolved paths and the requested operation. A handler may read a prepared artifact with `ctx.stage_dir("generate")` or consume its own key in `ctx.generation_config`. An evaluator supporting incremental execution determines what remains and which prior evidence is compatible. It can use the scored facilities below or its own domain-specific logic. The exact binding for evaluation settings and operation flags, and the interface for exposing custom coverage to inspection, remain open. No mandatory callback or common trial schema is assumed.
+An evaluation stage also receives the following members. Its `use` and paths passed to `ctx.path(...)` resolve relative to the evaluation file, even when the generation and plan files live elsewhere.
+
+| Evaluation context member | Meaning |
+| --- | --- |
+| `ctx.evaluation_config` | The selected evaluation document, including its `id`, `title`, ordered declarations and any handler-owned settings. |
+| `ctx.results_dir` | The resolved results root for this evaluation. `ctx.output_dir` is the stage’s directory beneath it. |
+| `ctx.run_dir` | The resolved disposable plan workspace. A stage can create it if required. Resolving the path alone creates no run journal. |
+
+An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. The operation flags for custom measurement handlers and optional inspection of their coverage remain open.
 
 <a id="select-a-stage-or-named-report"></a>
 
@@ -107,20 +115,24 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 
 | Operation | Effect |
 | --- | --- |
-| `inspect --plan PLAN` | Lists resolved stage and report directories without invoking generation handlers. Measurement coverage depends on the selected execution facility. |
+| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and their report directories without invoking ordered handlers. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
 | `prepare --plan PLAN` | Runs generation in order. With an empty list it creates no stage artifacts. |
-| `execute --plan PLAN --evaluation ID` | Selects the evaluation procedure. The evaluator determines whether an operation requires provider access. |
+| `execute --plan PLAN --evaluation ID` | Runs only the selected evaluation’s declared stages. The selector may be repeated. With no selector, all plan entries run. Preparation and reports are separate operations. The returned `evaluations` map identifies the dispatched stages and output paths. |
 | `report --plan PLAN --stage generation/STAGE --report REPORT` | Builds the named report from saved generation artifacts, even before model execution. `--output DIR` redirects it to `DIR/generation/STAGE/reports/REPORT/`. |
 | `report --plan PLAN --stage evaluations/ID/STAGE --report REPORT` | Selects a report owned by an evaluation stage. |
 | `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. |
+
+For an ordered evaluation, the basic `execute` command invokes the selected sequence on each call. The frozen-prompt flags `--remaining`, `--new-run`, `--replace`, `--retry-unscored` and `--prepare-only` are rejected before dispatch. Ordered evaluation does not assume a coverage model.
 
 Named reports are optional and independently runnable from saved data. They make no provider requests. The reporter chooses the layout and any supporting files. A named report such as `accuracy` has no implicit link to a per-model profile. A handler may interpret a `profile` option or accept its own fields directly. [BWF-021](requirements.md#bwf-021)
 
 <a id="example--one-grid-two-presentations"></a>
 
-### Example — paired-grid preparation
+<a id="example--paired-grid-preparation"></a>
 
-The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paired-grid/README.md) supplies these three documents. The `instance` and `source_stage` keys belong to its Python handlers. Its plan contains no model evaluations.
+### Example — paired-grid preparation and rendering
+
+The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses the following configuration. The `instance`, `source_stage` and `presentation` keys belong to its Python handlers. Both evaluations render a prompt and stop before model submission.
 
 `plans/grid.json`
 
@@ -130,7 +142,10 @@ The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paire
   "kind": "evaluation-plan",
   "id": "grid",
   "experiment": "../experiment.json",
-  "evaluations": {}
+  "evaluations": {
+    "table-medium": "../evaluations/table-medium/evaluation.json",
+    "javascript-medium": "../evaluations/javascript-medium/evaluation.json"
+  }
 }
 ```
 
@@ -186,50 +201,63 @@ def workload(ctx, *, source_stage):
     )
 ```
 
-### Example — evaluation extension for review
+<a id="example--evaluation-extension-for-review"></a>
 
-This illustrative extension adds two evaluation files, their handlers and a comparison to the preparation-only example. The following `plans/grid.json` declares the additional references.
+### Example — evaluation declarations and rendered evidence
+
+`evaluations/table-medium/evaluation.json`
 
 ```json
 {
   "version": 1,
-  "kind": "evaluation-plan",
-  "id": "grid",
-  "experiment": "../experiment.json",
-  "evaluations": {
-    "table-medium": "../evaluations/table-medium/evaluation.json",
-    "javascript-medium": "../evaluations/javascript-medium/evaluation.json"
-  },
-  "comparison": "../comparisons/table-and-javascript/comparison.json"
-}
-```
-
-The table evaluation in this example uses a Crystal Lattice agent declared in its adjacent `crystal.json`. The `presentation` option belongs to the example renderer.
-
-```json
-{
-  "version": 1, "kind": "evaluation", "id": "table-medium", "title": "Luna · medium · positional table",
-  "conditions": {"model": "gpt-6-luna", "effort": "medium"},
-  "runtime": {"crystal": "crystal.json", "agent": "api-flex-reason", "overrides": {
-    "model": "gpt-6-luna", "reasoning_effort": "medium", "enable_flex_processing": true}},
-  "execution": {"repeats": 1, "concurrency": 1,
-                "requests_per_minute": 60, "timeout_seconds": 900},
+  "kind": "evaluation",
+  "id": "table-medium",
+  "title": "Shuffled positional table",
   "stages": [
-    {"id": "render", "use": "../../stages/grid.py:render", "options": {"presentation": "positional-table"}},
-    {"id": "execute", "use": "../../stages/grid.py:evaluate"},
-    {"id": "score", "use": "../../stages/grid.py:score", "reports": [
-      {"id": "accuracy", "use": "../../stages/grid.py:accuracy"}]}
+    {
+      "id": "render",
+      "use": "../../stages/grid.py:render",
+      "options": {
+        "presentation": "positional-table"
+      }
+    }
   ]
 }
 ```
 
-The second evaluation selects `javascript` as its `presentation` option and has a distinct ID and title. These are grid-specific stage names and options. A comparison can select an author-provided reporter through this illustrative `comparison.json`.
+`evaluations/javascript-medium/evaluation.json`
 
 ```json
-{"version":1,"kind":"comparison","id":"table-and-javascript","title":"One grid, two presentations",
- "experiment":"../../experiment.json",
- "reports":[{"id":"model-comparison","use":"../../stages/grid.py:compare"}]}
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "javascript-medium",
+  "title": "Shuffled compact JavaScript",
+  "stages": [
+    {
+      "id": "render",
+      "use": "../../stages/grid.py:render",
+      "options": {
+        "presentation": "javascript"
+      }
+    }
+  ]
+}
 ```
+
+The example command `benchmark-workflow execute --plan plans/grid.json` reads `generation/generate/puzzle.json` once per evaluation and produces the following files. The generator and report are not invoked by this command.
+
+```text
+evaluations/
+  table-medium/results/render/
+    prompt.txt
+    presentation.json
+  javascript-medium/results/render/
+    prompt.txt
+    presentation.json
+```
+
+The grid handler records a shared puzzle identity and checksum and a separate presentation ID, renderer version and prompt checksum. Its fixed filenames require separate destinations for different evaluations. If an existing `presentation.json` names a different evaluation, this handler refuses to overwrite the prompt. The shared dispatcher still permits handlers that deliberately combine outputs at one destination.
 
 **Alternative example — ordered requests.** A generation document containing `{"instances": [{"id": "pair-01", "seed": 7}], "stages": []}` leaves the recipe intact. The evaluator can read `ctx.generation_config["instances"]`, issue two related calls and record latency and usage for each. Only that evaluator determines whether an interrupted pair needs to start over. An accuracy field would have no meaning for this measurement.
 
