@@ -5,26 +5,28 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 from uuid import uuid4
 
 from .runner import json_write
 from .workflow import Context, read_json
-from .workflow_plan import inspect_plan, resolve_plan
 from .workflow_evaluation import OrderedPlan
+from .workflow_plan import inspect_plan, resolve_plan
+from .workflow_points import invoke_run, save_points
 from .workflow_results import (
+    append_measurements,
+    condition_provenance,
     configured_paths,
     exclusive_directory,
-    read_scores,
     matching_rows,
     measurement_slots,
     missing_slots,
-    append_measurements,
-    condition_provenance,
+    read_scores,
     score_digest,
 )
 from .workflow_runtime import frozen_index, score
-from .workflow_points import invoke_run, save_points
 
 
 def relative(owner: Path, target: Path) -> str:
@@ -196,6 +198,7 @@ def execute_plan(
     retry_unscored=False,
     replace=None,
     prepare_only=False,
+    through=None,
 ):
     plan = plan.resolve()
     resolved = resolve_plan(
@@ -206,17 +209,13 @@ def execute_plan(
         results_dir=results_dir,
     )
     if isinstance(resolved, OrderedPlan):
-        if (
-            new_run
-            or remaining
-            or retry_unscored
-            or replace is not None
-            or prepare_only
-        ):
+        if new_run or retry_unscored or replace is not None or prepare_only:
             raise ValueError(
-                "Measurement modes require a scored evaluation. Use execute --plan PLAN for ordered stages."
+                "This measurement mode is only available for frozen-prompt evaluations"
             )
-        return resolved.execute()
+        return resolved.execute(remaining=remaining, through=through)
+    if through is not None:
+        raise ValueError("--through requires an ordered evaluation")
     if prepare_only:
         if new_run or retry_unscored or replace or remaining:
             raise ValueError("Preparation cannot be combined with request modes")
@@ -338,9 +337,14 @@ def execute_main(argv):
     )
     parser.add_argument("--evaluation", action="append", default=[])
     parser.add_argument(
+        "--through",
+        metavar="STAGE",
+        help="Run ordered stages up to and including this ID",
+    )
+    parser.add_argument(
         "--remaining",
         action="store_true",
-        help="Continue all entries in the same execution",
+        help="Fill missing work according to the selected evaluator",
     )
     parser.add_argument(
         "--retry-unscored",
@@ -353,17 +357,20 @@ def execute_main(argv):
         help="Export non-measured point results from the configured evaluator without provider requests",
     )
     args = parser.parse_args(argv)
-    result = execute_plan(
-        args.plan,
-        args.workspace,
-        evaluation_ids=args.evaluation,
-        results_dir=args.results_dir,
-        new_run=args.new_run,
-        replace=args.replace,
-        prepare_only=args.prepare_only,
-        remaining=args.remaining,
-        retry_unscored=args.retry_unscored,
-    )
+    # Keep the CLI result machine-readable when a handler prints progress.
+    with redirect_stdout(sys.stderr):
+        result = execute_plan(
+            args.plan,
+            args.workspace,
+            evaluation_ids=args.evaluation,
+            results_dir=args.results_dir,
+            new_run=args.new_run,
+            replace=args.replace,
+            prepare_only=args.prepare_only,
+            remaining=args.remaining,
+            through=args.through,
+            retry_unscored=args.retry_unscored,
+        )
     print(json.dumps(result, indent=2))
     if any(
         entry.get("state") == "unscored-attempts"

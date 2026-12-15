@@ -1,0 +1,26 @@
+[
+  {
+    "id": "64b8089c464b41dd865e4ef8bca2560e/javascript-medium/gpt-6-luna/medium/square-4-seed-42076/1/1",
+    "evaluation": "javascript-medium",
+    "invocation": "64b8089c464b41dd865e4ef8bca2560e",
+    "sample_id": "square-4-seed-42076",
+    "presentation": "shuffled-compact-js",
+    "input_sha256": "73e936f123fa33e185bb6fa1ffd80b3f3082380ff572ed54492bc74ea26dc21c",
+    "prompt_sha256": "5988730b302bdd770cd525fb3cb1a914e6fc6df2c35e6d5b7aec2cfdd62b2930",
+    "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
+    "status": "succeeded",
+    "repeat": 1,
+    "attempt": 1,
+    "seconds": 9.527,
+    "started_at_unix": 1797198087.199712,
+    "estimated_cost_usd": "0.00009035",
+    "input_tokens": 372,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 287,
+    "reasoning_tokens": 274,
+    "auth_mode": "api",
+    "service_tier": "flex",
+    "observed_effort": null
+  }
+]

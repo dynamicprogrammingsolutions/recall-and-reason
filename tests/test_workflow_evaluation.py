@@ -34,8 +34,12 @@ class OrderedEvaluationTests(OrderedWorkflowCase):
         for key, variant in ((TABLE, "shuffled-table"), (JS, "shuffled-compact-js")):
             path = self.root / "evaluations" / key / "results"
             self.assertFalse(path.exists())
-            selected = self.cli("execute", "--evaluation", key)["evaluations"]
-            self.assertEqual(selected, {key: inspected["evaluations"][key]})
+            selected = self.cli("execute", "--evaluation", key, "--through", "render")[
+                "evaluations"
+            ]
+            self.assertEqual(
+                selected[key]["stages"], inspected["evaluations"][key]["stages"][:1]
+            )
             output = path / "render"
             self.assertEqual(selected[key]["stages"][0]["output_dir"], str(output))
             prompt = (output / "prompt.txt").read_bytes()
@@ -202,7 +206,7 @@ def aggregate(ctx):
             TABLE,
             error="distinct evaluation IDs",
         )
-        self.cli("execute", "--remaining", error="Measurement modes")
+        self.cli("execute", "--new-run", error="only available for frozen-prompt")
         self.cli(
             "execute", "--run-dir", "work/{evaluation}", error="shares one run_dir"
         )
@@ -236,13 +240,23 @@ def aggregate(ctx):
         self,
     ):
         self.cli("prepare")
-        self.cli("execute", "--evaluation", TABLE, "--results-dir", "single")
+        self.cli(
+            "execute",
+            "--evaluation",
+            TABLE,
+            "--through",
+            "render",
+            "--results-dir",
+            "single",
+        )
         prompt = self.outside / "single/render/prompt.txt"
         before = prompt.read_bytes()
         self.cli(
             "execute",
             "--evaluation",
             JS,
+            "--through",
+            "render",
             "--results-dir",
             "single",
             error="Include {evaluation}",

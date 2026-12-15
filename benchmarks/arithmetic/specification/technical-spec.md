@@ -55,6 +55,8 @@ In the paired preparation example, the generation stage persists the program wit
 
 The example evaluation handler reads the serialized `Program` from `generation/generate/puzzle.json` and reconstructs its definitions and ordered outputs. It applies the saved seed to the same shuffle for both renderings. `table_prompt` resolves displayed addresses, while `javascript_prompt` emits the compact deferred form. The handler writes UTF-8 bytes to `prompt.txt` and records `evaluation`, `puzzle_id`, `puzzle_sha256`, `presentation`, `renderer` and `prompt_sha256` in `presentation.json`. The two digests cover the prepared file and the exact prompt bytes respectively. Each evaluation owns a separate output directory by default. This renderer checks the existing evaluation ID before replacing fixed-name outputs.
 
+The paired-grid `execute` and `score` handlers read back the rendered prompt and verify its hash and the prepared puzzle checksum. The sample passed to the single-prompt facility binds its presentation, puzzle ID and input checksum to that prompt and the locally held ordered key. Both handlers resolve the same scoring revision. The submission stage writes only attempt metadata to `execute/observations.json`. The grader writes allowlisted score records under `score/`, including presentation and input identity. Only the private runtime journal contains the submitted response. [Single-prompt contract](../../../docs/development/specifications/benchmark-workflow/product-spec.md#single-prompt-measurements-in-ordered-stages)
+
 The chronological representation and the reference evaluator share the same
 program. Unrolled positional tables rewrite references using the displayed row
 and column of each definition. Shuffling uses a seeded permutation of givens

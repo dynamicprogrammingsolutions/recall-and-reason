@@ -238,10 +238,11 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-Checkpoints 2a–2e delivered the frozen-prompt pilot. The next review covers
-3b, the paired-grid renderings and the ordered evaluation handler contract.
-Model submission, recovery extensions, reporting and migration remain in
-later checkpoints.
+Checkpoint 3b is committed as `e04029d`. The user requested the next checkpoint
+following the proposal for two real Luna calls and a separate offline pair.
+3c covers ordered evaluation execution and scoring, recovery, and one fresh
+Luna medium API/Flex request per presentation. Named evaluation and comparison
+reports, historical migration and additional paid measurements remain outside 3c.
 
 ### Design and ownership
 
@@ -411,10 +412,14 @@ work; independent approved work can continue.
   cleanup, inventory or rebuild of nested reports. Shared paths are intentional
   when configured. The grid example preserves the first evaluation's prompt
   if another evaluation attempts to use that same fixed filename.
-- **Open before 3c:** how execution handlers receive measurement-mode requests
-  and optionally expose trial coverage for inspection. Recovery semantics stay
-  with the evaluator. Named evaluation and comparison reports follow in 3d.
-  Independent scored-store merge syntax remains a separate decision.
+- **3c execution:** preserve the existing table and JavaScript evaluation IDs.
+  The inclusive `--through render` prefix supports inspection without model calls.
+  An ordered handler receives the remaining-work request and owns its decision
+  to resume or submit. Structural inspection remains independent of domain
+  coverage. Verify with a deterministic interrupted two-call trial and a
+  separate live trial per presentation, including offline reuse after export.
+- Optional custom coverage inspection and independent merge command syntax
+  remain separate decisions. Named evaluation and comparison reports follow in 3d.
 
 - **Approved direction:** separate experiment, evaluation, run, and comparison
   ownership; configuration-driven per-model/summary reports; complete frozen
@@ -494,7 +499,15 @@ must work as a reader's first entry point; shared installation details can be li
   configuration, prepared inputs, path overrides and handler-owned output.
 - [x] 3b: verify both renderings of one prepared grid through the public CLI,
   compare bytes and answers, and document the new working example.
-- [ ] Review 3b before model execution, recovery and reporting extensions.
+- [x] Review and commit 3b before continuing to 3c.
+- [x] 3c: support inclusive execution prefixes and evaluator-owned remaining work.
+- [x] 3c: extend the existing paired-grid evaluations with the shared runtime,
+  private attempt journals and durable score exports. Prove interruption recovery
+  and per-call accounting with an offline two-call trial.
+- [x] 3c: run one fresh Luna medium API/Flex request per rendering, compare the
+  exact submitted prompts, verify grading, usage and route, and confirm a
+  no-submission `--remaining` execution after removing disposable state in a copy.
+- [ ] Review 3c before adding named evaluation and comparison reports.
 - [ ] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -780,3 +793,29 @@ must work as a reader's first entry point; shared installation details can be li
   frozen-prompt model reports, their comparison and the manual-skip comparison
   rebuilt with identical Markdown. Ruff and whitespace checks passed. No
   hosted calls were made. Scoring and model execution remain outside 3b.
+
+- Checkpoint 3c executed one new GPT-6 Luna request per presentation using
+  `api-flex-reason` with requested medium effort. Both exact prompt hashes and
+  the plaintext submitted requests matched the 3b renderings. Both answered
+  `0,1,4,0` correctly. Both routes recorded API/Flex. Observed effort was
+  unavailable. The table recorded 365 input, 467 output and 451 reasoning tokens
+  with an estimated $0.000135. JavaScript recorded 372 input, 287 output and
+  274 reasoning tokens with an estimated $0.00009035. These are demonstration
+  trials, insufficient to compare presentation performance. The private
+  journals are ignored. A temporary copy without `runs/` reused the complete
+  results with zero runtime connections and unchanged artifact hashes.
+- `--through` is inclusive and checked for all selected evaluations before any
+  stage runs. A handler receives `ctx.remaining` and owns its unit of recovery.
+  The [offline example](../../examples/ordered-pair/README.md) records real local
+  byte counts for a deterministic prefix cache. An interrupted attempt retains
+  the first call and starts both calls again on recovery. This is separate from
+  the shared prompt facility, which reuses a complete submitted response if
+  interrupted before score export.
+- Final 3c verification: 118 tests passed. The CLI reproduced preparation,
+  both prompts and the workload table, then made zero submissions in a copy
+  with the completed exports and no private journals. Both local ordered-pair
+  calls were retained once across two remaining-work invocations. The two
+  model reports, measured comparison and manual-skip comparison rebuilt as
+  identical Markdown. Both condition references match the configured Crystal
+  files byte-for-byte. Raw responses and private journals remain ignored.
+  The 3d evaluation and comparison report checkpoint waits for review.

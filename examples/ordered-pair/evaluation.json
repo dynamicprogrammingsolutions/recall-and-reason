@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "local-pair",
+  "title": "Deterministic ordered pair",
+  "stages": [
+    {"id": "trial", "use": "pair.py:trial", "options": {"repeats": 1}}
+  ]
+}

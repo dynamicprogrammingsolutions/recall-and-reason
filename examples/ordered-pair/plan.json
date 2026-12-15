@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "pair",
+  "experiment": "experiment.json",
+  "evaluations": {"local-pair": "evaluation.json"}
+}

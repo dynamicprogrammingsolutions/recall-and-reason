@@ -1,0 +1,5 @@
+{
+  "prefix": "One shared prefix",
+  "suffixes": ["first question", "second question"],
+  "stages": []
+}

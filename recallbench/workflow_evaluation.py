@@ -40,6 +40,7 @@ class Evaluation:
 @dataclass(frozen=True)
 class EvaluationContext(GenerationContext):
     evaluation: Evaluation
+    remaining: bool = False
 
     @property
     def evaluation_config(self) -> dict:
@@ -123,9 +124,16 @@ class OrderedPlan:
             "files": self.files,
         }
 
-    def execute(self) -> dict:
+    def execute(self, *, remaining: bool = False, through: str | None = None) -> dict:
+        if through is not None:
+            # Validate every selection before calling even the first handler.
+            for key, evaluation in self.evaluations.items():
+                if through not in evaluation.stages:
+                    raise ValueError(f"Unknown stage {through!r} in evaluation {key}")
+        dispatched = {}
         with exclusive_directory(self.generation.experiment_path.parent):
-            for evaluation in self.evaluations.values():
+            for key, evaluation in self.evaluations.items():
+                stages = []
                 for stage in evaluation.stages.values():
                     context = EvaluationContext(
                         config=evaluation.path,
@@ -133,6 +141,11 @@ class OrderedPlan:
                         workflow=self.generation,
                         results_override=self.results_override,
                         evaluation=evaluation,
+                        remaining=remaining,
                     )
                     stage.invoke(context)
-        return {"evaluations": self.evaluation_descriptions()}
+                    stages.append(stage.describe(evaluation.results_dir))
+                    if stage.id == through:
+                        break
+                dispatched[key] = {**evaluation.description(), "stages": stages}
+        return {"evaluations": dispatched}

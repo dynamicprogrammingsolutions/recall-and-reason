@@ -2,7 +2,28 @@
   "version": 1,
   "kind": "evaluation",
   "id": "table-medium",
-  "title": "Shuffled positional table",
+  "title": "GPT-6 Luna · medium · positional table (API · Flex)",
+  "conditions": {
+    "model": "gpt-6-luna",
+    "effort": "medium"
+  },
+  "runtime": {
+    "crystal": "crystal.json",
+    "agent": "api-flex-reason",
+    "overrides": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "enable_flex_processing": true
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 1,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900,
+    "expected_auth_mode": "api",
+    "expected_service_tier": "flex"
+  },
   "stages": [
     {
       "id": "render",
@@ -10,6 +31,17 @@
       "options": {
         "presentation": "positional-table"
       }
+    },
+    {
+      "id": "execute",
+      "use": "../../stages/grid.py:submit"
+    },
+    {
+      "id": "score",
+      "use": "../../stages/grid.py:score"
     }
-  ]
+  ],
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  }
 }

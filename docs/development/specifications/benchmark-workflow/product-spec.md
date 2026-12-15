@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-**Implementation note.** Ordered preparation, evaluation dispatch, generation reports and the frozen-prompt workflow are available. Measurement modes for custom stages, named reports on evaluation stages and comparisons, and the complete independent-store merge are targets. The [requirements](requirements.md) track delivery and verification.
+**Implementation note.** Ordered evaluations support stage prefixes and evaluator-defined remaining work. Named reports on evaluation stages and comparisons, and the complete independent-store merge, are targets. The [requirements](requirements.md) track delivery and verification.
 
 ## Concepts and ownership
 
@@ -104,8 +104,9 @@ An evaluation stage also receives the following members. Its `use` and paths pas
 | `ctx.evaluation_config` | The selected evaluation document, including its `id`, `title`, ordered declarations and any handler-owned settings. |
 | `ctx.results_dir` | The resolved results root for this evaluation. `ctx.output_dir` is the stage’s directory beneath it. |
 | `ctx.run_dir` | The resolved disposable plan workspace. A stage can create it if required. Resolving the path alone creates no run journal. |
+| `ctx.remaining` | Boolean set by `execute --remaining`. The handler decides which work remains and what earlier evidence can be reused. |
 
-An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. The operation flags for custom measurement handlers and optional inspection of their coverage remain open.
+An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. Structural inspection does not run handlers or infer trial completion. Optional evaluator-specific coverage inspection remains open.
 
 <a id="select-a-stage-or-named-report"></a>
 
@@ -118,11 +119,13 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 | `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and their report directories without invoking ordered handlers. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
 | `prepare --plan PLAN` | Runs generation in order. With an empty list it creates no stage artifacts. |
 | `execute --plan PLAN --evaluation ID` | Runs only the selected evaluation’s declared stages. The selector may be repeated. With no selector, all plan entries run. Preparation and reports are separate operations. The returned `evaluations` map identifies the dispatched stages and output paths. |
+| `execute --plan PLAN --through STAGE` | Runs the declared stages from the start through the named stage, inclusive. The ID must exist in every selected evaluation before dispatch begins. The result describes only the dispatched prefix. A prefix can include paid work if any included handler submits requests. |
+| `execute --plan PLAN --remaining` | Passes the remaining-work request to every selected stage within the execution prefix. A producer may regenerate its artifacts while a measurement stage skips completed trials. |
 | `report --plan PLAN --stage generation/STAGE --report REPORT` | Builds the named report from saved generation artifacts, even before model execution. `--output DIR` redirects it to `DIR/generation/STAGE/reports/REPORT/`. |
 | `report --plan PLAN --stage evaluations/ID/STAGE --report REPORT` | Selects a report owned by an evaluation stage. |
 | `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. |
 
-For an ordered evaluation, the basic `execute` command invokes the selected sequence on each call. The frozen-prompt flags `--remaining`, `--new-run`, `--replace`, `--retry-unscored` and `--prepare-only` are rejected before dispatch. Ordered evaluation does not assume a coverage model.
+For an ordered evaluation, the basic `execute` command invokes the selected sequence on each call. The other frozen-prompt modes `--new-run`, `--replace`, `--retry-unscored` and `--prepare-only` remain specific to that workflow. `--through` applies to ordered evaluations. CLI progress goes to standard error. A successful `execute` prints its JSON result on standard output.
 
 Named reports are optional and independently runnable from saved data. They make no provider requests. The reporter chooses the layout and any supporting files. A named report such as `accuracy` has no implicit link to a per-model profile. A handler may interpret a `profile` option or accept its own fields directly. [BWF-021](requirements.md#bwf-021)
 
@@ -132,7 +135,7 @@ Named reports are optional and independently runnable from saved data. They make
 
 ### Example — paired-grid preparation and rendering
 
-The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses the following configuration. The `instance`, `source_stage` and `presentation` keys belong to its Python handlers. Both evaluations render a prompt and stop before model submission.
+The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses the following configuration. The `instance`, `source_stage` and `presentation` keys belong to its Python handlers. Both evaluations render a prompt, submit it to a model and grade the reply. The `--through render` prefix ends before model access.
 
 `plans/grid.json`
 
@@ -205,6 +208,8 @@ def workload(ctx, *, source_stage):
 
 ### Example — evaluation declarations and rendered evidence
 
+The table definition below and the [JavaScript definition](../../../../benchmarks/arithmetic/experiments/paired-grid/evaluations/javascript-medium/evaluation.json) use the same model condition and ordered stage handlers. The other entry changes `id`, `title` and `render.options.presentation`. The adjacent `crystal.json` files declare the provider, plugin configuration, instructions and tool restrictions. The handler references resolve from the individual evaluation files.
+
 `evaluations/table-medium/evaluation.json`
 
 ```json
@@ -212,7 +217,28 @@ def workload(ctx, *, source_stage):
   "version": 1,
   "kind": "evaluation",
   "id": "table-medium",
-  "title": "Shuffled positional table",
+  "title": "GPT-6 Luna · medium · positional table (API · Flex)",
+  "conditions": {
+    "model": "gpt-6-luna",
+    "effort": "medium"
+  },
+  "runtime": {
+    "crystal": "crystal.json",
+    "agent": "api-flex-reason",
+    "overrides": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "enable_flex_processing": true
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 1,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900,
+    "expected_auth_mode": "api",
+    "expected_service_tier": "flex"
+  },
   "stages": [
     {
       "id": "render",
@@ -220,46 +246,50 @@ def workload(ctx, *, source_stage):
       "options": {
         "presentation": "positional-table"
       }
-    }
-  ]
-}
-```
-
-`evaluations/javascript-medium/evaluation.json`
-
-```json
-{
-  "version": 1,
-  "kind": "evaluation",
-  "id": "javascript-medium",
-  "title": "Shuffled compact JavaScript",
-  "stages": [
+    },
     {
-      "id": "render",
-      "use": "../../stages/grid.py:render",
-      "options": {
-        "presentation": "javascript"
-      }
+      "id": "execute",
+      "use": "../../stages/grid.py:submit"
+    },
+    {
+      "id": "score",
+      "use": "../../stages/grid.py:score"
     }
-  ]
+  ],
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  }
 }
 ```
 
-The example command `benchmark-workflow execute --plan plans/grid.json` reads `generation/generate/puzzle.json` once per evaluation and produces the following files. The generator and report are not invoked by this command.
+| Paired-grid operation | Effect |
+| --- | --- |
+| `execute --plan plans/grid.json --through render` | Regenerates both prompts from the same prepared program without provider calls. |
+| `execute --plan plans/grid.json --through execute` | Includes hosted submissions. A subsequent execution on the same inputs and paths recovers the submitted batch from its private journal for scoring. |
+| `execute --plan plans/grid.json` | Completes a pending batch or starts fresh measurements. Each selected evaluation can incur provider charges. |
+| `execute --plan plans/grid.json --remaining` | Reuses compatible scored repeats. An operational failure leaves work open. A completed wrong answer fills the repeat. |
+
+The grid handler writes the following artifacts per evaluation. These names belong to this example and the single-prompt facility it adopts.
 
 ```text
-evaluations/
-  table-medium/results/render/
-    prompt.txt
-    presentation.json
-  javascript-medium/results/render/
-    prompt.txt
-    presentation.json
+evaluations/<evaluation-id>/
+  evaluation.json
+  crystal.json
+  results/
+    render/
+      prompt.txt
+      presentation.json
+    execute/
+      observations.json
+    score/
+      scores.json
+      conditions.json
+runs/grid/                  private pending batches, requests and replies
 ```
 
-The grid handler records a shared puzzle identity and checksum and a separate presentation ID, renderer version and prompt checksum. Its fixed filenames require separate destinations for different evaluations. If an existing `presentation.json` names a different evaluation, this handler refuses to overwrite the prompt. The shared dispatcher still permits handlers that deliberately combine outputs at one destination.
+The grid renderer preserves a shared puzzle identity and checksum and records a distinct presentation ID and prompt checksum. Its fixed filenames require separate destinations. An existing `presentation.json` with a different evaluation ID prevents this renderer from overwriting the prompt. Other handlers remain free to use a deliberately shared destination.
 
-**Alternative example — ordered requests.** A generation document containing `{"instances": [{"id": "pair-01", "seed": 7}], "stages": []}` leaves the recipe intact. The evaluator can read `ctx.generation_config["instances"]`, issue two related calls and record latency and usage for each. Only that evaluator determines whether an interrupted pair needs to start over. An accuracy field would have no meaning for this measurement.
+**Alternative example — ordered local calls.** The [ordered-pair experiment](../../../../examples/ordered-pair/README.md) has a generation document with a prefix, two suffixes and `stages: []`. The trial handler constructs both inputs at execution time, recording each input hash, byte count and prefix reuse. The two calls must share one local cache. An interrupted pair retains its partial evidence and starts both calls again when resumed. A completed pair satisfies one repeat. This evaluator needs no grader, hosted provider, or scored record.
 
 <a id="rebuild-a-published-experiment"></a>
 <a id="run-a-plan-and-find-its-results"></a>
@@ -283,6 +313,12 @@ A **trial** is the evaluator’s unit of completion. A **repeat** requests anoth
 A frozen-prompt plan entry accepts either an evaluation file reference or an object containing `evaluation` and `run`. `run.use` selects the evaluator. `run.options` passes its custom keyword arguments. In this adapter, a handler such as `evaluate(ctx, *, skip=None, **execution)` reads the frozen cohort through `ctx.input("samples.lock")`. The `skip` key in this example belongs to the [pilot evaluator](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py).
 
 The adapter supplies `crystal`, `agent`, `model`, `effort`, `overrides`, `repeats`, `concurrency`, `requests_per_minute`, `timeout`, `auth_mode`, `service_tier` and applicable preparation or job-selection controls. A handler can delegate to `recallbench.workflow_runtime.execute(ctx, point_results=points, **execution)`. Shared execution applies scheduling, submits the model requests and journals their evidence. The configured grader and scored export supply the rows consumed by incremental coverage. A handler consuming a different instance format can own these operations itself. [BWF-007](requirements.md#bwf-007) · [BWF-008](requirements.md#bwf-008)
+
+### Single-prompt measurements in ordered stages
+
+The optional `PromptMeasurement` facility connects a rendered sample to the shared Crystal Lattice runtime and grader. The evaluation supplies the model condition, runtime, execution settings and `scoring.grader`. `PromptMeasurement.from_sample(ctx, sample)` consumes `id`, `prompt`, `prompt_sha256`, `input_sha256`, `presentation` and `answer`. Only the rendered prompt is sent as the model's task. The reference answer stays with the grader.
+
+`collect()` submits the selected repeats and records allowlisted observations. `export_scores()` grades journaled responses, exports scored attempts and records the condition revision. Each observation and corresponding score share one attempt ID. Their token and cost fields describe the same request and count once. Missing cost or observed effort remains unavailable. An operational failure is retained as an unscored attempt and reported as a failed operation. A successful score export releases the dependency on disposable run storage. [Request accounting](requirements.md#bwf-022) · [Recovery](requirements.md#bwf-003)
 
 ### Command interface and measurement lifecycle
 

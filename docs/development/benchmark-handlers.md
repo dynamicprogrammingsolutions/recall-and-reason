@@ -4,10 +4,14 @@ The [workflow specification](specifications/benchmark-workflow/product-spec.md) 
 
 ## Workflow dispatch
 
-- [`workflow_generation.py`](../../recallbench/workflow_generation.py) resolves ordered generation and named generation reports. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md) runs its [local handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) without any model calls.
-- [`workflow_evaluation.py`](../../recallbench/workflow_evaluation.py) resolves ordered evaluation definitions and their directories for both inspection and execution. [`render`](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) reads the prepared grid through `ctx.stage_dir("generate")` and writes each prompt to `ctx.output_dir`. The example has no model or scoring dependency.
+- [`workflow_generation.py`](../../recallbench/workflow_generation.py) resolves ordered generation and named generation reports. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses [local handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) for offline preparation and a separate model-backed evaluation.
+- [`workflow_evaluation.py`](../../recallbench/workflow_evaluation.py) resolves ordered evaluation definitions and their directories for both inspection and execution. [`render`](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) reads the prepared grid through `ctx.stage_dir("generate")` and writes each prompt to `ctx.output_dir`. The `--through render` prefix needs no model access. The next stages use the [single-prompt facility](../../recallbench/workflow_measurements.py) to submit and score requests.
 - [`workflow_execute.py`](../../recallbench/workflow_execute.py) orchestrates the frozen-prompt measurement workflow. [`workflow_points.py`](../../recallbench/workflow_points.py) forwards the configured condition and options to the selected evaluator. The [pilot evaluator](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py) demonstrates explicit skips.
 - [`workflow_report.py`](../../recallbench/workflow_report.py) and [`workflow_comparison.py`](../../recallbench/workflow_comparison.py) resolve standalone and comparison evidence for the frozen-prompt profiles.
+
+## Evaluation-owned recovery
+
+`ctx.remaining` conveys the caller’s request to fill gaps. The [paired-grid handler](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) delegates to `PromptMeasurement`, which reuses complete scored repeats and recovers pending responses from a private journal. The [ordered pair](../../examples/ordered-pair/pair.py) reads its generation config directly and defines a complete trial as two calls on the same local cache. Both use the same ordered dispatcher. Neither requires a framework-level completion callback.
 
 ## Arithmetic handlers
 
