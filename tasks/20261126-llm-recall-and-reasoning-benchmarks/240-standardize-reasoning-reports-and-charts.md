@@ -195,13 +195,70 @@ raw copies under ignored `runs/` by source identity. Preserve the originals in
 an ignored archive, with checksums and a mapping back to their relative paths.
 Do not use a model ID as the only identity of an invocation or a historical record.
 
+**Migration order.** Keep the original batch numbers for existing references.
+After the first shuffled-cutoff migration (Task 180, batch 1), migrate mixed
+factual recall and then strict paper-depth recall (batch 5). Resume the
+remaining arithmetic work with batches 2, 3 and 4. The table follows that order.
+
 | Batch and question | Historical sources relative to `results/` | Proposed destination and decisive check |
 | --- | --- | --- |
 | 1. Where did the mixed shuffled cutoff occur? | `grid-work/loop-js-luna-medium`, `loop-js-luna-medium-low` and `loop-js-cutoff-models-medium/runs` under `grid-work/`, with `loop-render-suite-eager` and `loop-shuffled-low-preview`. The [cutoff workflow](../../benchmarks/arithmetic/shuffled-cutoff/workflow.json) resolves the exact inputs. | `historical-cutoff/` first. Preserve 20 source directories and the original selection of 230 shuffled observations on 77 prompts. Separate four requested-medium evaluations. Reconcile all 52 original listed-work rows, 94 correct, 134 wrong and two unscored. Preserve route coverage and show effective work separately. |
+| 5. How did recall change with effort and isolation? | `final`, `astra`, `popqa-mixed/{low,medium,high,xhigh}` and `paper-depth-strict/{selected-confirmation,followup,combined,medium,high,xhigh}`. | Proposed siblings `benchmarks/recall/experiments/mixed-efforts/` and `paper-depth-strict/`. Each effort matrix has 540 graded items per effort. Preserve two batches of ten versus single-question calls, original aliases, paper/depth groups and request-level costs. Mixed low and strict combined are derived views. Do not count them again as independent calls. |
 | 2. How do the later Sol and balanced cohorts compare? | `grid-work/loop-js-sol-and-ordered-medium/` under `runs/shuffled-sols-and-ordered-terra`, `xhigh/api-standard/batch` and `shuffled-balanced-five/`. See [Sol sources](../../benchmarks/arithmetic/balanced-panel/sol-archive.json) and [balanced sources](../../benchmarks/arithmetic/balanced-panel/workflow.json). | Extend the same shuffled experiment with the 292 Sol and 280 explicit-medium observations. Verify a union of 80 prompts, the 40-prompt panel and 37-prompt intersection as distinct views. Preserve all 555 matched coverage cells. Exclude the 35 ordered Terra and 60 ordered xhigh Sol observations from these shuffled views. Preserve them for an ordered comparison. |
 | 3. What changes with shape, state and dependency structure? | `grid-work/loop-shape-six-directions-luna-medium/wave1` to `wave3`, `loop-state-efficiency-models` and `loop-natural-height-matched-work-models` under `grid-work/`. [Workflow sources](../../benchmarks/arithmetic/six-directions/workflow.json) name suites and corrected conditions. | Separate `scaling-directions/`, `state-efficiency/` and `matched-height/` experiments. Keep the 243, 216 and 216 attempts distinct. Check the shared baseline, direction membership and the route difference from the mixed control. Preserve the original exploratory correlations alongside later analysis. |
 | 4. How did the presentation evolve? | `grid-work/loop-shape-luna-medium` and its two corrected extensions, the ordered portions of the mixed runs above, and the original ordered/shuffled Luna pairs. | `benchmarks/arithmetic/experiments/ordered-and-shuffled/` as a candidate. The three corrected shape exports have 153, 36 and 36 attempts. The original 64-row Luna source has 32 ordered and 32 shuffled requests. Verify paired identity and placement before choosing views. Keep unevaluated rectangular profiles separate. |
-| 5. How did recall change with effort and isolation? | `final`, `astra`, `popqa-mixed/{low,medium,high,xhigh}` and `paper-depth-strict/{selected-confirmation,followup,combined,medium,high,xhigh}`. | Proposed siblings `benchmarks/recall/experiments/mixed-efforts/` and `paper-depth-strict/`. Each effort matrix has 540 graded items per effort. Preserve two batches of ten versus single-question calls, original aliases, paper/depth groups and request-level costs. Mixed low and strict combined are derived views. Do not count them again as independent calls. |
+
+#### Batch 3 experiments
+
+- **Six scaling directions.** Test which changes in a shuffled grid make
+  GPT-6 Luna lose accuracy. The six sweeps change repeat depth, width,
+  height plus calculations, size plus calculations, width plus repeat, and
+  height plus repeat plus calculations. Their shared baseline counts once.
+  The corrected run covers 27 settings, three seeds per setting and three
+  attempts per seed. At similar estimated work, width 16 gave 8/9 correct
+  attempts and height 8 with increased calculations gave 1/9. See the
+  [corrected setting rows](../../results/grid-work/loop-shape-six-directions-luna-medium/combined/combined-setting-results.csv).
+- **State efficiency.** Compare four models on six settings around the sharp
+  drop in the last direction. Each grid has four outputs. The experiment
+  measures accuracy and reasoning tokens on correct answers. At height 8,
+  repeat 4 and three calculations per cell, GPT-6.1 Sol and GPT-5.2 each got
+  8/9 correct, averaging 2,639 and 11,062 reasoning tokens respectively.
+  Luna and GPT-6.2 Sol got 0/9. [Retained comparison](../../results/grid-work/loop-state-efficiency-models/combined/report.md)
+- **Natural height at matched work.** Test whether a larger window and more
+  distant references increase difficulty when average work stays similar.
+  Vary height from 4 to 24 and regenerate the puzzle naturally. The setting
+  means span 90–110 output-sensitive calculations. Accuracy did not decline
+  consistently as height increased. [Retained comparison](../../results/grid-work/loop-natural-height-matched-work-models/combined/report.md)
+
+#### Presentation and correction history
+
+Keep three distinctions in the migration mapping. Record what was actually sent,
+why the source is excluded or separated, and which subsequent evidence applies.
+The [reasoning-control audit](../../results/grid-work/reasoning-control-audit.md)
+identifies API configs that omitted `feature-request-options`. Labels such as
+`medium` in old manifests do not prove the effort reached the provider. The
+following paths are relative to `results/grid-work/`.
+
+| Earlier evidence | Replacement or disposition | Check against the archive |
+| --- | --- | --- |
+| `loop-shape-luna-medium*-implicit-default-archived` | `loop-shape-luna-medium` and extensions 1 and 2, still **ordered** | All 225 repeat keys and prompt hashes matched the original ordered runs. Preserve as a separate calibration. |
+| `loop-shape-six-directions-luna-medium-implicit-default-archived` | `loop-shape-six-directions-luna-medium/wave1` to `wave3`, still **shuffled** | All 243 repeat keys and prompt hashes matched. Use the corrected 100/243. The earlier 106/243 and the associated per-setting results in the earlier Task 230 notes refer to the superseded run. |
+| `loop-state-efficiency-models/*-default-*-archived` | Explicit medium directories `luna`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-5.2` | All four sets of 108 repeat keys and prompt hashes matched. Only the 54 valid `main-source/` requests per model enter the 216-attempt state comparison. |
+| Mechanically padded context half of that study | `loop-natural-height-matched-work-models/combined/` | A redesigned side experiment, 216 attempts on 18 newly prepared shuffled prompts. Keep the 216 padded attempts excluded. [Exclusion note](../../results/grid-work/loop-state-efficiency-models/EXCLUDED_PADDED_CONTEXT.md) |
+| `loop-js-sol-and-ordered-medium/xhigh/api-standard-implicit-low-archived` including the two smoke inputs | `xhigh/api-standard/batch` under the same experiment | All 133 model/prompt pairs matched. The corrected run has 73 shuffled and 60 ordered. Keep the formats separate. |
+| `shuffled-balanced-five` original pilots and mixed requests | `shuffled-balanced-five/explicit-medium-reruns/<model>` under `loop-js-sol-and-ordered-medium/` | The 280 model/prompt pairs match. The source-version discrepancy below still requires review. |
+
+**Ordered versus shuffled intent.** The [earlier scaling plan](230-compare-models-across-arithmetic-scaling-profiles.md)
+explicitly starts with ordered JavaScript. The following six-direction study is
+shuffled. It uses seeds 42078, 42079 and 42081, while the ordered calibration
+uses 42076, 42090 and 42120. None of the ordered calibration prompts matches
+the ordered counterpart of a six-direction grid. Treat this as a change of
+experiment unless further evidence identifies a wrong-format run. There is no
+verified one-to-one ordered-to-shuffled replacement in the inspected records.
+All 675 retained batch 3 calls match the corresponding frozen shuffled prompts.
+The Task 180 cohort contains only shuffled requests. The earlier Luna paired
+comparison intentionally includes both formats. The mixed Sol/Terra job also
+explicitly selected 219 shuffled Sol and 35 ordered Terra prompts.
 
 **Source discrepancy for review.** The reasoning-control audit names
 `shuffled-balanced-five/verified-medium` for GPT-5.2, GPT-5.4 and GPT-5.4-mini.
@@ -412,9 +469,11 @@ report consumes that saved output.
    its own experiment ID, cohort, plans, and comparisons. Resolve inputs from
    the historical sources in the migration inventory. Keep `structure-pilot/`
    available as the small workflow example. Present the source-to-final
-   inventory before bulk copying. Include subsequent batches for the selected
-   earlier grid and recall studies, with owning directories, original references,
-   the scientific question, and the evidence available for report parity.
+   inventory before bulk copying. Follow the [migration order](#proposed-source-to-destination-inventory-for-review)
+   of 1 → 5 → 2 → 3 → 4. Review the Task 180 migration first, then handle
+   mixed factual recall and strict paper-depth recall before the remaining
+   grid studies. Preserve each study's original references, scientific question
+   and evidence for report parity.
    Split mixed model batches into evaluations
    and runs, copy raw evidence into ignored final execution storage, preserve
    the original mixed trees/reports in an ignored archive, and normalize scored
@@ -601,10 +660,11 @@ must work as a reader's first entry point; shared installation details can be li
   report parity, request accounting and the existing pilot's merge checks.
 - [x] Verify the authoring guide, general user workflow and standalone instructions
   by following their commands from the documented starting points.
-- [ ] Review the historical migration inventory and reconcile copied evidence.
+- [ ] Migrate and reconcile the Task 180 shuffled cutoff (batch 1) and review its reports.
+- [ ] Migrate and review mixed factual recall, then strict paper-depth recall (batch 5).
+- [ ] Migrate and reconcile the Sol and balanced extension, scaling studies and
+  earlier grid presentations (batches 2, 3 and 4). Include source-to-report comparisons.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
-- [ ] Migrate the reviewed historical recall and earlier grid cohorts in later
-  batches and publish the stages of development with source-to-report comparisons.
 - [ ] Review missing coverage and perform only the approved complement requests.
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
