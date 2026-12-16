@@ -25,6 +25,7 @@ measured metrics. Both commands run locally.
 - [Procedural reasoning](docs/reasoning.md)
 - [Arithmetic grids and JavaScript presentations](docs/grid-work.md)
 - [Rebuild paired-grid reports offline or collect new measurements](benchmarks/arithmetic/experiments/paired-grid/README.md)
+- [Rebuild the batched recall comparison offline](benchmarks/recall/experiments/batched-recall/README.md)
 - [Run a deterministic two-call trial with local recovery](examples/ordered-pair/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)
@@ -32,6 +33,8 @@ measured metrics. Both commands run locally.
 - [Contributor documentation guide](docs/development/documentation.md)
 
 ## Factual recall
+
+The [recall benchmark](benchmarks/recall/README.md) includes an offline ten-question example with saved model reports and a comparison.
 
 Screen short-answer questions, freeze a question set, and compare models across repeated closed-book passes. The runner uses the public Crystal Lattice Python SDK and takes the question manifest, model matrix, and agent configuration as separate inputs. It does not require an LLM judge.
 

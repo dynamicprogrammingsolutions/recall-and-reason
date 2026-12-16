@@ -1,0 +1,15 @@
+{
+  "archive": "../../../../results/popqa-mixed/medium",
+  "stages": [
+    {
+      "id": "select",
+      "use": "stages/recall.py:select",
+      "options": {
+        "manifest": "../../../../examples/frozen-20.json",
+        "aliases": "../../../../examples/verified-answer-aliases.json",
+        "source_plan": "../../../../examples/popqa-mixed/plan.json",
+        "batch": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "luna-terra",
+  "title": "Luna and Terra on the same ten questions",
+  "experiment": "../../experiment.json",
+  "reports": [
+    {
+      "id": "summary",
+      "use": "../../stages/recall.py:compare",
+      "options": {
+        "evaluations": [
+          "gpt-6-luna-medium",
+          "gpt-5.6-terra-medium"
+        ],
+        "show_groups": true
+      }
+    }
+  ]
+}

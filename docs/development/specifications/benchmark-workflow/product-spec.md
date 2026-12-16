@@ -358,6 +358,20 @@ The grid renderer preserves a shared puzzle identity and checksum and records a 
 
 **Alternative example — ordered local calls.** The [ordered-pair experiment](../../../../examples/ordered-pair/README.md) has a generation document with a prefix, two suffixes and `stages: []`. The trial handler constructs both inputs at execution time, recording each input hash, byte count and prefix reuse. The two calls must share one local cache. An interrupted pair retains its partial evidence and starts both calls again when resumed. A completed pair satisfies one repeat. This evaluator needs no grader, hosted provider, or scored record.
 
+### Example — one request with several item grades
+
+The [batched recall example](../../../../benchmarks/recall/experiments/batched-recall/README.md) selects one complete source batch. The recall handler owns the item and request formats. The generation options `manifest`, `aliases` and `source_plan` identify the public input files. `batch` is the one-based batch ordinal in the source plan. The generation document’s `archive` field gives the experiment-relative directory for private replay.
+
+| Operation on `plans/replay.json` | Observable result |
+| --- | --- |
+| `prepare` | `generation/select/prompt.txt` preserves the exact source order and request text. `batch.json` holds question identities, answer keys, reviewed aliases, repeat target and source checksums. |
+| `execute` | The `score` stage verifies the private archive and grades each recorded response locally. Each evaluation saves `results/score/scores.json` with one usage record per request and an ordered list of item outcomes. |
+| `execute --remaining` | A verified complete evaluation needs no replay. Rebuilding an absent export requires the original private journal. |
+| `report --stage evaluations/ID/score --report accuracy` | Builds a model report from the saved export. |
+| `report --report summary` | The [comparison](../../../../benchmarks/recall/experiments/batched-recall/comparisons/luna-terra/comparison.json) chooses the evaluation order. The summary reads scored exports directly. |
+
+Each named report writes `report.md` and `data.json` in its owner’s report directory. Its `show_groups` option controls the source-group table. Grouping and item views never multiply a request’s usage. The reports preserve missing costs separately from reported zeroes and distinguish configured effort from observed routing. Neither report needs original replies. The replay example supports a single successful attempt per selected repeat and rejects an ambiguous or incomplete source. This limitation belongs to the example handler. [BWF-016](requirements.md#bwf-016) · [BWF-022](requirements.md#bwf-022)
+
 <a id="rebuild-a-published-experiment"></a>
 <a id="run-a-plan-and-find-its-results"></a>
 <a id="inspect-extend-and-combine-measurements"></a>

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Iterable
 
@@ -46,6 +46,22 @@ class Question:
         ):
             raise ValueError(f"Invalid answer key: {q.id}")
         return q
+
+
+def apply_aliases(
+    questions: list[Question], aliases: dict[str, list[str]]
+) -> list[Question]:
+    """Extend reviewed answer keys without changing the model-facing text."""
+    if set(aliases) - {q.id for q in questions}:
+        raise ValueError("Answer key addition has an unknown question ID")
+    if any(
+        not isinstance(v, list) or not all(isinstance(a, str) and a.strip() for a in v)
+        for v in aliases.values()
+    ):
+        raise ValueError("Expected a list of non-empty aliases for each question")
+    return [
+        replace(q, answers=q.answers + tuple(aliases.get(q.id, []))) for q in questions
+    ]
 
 
 def _answer_text(value: str) -> str:

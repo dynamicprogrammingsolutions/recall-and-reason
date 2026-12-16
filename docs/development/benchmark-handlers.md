@@ -22,6 +22,12 @@ The [paired-grid handlers](../../benchmarks/arithmetic/experiments/paired-grid/s
 
 Use `--output` for previews. Links in a preview must resolve from the actual output location back to the original evidence. The [CLI tests](../../tests/test_named_reports.py) demonstrate an alternate comparison, a separate result root, an absent evaluation, and local handlers producing arbitrary nested artifacts.
 
+## Batched recall handlers
+
+The [recall example](../../benchmarks/recall/experiments/batched-recall/README.md) uses [experiment-owned stages](../../benchmarks/recall/experiments/batched-recall/stages/recall.py). `select` reads the frozen source manifest, keeps the source batch ordinal and saves the ordered request separately from its keys. `replay` reads the matching archived responses and checks the historical verdicts before writing a public score export. Both the original `recall-bench rescore` command and replay use [`apply_aliases`](../../recallbench/benchmark.py) and [`score_jobs`](../../recallbench/runner.py). The shared dispatcher never expands a batch into ten measurement slots.
+
+The reporters read the complete saved export, using item rows for grades and request records for usage. The [CLI tests](../../tests/test_batched_recall.py) cover an archive-free rebuild and a local reply fixture with a reviewed alias, duplicate and missing IDs, incomplete cost coverage and an explicit zero token count. The actual historical reply journal is excluded from the repository.
+
 ## Arithmetic handlers
 
 | Responsibility | Current code or evidence |

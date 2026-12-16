@@ -1,0 +1,300 @@
+{
+  "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+  "evaluations": [
+    {
+      "id": "gpt-6-luna-medium",
+      "title": "gpt-6-luna · medium (archived)",
+      "expected": 3,
+      "request_keys": [
+        "gpt-6-luna/1/2",
+        "gpt-6-luna/2/2",
+        "gpt-6-luna/3/2"
+      ],
+      "routes": [
+        "chatgpt / default"
+      ],
+      "per_repeat": [
+        {
+          "repeat": 1,
+          "requests": 1,
+          "correct": 4,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 1228,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 1146,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.0006539"
+        },
+        {
+          "repeat": 2,
+          "requests": 1,
+          "correct": 5,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 1042,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 959,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.0005609"
+        },
+        {
+          "repeat": 3,
+          "requests": 1,
+          "correct": 4,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 1059,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 977,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.0005694"
+        }
+      ],
+      "questions": [
+        {
+          "id": "Q30",
+          "group": "Devlin et al.",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q31",
+          "group": "Devlin et al.",
+          "correct": 3,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q33",
+          "group": "Simonyan & Zisserman",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q34",
+          "group": "Simonyan & Zisserman",
+          "correct": 3,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q37",
+          "group": "Vaswani et al.",
+          "correct": 2,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q38",
+          "group": "Vaswani et al.",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q39",
+          "group": "Vaswani et al.",
+          "correct": 2,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q41",
+          "group": "Devlin et al.",
+          "correct": 3,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q42",
+          "group": "Hu et al.",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q44",
+          "group": "Hu et al.",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        }
+      ],
+      "requests": 3,
+      "correct": 13,
+      "scored": 30,
+      "input_tokens_n": 3,
+      "input_tokens": 1197,
+      "output_tokens_n": 3,
+      "output_tokens": 3329,
+      "reasoning_tokens_n": 3,
+      "reasoning_tokens": 3082,
+      "estimated_cost_usd_n": 3,
+      "estimated_cost_usd": "0.0017842"
+    },
+    {
+      "id": "gpt-5.6-terra-medium",
+      "title": "gpt-5.6-terra · medium (archived)",
+      "expected": 3,
+      "request_keys": [
+        "gpt-5.6-terra/1/2",
+        "gpt-5.6-terra/2/2",
+        "gpt-5.6-terra/3/2"
+      ],
+      "routes": [
+        "chatgpt / default"
+      ],
+      "per_repeat": [
+        {
+          "repeat": 1,
+          "requests": 1,
+          "correct": 4,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 2546,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 2465,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.03135"
+        },
+        {
+          "repeat": 2,
+          "requests": 1,
+          "correct": 6,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 1633,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 1552,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.020394"
+        },
+        {
+          "repeat": 3,
+          "requests": 1,
+          "correct": 5,
+          "scored": 10,
+          "input_tokens_n": 1,
+          "input_tokens": 399,
+          "output_tokens_n": 1,
+          "output_tokens": 1873,
+          "reasoning_tokens_n": 1,
+          "reasoning_tokens": 1788,
+          "estimated_cost_usd_n": 1,
+          "estimated_cost_usd": "0.023274"
+        }
+      ],
+      "questions": [
+        {
+          "id": "Q30",
+          "group": "Devlin et al.",
+          "correct": 1,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q31",
+          "group": "Devlin et al.",
+          "correct": 3,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q33",
+          "group": "Simonyan & Zisserman",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q34",
+          "group": "Simonyan & Zisserman",
+          "correct": 3,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q37",
+          "group": "Vaswani et al.",
+          "correct": 1,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q38",
+          "group": "Vaswani et al.",
+          "correct": 2,
+          "scored": 3,
+          "alias_changes": 1
+        },
+        {
+          "id": "Q39",
+          "group": "Vaswani et al.",
+          "correct": 2,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q41",
+          "group": "Devlin et al.",
+          "correct": 2,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q42",
+          "group": "Hu et al.",
+          "correct": 1,
+          "scored": 3,
+          "alias_changes": 0
+        },
+        {
+          "id": "Q44",
+          "group": "Hu et al.",
+          "correct": 0,
+          "scored": 3,
+          "alias_changes": 0
+        }
+      ],
+      "requests": 3,
+      "correct": 15,
+      "scored": 30,
+      "input_tokens_n": 3,
+      "input_tokens": 1197,
+      "output_tokens_n": 3,
+      "output_tokens": 6052,
+      "reasoning_tokens_n": 3,
+      "reasoning_tokens": 5805,
+      "estimated_cost_usd_n": 3,
+      "estimated_cost_usd": "0.075018"
+    }
+  ],
+  "total": {
+    "title": "All models",
+    "expected": 6,
+    "requests": 6,
+    "correct": 28,
+    "scored": 60,
+    "input_tokens_n": 6,
+    "input_tokens": 2394,
+    "output_tokens_n": 6,
+    "output_tokens": 9381,
+    "reasoning_tokens_n": 6,
+    "reasoning_tokens": 8887,
+    "estimated_cost_usd_n": 6,
+    "estimated_cost_usd": "0.0768022"
+  }
+}

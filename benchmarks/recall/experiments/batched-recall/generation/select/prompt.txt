@@ -1,0 +1,11 @@
+Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.
+Q30: In the original BERT paper's Table 3, what exact-match score did the single BERT Large model achieve on the SQuAD v2.0 test split?
+Q31: In the original BERT paper's depth ablation, what masked language model perplexity is listed for the 3-layer configuration with 768 hidden units and 12 attention heads?
+Q33: In the VGG paper’s multi-scale evaluation, what was the top-5 validation error percentage for configuration C when trained with scale jitter over 256–512 and tested at 256, 384 and 512?
+Q34: What top-5 test error percentage did the original VGG paper report for its original seven-network ILSVRC submission, before the later two-model fusion?
+Q37: In Table 3 of Attention Is All You Need, what English-to-German development BLEU was reported for the one-head ablation?
+Q38: In Table 3 of Attention Is All You Need, how many million parameters are listed for the d_model = 256 variant of the Transformer?
+Q39: In the original Transformer paper’s architecture ablations, what development BLEU did the model with learned positional embeddings instead of sinusoids achieve?
+Q41: In the original BERT paper’s CoNLL-2003 feature extraction results, what development F1 percentage did concatenating the final four hidden layers yield?
+Q42: In Table 5 of the original LoRA paper, what WikiSQL accuracy percentage is reported when applying rank-8 adaptation to the key projections only?
+Q44: In Table 7 of the original LoRA paper, what is the Frobenius norm of the rank-4 value weight update, as reported in the last row?

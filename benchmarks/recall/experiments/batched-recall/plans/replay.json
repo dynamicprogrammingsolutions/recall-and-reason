@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "replay",
+  "experiment": "../experiment.json",
+  "evaluations": {
+    "gpt-6-luna-medium": "../evaluations/gpt-6-luna-medium/evaluation.json",
+    "gpt-5.6-terra-medium": "../evaluations/gpt-5.6-terra-medium/evaluation.json"
+  },
+  "comparison": "../comparisons/luna-terra/comparison.json"
+}

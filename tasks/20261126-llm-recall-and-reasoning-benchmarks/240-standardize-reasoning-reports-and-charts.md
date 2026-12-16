@@ -40,7 +40,7 @@ grid and recall examples to qualify the workflow for later historical migration.
   implementation reads and validates its own options, so publishing a
   benchmark with custom logic requires only benchmark-owned code and
   config. One-off scripts remain available for exploratory work.
-- [ ] Small runnable examples demonstrate independently selected item sources,
+- [x] Small runnable examples demonstrate independently selected item sources,
   presentations and benchmark-owned stages through the normal workflow. The
   grid example preserves the puzzle across table and JavaScript presentations.
   The recall example preserves a multi-question request, per-item grading,
@@ -238,10 +238,9 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-Checkpoint 3c is committed as `ca80163`. The user requested the next checkpoint,
-3d. Use the existing Luna evidence for two independent score-stage reports
-and one comparison. This checkpoint runs offline. The batched recall example,
-historical migration and further measurements remain separate.
+Checkpoint 3d is committed as `5ca18f3`. The next review covers 3e, an
+offline example of batched recall. The earlier studies stay in place. The
+authoring guide, parity review and historical migrations remain separate.
 
 ### Design and ownership
 
@@ -425,6 +424,12 @@ work; independent approved work can continue.
   for the grid example. The comparison handler owns presentation selection
   and coverage, including missing repeats. A preview redirects only outputs.
 
+- **3e sample:** replay batch 2 of `results/popqa-mixed/medium` for GPT-6 Luna
+  and GPT-5.6 Terra, all three original repeats. This is a ten-question subset
+  of the mixed study. It has request usage, an alias-sensitive grade for Q38,
+  and enough observations to verify per-repeat and per-question accounting.
+  The earlier `results/final` logs lack usage. Keep raw replies local. The
+  shipped scored exports must suffice for offline reporting without those logs.
 - **Approved direction:** separate experiment, evaluation, run, and comparison
   ownership; configuration-driven per-model/summary reports; complete frozen
   cohort with overlapping groups; private raw evidence and published scored
@@ -518,7 +523,14 @@ must work as a reader's first entry point; shared installation details can be li
   from the saved evidence, with reporter-owned fields and missing coverage.
 - [x] 3d: verify independent rebuilds, overrides, evidence identity and legacy
   report compatibility. Update both specifications and example instructions.
-- [ ] Review 3d before continuing with batched recall.
+- [x] Review and commit 3d before continuing with batched recall.
+- [x] 3e: verify a small, usage-bearing archive selection and prepare the exact
+  ordered request using the original question manifest and reviewed aliases.
+- [x] 3e: replay and grade the six saved calls, check every item and request,
+  and generate independent per-model and summary reports without hosted calls.
+- [x] 3e: verify outside-Git reproduction without journals, preserve the raw
+  evidence boundary and update the specifications and instructions.
+- [ ] Review 3e before the contributor guide and compatibility review.
 - [x] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
@@ -853,3 +865,27 @@ must work as a reader's first entry point; shared installation details can be li
   Remaining-work execution reused both measured trials without opening a runtime.
   Ruff, whitespace, report links, specification examples and all 30 requirement
   anchors passed validation. The next review covers these reports before 3e.
+
+- Checkpoint 3e uses batch 2 of `results/popqa-mixed/medium`, with ten paper
+  questions and all three repeats for GPT-6 Luna and GPT-5.6 Terra. Each
+  selected request matched the 1,628-byte prompt exactly. Replay matched all
+  60 archived item grades and statuses, with one reviewed alias changing the
+  Terra repeat-1 grade for Q38. The [summary](../../benchmarks/recall/experiments/batched-recall/comparisons/luna-terra/reports/summary/report.md)
+  shows 13/30 and 15/30 respectively. Six calls account for 2,394 input,
+  9,381 output and 8,887 reasoning tokens and $0.0768022 in API-equivalent
+  estimates. The source configuration requests medium effort. The route was
+  ChatGPT/default and observed effort was unavailable.
+- The full source study was rescored in a temporary directory after extracting
+  the alias helper. Its 540 item rows, CSV, summary and scoring metadata were
+  byte-identical. Both selected models’ usage matched the request journal and
+  the original all-batch cost and usage controls. Source files are unchanged.
+  The private journal is required only for replay. A clean checkout can
+  regenerate the selected batch and build all reports from public exports.
+- Final 3e verification: 128 tests passed, including independent local reply
+  fixtures for alias handling, malformed or changed records, accounting and
+  duplicate selection. A separate copy outside Git with site packages disabled,
+  no private archive, no provider credentials and no Crystal Lattice SDK
+  reproduced the batch, prompt, both model reports, comparison and preview data.
+  The full replay into a separate destination matched both saved score exports.
+  Checked 443 local links, 30 requirement anchors, public export fields, Ruff
+  and whitespace. No new hosted calls. Checkpoint 3f awaits example review.

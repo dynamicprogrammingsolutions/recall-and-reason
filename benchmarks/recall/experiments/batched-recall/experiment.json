@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "batched-recall",
+  "title": "Ten questions in one request",
+  "workflows": {
+    "generation": "generation.json"
+  }
+}

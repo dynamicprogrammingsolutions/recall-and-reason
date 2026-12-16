@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-5.6-terra-medium",
+  "title": "gpt-5.6-terra · medium (archived)",
+  "conditions": {
+    "model": "gpt-5.6-terra",
+    "effort": "medium"
+  },
+  "runtime": {
+    "agent": "codex-recall",
+    "crystal": "../../../../../../examples/popqa-mixed/crystal-medium.json"
+  },
+  "stages": [
+    {
+      "id": "score",
+      "use": "../../stages/recall.py:replay",
+      "reports": [
+        {
+          "id": "accuracy",
+          "use": "../../stages/recall.py:accuracy",
+          "options": {
+            "show_groups": true
+          }
+        }
+      ]
+    }
+  ]
+}

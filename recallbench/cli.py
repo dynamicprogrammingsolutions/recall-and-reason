@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from pathlib import Path
 
-from .benchmark import Question, select_questions
+from .benchmark import Question, apply_aliases, select_questions
 from .crystal import CrystalBackend, connect
 from .runner import (
     export_costs,
@@ -128,16 +128,7 @@ def rescore(args) -> int:
     ] != fingerprint(args.plan):
         raise ValueError("Rescore requires the original manifest and plan")
     aliases = read(args.add_answers) if args.add_answers else {}
-    if set(aliases) - {q.id for q in questions}:
-        raise ValueError("Answer key addition has an unknown question ID")
-    if any(
-        not isinstance(v, list) or not all(isinstance(a, str) and a.strip() for a in v)
-        for v in aliases.values()
-    ):
-        raise ValueError("Expected a list of non-empty aliases for each question")
-    questions = [
-        replace(q, answers=q.answers + tuple(aliases.get(q.id, []))) for q in questions
-    ]
+    questions = apply_aliases(questions, aliases)
     jobs = make_jobs(
         questions, plan["models"], plan.get("repeats", 3), plan.get("batch_size", 1)
     )
