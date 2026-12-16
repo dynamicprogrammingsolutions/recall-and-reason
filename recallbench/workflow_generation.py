@@ -123,21 +123,6 @@ class GenerationWorkflow:
                 )
         return self.description()
 
-    def report(self, selector, name, output=None, results_dir=None):
-        scope, _, key = selector.partition("/")
-        if scope != "generation" or key not in self.stages:
-            raise ValueError(f"Unknown generation stage: {selector}")
-        stage = self.stages[key]
-        if name not in stage.reports:
-            raise ValueError(f"Unknown report for {selector}: {name}")
-        base = self.root if output is None else output.resolve() / "generation"
-        directory = base / key / "reports" / name
-        with exclusive_directory(self.experiment_path.parent):
-            stage.reports[name].invoke(
-                GenerationContext(self.config, directory, self, results_dir)
-            )
-        return {"report": name, "output_dir": str(directory)}
-
 
 @dataclass(frozen=True)
 class GenerationContext(Context):
@@ -184,19 +169,12 @@ class GenerationContext(Context):
         return root / stage_id
 
 
-def generation_main(argv, *, report=False):
+def generation_main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
-    if report:
-        parser.add_argument("--stage", required=True, metavar="generation/STAGE")
-        parser.add_argument("--report", required=True, metavar="ID")
-        parser.add_argument("--output", type=Path)
-        parser.add_argument("--results-dir", type=Path)
     args = parser.parse_args(argv)
-    workflow = GenerationWorkflow.load(args.plan)
-    result = (
-        workflow.report(args.stage, args.report, args.output, args.results_dir)
-        if report
-        else workflow.prepare()
+    print(
+        json.dumps(
+            GenerationWorkflow.load(args.plan).prepare(), indent=2, ensure_ascii=False
+        )
     )
-    print(json.dumps(result, indent=2, ensure_ascii=False))

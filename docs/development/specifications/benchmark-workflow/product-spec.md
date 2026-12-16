@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-**Implementation note.** Ordered evaluations support stage prefixes and evaluator-defined remaining work. Named reports on evaluation stages and comparisons, and the complete independent-store merge, are targets. The [requirements](requirements.md) track delivery and verification.
+**Implementation note.** Generation stages, evaluation stages and comparisons support named reports. A complete independent-store merge remains a target. The [requirements](requirements.md) track delivery and verification.
 
 ## Concepts and ownership
 
@@ -30,7 +30,7 @@ Version 1 plan, experiment, evaluation and comparison documents have an `id` and
 | Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. |
 | Generation | `stages` is an ordered list. Other input keys and their structure belong to the author. With `stages: []`, preparation performs no transformation and evaluation consumes the original configuration. |
 | Evaluation | The `id` matches the plan key. `title` supplies the display name. Its ordered `stages` define the procedure. Model, agent, scoring and execution settings depend on the handlers selected. |
-| Comparison | `experiment` identifies the study. Its report declarations choose the readers of the saved evidence. Selection of specific scored runs and samples is part of the scored comparison facility. |
+| Comparison | `experiment` identifies the study. Its optional `reports` list declares independent readers of the saved evidence. Selection of specific scored runs and samples is part of the scored comparison facility. |
 
 ### Trust and external effects
 
@@ -57,7 +57,7 @@ A results path without `{evaluation}` can deliberately point several evaluations
 
 ## Generation, evaluation and report stages
 
-An ordered stage declaration contains `id`, `use`, optional `options` and optional `reports`. A report declaration has its own `id`, `use` and optional `options`. Stage IDs are unique within their sequence. Report IDs are unique within their owner. Identifiers start with an ASCII letter or digit and may also contain underscores, dots and hyphens after the first character. The callable reference is `package.module:function` or `relative/file.py:function`. Each callable defines and validates its options.
+An ordered stage declaration contains `id`, `use`, optional `options` and optional `reports`. A report declaration has its own `id`, `use` and optional `options`. Stage and comparison `reports` lists may be empty. Report declarations cannot themselves contain `reports`. Stage IDs are unique within their sequence. Report IDs are unique within their owner. Identifiers start with an ASCII letter or digit and may also contain underscores, dots and hyphens after the first character. The callable reference is `package.module:function` or `relative/file.py:function`. Each callable defines and validates its options.
 
 Generation stages run in declaration order. Evaluation stages run in declaration order for each selected evaluation. A single stage can perform several related operations. An author can construct requests during execution, preserve their order within one trial, or use an earlier stage’s prepared requests. The framework requires no common instance list, prompt, reference key, parser, score file or trial record. [BWF-002](requirements.md#bwf-002) · [BWF-016](requirements.md#bwf-016)
 
@@ -79,6 +79,8 @@ The default layout places each report with its owner. A report can read several 
     <comparison report's artifacts>       when this comparison report is built
   runs/<plan-id>/                         disposable execution state, when used
 ```
+
+For a named report, `--results-dir` changes the source evaluation roots and the default destination of reports attached to their stages. The comparison destination remains under the experiment, identified by comparison ID. `--output DIR` redirects the report to the corresponding default tree under `DIR` without redirecting reads. An evaluation preview therefore uses `DIR/evaluations/<id>/results/<stage>/reports/<report>/` even if its input is stored elsewhere. A comparison preview uses `DIR/comparisons/<id>/reports/<report>/`.
 
 The runner creates or reuses the selected directory. A handler controls its files and may append, regenerate or replace its own outputs. The runner performs no automatic cleanup, dependency discovery or stale-report detection. Rerunning a producer does not rebuild its reports. An earlier report can therefore describe an earlier revision. Retained measurements and their identities survive incremental work. The disposable workspace can be discarded after export.
 
@@ -108,6 +110,17 @@ An evaluation stage also receives the following members. Its `use` and paths pas
 
 An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. Structural inspection does not run handlers or infer trial completion. Optional evaluator-specific coverage inspection remains open.
 
+### Named report context
+
+A report uses the same `handler(ctx, **options)` contract as a stage. `ctx.output_dir` is the report directory. Its `use` and `ctx.path(...)` references are relative to the declaring generation, evaluation or comparison file. A stage report retains that stage’s context members, with `ctx.remaining` false for evaluation reports. `ctx.stage_dir(...)` continues to refer to the producer’s saved data even for a preview.
+
+A comparison reporter receives the common context and two additional members. It can read shared files through `ctx.experiment_dir` or select arbitrary evaluation stages. The reporter defines selection and aggregation. A reporting operation has no dependency on another report.
+
+| Comparison context member | Meaning |
+| --- | --- |
+| `ctx.comparison_config` | The selected comparison document, including its ID and any handler-owned keys. |
+| `ctx.evaluations` | Plan evaluation IDs mapped to evaluation contexts. Each resolves its own configuration and evidence roots. All write to the selected comparison report directory. |
+
 <a id="select-a-stage-or-named-report"></a>
 
 ### Stage and report selectors
@@ -116,16 +129,19 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 
 | Operation | Effect |
 | --- | --- |
-| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and their report directories without invoking ordered handlers. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
+| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and named report directories without invoking handlers. Includes the default comparison when configured. `--comparison FILE` selects a different comparison for inspection. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
 | `prepare --plan PLAN` | Runs generation in order. With an empty list it creates no stage artifacts. |
 | `execute --plan PLAN --evaluation ID` | Runs only the selected evaluation’s declared stages. The selector may be repeated. With no selector, all plan entries run. Preparation and reports are separate operations. The returned `evaluations` map identifies the dispatched stages and output paths. |
 | `execute --plan PLAN --through STAGE` | Runs the declared stages from the start through the named stage, inclusive. The ID must exist in every selected evaluation before dispatch begins. The result describes only the dispatched prefix. A prefix can include paid work if any included handler submits requests. |
 | `execute --plan PLAN --remaining` | Passes the remaining-work request to every selected stage within the execution prefix. A producer may regenerate its artifacts while a measurement stage skips completed trials. |
 | `report --plan PLAN --stage generation/STAGE --report REPORT` | Builds the named report from saved generation artifacts, even before model execution. `--output DIR` redirects it to `DIR/generation/STAGE/reports/REPORT/`. |
 | `report --plan PLAN --stage evaluations/ID/STAGE --report REPORT` | Selects a report owned by an evaluation stage. |
-| `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. |
+| `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. Its `experiment` reference must resolve to the plan’s experiment file. |
+| `report --plan PLAN --report REPORT` | Selects a named report on the default comparison referenced by `plan.comparison`. |
 
 For an ordered evaluation, the basic `execute` command invokes the selected sequence on each call. The other frozen-prompt modes `--new-run`, `--replace`, `--retry-unscored` and `--prepare-only` remain specific to that workflow. `--through` applies to ordered evaluations. CLI progress goes to standard error. A successful `execute` prints its JSON result on standard output.
+
+`--stage` and `--comparison` are mutually exclusive. The named report selector resolves within one owner. A missing owner or report fails without invoking a producer. `--profile`, `--run`, `--evaluation` and `--with-summary` belong to the separate scored profile commands and cannot accompany `--report`. Successful named reporting returns the selected `report` ID and its resolved `output_dir`.
 
 Named reports are optional and independently runnable from saved data. They make no provider requests. The reporter chooses the layout and any supporting files. A named report such as `accuracy` has no implicit link to a per-model profile. A handler may interpret a `profile` option or accept its own fields directly. [BWF-021](requirements.md#bwf-021)
 
@@ -148,7 +164,8 @@ The [paired-grid experiment](../../../../benchmarks/arithmetic/experiments/paire
   "evaluations": {
     "table-medium": "../evaluations/table-medium/evaluation.json",
     "javascript-medium": "../evaluations/javascript-medium/evaluation.json"
-  }
+  },
+  "comparison": "../comparisons/table-and-javascript/comparison.json"
 }
 ```
 
@@ -253,12 +270,52 @@ The table definition below and the [JavaScript definition](../../../../benchmark
     },
     {
       "id": "score",
-      "use": "../../stages/grid.py:score"
+      "use": "../../stages/grid.py:score",
+      "reports": [
+        {
+          "id": "accuracy",
+          "use": "../../stages/grid.py:accuracy",
+          "options": {
+            "fields": [
+              "accuracy",
+              "coverage",
+              "unscored",
+              "reasoning",
+              "cost"
+            ],
+            "overlap": "pool-attempts"
+          }
+        }
+      ]
     }
   ],
   "scoring": {
     "grader": "gridbench.sweep:grade"
   }
+}
+```
+
+`comparisons/table-and-javascript/comparison.json`
+
+```json
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "table-and-javascript",
+  "title": "One grid, two presentations",
+  "experiment": "../../experiment.json",
+  "reports": [
+    {
+      "id": "summary",
+      "use": "../../stages/grid.py:compare",
+      "options": {
+        "evaluations": ["table-medium", "javascript-medium"],
+        "fields": ["accuracy", "coverage", "unscored", "span", "reasoning", "cost"],
+        "overlap": "pool-attempts",
+        "note": "These presentations share one puzzle. The sample is too small to rank the formats."
+      }
+    }
+  ]
 }
 ```
 
@@ -268,6 +325,8 @@ The table definition below and the [JavaScript definition](../../../../benchmark
 | `execute --plan plans/grid.json --through execute` | Includes hosted submissions. A subsequent execution on the same inputs and paths recovers the submitted batch from its private journal for scoring. |
 | `execute --plan plans/grid.json` | Completes a pending batch or starts fresh measurements. Each selected evaluation can incur provider charges. |
 | `execute --plan plans/grid.json --remaining` | Reuses compatible scored repeats. An operational failure leaves work open. A completed wrong answer fills the repeat. |
+| `report --plan plans/grid.json --stage evaluations/table-medium/score --report accuracy` | Builds the table evaluation’s report from compatible scored attempts. |
+| `report --plan plans/grid.json --report summary` | Builds the default comparison directly from saved evidence. Neither evaluation report needs to exist. |
 
 The grid handler writes the following artifacts per evaluation. These names belong to this example and the single-prompt facility it adopts.
 
@@ -284,6 +343,14 @@ evaluations/<evaluation-id>/
     score/
       scores.json
       conditions.json
+      reports/accuracy/     when selected
+        report.md
+        data.json
+comparisons/table-and-javascript/
+  comparison.json
+  reports/summary/          when selected
+    report.md
+    data.json
 runs/grid/                  private pending batches, requests and replies
 ```
 

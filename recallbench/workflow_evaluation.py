@@ -60,7 +60,7 @@ class OrderedPlan:
     path: Path
     generation: GenerationWorkflow
     evaluations: dict[str, Evaluation]
-    files: dict[str, str]
+    documents: Documents
     results_override: Path | None
 
     @classmethod
@@ -103,7 +103,7 @@ class OrderedPlan:
                 results_dir,
             )
             evaluations[key] = Evaluation(path, config, stages, scratch, results)
-        return cls(plan_path, generation, evaluations, documents.files, results_dir)
+        return cls(plan_path, generation, evaluations, documents, results_dir)
 
     def evaluation_descriptions(self) -> dict:
         return {
@@ -121,8 +121,21 @@ class OrderedPlan:
             "generation": self.generation.description(),
             "selected_evaluations": list(self.evaluations),
             "evaluations": self.evaluation_descriptions(),
-            "files": self.files,
+            "files": self.documents.files,
         }
+
+    def context(
+        self, key: str, directory: Path, *, remaining: bool = False
+    ) -> EvaluationContext:
+        evaluation = self.evaluations[key]
+        return EvaluationContext(
+            config=evaluation.path,
+            workspace=directory,
+            workflow=self.generation,
+            results_override=self.results_override,
+            evaluation=evaluation,
+            remaining=remaining,
+        )
 
     def execute(self, *, remaining: bool = False, through: str | None = None) -> dict:
         if through is not None:
@@ -135,15 +148,11 @@ class OrderedPlan:
             for key, evaluation in self.evaluations.items():
                 stages = []
                 for stage in evaluation.stages.values():
-                    context = EvaluationContext(
-                        config=evaluation.path,
-                        workspace=evaluation.results_dir / stage.id,
-                        workflow=self.generation,
-                        results_override=self.results_override,
-                        evaluation=evaluation,
-                        remaining=remaining,
+                    stage.invoke(
+                        self.context(
+                            key, evaluation.results_dir / stage.id, remaining=remaining
+                        )
                     )
-                    stage.invoke(context)
                     stages.append(stage.describe(evaluation.results_dir))
                     if stage.id == through:
                         break

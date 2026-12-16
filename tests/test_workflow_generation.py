@@ -25,7 +25,7 @@ class OrderedWorkflowCase(unittest.TestCase):
             EXAMPLE,
             self.root,
             ignore=shutil.ignore_patterns(
-                "generation", "results", "runs", "__pycache__"
+                "generation", "results", "runs", "reports", "__pycache__"
             ),
         )
         self.plan = self.root / "plans/grid.json"

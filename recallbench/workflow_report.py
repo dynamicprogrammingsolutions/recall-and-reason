@@ -202,9 +202,12 @@ def publish_report(context, source_hashes, selection, missing_sources):
 def report_main(argv):
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="For a named generation report: benchmark-workflow report --plan PLAN --stage generation/STAGE --report ID",
+        epilog="Use --report ID with --stage for an ordered stage, or with a comparison file or plan default.",
     )
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument(
+        "--report", metavar="ID", help="Build one named report from saved artifacts"
+    )
     parser.add_argument(
         "--evaluation",
         action="append",
@@ -219,7 +222,7 @@ def report_main(argv):
     )
     parser.add_argument("--profile", type=Path, help="Use a different report workflow")
     parser.add_argument(
-        "--output", type=Path, help="Write each model report under this directory"
+        "--output", type=Path, help="Write reports to a separate directory"
     )
     parser.add_argument(
         "--results-dir",
@@ -227,6 +230,9 @@ def report_main(argv):
         help="Read measurements from this alternative destination",
     )
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--stage", metavar="SELECTOR", help="generation/STAGE or evaluations/ID/STAGE"
+    )
     mode.add_argument(
         "--comparison",
         type=Path,
@@ -238,6 +244,25 @@ def report_main(argv):
         help="Rebuild all model reports and the plan’s default comparison",
     )
     args = parser.parse_args(argv)
+    if args.stage is not None and args.report is None:
+        parser.error("--stage requires --report ID")
+    if args.report is not None:
+        from .workflow_named_reports import build_named_report
+
+        if args.evaluation or args.run or args.profile or args.with_summary:
+            parser.error(
+                "Use --stage or --comparison to select the owner of a named report"
+            )
+        result = build_named_report(
+            args.plan,
+            args.report,
+            selector=args.stage,
+            comparison_path=args.comparison,
+            output=args.output,
+            results_dir=args.results_dir,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if args.comparison or args.with_summary:
         from .workflow_comparison import build_comparison
 

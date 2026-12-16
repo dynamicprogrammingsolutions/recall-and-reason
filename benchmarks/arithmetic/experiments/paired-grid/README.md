@@ -2,11 +2,43 @@
 
 The [plan](plans/grid.json) evaluates the same arithmetic program as a [positional table](evaluations/table-medium/results/render/prompt.txt) and [compact JavaScript](evaluations/javascript-medium/results/render/prompt.txt). Each evaluation has three stages, `render`, `execute` and `score`. Both request GPT-6 Luna with medium reasoning effort through API Flex.
 
-**A full `execute` can incur provider charges.** The offline commands below stop at rendering. Use trusted configuration and stage code even for offline execution.
+**A full `execute` can incur provider charges.** The reports below rebuild offline from the saved evidence. Only use trusted configurations and stage code.
+
+## Rebuild the saved reports offline
+
+From the repository root in an activated Python 3.10+ environment, install with `python -m pip install -e .`. The shortest way to rebuild the [comparison](comparisons/table-and-javascript/reports/summary/report.md) is
+
+```bash
+plan=benchmarks/arithmetic/experiments/paired-grid/plans/grid.json
+benchmark-workflow report --plan "$plan" --report summary
+```
+
+The summary reads both score directories directly. The [table report](evaluations/table-medium/results/score/reports/accuracy/report.md) and [JavaScript report](evaluations/javascript-medium/results/score/reports/accuracy/report.md) can be rebuilt in any order.
+
+```bash
+benchmark-workflow report --plan "$plan" --stage evaluations/table-medium/score --report accuracy
+benchmark-workflow report --plan "$plan" --stage evaluations/javascript-medium/score --report accuracy
+```
+
+Each named report writes `report.md` and `data.json` under its own `reports/<name>/` directory. Run `benchmark-workflow inspect --plan "$plan"` to locate them. Accuracy counts scored attempts. Coverage counts distinct repeat numbers with a grade. An evaluation without scores shows a dash for accuracy and zero covered repeats. A wrong answer counts as a scored repeat.
+
+### Change the comparison without replacing the saved report
+
+The plan points to [comparison.json](comparisons/table-and-javascript/comparison.json). Its `reports` list selects a Python handler and gives it an ordered `options.evaluations` list, visible `fields`, a policy for independent attempts on the same repeat, and a note. Each evaluation declares its own report on the `score` stage. Changing one report leaves the others alone.
+
+To preview a smaller table, copy `comparison.json` to `compact.json` in the same directory and set `reports[0].options.fields` to `["accuracy"]` in that copy. The following command reads the original evidence and writes `preview/comparisons/table-and-javascript/reports/summary/report.md`. The adjacent `data.json` retains the full figures and selected attempt IDs.
+
+```bash
+benchmark-workflow report --plan "$plan" --report summary \
+  --comparison benchmarks/arithmetic/experiments/paired-grid/comparisons/table-and-javascript/compact.json \
+  --output preview
+```
+
+Use `--results-dir 'fresh/{evaluation}'` on a report command to read a separate set of results. `--output` controls only where the report goes. A summary with `--results-dir` alone still writes under the comparison directory.
 
 ## Reproduce the prompts offline
 
-From the repository root in an activated Python 3.10+ environment, install with `python -m pip install -e .`. No model credentials are needed to prepare the grid, inspect its paths, regenerate the prompts or build the workload table.
+No model credentials are needed to prepare the grid, inspect its paths, regenerate the prompts or build the workload table.
 
 ```bash
 plan=benchmarks/arithmetic/experiments/paired-grid/plans/grid.json
@@ -52,4 +84,4 @@ The first command using a fresh destination measures the table. The second fills
 | `evaluations/<id>/results/score/conditions.json` | Runtime settings and grader revision for the selected condition. Identical source bytes can reference an earlier Git path. |
 | `runs/grid/` | Private request journals, model replies and pending batch records. Keep until scoring and export finish. |
 
-`--through execute` includes the paid stage and stops before scoring. A subsequent full execution using the same inputs and paths recovers the recorded reply and completes scoring. A completed export can be inspected and reused after deleting the disposable workspace. The `workload` report only covers the prepared puzzle. Named evaluation and comparison reports are a later checkpoint.
+`--through execute` includes the paid stage and stops before scoring. A subsequent full execution using the same inputs and paths recovers the recorded reply and completes scoring. A completed export can be inspected and reused after deleting the disposable workspace. Rebuild the desired reports explicitly after changing the measurements.

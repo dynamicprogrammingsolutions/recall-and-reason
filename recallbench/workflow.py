@@ -118,13 +118,10 @@ def dispatch_stage(context: Context, stage: str, *, from_runs=()):
 
 def main() -> None:
     operation = sys.argv[1:2]
-    options = {arg.partition("=")[0] for arg in sys.argv[2:]}
-    if operation == ["prepare"] or (
-        operation == ["report"] and options & {"--stage", "--report"}
-    ):
+    if operation == ["prepare"]:
         from .workflow_generation import generation_main
 
-        generation_main(sys.argv[2:], report=operation == ["report"])
+        generation_main(sys.argv[2:])
         return
     if sys.argv[1:2] == ["execute"]:
         from .workflow_execute import execute_main

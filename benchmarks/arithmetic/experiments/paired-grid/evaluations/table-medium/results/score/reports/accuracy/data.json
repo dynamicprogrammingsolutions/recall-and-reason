@@ -1,0 +1,38 @@
+{
+  "puzzle_sha256": "73e936f123fa33e185bb6fa1ffd80b3f3082380ff572ed54492bc74ea26dc21c",
+  "overlap": "pool-attempts",
+  "evaluations": [
+    {
+      "evaluation": "table-medium",
+      "title": "GPT-6 Luna · medium · positional table (API · Flex)",
+      "presentation": "shuffled-table",
+      "renderer": "positional-matrix-v4",
+      "prompt_sha256": "073f8c92620fd338e51a957357b8a5fc938e608214f22c5d3c5c9128af74e73a",
+      "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
+      "model": "gpt-6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": [
+        "api / flex"
+      ],
+      "attempt_ids": [
+        "03117d41ce7a4cf9991a55bd3dd7950e/table-medium/gpt-6-luna/medium/square-4-seed-42076/1/1"
+      ],
+      "target": 1,
+      "covered": 1,
+      "missing_repeats": [],
+      "peak_source_span_lines": 7,
+      "correct": 1,
+      "scored": 1,
+      "unscored": 0,
+      "accuracy": 1.0,
+      "mean_reasoning": 451.0,
+      "reasoning_n": 1,
+      "mean_correct_reasoning": 451.0,
+      "correct_reasoning_n": 1,
+      "estimated_cost_usd": "0.000135",
+      "cost_n": 1,
+      "attempts": 1
+    }
+  ]
+}

@@ -161,6 +161,10 @@ charts. Report zero denominators as unavailable.
 
 ## Aggregation and report implementation
 
+The paired-grid stage and comparison handlers use the same compatible-score selection as `--remaining`. They validate the prepared grid checksum against saved analysis and rendering metadata, the prompt hash, and the selected presentation. The score reader matches evaluation, prepared input, presentation, prompt, key and scoring condition. Only repeats within the target contribute. A missing evaluation result retains a row with zero covered repeats and undefined accuracy. A mismatched saved rendering fails reporting before replacement of an existing report.
+
+The comparison counts each selected attempt ID once. Superseded attempts contribute to cost coverage only. Usage means use reported values from eligible attempts. Totals are computed over the included attempts, with repeat coverage summed across distinct evaluations. The span calculation maps shuffled table definitions to their displayed row lines and JavaScript identifiers to their declaration lines in the saved prompt. It takes the peak across all traced steps. A combined span across presentations is undefined. [Paired-grid comparison](../experiments/paired-grid/comparisons/table-and-javascript/reports/summary/report.md)
+
 Dispatch arithmetic rendering and aggregation through the model or comparison adapter. Keep metric normalization, unit labels and chart selection in these adapters. The shared workflow handles selection, scoped output and offline source resolution. [Tables](requirements.md#agb-003) · [Charts](requirements.md#agb-007)
 
 Group scored attempts by frozen memberships and conditions selected in the

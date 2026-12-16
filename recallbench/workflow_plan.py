@@ -10,6 +10,7 @@ from .workflow import read_json
 from .workflow_documents import Documents, identifier
 from .workflow_generation import GenerationWorkflow
 from .workflow_evaluation import OrderedPlan
+from .workflow_named_reports import comparison_for
 from .workflow_points import point_snapshot
 from .workflow_groups import coverage, group_coverage, validate_groups
 from .workflow_runtime import checked_scores, frozen_index
@@ -27,7 +28,13 @@ from .workflow_results import (
 
 def inspect_plan(plan_path: Path, **options) -> dict:
     resolved = resolve_plan(plan_path, **options)
-    return resolved.description() if isinstance(resolved, OrderedPlan) else resolved
+    if not isinstance(resolved, OrderedPlan):
+        return resolved
+    comparison = comparison_for(resolved, options.get("comparison_path"))
+    result = resolved.description()
+    if comparison is not None:
+        result["comparison"] = comparison.description()
+    return result
 
 
 def resolve_plan(
@@ -51,9 +58,9 @@ def resolve_plan(
         documents, plan, experiment_path, experiment
     )
     if generation is not None:
-        if require_frozen_samples or execution_path or comparison_path:
+        if require_frozen_samples or execution_path or include_comparison_rows:
             raise ValueError(
-                "Evaluation measurements for ordered-stage plans are not implemented yet"
+                "This operation requires a frozen-prompt plan. Use --report ID for named reports."
             )
         return OrderedPlan.resolve(
             documents, plan_path, generation, evaluation_ids, run_dir, results_dir

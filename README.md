@@ -24,7 +24,7 @@ measured metrics. Both commands run locally.
 - [Crystal Lattice setup for hosted runs](docs/crystal-lattice.md)
 - [Procedural reasoning](docs/reasoning.md)
 - [Arithmetic grids and JavaScript presentations](docs/grid-work.md)
-- [Render a paired grid offline or measure it through Crystal Lattice](benchmarks/arithmetic/experiments/paired-grid/README.md)
+- [Rebuild paired-grid reports offline or collect new measurements](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Run a deterministic two-call trial with local recovery](examples/ordered-pair/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)

@@ -6,5 +6,6 @@
   "evaluations": {
     "table-medium": "../evaluations/table-medium/evaluation.json",
     "javascript-medium": "../evaluations/javascript-medium/evaluation.json"
-  }
+  },
+  "comparison": "../comparisons/table-and-javascript/comparison.json"
 }

@@ -4,14 +4,23 @@ The [workflow specification](specifications/benchmark-workflow/product-spec.md) 
 
 ## Workflow dispatch
 
-- [`workflow_generation.py`](../../recallbench/workflow_generation.py) resolves ordered generation and named generation reports. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses [local handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) for offline preparation and a separate model-backed evaluation.
+- [`workflow_generation.py`](../../recallbench/workflow_generation.py) resolves ordered generation and parses stage and report declarations. The [paired-grid example](../../benchmarks/arithmetic/experiments/paired-grid/README.md) uses [local handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) for offline preparation and a separate model-backed evaluation.
 - [`workflow_evaluation.py`](../../recallbench/workflow_evaluation.py) resolves ordered evaluation definitions and their directories for both inspection and execution. [`render`](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) reads the prepared grid through `ctx.stage_dir("generate")` and writes each prompt to `ctx.output_dir`. The `--through render` prefix needs no model access. The next stages use the [single-prompt facility](../../recallbench/workflow_measurements.py) to submit and score requests.
 - [`workflow_execute.py`](../../recallbench/workflow_execute.py) orchestrates the frozen-prompt measurement workflow. [`workflow_points.py`](../../recallbench/workflow_points.py) forwards the configured condition and options to the selected evaluator. The [pilot evaluator](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py) demonstrates explicit skips.
+- [`workflow_named_reports.py`](../../recallbench/workflow_named_reports.py) resolves one named report and its input paths. Generation and evaluation selectors refer to their owning stages. Comparison reports resolve from the selected comparison file. [The example comparison](../../benchmarks/arithmetic/experiments/paired-grid/comparisons/table-and-javascript/comparison.json) chooses the participating evaluations through its own handler options.
 - [`workflow_report.py`](../../recallbench/workflow_report.py) and [`workflow_comparison.py`](../../recallbench/workflow_comparison.py) resolve standalone and comparison evidence for the frozen-prompt profiles.
 
 ## Evaluation-owned recovery
 
 `ctx.remaining` conveys the caller’s request to fill gaps. The [paired-grid handler](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) delegates to `PromptMeasurement`, which reuses complete scored repeats and recovers pending responses from a private journal. The [ordered pair](../../examples/ordered-pair/pair.py) reads its generation config directly and defines a complete trial as two calls on the same local cache. Both use the same ordered dispatcher. Neither requires a framework-level completion callback.
+
+## Adding a named report
+
+Place a `reports` list on the producing stage or on a comparison. Each declaration has a local `id`, a `use` reference and optional `options`. The callable receives `ctx` and the options as keyword arguments. Resolve saved artifacts through `ctx.stage_dir(...)` and write the chosen layout under `ctx.output_dir`. The report may use multiple input stages, and no later producer should depend on its output.
+
+The [paired-grid handlers](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) demonstrate all three owners. `workload` reads generation metrics. `accuracy` receives the evaluation context for its score stage. `compare` selects contexts from `ctx.evaluations` by ID. The comparison's own `ctx.path(...)` resolves relative to `comparison.json`, while each selected context's `path(...)` resolves relative to its evaluation. Both reporters reuse the arithmetic statistics helpers and call `PromptMeasurement.compatible_scores` to apply the same identity checks as remaining-work execution. The dispatcher has no knowledge of the score format.
+
+Use `--output` for previews. Links in a preview must resolve from the actual output location back to the original evidence. The [CLI tests](../../tests/test_named_reports.py) demonstrate an alternate comparison, a separate result root, an absent evaluation, and local handlers producing arbitrary nested artifacts.
 
 ## Arithmetic handlers
 

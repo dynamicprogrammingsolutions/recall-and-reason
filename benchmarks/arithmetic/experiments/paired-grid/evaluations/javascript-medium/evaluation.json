@@ -38,7 +38,23 @@
     },
     {
       "id": "score",
-      "use": "../../stages/grid.py:score"
+      "use": "../../stages/grid.py:score",
+      "reports": [
+        {
+          "id": "accuracy",
+          "use": "../../stages/grid.py:accuracy",
+          "options": {
+            "fields": [
+              "accuracy",
+              "coverage",
+              "unscored",
+              "reasoning",
+              "cost"
+            ],
+            "overlap": "pool-attempts"
+          }
+        }
+      ]
     }
   ],
   "scoring": {

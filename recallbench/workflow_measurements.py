@@ -91,6 +91,22 @@ class PromptMeasurement:
             )
         return Context(self.ctx.config, self.pending.parent / batch["id"])
 
+    def compatible_scores(self, *, include_superseded: bool = False) -> list[dict]:
+        """Use the same measurement identity for reporting and remaining work."""
+        rows = [
+            row
+            for row in read_scores(self.score_dir)
+            if row["evaluation"] == self.ctx.evaluation_config["id"]
+            and row.get("input_sha256") == self.sample["input_sha256"]
+            and row.get("presentation") == self.sample["presentation"]
+        ]
+        return matching_rows(
+            rows,
+            self.revision,
+            {self.sample["id"]: self.sample},
+            include_superseded=include_superseded,
+        )
+
     def collect(self) -> None:
         config = self.ctx.evaluation_config
         samples = {self.sample["id"]: self.sample}
@@ -99,16 +115,7 @@ class PromptMeasurement:
         else:
             slots = measurement_slots(samples, config["execution"]["repeats"])
             if self.ctx.remaining:
-                rows = [
-                    r
-                    for r in read_scores(self.score_dir)
-                    if r["evaluation"] == config["id"]
-                    and r.get("input_sha256") == self.sample["input_sha256"]
-                    and r.get("presentation") == self.sample["presentation"]
-                ]
-                slots = missing_slots(
-                    slots, matching_rows(rows, self.revision, samples)
-                )
+                slots = missing_slots(slots, self.compatible_scores())
             if not slots:
                 print(
                     f"{config['id']}: 0 submissions, all requested repeats scored",

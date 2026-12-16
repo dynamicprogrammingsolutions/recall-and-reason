@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "table-and-javascript",
+  "title": "One grid, two presentations",
+  "experiment": "../../experiment.json",
+  "reports": [
+    {
+      "id": "summary",
+      "use": "../../stages/grid.py:compare",
+      "options": {
+        "evaluations": ["table-medium", "javascript-medium"],
+        "fields": ["accuracy", "coverage", "unscored", "span", "reasoning", "cost"],
+        "overlap": "pool-attempts",
+        "note": "These presentations share one puzzle. The sample is too small to rank the formats."
+      }
+    }
+  ]
+}

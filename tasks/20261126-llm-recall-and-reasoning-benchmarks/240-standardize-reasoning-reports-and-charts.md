@@ -10,10 +10,10 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Requirements checklist
 
-- [ ] Support mandatory `generation.json` with zero or more ordered stages and
+- [x] Support mandatory `generation.json` with zero or more ordered stages and
   evaluation-owned ordered stages. Handlers determine instance shapes, request
   construction and the completion/resume boundary for a trial.
-- [ ] Expose predictable scoped stage/report directories and optional named
+- [x] Expose predictable scoped stage/report directories and optional named
   reports independent of later stages, without mandatory per-file declarations.
 
 
@@ -238,11 +238,10 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-Checkpoint 3b is committed as `e04029d`. The user requested the next checkpoint
-following the proposal for two real Luna calls and a separate offline pair.
-3c covers ordered evaluation execution and scoring, recovery, and one fresh
-Luna medium API/Flex request per presentation. Named evaluation and comparison
-reports, historical migration and additional paid measurements remain outside 3c.
+Checkpoint 3c is committed as `ca80163`. The user requested the next checkpoint,
+3d. Use the existing Luna evidence for two independent score-stage reports
+and one comparison. This checkpoint runs offline. The batched recall example,
+historical migration and further measurements remain separate.
 
 ### Design and ownership
 
@@ -419,7 +418,12 @@ work; independent approved work can continue.
   coverage. Verify with a deterministic interrupted two-call trial and a
   separate live trial per presentation, including offline reuse after export.
 - Optional custom coverage inspection and independent merge command syntax
-  remain separate decisions. Named evaluation and comparison reports follow in 3d.
+  remain separate decisions.
+- **3d reporting:** a stage selector chooses one evaluation and its reporter.
+  A comparison file or the plan default selects the comparison reporter.
+  Each reads saved stage artifacts independently. Use the existing plan IDs
+  for the grid example. The comparison handler owns presentation selection
+  and coverage, including missing repeats. A preview redirects only outputs.
 
 - **Approved direction:** separate experiment, evaluation, run, and comparison
   ownership; configuration-driven per-model/summary reports; complete frozen
@@ -507,8 +511,15 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] 3c: run one fresh Luna medium API/Flex request per rendering, compare the
   exact submitted prompts, verify grading, usage and route, and confirm a
   no-submission `--remaining` execution after removing disposable state in a copy.
-- [ ] Review 3c before adding named evaluation and comparison reports.
-- [ ] Route normal plan operations through the selected stages and review any
+- [x] Review and commit 3c before adding named evaluation and comparison reports.
+- [x] 3d: resolve named evaluation and comparison reports for inspection and
+  offline dispatch, including default and explicit comparisons and previews.
+- [x] 3d: produce two standalone accuracy reports and one paired-grid summary
+  from the saved evidence, with reporter-owned fields and missing coverage.
+- [x] 3d: verify independent rebuilds, overrides, evidence identity and legacy
+  report compatibility. Update both specifications and example instructions.
+- [ ] Review 3d before continuing with batched recall.
+- [x] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [ ] Review the small paired-presentation and batched-recall examples, including
   report parity, request accounting and the existing pilot's merge checks.
@@ -819,3 +830,26 @@ must work as a reader's first entry point; shared installation details can be li
   identical Markdown. Both condition references match the configured Crystal
   files byte-for-byte. Raw responses and private journals remain ignored.
   The 3d evaluation and comparison report checkpoint waits for review.
+
+- Checkpoint 3d adds independent named evaluation and comparison reports.
+  The plan selects a default comparison. `--comparison` can select an alternate
+  definition and `--output` mirrors the default tree beneath a separate root.
+  Reports can read a different input tree with `--results-dir`. Only the
+  configured handlers interpret artifacts. The comparison can be the first
+  report built, even with no run workspace or standalone reports.
+- The [paired-grid summary](../../benchmarks/arithmetic/experiments/paired-grid/comparisons/table-and-javascript/reports/summary/report.md)
+  reuses both Luna records. It shows 2/2 scored requests and 2/2 covered repeats,
+  with $0.00022535 in estimated cost across two requests. The two presentations
+  have peak spans of 7 and 26 displayed lines. This is one puzzle with two
+  presentations, so the example uses tables and detailed JSON. No new hosted
+  request or change to scored evidence was needed.
+- Final 3d verification: 123 tests passed. The installed CLI reproduced all
+  three named reports byte-for-byte in an outside-Git copy with no journals or
+  prior reports. A copied comparison rendered only accuracy in a separate
+  destination while retaining the complete statistics. Tests covered absent
+  evaluations, failed attempts, repeated measurements, selector errors,
+  evidence mismatches, and custom handlers with arbitrary output layouts.
+  The four original model and comparison Markdown reports rebuilt identically.
+  Remaining-work execution reused both measured trials without opening a runtime.
+  Ruff, whitespace, report links, specification examples and all 30 requirement
+  anchors passed validation. The next review covers these reports before 3e.
