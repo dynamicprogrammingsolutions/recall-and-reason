@@ -91,8 +91,7 @@ def workload(ctx, *, source_stage):
 VARIANTS = {"positional-table": "shuffled-table", "javascript": "shuffled-compact-js"}
 
 
-def render(ctx, *, presentation: str, source_stage: str = "generate") -> None:
-    source = ctx.stage_dir(source_stage) / "puzzle.json"
+def rendered_prompt(source: Path, presentation: str, key: str) -> tuple[dict, bytes]:
     puzzle = read_json(source)
     program = read_program(puzzle)
     layout = shuffle(program, puzzle["seed"])
@@ -102,31 +101,34 @@ def render(ctx, *, presentation: str, source_stage: str = "generate") -> None:
         prompt = javascript_prompt(program, layout, defer=True).text
     else:
         raise ValueError(f"Unknown grid presentation: {presentation}")
+    payload = prompt.encode("utf-8")
+    return {
+        "evaluation": key,
+        "puzzle_id": puzzle["id"],
+        "puzzle_sha256": digest(source.read_bytes()),
+        "presentation": VARIANTS[presentation],
+        "renderer": RENDERER_VERSION,
+        "prompt_sha256": digest(payload),
+    }, payload
 
-    evaluation_id = ctx.evaluation_config["id"]
+
+def render(ctx, *, presentation: str, source_stage: str = "generate") -> None:
+    source = ctx.stage_dir(source_stage) / "puzzle.json"
+    key = ctx.evaluation_config["id"]
     metadata = ctx.output_dir / "presentation.json"
-    if metadata.exists() and read_json(metadata)["evaluation"] != evaluation_id:
+    if metadata.exists() and read_json(metadata)["evaluation"] != key:
         raise ValueError(
             "This grid renderer uses one prompt per directory. Include {evaluation} in the results path."
         )
-    payload = prompt.encode("utf-8")
+    identity, payload = rendered_prompt(source, presentation, key)
     (ctx.output_dir / "prompt.txt").write_bytes(payload)
-    json_write(
-        metadata,
-        {
-            "evaluation": evaluation_id,
-            "puzzle_id": puzzle["id"],
-            "puzzle_sha256": digest(source.read_bytes()),
-            "presentation": VARIANTS[presentation],
-            "renderer": RENDERER_VERSION,
-            "prompt_sha256": digest(payload),
-        },
-    )
+    json_write(metadata, identity)
 
 
-def measurement(ctx) -> PromptMeasurement:
+def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
     key = ctx.evaluation_config["id"]
-    rendered = ctx.stage_dir("render", evaluation=key)
+    if rendered is None:
+        rendered = ctx.stage_dir("render", evaluation=key)
     metadata = read_json(rendered / "presentation.json")
     source = ctx.stage_dir("generate") / "puzzle.json"
     puzzle = read_json(source)
@@ -420,3 +422,101 @@ def compare(ctx, *, evaluations: list[str], **options) -> None:
         title=ctx.comparison_config["title"],
         **options,
     )
+
+
+def merge(ctx, *, sources: list[Path]) -> set[Path]:
+    """Only a complete prompt, matching observations and graded exports can be reused."""
+    from recallbench.workflow_merge import combine_scores
+    from recallbench.workflow_runtime import USAGE_FIELDS
+
+    key = ctx.evaluation_config["id"]
+    owner = ctx.evaluation.stages["render"]
+    presentation = owner.options["presentation"]
+    expected_meta, expected = rendered_prompt(
+        ctx.stage_dir("generate") / "puzzle.json", presentation, key
+    )
+    selected = set()
+    observations = {}
+    source = None
+    for root in sources:
+        render_dir = root / "render"
+        meta_path = render_dir / "presentation.json"
+        scored = root / "score/scores.json"
+        executed = root / "execute/observations.json"
+        prompt = render_dir / "prompt.txt"
+        if not (
+            scored.exists()
+            or executed.exists()
+            or (root == ctx.results_dir and (meta_path.exists() or prompt.exists()))
+        ):
+            continue
+        if not meta_path.is_file():
+            raise ValueError(f"Missing grid presentation in {root}")
+        meta = read_json(meta_path)
+        if meta["evaluation"] != key and root != ctx.results_dir:
+            continue
+        if meta != expected_meta or prompt.read_bytes() != expected:
+            raise ValueError(f"Incompatible grid rendering for {key} in {root}")
+        if root == ctx.results_dir and not (scored.exists() or executed.exists()):
+            continue
+        if not scored.is_file() or not executed.is_file():
+            raise ValueError(f"Incomplete grid evidence for {key} in {root}")
+        if source is None:
+            source = measurement(ctx, render_dir)
+        by_id = {r["id"]: r for r in read_json(scored)}
+        if not by_id or any(r["evaluation"] != key for r in by_id.values()):
+            raise ValueError(f"Unexpected grid scores in {root}")
+        selected.add(root)
+        for observation in read_json(executed):
+            row = by_id.pop(observation["id"], None)
+            if row is None:
+                raise ValueError(f"Unmatched grid observation in {root}")
+            fields = (
+                "id",
+                "evaluation",
+                "invocation",
+                "sample_id",
+                "presentation",
+                "input_sha256",
+                "prompt_sha256",
+                "condition_revision",
+                "repeat",
+                "attempt",
+                "seconds",
+                "started_at_unix",
+                *USAGE_FIELDS,
+            )
+            expected_row = {k: row[k] for k in fields}
+            expected_row["status"] = (
+                "succeeded" if row["correct"] is not None else row["status"]
+            )
+            if observation != expected_row:
+                raise ValueError(f"Grid observation disagrees with score {row['id']}")
+            observations[row["id"]] = observation
+        if by_id:
+            raise ValueError(f"Missing grid observations in {root}")
+    if source is None or not selected - {ctx.results_dir}:
+        return set()
+    rows = combine_scores(
+        ctx.output_dir / "score",
+        [
+            path / "score"
+            for path in sources
+            if path == ctx.results_dir or path in selected
+        ],
+        key=key,
+        condition=source.condition,
+        samples={source.sample["id"]: source.sample},
+        ordered=True,
+    )
+    if rows:
+        render_dir = ctx.output_dir / "render"
+        render_dir.mkdir()
+        (render_dir / "prompt.txt").write_bytes(expected)
+        json_write(render_dir / "presentation.json", expected_meta)
+        (ctx.output_dir / "execute").mkdir()
+        json_write(
+            ctx.output_dir / "execute/observations.json",
+            [observations[r["id"]] for r in rows],
+        )
+    return selected

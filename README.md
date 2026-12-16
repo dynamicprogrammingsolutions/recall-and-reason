@@ -21,9 +21,11 @@ The first command that runs a benchmark prints a seeded graph and its reference
 answer. The second writes five arithmetic-grid prompts with answer keys and
 measured metrics. Both commands run locally.
 
+- [Run a benchmark plan and rebuild saved reports](docs/benchmark-workflow.md)
+- [Create or change a benchmark](docs/development/creating-benchmarks.md)
 - [Crystal Lattice setup for hosted runs](docs/crystal-lattice.md)
 - [Procedural reasoning](docs/reasoning.md)
-- [Arithmetic grids and JavaScript presentations](docs/grid-work.md)
+- [Arithmetic benchmarks](benchmarks/arithmetic/README.md) and [grid generators](docs/grid-work.md)
 - [Rebuild paired-grid reports offline or collect new measurements](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Rebuild the batched recall comparison offline](benchmarks/recall/experiments/batched-recall/README.md)
 - [Run a deterministic two-call trial with local recovery](examples/ordered-pair/README.md)

@@ -10,7 +10,12 @@ from urllib.parse import quote
 
 from .workflow import Context, digest, dispatch_stage, read_json
 from .workflow_plan import inspect_plan
-from .workflow_results import exclusive_directory, matching_rows, read_scores
+from .workflow_results import (
+    check_overlap,
+    exclusive_directory,
+    matching_rows,
+    read_scores,
+)
 from .workflow_runtime import frozen_index
 
 
@@ -123,6 +128,7 @@ def build_reports(
         active = matching_rows(raw, revision, samples)
         if set(invocations) - {r["invocation"] for r in attempts}:
             raise ValueError(f"Unknown or incompatible selected invocation for {key}")
+        check_overlap(key, active, pool=bool(invocations))
         context = ModelReportContext(
             profile,
             destination,

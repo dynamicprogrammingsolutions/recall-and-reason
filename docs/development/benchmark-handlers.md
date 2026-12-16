@@ -1,6 +1,6 @@
 # Benchmark handler implementation references
 
-The [workflow specification](specifications/benchmark-workflow/product-spec.md) defines the public handler interface. The [arithmetic specification](../../benchmarks/arithmetic/specification/product-spec.md) defines the grid-specific behavior. This map identifies the implementations used by the working examples.
+For a runnable walkthrough, see [Create or change a benchmark](creating-benchmarks.md). The [workflow specification](specifications/benchmark-workflow/product-spec.md) defines the public handler interface. The [arithmetic specification](../../benchmarks/arithmetic/specification/product-spec.md) defines the grid-specific behavior. This map identifies the implementations used by the working examples.
 
 ## Workflow dispatch
 
@@ -9,6 +9,10 @@ The [workflow specification](specifications/benchmark-workflow/product-spec.md) 
 - [`workflow_execute.py`](../../recallbench/workflow_execute.py) orchestrates the frozen-prompt measurement workflow. [`workflow_points.py`](../../recallbench/workflow_points.py) forwards the configured condition and options to the selected evaluator. The [pilot evaluator](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py) demonstrates explicit skips.
 - [`workflow_named_reports.py`](../../recallbench/workflow_named_reports.py) resolves one named report and its input paths. Generation and evaluation selectors refer to their owning stages. Comparison reports resolve from the selected comparison file. [The example comparison](../../benchmarks/arithmetic/experiments/paired-grid/comparisons/table-and-javascript/comparison.json) chooses the participating evaluations through its own handler options.
 - [`workflow_report.py`](../../recallbench/workflow_report.py) and [`workflow_comparison.py`](../../recallbench/workflow_comparison.py) resolve standalone and comparison evidence for the frozen-prompt profiles.
+
+## Merging plan results
+
+[`workflow_merge.py`](../../recallbench/workflow_merge.py) resolves result templates, stages changes, and publishes completed files after validation. The frozen-prompt facility combines rows by stable observation identity. Ordered evaluations opt into [their own merger](creating-benchmarks.md#support-merging-when-your-evidence-has-a-stable-identity). This operation runs separately from the stage sequence. The older `import --from-run` command still accepts low-level scored workspaces.
 
 ## Evaluation-owned recovery
 

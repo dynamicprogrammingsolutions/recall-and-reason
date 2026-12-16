@@ -12,6 +12,7 @@ from .workflow_report import (
 )
 from .workflow_plan import inspect_plan
 from .workflow_runtime import SCORE_FIELDS
+from .workflow_results import check_overlap
 
 
 def distinct_attempts(rows):
@@ -74,16 +75,7 @@ def build_comparison(plan, comparison, *, profile=None, output=None, results_dir
         evidence = selection["observations"][key]
         attempts = distinct_attempts(evidence["all_attempts"])
         active = distinct_attempts(evidence["active_scores"])
-        slots = {}
-        for r in active:
-            if r["correct"] is None:
-                continue
-            slot = (r["sample_id"], r["repeat"])
-            if slot in slots and slots[slot] != r["invocation"] and not aggregation:
-                raise ValueError(
-                    f"Independent measurements overlap for {key}/{slot}; select runs or declare overlap: pool-attempts"
-                )
-            slots[slot] = r["invocation"]
+        check_overlap(key, active, pool=aggregation == "pool-attempts")
         local = {
             "evaluation": Path(entry["config"]),
             "crystal": Path(entry["runtime"]["crystal"]),

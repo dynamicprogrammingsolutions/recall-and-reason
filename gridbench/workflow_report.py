@@ -359,10 +359,22 @@ def scatter(
                         "spearman": value,
                     }
                 )
+        ax.set_title(panel, fontsize=10)
+        if not valid:
+            # Keep the panel visible without asking a log locator to scale empty data.
+            ax.set_axis_off()
+            ax.text(
+                0.5,
+                0.5,
+                "No eligible measurements",
+                ha="center",
+                va="center",
+                transform=ax.transAxes,
+            )
+            continue
         if log_x:
             ax.set_xscale("log")
         ax.set_yscale(y_scale)
-        ax.set_title(panel, fontsize=10)
         ax.tick_params(labelbottom=True)
         ax.set_xlabel(x_label)
         ax.grid(alpha=0.2)
@@ -370,12 +382,13 @@ def scatter(
         ax.set_visible(False)
     for ax in axes[:, 0]:
         ax.set_ylabel(y_label)
-    fig.legend(
-        *axes.flat[0].get_legend_handles_labels(),
-        loc="outside lower center",
-        ncols=3,
-        frameon=False,
-    )
+    if data:
+        fig.legend(
+            *axes.flat[0].get_legend_handles_labels(),
+            loc="outside lower center",
+            ncols=3,
+            frameon=False,
+        )
     if title:
         fig.suptitle(title, fontsize=11)
     fig.savefig(out / f"{name}.png", dpi=145)

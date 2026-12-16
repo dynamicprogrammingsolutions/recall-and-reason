@@ -141,6 +141,36 @@ class ModelReportsTests(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in before})
         self.assertFalse((self.root / "runs").exists())
 
+    @unittest.skipUnless(
+        find_spec("matplotlib"), "rendering chart profiles needs the plots extra"
+    )
+    def test_empty_model_keeps_the_cohort_without_inventing_chart_points(self):
+        sol = "gpt-6-sol-medium-flex"
+        output = self.root.parent / "preview"
+        paths = build_reports(
+            self.root / "plans/gpt-coverage.json", evaluations=[sol], output=output
+        )
+        report = Path(paths[sol])
+        charts = {
+            item["chart"]: item
+            for item in read_json(report.parent / "chart-metadata.json")
+        }
+        for name in ("accuracy", "reasoning-vs-effective"):
+            with self.subTest(chart=name):
+                self.assertEqual(charts[name]["missing_points"], 4)
+                self.assertEqual(charts[name]["x_scale"], "log")
+                self.assertEqual(
+                    csv_rows(report.parent / "charts" / charts[name]["source"]), []
+                )
+                self.assertTrue((report.parent / f"charts/{name}.png").is_file())
+        structure = csv_rows(report.parent / "charts/open-formulas.csv")
+        self.assertEqual(len(structure), 4)
+        self.assertEqual({row["outcome"] for row in structure}, {"Unresolved"})
+        self.assertTrue(all(not row["accuracy"] for row in structure))
+        self.assertFalse(
+            (self.root / "evaluations" / sol / "results/scores.json").exists()
+        )
+
     def test_replacements_retries_missing_points_and_input_protection(self):
         # Use a table-only profile for this data-boundary check.
         profile_path = self.root / "reports/per-model.json"

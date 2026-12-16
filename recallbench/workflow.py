@@ -118,6 +118,11 @@ def dispatch_stage(context: Context, stage: str, *, from_runs=()):
 
 def main() -> None:
     operation = sys.argv[1:2]
+    if operation == ["merge"]:
+        from .workflow_merge import merge_main
+
+        merge_main(sys.argv[2:])
+        return
     if operation == ["prepare"]:
         from .workflow_generation import generation_main
 
@@ -144,7 +149,9 @@ def main() -> None:
         description=__doc__,
         epilog="Ordered preparation: benchmark-workflow prepare --plan PLAN. Inspect its stages with benchmark-workflow inspect --plan PLAN.",
     )
-    parser.add_argument("stage", choices=(*STAGES, "inspect", "execute", "prepare"))
+    parser.add_argument(
+        "stage", choices=(*STAGES, "inspect", "execute", "prepare", "merge")
+    )
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(

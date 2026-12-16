@@ -58,6 +58,8 @@ The generated row count is `R × P + Q`. The number of generated cells `W × (R 
 
 **Paired-grid evaluations.** The `table-medium` and `javascript-medium` entries select the same grid-owned `render` handler with `presentation` set to `positional-table` or `javascript`. It renders the prepared program in the same shuffled placement and keeps the answer key out of both prompts. The first uses displayed cell references, the second deferred JavaScript definitions. Their `presentation.json` files identify the underlying puzzle and the distinct `shuffled-table` and `shuffled-compact-js` prompts. The two evaluations request GPT-6 Luna at medium effort through API Flex. Each uses `render`, `execute` and `score` in that order. `--through render` is the offline prefix. Full execution submits each selected prompt and grades it against the common key. `--remaining` reuses compatible scored repeats. The [example results](../experiments/paired-grid/README.md#read-the-saved-demonstration) provide one observation per presentation. [Configuration and output paths](../../../docs/development/specifications/benchmark-workflow/product-spec.md#example--evaluation-declarations-and-rendered-evidence)
 
+**Paired-grid merging.** The evaluation’s `merge.use` selects the grid handler. It combines matching rendered prompts, request observations and graded attempts without changing source runs or report selections. [Merge example](../experiments/paired-grid/README.md#merge-completed-grid-results)
+
 **Paired-grid reports.** The optional `accuracy` report on each `score` stage and the `summary` report on the [comparison](../experiments/paired-grid/comparisons/table-and-javascript/comparison.json) each write `report.md` and `data.json`. The comparison’s `options.evaluations` determines the order and membership of its rows. `fields` selects the visible columns from `accuracy`, `coverage`, `unscored`, `span`, `reasoning` and `cost`. A `note` adds explanatory text. The linked data preserves the attempt IDs, presentation, route, statistics and missing repeat numbers even for hidden columns.
 
 Accuracy is correct answers over scored attempts. Coverage is distinct scored repeat numbers over the configured repeat target. Independent measurements of a repeat require explicit `overlap: "pool-attempts"` to contribute together. Missing accuracy is displayed as a dash. The comparison total combines requests across presentations of one puzzle. The `span` field gives peak source span in displayed lines for each presentation. These small reports use tables because the example has one puzzle and no distribution of workloads to plot.
@@ -204,6 +206,8 @@ The shuffled cutoff control preserves the original scores, replay coverage and t
 ## Reporting charts
 
 ### Primary charts
+
+A scatter panel with no eligible coordinate pairs displays “No eligible measurements” and contributes no plotted rows. The missing-point count still includes the selected prompts. A missing outcome can remain visible in a structure plot when both structure coordinates are available.
 
 The primary charts use comparable axis scales for the control and each focused direction, a panel per model and direction, and separate ordered and shuffled views. Procedural evidence retains its family-specific units. Dependency Graph and Rulebook keep separate depth × width and depth × gate evaluations or updates views. [Chart requirement](requirements.md#agb-007)
 

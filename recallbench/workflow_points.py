@@ -33,17 +33,20 @@ def invoke_run(ctx, entry, **controls):
     return function(ctx, **arguments, **stage.get("options", {}))
 
 
-def point_snapshot(entry, samples, sample_path, plan_path, hashes, *, saved_only):
-    stage = entry["run_stage"]
-    provenance = {
+def point_provenance(entry, sample_path, plan_path, hashes):
+    return {
         "evaluation": entry["id"],
         "plan_sha256": hashes[str(plan_path)],
         "samples_sha256": hashes[str(sample_path)],
         "condition_revision": entry["condition_revision"],
         "evaluation_sha256": hashes[entry["config"]],
-        "run_stage": stage,
+        "run_stage": entry["run_stage"],
         "implementation_sha256": entry["run_sha256"],
     }
+
+
+def point_snapshot(entry, samples, sample_path, plan_path, hashes, *, saved_only):
+    provenance = point_provenance(entry, sample_path, plan_path, hashes)
     path = (
         Path(entry["results_dir"])
         / "point-results"

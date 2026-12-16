@@ -161,6 +161,8 @@ charts. Report zero denominators as unavailable.
 
 ## Aggregation and report implementation
 
+The grid merge handler checks the prepared puzzle, declared presentation, renderer revision and exact prompt before importing scored evidence. Every score requires a matching observation, including the attempt ID, timing, route and reported usage. The shared [merge facility](../../../docs/development/specifications/benchmark-workflow/technical-spec.md#independent-result-reconciliation) preserves overlapping attempts.
+
 The paired-grid stage and comparison handlers use the same compatible-score selection as `--remaining`. They validate the prepared grid checksum against saved analysis and rendering metadata, the prompt hash, and the selected presentation. The score reader matches evaluation, prepared input, presentation, prompt, key and scoring condition. Only repeats within the target contribute. A missing evaluation result retains a row with zero covered repeats and undefined accuracy. A mismatched saved rendering fails reporting before replacement of an existing report.
 
 The comparison counts each selected attempt ID once. Superseded attempts contribute to cost coverage only. Usage means use reported values from eligible attempts. Totals are computed over the included attempts, with repeat coverage summed across distinct evaluations. The span calculation maps shuffled table definitions to their displayed row lines and JavaScript identifiers to their declaration lines in the saved prompt. It takes the peak across all traced steps. A combined span across presentations is undefined. [Paired-grid comparison](../experiments/paired-grid/comparisons/table-and-javascript/reports/summary/report.md)
@@ -185,6 +187,8 @@ reported zeroes, and show the count with usage. Estimated cost sums available
 attempt estimates in the declared population, with coverage for the count of
 estimates. Keep unavailable means and totals blank. Charts label the selected
 point aggregation and treatment of skipped, unscored, and assumed outcomes.
+
+The scatter renderer checks coordinate eligibility before scaling a panel. An empty panel keeps its title and a missing-data label with its axes hidden. Its requested scale remains in chart metadata. This avoids applying a logarithmic locator to an empty range. A populated panel still rejects nonpositive coordinates on a requested logarithmic axis. An entirely empty figure has no outcome legend.
 
 The pilot scatter plots calculate Spearman correlations for eligible series. The candidate Spearman analysis for newly calculated historical comparisons groups one point per frozen prompt by model, effort, presentation and direction.
 Use ranks with averaged ties and correlate them for each applicable raw axis

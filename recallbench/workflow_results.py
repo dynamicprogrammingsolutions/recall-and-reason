@@ -61,6 +61,20 @@ def score_digest(rows):
     )
 
 
+def selected_crystal(crystal: dict, agent_id: str) -> dict:
+    # For named agents/providers, adding another independent entry to the
+    # same config does not change the selected model's condition.
+    agent = crystal.get("agents", {}).get(agent_id, {})
+    provider = agent.get("provider") if isinstance(agent, dict) else None
+    if isinstance(provider, str) and provider in crystal.get("providers", {}):
+        crystal = {
+            **crystal,
+            "agents": {agent_id: agent},
+            "providers": {provider: crystal["providers"][provider]},
+        }
+    return crystal
+
+
 def condition_record(evaluation, crystal, scoring, grader_path):
     runtime = evaluation["runtime"]
     conditions = evaluation["conditions"]
@@ -74,16 +88,7 @@ def condition_record(evaluation, crystal, scoring, grader_path):
         if overrides.get(key, value) != value:
             raise ValueError(f"Evaluation override conflicts with {key}")
         overrides[key] = value
-    # For named agents/providers, adding another independent entry to the
-    # same config does not change the selected model's condition.
-    agent = crystal.get("agents", {}).get(runtime["agent"], {})
-    provider = agent.get("provider") if isinstance(agent, dict) else None
-    if isinstance(provider, str) and provider in crystal.get("providers", {}):
-        crystal = {
-            **crystal,
-            "agents": {runtime["agent"]: agent},
-            "providers": {provider: crystal["providers"][provider]},
-        }
+    crystal = selected_crystal(crystal, runtime["agent"])
     settings = evaluation["execution"]
     return {
         "agent": runtime["agent"],
@@ -185,6 +190,21 @@ def matching_rows(rows, revision, samples, *, include_superseded=False):
         ):
             selected.append({**row, "sample_id": sample_id})
     return selected
+
+
+def check_overlap(key: str, active: list[dict], *, pool: bool) -> None:
+    """Independent answers for one repeat need an explicit report selection."""
+    slots = {}
+    for row in active:
+        if row["correct"] is None:
+            continue
+        slot = (row["sample_id"], row["repeat"])
+        if slots.setdefault(slot, row["invocation"]) != row["invocation"] and not pool:
+            raise ValueError(
+                f"Independent measurements overlap for {key}/{slot}. "
+                "Select invocations with --run for a standalone report or set "
+                "runs or overlap=pool-attempts in the comparison."
+            )
 
 
 def checked_points(rows, samples):

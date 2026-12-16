@@ -85,3 +85,25 @@ The first command using a fresh destination measures the table. The second fills
 | `runs/grid/` | Private request journals, model replies and pending batch records. Keep until scoring and export finish. |
 
 `--through execute` includes the paid stage and stops before scoring. A subsequent full execution using the same inputs and paths recovers the recorded reply and completes scoring. A completed export can be inspected and reused after deleting the disposable workspace. Rebuild the desired reports explicitly after changing the measurements.
+
+## Merge completed grid results
+
+Each source needs its completed render, request observations and scores. The
+merge handler verifies the exact prompt against the saved program, then checks
+that every score has the matching observation and usage. It keeps independent
+measurements of the same repeat. The shipped reports explicitly pool them for
+accuracy and count distinct scored repeats for coverage.
+
+```bash
+grid=benchmarks/arithmetic/experiments/paired-grid
+benchmark-workflow merge --plan "$grid/plans/grid.json" \
+  --from-results "$grid/evaluations/table-medium/results" \
+  --from-results "$grid/evaluations/javascript-medium/results" \
+  --results-dir 'scratch/merged-grid/{evaluation}'
+benchmark-workflow report --plan "$grid/plans/grid.json" --report summary \
+  --results-dir 'scratch/merged-grid/{evaluation}' --output scratch/merged-preview
+```
+
+Both presentations use fixed filenames. Keep `{evaluation}` in the output path
+when merging both. Compare the summary in `scratch/merged-preview` with the
+[saved comparison](comparisons/table-and-javascript/reports/summary/report.md).

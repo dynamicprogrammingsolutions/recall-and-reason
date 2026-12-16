@@ -20,8 +20,9 @@ benchmark-workflow report --plan "$plan"
 
 This writes `results/report/report.md` and its data and chart files in each
 evaluation. `--evaluation ID` picks a model. `--run ID` restricts observations
-to specific invocations and can be repeated. The default uses all compatible
-measurements. The report lists the actual input hashes and resolved profile in
+to specific invocations and can be repeated. By default the report uses all compatible
+measurements when independent invocations do not overlap. For overlaps,
+select one `--run ID` or repeat the option to pool the selected answers. The report lists the actual input hashes and resolved profile in
 `report-inputs.json`. All output in the generated report directory is replaced
 on rebuild. Inputs and measurements are outside that directory.
 
@@ -40,6 +41,20 @@ rows, `sections` produces a table per group, and `panels` assigns groups to
 subplots. Frozen direction memberships overlap. The overall cohort counts each
 prompt once. The computed coverage note includes unscored attempts and cost
 coverage; missing estimates are displayed with a dash.
+
+To preview an evaluation with no saved measurements, use the Sol entry in the
+earlier inspection plan. This command runs offline.
+
+```bash
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+benchmark-workflow report --plan "$pilot/plans/gpt-coverage.json" \
+  --evaluation gpt-6-sol-medium-flex --output runs/sol-preview
+```
+
+Open `runs/sol-preview/gpt-6-sol-medium-flex/report.md`. Structure plots retain
+all four prompts in gray. Accuracy and reasoning panels display “No eligible
+measurements” and have no plotted rows. There is no scored attempt to count as
+a pass or a miss.
 
 ## Rebuild or extend the cross-model comparison
 
@@ -86,6 +101,33 @@ scored answers for the same prompt and repeat, select the desired invocation or
 set `overlap` to `pool-attempts` to count the independent answers. A scored
 replacement supersedes its original within the selected invocations. Cost totals
 retain the actual attempts and report coverage when estimates are missing.
+
+## Combine separate result directories
+
+From the repository root, reuse the published score directories in a new
+shared destination. The source paths point at the directories containing
+`scores.json` and `conditions.json`. This example needs the plotting extra
+for the last command.
+
+```bash
+pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
+plan="$pilot/plans/luna-terra.json"
+benchmark-workflow merge --plan "$plan" \
+  --from-results "$pilot/evaluations/gpt-6-luna-medium-flex/results" \
+  --from-results "$pilot/evaluations/gpt-6.1-terra-medium-flex/results" \
+  --results-dir scratch/merged-pilot
+benchmark-workflow inspect --plan "$plan" --results-dir scratch/merged-pilot
+benchmark-workflow report --plan "$plan" --results-dir scratch/merged-pilot \
+  --with-summary --output scratch/pilot-preview
+```
+
+The merged store has nine attempts for eight scored repeats, including one
+failed submission and its retry. The inspector should show no missing repeats.
+The original `luna-terra-pilot` IDs still match the pinned comparison. For new
+invocations, select their IDs in a copy of the comparison. A merge leaves the
+original selection intact. Use `--results-dir 'scratch/merged/{evaluation}'`
+for separate directories instead. Saved point classifications in the skip
+example are checked against the selected plan and kept separately from scores.
 
 ## Skip individual prompts
 

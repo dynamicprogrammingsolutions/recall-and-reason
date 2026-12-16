@@ -59,5 +59,8 @@
   ],
   "scoring": {
     "grader": "gridbench.sweep:grade"
+  },
+  "merge": {
+    "use": "../../stages/grid.py:merge"
   }
 }

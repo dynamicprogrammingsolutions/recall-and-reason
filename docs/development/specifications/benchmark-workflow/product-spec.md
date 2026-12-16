@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-**Implementation note.** Generation stages, evaluation stages and comparisons support named reports. A complete independent-store merge remains a target. The [requirements](requirements.md) track delivery and verification.
+The [requirements](requirements.md) track delivery and verification.
 
 ## Concepts and ownership
 
@@ -29,7 +29,7 @@ Version 1 plan, experiment, evaluation and comparison documents have an `id` and
 | Plan | `experiment` references the study. `evaluations` maps explicit IDs to evaluation files. A file joins a plan only through this mapping. An empty mapping permits preparation alone. `comparison` can reference a default comparison. |
 | Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. |
 | Generation | `stages` is an ordered list. Other input keys and their structure belong to the author. With `stages: []`, preparation performs no transformation and evaluation consumes the original configuration. |
-| Evaluation | The `id` matches the plan key. `title` supplies the display name. Its ordered `stages` define the procedure. Model, agent, scoring and execution settings depend on the handlers selected. |
+| Evaluation | The `id` matches the plan key. `title` supplies the display name. Its ordered `stages` define the procedure. An optional `merge` declaration selects the handler for combining independently stored results. Model, agent, scoring and execution settings depend on the handlers selected. |
 | Comparison | `experiment` identifies the study. Its optional `reports` list declares independent readers of the saved evidence. Selection of specific scored runs and samples is part of the scored comparison facility. |
 
 ### Trust and external effects
@@ -291,6 +291,9 @@ The table definition below and the [JavaScript definition](../../../../benchmark
   ],
   "scoring": {
     "grader": "gridbench.sweep:grade"
+  },
+  "merge": {
+    "use": "../../stages/grid.py:merge"
   }
 }
 ```
@@ -418,7 +421,19 @@ For frozen prompts, `inspect --plan PLAN` returns resolved conditions, targets a
 
 ### Independent evidence stores
 
-`benchmark-workflow import --config WORKFLOW --workspace DIR --from-run RUN_A --from-run RUN_B` collects historical evidence through the standard import stage. A complete merge of compatible scored executions reconciles inputs, requests, evaluation conditions, and scoring identities across stores. Complementary coverage combines, identical reimports count once, and distinct overlapping measurements retain their identities. Both sources survive. The plan-level merge command syntax remains open. Combining other artifact formats belongs to a handler that understands them. [BWF-015](requirements.md#bwf-015)
+`benchmark-workflow merge --plan PLAN --from-results A --from-results B --results-dir DEST` combines compatible results for the selected plan. `--from-results` accepts one or more result roots or templates, one per occurrence. Each supplied source must contribute to the selected population, including identical reimports. `--evaluation ID` may be repeated. The default population is the full plan. The optional destination uses the normal `--results-dir` rules, including the configured default and `{plan}` and `{evaluation}` substitutions. Source and destination trees must be disjoint. A single external source can extend an existing destination. [BWF-015](requirements.md#bwf-015)
+
+The operation preserves original observations and their invocation IDs. Identical records count once. Complementary measurements fill gaps. Conflicting records under one identity and incompatible incoming evidence fail before publication. Independent observations covering the same repeat survive separately. A merge neither selects a winning response nor changes report selections. Raw replies, run journals and generated reports stay outside the merged evidence. The operation returns the evaluation destinations and `files_written`. An unchanged reimport writes zero files.
+
+| Evidence format | Compatibility and coverage |
+| --- | --- |
+| Frozen-prompt scores | The selected model, effort, runtime and scoring condition, prompt and answer hashes must match the plan. Attempt and replacement identities survive. The current saved point classifications are merged separately when the selected evaluation uses them. |
+| Paired-grid example | The grid handler verifies the shared puzzle, rendered bytes and version, presentation, request observations and matching scores. Each evaluation needs its own destination for the fixed artifact names. |
+| Batched-recall example | The recall handler reconciles request keys, ordered item grades, usage, batch and evaluation identity. Complementary sources must together cover all repeats of the original batch. |
+
+An ordered evaluation opts in with `merge.use` and optional `merge.options`. The invocation is `handler(ctx, sources=paths, **options)`. The read-only paths start with the destination, which may be absent, followed by distinct source directories. The handler writes its complete merged artifacts relative to `ctx.output_dir`, a temporary directory. `ctx.results_dir` still identifies the actual destination. Omitted destination files are retained. The handler may return the set of paths consumed, or return `None` when all supplied paths apply. An unsupported evaluation fails without running its evaluation stages. Reporters and evaluators retain their own artifact contracts.
+
+The separate `benchmark-workflow import --config WORKFLOW --workspace DIR --from-run RUN_A --from-run RUN_B` command collects historical low-level scored workspaces. A [worked plan merge](../../../benchmark-workflow.md#merge-independent-results-offline) illustrates the distinction.
 
 ### Files after execution
 
@@ -468,7 +483,7 @@ A profile chooses what readers see without changing the saved evidence. The froz
 
 The frozen cohort includes skipped points. In `groups.json`, a dimension can identify workload bands and a second dimension experimental directions. For example, an integer workload band `[8,24)` includes values 8 through 23. A report can show one table per direction and one row per band. One instance may appear in multiple tables. Overall totals count the instance once. Attempts retain their own identities. Backfilling metrics leaves frozen membership intact until a different grouping revision is selected. [Frozen membership](requirements.md#bwf-010)
 
-The scored profile convention uses the experiment’s `reports` object. Named stage reports use a list of independent declarations. The two mechanisms coexist. In the scored CLI, `report --plan PLAN` selects standalone reports. `--evaluation ID` and `--run ID` restrict those reports. `--comparison FILE` builds only the selected summary. `--profile FILE` overrides the per-model profile or, with `--comparison`, the summary profile. Its callable resolves from the copied profile, while experiment inputs remain bound to the experiment. `--with-summary` requires a default comparison and rejects `--profile`, `--evaluation` and `--run`. All report modes read saved evidence without submitting requests or modifying scores. [BWF-009](requirements.md#bwf-009)
+The scored profile convention uses the experiment’s `reports` object. Named stage reports use a list of independent declarations. The two mechanisms coexist. In the scored CLI, `report --plan PLAN` selects standalone reports. `--evaluation ID` and `--run ID` restrict those reports. Independent active answers on the same repeat require explicit `--run` selection in standalone reports. Repeated `--run` options pool the selected invocations. `--comparison FILE` builds only the selected summary. `--profile FILE` overrides the per-model profile or, with `--comparison`, the summary profile. Its callable resolves from the copied profile, while experiment inputs remain bound to the experiment. `--with-summary` requires a default comparison and rejects `--profile`, `--evaluation` and `--run`. All report modes read saved evidence without submitting requests or modifying scores. [BWF-009](requirements.md#bwf-009)
 
 ### Measured and assumed outcomes
 
@@ -494,4 +509,4 @@ An offline backfill verifies available identities, preserves original scores, an
 
 ## Documentation deliverables
 
-Each published benchmark and experiment has standalone instructions in its own directory covering prerequisites, commands, outputs and interpretation. The general run guide explains how to execute existing plans. The development guide teaches creating or changing benchmarks with small grid and batched-recall examples. [Documentation requirement](requirements.md#bwf-017)
+Each published benchmark and experiment has standalone instructions in its own directory covering prerequisites, commands, outputs and interpretation. The [run guide](../../../benchmark-workflow.md) explains how to execute existing plans. The [authoring guide](../../creating-benchmarks.md) covers a new local benchmark, changing a grader, and the grid, batched-recall and ordered-pair examples. [Documentation requirement](requirements.md#bwf-017)

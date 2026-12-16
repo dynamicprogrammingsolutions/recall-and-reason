@@ -47,6 +47,7 @@ def resolve_plan(
     discover_results=True,
     include_comparison_rows=False,
     saved_points_only=False,
+    resolve_points=True,
     require_frozen_samples=False,
     run_dir=None,
 ) -> OrderedPlan | dict:
@@ -303,9 +304,11 @@ def resolve_plan(
                 run_owner=str(plan_path),
                 run_sha256=documents.files[str(source)],
             )
-            # Report-only reads never run the evaluator. Unselected models need
-            # no exported point results when building a selected model report.
-            if key in selected or (discover_results and not saved_points_only):
+            # Merging reads snapshots from its sources and never prepares new
+            # decisions. Reports need only the selected evaluations' snapshots.
+            if resolve_points and (
+                key in selected or (discover_results and not saved_points_only)
+            ):
                 entry.update(
                     point_snapshot(
                         entry,

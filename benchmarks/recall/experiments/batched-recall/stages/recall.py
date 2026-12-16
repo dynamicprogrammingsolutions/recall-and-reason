@@ -94,6 +94,15 @@ def verify_export(data: dict, jobs: list[Job], identity: dict) -> None:
             "Expected exactly one completed request per source repeat in order"
         )
     for job, request in zip(jobs, records, strict=True):
+        if (
+            set(request) != {"key", "repeat", "attempt", "usage", "items"}
+            or set(request["usage"]) - SessionUsage.__dataclass_fields__.keys()
+            or any(
+                set(item) != {"question_id", "correct", "status", "alias_changed_grade"}
+                for item in request["items"]
+            )
+        ):
+            raise ValueError("Unexpected fields in recall export")
         if job.repeat != request["repeat"] or request["attempt"] != 1:
             raise ValueError(
                 "Unexpected repeat or attempt identity in the saved recall batch"
@@ -432,3 +441,42 @@ def compare(ctx, *, evaluations: list[str], show_groups: bool = True) -> None:
         ctx.comparison_config["title"],
         show_groups=show_groups,
     )
+
+
+def merge(ctx, *, sources: list[Path]) -> set[Path]:
+    """Reunite complete archived requests. A request key identifies one original call."""
+    from recallbench.runner import json_write
+
+    _, jobs, identity = inputs(ctx)
+    requests = {}
+    selected = set()
+    for root in sources:
+        path = root / "score/scores.json"
+        if not path.is_file():
+            continue
+        export = read_json(path)
+        if export["source"]["evaluation"] != identity["evaluation"]:
+            if root == ctx.results_dir:
+                raise ValueError(
+                    "Another recall evaluation owns this destination. Use {evaluation} in the path."
+                )
+            continue
+        if export["source"] != identity:
+            raise ValueError(f"Incompatible archived batch in {root}")
+        seen = set()
+        for request in export["requests"]:
+            selected.add(root)
+            key = request["key"]
+            if key in seen or requests.setdefault(key, request) != request:
+                raise ValueError(f"Conflicting or duplicate archived request: {key}")
+            seen.add(key)
+    if not selected - {ctx.results_dir}:
+        return set()
+    if requests.keys() != {job.key for job in jobs}:
+        raise ValueError("Expected complete coverage of the selected archive repeats")
+    combined = {"source": identity, "requests": [requests[job.key] for job in jobs]}
+    verify_export(combined, jobs, identity)
+    directory = ctx.output_dir / "score"
+    directory.mkdir()
+    json_write(directory / "scores.json", combined)
+    return selected

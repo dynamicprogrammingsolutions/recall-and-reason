@@ -15,7 +15,7 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | <a id="agb-003"></a>AGB-003 | The default model and comparison tables identify the setting and workload and report point and attempt outcomes, correct/all reasoning usage, and estimated costs with their denominators. Compact and band views use the [specified measures and fields][tables]. A reduced profile leaves full evidence accessible. | In progress | Partial | Partial | [Compact tables and profile filters][table-test] and [comparison tables][grid-coverage]. Final historical review pending. |
-| <a id="agb-007"></a>AGB-007 | The default reports provide the [primary charts][primary] and applicable [secondary diagnostics][secondary] with their specified directions, controls, presentation splits, outcome distinctions, and analysis populations. A reader can interpret both axes, their product, and the units and denominator of each normalization. Successful-work efficiency uses measured correct attempts. | In progress | Partial | Partial | [Pilot chart metadata][grid-chart-series]. Full direction panels and historical diagnostics pending. |
+| <a id="agb-007"></a>AGB-007 | The default reports provide the [primary charts][primary] and applicable [secondary diagnostics][secondary] with their specified directions, controls, presentation splits, outcome distinctions, and analysis populations. A reader can interpret both axes, their product, and the units and denominator of each normalization. Successful-work efficiency uses measured correct attempts. | In progress | Partial | Partial | [Pilot chart metadata][grid-chart-series]. Full direction panels and historical diagnostics pending. [Empty-panel regression][empty-panel]. |
 
 ## Selected historical publications
 
@@ -47,3 +47,4 @@ The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-t
 [grid-task]: ../../../tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md
 [paired-scores]: ../experiments/paired-grid/README.md#read-the-saved-demonstration
 [paired-summary]: ../experiments/paired-grid/comparisons/table-and-javascript/reports/summary/report.md
+[empty-panel]: ../../../tests/test_model_reports.py

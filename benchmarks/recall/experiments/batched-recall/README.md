@@ -54,3 +54,24 @@ benchmark-workflow report --plan "$plan" --report summary --results-dir 'replay/
 ```
 
 This replay covers complete batches with one successful attempt per repeat. It rejects a different prompt, incompatible source hashes, duplicate requests or disagreement with the original item records. The exported scores omit raw answers and provider messages. To collect new responses, use the [hosted recall runner](../../../../README.md#popqa-mixed-set-effort-comparison).
+
+## Combine scored batches
+
+The replay handler can reunite complete request records for the same original
+batch, including complementary subsets of its three repeats. Every request
+must retain its item order and grades. The combined set must cover the original
+repeats. A duplicate request key counts once when its data agrees. Conflicting
+grades or usage fail the merge.
+
+```bash
+recall=benchmarks/recall/experiments/batched-recall
+benchmark-workflow merge --plan "$recall/plans/replay.json" \
+  --from-results "$recall/evaluations/gpt-6-luna-medium/results" \
+  --from-results "$recall/evaluations/gpt-5.6-terra-medium/results" \
+  --results-dir 'scratch/merged-recall/{evaluation}'
+benchmark-workflow report --plan "$recall/plans/replay.json" --report summary \
+  --results-dir 'scratch/merged-recall/{evaluation}' --output scratch/merged-preview
+```
+
+The summary under `scratch/merged-preview/comparisons/luna-terra/reports/summary/`
+should show the same six calls and 60 item outcomes. No private journal is needed.

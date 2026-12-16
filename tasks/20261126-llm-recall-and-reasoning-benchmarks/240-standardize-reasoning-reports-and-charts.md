@@ -45,7 +45,7 @@ grid and recall examples to qualify the workflow for later historical migration.
   grid example preserves the puzzle across table and JavaScript presentations.
   The recall example preserves a multi-question request, per-item grading,
   and once-per-request token/cost accounting through per-model and summary reports.
-- [ ] Maintain development documentation for creating and changing benchmarks
+- [x] Maintain development documentation for creating and changing benchmarks
   and user documentation for running existing ones. Each benchmark and published
   experiment has standalone instructions in its own directory.
 - [ ] After the examples are reviewed, migrate selected earlier recall and grid
@@ -108,7 +108,7 @@ grid and recall examples to qualify the workflow for later historical migration.
   reports without silently repeating completed work.
 - [ ] Extend a plan with new model conditions while preserving prior run inputs,
   plan revisions, and published comparison selections.
-- [ ] Combine independent executions with identity/compatibility checks, deduplicate
+- [x] Combine independent executions with identity/compatibility checks, deduplicate
   reimported observations, and preserve independent overlapping measurements
   until an explicit aggregation is selected.
 - [ ] Publish the finalized reproducible setup and instructions, final per-model
@@ -182,6 +182,46 @@ evidence for inferred points, including legacy procedural predictions.
 
 ### Historical migration candidates
 
+#### Proposed source-to-destination inventory for review
+
+No historical records have been moved. The proposed first experiment is
+`benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/`,
+alongside the small `structure-pilot/`. Keep the original mixed trees in place
+until copied private evidence and public exports reconcile. For each experiment
+retain `experiment.json`, `generation.json`, prepared inputs, frozen memberships,
+`plans/`, `evaluations/<id>/evaluation.json`, credential-free runtime definitions,
+`evaluations/<id>/results/`, `comparisons/` and standalone instructions. Store
+raw copies under ignored `runs/` by source identity. Preserve the originals in
+an ignored archive, with checksums and a mapping back to their relative paths.
+Do not use a model ID as the only identity of an invocation or a historical record.
+
+| Batch and question | Historical sources relative to `results/` | Proposed destination and decisive check |
+| --- | --- | --- |
+| 1. Where did the mixed shuffled cutoff occur? | `grid-work/loop-js-luna-medium`, `loop-js-luna-medium-low` and `loop-js-cutoff-models-medium/runs` under `grid-work/`, with `loop-render-suite-eager` and `loop-shuffled-low-preview`. The [cutoff workflow](../../benchmarks/arithmetic/shuffled-cutoff/workflow.json) resolves the exact inputs. | `historical-cutoff/` first. Preserve 20 source directories and the original selection of 230 shuffled observations on 77 prompts. Separate four requested-medium evaluations. Reconcile all 52 original listed-work rows, 94 correct, 134 wrong and two unscored. Preserve route coverage and show effective work separately. |
+| 2. How do the later Sol and balanced cohorts compare? | `grid-work/loop-js-sol-and-ordered-medium/` under `runs/shuffled-sols-and-ordered-terra`, `xhigh/api-standard/batch` and `shuffled-balanced-five/`. See [Sol sources](../../benchmarks/arithmetic/balanced-panel/sol-archive.json) and [balanced sources](../../benchmarks/arithmetic/balanced-panel/workflow.json). | Extend the same shuffled experiment with the 292 Sol and 280 explicit-medium observations. Verify a union of 80 prompts, the 40-prompt panel and 37-prompt intersection as distinct views. Preserve all 555 matched coverage cells. Exclude the 35 ordered Terra and 60 ordered xhigh Sol observations from these shuffled views. Preserve them for an ordered comparison. |
+| 3. What changes with shape, state and dependency structure? | `grid-work/loop-shape-six-directions-luna-medium/wave1` to `wave3`, `loop-state-efficiency-models` and `loop-natural-height-matched-work-models` under `grid-work/`. [Workflow sources](../../benchmarks/arithmetic/six-directions/workflow.json) name suites and corrected conditions. | Separate `scaling-directions/`, `state-efficiency/` and `matched-height/` experiments. Keep the 243, 216 and 216 attempts distinct. Check the shared baseline, direction membership and the route difference from the mixed control. Preserve the original exploratory correlations alongside later analysis. |
+| 4. How did the presentation evolve? | `grid-work/loop-shape-luna-medium` and its two corrected extensions, the ordered portions of the mixed runs above, and the original ordered/shuffled Luna pairs. | `benchmarks/arithmetic/experiments/ordered-and-shuffled/` as a candidate. The three corrected shape exports have 153, 36 and 36 attempts. The original 64-row Luna source has 32 ordered and 32 shuffled requests. Verify paired identity and placement before choosing views. Keep unevaluated rectangular profiles separate. |
+| 5. How did recall change with effort and isolation? | `final`, `astra`, `popqa-mixed/{low,medium,high,xhigh}` and `paper-depth-strict/{selected-confirmation,followup,combined,medium,high,xhigh}`. | Proposed siblings `benchmarks/recall/experiments/mixed-efforts/` and `paper-depth-strict/`. Each effort matrix has 540 graded items per effort. Preserve two batches of ten versus single-question calls, original aliases, paper/depth groups and request-level costs. Mixed low and strict combined are derived views. Do not count them again as independent calls. |
+
+**Source discrepancy for review.** The reasoning-control audit names
+`shuffled-balanced-five/verified-medium` for GPT-5.2, GPT-5.4 and GPT-5.4-mini.
+The current balanced workflow and the corrected explicit-medium report agree
+on the `explicit-medium-reruns/<model>` exports for all seven models. Of the
+120 rows for those three models, four differ. For `s5-k2-n16`, GPT-5.2 and
+GPT-5.4 have different timing and usage, and GPT-5.4-mini changes from wrong
+to correct. The GPT-5.4 `high-s7-k1-n130-4db208dd6e6b6` cancellation becomes
+a correct answer. **Recommendation** — use the explicit reruns for the balanced
+comparison and preserve the earlier versions, cancellation and audit note as
+separate evidence. Do not combine the two snapshots as independent repeats.
+The selected reruns reproduce all 56 corrected model-band cells.
+
+**Recall identity constraint.** The strict combined low-effort export contains
+540 distinct model/repeat/question grades but only 510 distinct
+model/repeat/batch keys because source jobs reused local batch ordinals.
+Reconcile each original request with its source run, question and prompt hash.
+The small replay handler assumes one source batch and must not be used to
+collapse the combined historical view. Preserve missing usage as unavailable.
+
 Task 180 remains the first historical arithmetic publication. For the later
 inventory, use the [historical results catalog](../../docs/results.md) to find
 original reports, scored exports, and available provenance. Starting candidates:
@@ -238,9 +278,10 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 ## Execution plan
 Status: Approved
 
-Checkpoint 3d is committed as `5ca18f3`. The next review covers 3e, an
-offline example of batched recall. The earlier studies stay in place. The
-authoring guide, parity review and historical migrations remain separate.
+The user approved checkpoint 3g after the 3f compatibility review. Combine
+independent result stores offline before starting the migration inventory.
+Keep the source directories, existing destination evidence and pinned
+comparisons intact. No new hosted measurements or historical migration in 3g.
 
 ### Design and ownership
 
@@ -361,6 +402,11 @@ report consumes that saved output.
      statistics, chart series/axes and substantive commentary available in the
      reference reports. Inspect differences with the user before bulk migration.
      Use these same examples as walkthroughs in the authoring guide.
+   - **3g — Independent results.** Merge scored sources through the normal plan
+     CLI. Reuse evaluation selection, existing path templates and condition
+     identities. Test complementary, identical, overlapping and conflicting
+     records, then exercise reports and remaining work on the merged output.
+     Ordered handlers own compatibility for their own artifacts.
 4. **Copy and normalize historical evidence.** Give the historical publication
    experiment its own directory alongside `experiments/structure-pilot/`, with
    its own experiment ID, cohort, plans, and comparisons. Resolve inputs from
@@ -416,8 +462,13 @@ work; independent approved work can continue.
   to resume or submit. Structural inspection remains independent of domain
   coverage. Verify with a deterministic interrupted two-call trial and a
   separate live trial per presentation, including offline reuse after export.
-- Optional custom coverage inspection and independent merge command syntax
-  remain separate decisions.
+- **3g merge:** use `merge --plan PLAN --from-results A --from-results B`
+  with the normal `--evaluation` and `--results-dir` settings. Source paths
+  follow result templates. Validate the entire selection before writing any
+  merged data. Keep trial identities and explicit replacement relationships.
+  A shared scored merger handles frozen-prompt evidence. Ordered evaluations
+  opt in with a handler for their own format. Do not copy run journals or
+  derived reports. Optional custom coverage inspection remains separate.
 - **3d reporting:** a stage selector chooses one evaluation and its reporter.
   A comparison file or the plan default selects the comparison reporter.
   Each reads saved stage artifacts independently. Use the existing plan IDs
@@ -530,12 +581,25 @@ must work as a reader's first entry point; shared installation details can be li
   and generate independent per-model and summary reports without hosted calls.
 - [x] 3e: verify outside-Git reproduction without journals, preserve the raw
   evidence boundary and update the specifications and instructions.
-- [ ] Review 3e before the contributor guide and compatibility review.
+- [x] Review and commit 3e before the contributor guide and compatibility review.
+- [x] 3f: write the existing-plan guide and a runnable contributor walkthrough
+  covering a new benchmark, the three examples, and changes to prior evidence.
+- [x] 3f: verify public commands from a clean working copy and compare the
+  pilot's model, comparison and skip reports, group membership and merge checks.
+- [x] 3f: reconcile historical report content, identify remaining migration
+  gaps and present the compatibility findings for human review.
+- [x] Review the 3f findings and authorize independent result merging.
+- [x] 3g: implement the plan command, offline validation and deduplication for
+  compatible scored attempts, conditions and saved point classifications.
+- [x] 3g: adapt the paired grid and the complete recall replay format and
+  prove source preservation, idempotency, conflicts and downstream reuse.
+- [x] 3g: document verified command flows and update the living specifications.
+- [ ] Review 3g and the proposed historical inventory before bulk migration.
 - [x] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
-- [ ] Review the small paired-presentation and batched-recall examples, including
+- [x] Review the small paired-presentation and batched-recall examples, including
   report parity, request accounting and the existing pilot's merge checks.
-- [ ] Verify the authoring guide, general user workflow and standalone instructions
+- [x] Verify the authoring guide, general user workflow and standalone instructions
   by following their commands from the documented starting points.
 - [ ] Review the historical migration inventory and reconcile copied evidence.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
@@ -889,3 +953,97 @@ must work as a reader's first entry point; shared installation details can be li
   The full replay into a separate destination matched both saved score exports.
   Checked 443 local links, 30 requirement anchors, public export fields, Ruff
   and whitespace. No new hosted calls. Checkpoint 3f awaits example review.
+
+### Checkpoint 3f compatibility review
+
+The [run guide](../../docs/benchmark-workflow.md) and [contributor walkthrough](../../docs/development/creating-benchmarks.md)
+were exercised from a clean export of `20db6c1` with the checkpoint changes,
+a fresh virtual environment, no private workspace, and no Crystal Lattice SDK.
+The new benchmark tutorial uses its own Python file and JSON in a directory
+outside Git. Its regression test checks selection, grading, comparison order,
+rejection of stale evidence and the changed grades after a key edit.
+
+**Current examples.** The paired-grid and recall model and comparison reports
+rebuilt byte-for-byte, as did their input preparations. The two-call example
+retained one completed pair across repeated `--remaining` calls and preserved
+it when the target grew to two. The four-prompt pilot regenerated its manifest
+and frozen groups exactly. Rebuilding the two standalone reports, selected
+comparison and explicit skip example preserved all four Markdown files, 23
+CSV files, 15 charts and saved measurement files. A profile label change kept
+the table data identical. Removing the shared baseline from one shape group
+changed that group's count from two to one and kept the overall count at four.
+Changing a rendering or selecting another recall batch rejected stale evidence.
+The frozen-plan inspector reported four open repeats for an added Sol entry
+and eight per existing model when their targets rose from one to three.
+
+**Source-to-draft checks.** Historical adapters ran in isolated workspaces.
+These checks compare archived sources and existing reporting pilots. They do
+not certify a future per-evaluation migration or the final publication.
+
+| Control | Reconciled evidence | Interpretation to retain |
+| --- | --- | --- |
+| [Shuffled cutoff](../../benchmarks/arithmetic/shuffled-cutoff/experiment.md) | 77 prompts, all 230 journal identities, 94 correct, 134 incorrect, two unscored. All 52 original listed-work band rows and 230 listed-work versus peak-live coordinates matched. | The effective bands regroup the same answers. For GPT-5.6 Luna, 108–141 is 4/6 by listed work and 0/6 by effective work. Recorded ChatGPT/default for 228 successful submissions, two unknown routes. |
+| [Six directions](../../benchmarks/arithmetic/six-directions/README.md) | 100/243 correct, 81 prompts, 27 distinct settings and 32 direction memberships. All 32 archived settings matched on point and attempt counts, work, depth, cache, reasoning and cost. State-efficiency and natural-height follow-ups each retained 216 attempts on 18 prompts. | Three repeats per focused prompt and a two-vote majority. The mixed control has one trial. API Flex and ChatGPT/default are distinct routes. Preserve the exploratory pooled and per-direction correlations separately from newer per-panel statistics. |
+| [Balanced panel](../../benchmarks/arithmetic/balanced-panel/README.md) | Seven models, 280 observations on 40 prompts. All 56 original nonempty model-band cells matched correct/scored and displayed mean reasoning. The Sol archive retained 292 observations on 73 prompts. | Keep the three supplemental prompts identifiable. Preserve the corrected explicit-effort API runs and distinguish requested but unverified historical effort. |
+| Combined pilot | Three independent low-level scored workspaces combined to 802 observations on 80 prompts, 14 models and 15 conditions. Reimport of all three was byte-identical. All 15 matched coverage totals and 135 model-band rows agreed with the earlier balanced comparison aside from labels. | The 37-prompt intersection belongs to the combined report. Series with full coverage provide 407 rows per structural chart and 284 eligible correct-reasoning rows. The five matched chart data series and axes agree after label mapping. |
+| [Batched recall](../../benchmarks/recall/experiments/batched-recall/README.md) | The second batch accounts for 13/30 and 15/30. The respective first batches supply 4/30 and 2/30, recovering the original 17/60 for each model in the medium matrix. PopQA-only totals are 1/24 and 2/24. | The ten-question example is a subset. Its six calls cannot stand in for all effort, paper-depth or PopQA-only views. The original source reports use different populations. |
+
+Across the cutoff, focused comparisons and follow-ups, seven-model panel and
+combined report, all 92 regenerated chart source files and images matched the
+corresponding local draft artifacts. Metadata now explicitly records the
+previously implicit linear y scale on 89 charts. Score rows gained a missing
+start-time field where none was archived. Cutoff invocation paths resolved to
+the same sources after accounting for the temporary workspace location.
+
+**Open migration differences.** The standalone balanced report no longer
+appends the shared section. The combined report owns that section and its
+charts, but omits the prior `matched/prompt-coverage.csv`. Joining model,
+effort and prompt hash against `source-observations.csv` reproduced all 555
+cells, including all 513 recorded source score and sample IDs. There were
+327 correct, 185 incorrect, one unscored and 42 missing. Preserve this detail
+in the migrated comparison and retain the original condition labels and
+analysis limitations. The existing snapshot importer accepts low-level scored
+workspaces. General merging of two plan result stores still needs an interface
+and compatibility checks under BWF-015. No archive files were moved or retired.
+
+**Finding during review.** Building a standalone Sol report with no attempts
+failed when a logarithmic chart had no eligible coordinates. The focused
+regression reproduced the failure. Empty scatter panels now retain their title
+and state that no measurements are eligible, with no synthetic points or
+outcomes. The structure chart retains all four unmeasured prompts.
+
+**Final verification.** The full suite passed with 130 tests, including the
+executable documentation walkthrough and the empty-chart regression. The
+standalone Sol preview was checked visually. The clean-install offline commands
+preserved the published pilot files. Ruff, whitespace, 733 local documentation
+links and all 30 specification requirement anchors passed. No new hosted calls
+were made. Human review of these differences and the source inventory remains
+open before bulk migration.
+
+### Checkpoint 3g independent results
+
+`merge --plan PLAN --from-results A --from-results B --results-dir DEST`
+combines completed evidence without running producers. The frozen-prompt
+adapter reuses plan and condition resolution, checks saved classifications
+without running an evaluator, and preserves distinct invocation and attempt
+IDs. Ordered configurations can select an optional `merge.use` and `options`.
+Grid and recall each own their evidence checks. Reimport of identical records
+is a no-op. Independent overlaps are retained until report selection.
+Standalone frozen reports now require explicit `--run` selection when the
+same repeat is scored by more than one active invocation.
+
+The full suite passed with 141 tests. Eleven merge tests exercise independent
+executions with a substituted hosted runtime, complementary coverage, identical
+reimports, conflicts, rollback on a simulated write failure, a custom artifact
+handler, overlapping attempts, replacements and saved classifications. A clean
+installation without the Crystal Lattice SDK ran all documented merge examples.
+Repeated merges wrote zero files. The grid and recall summaries reproduced their
+saved statistics exactly. The frozen pilot retained all nine attempts including
+its retry. Its 14 chart images and 20 CSVs matched the working tree
+byte-for-byte. The Git archive copy had different CSV line endings. Remaining-work commands completed without
+provider connections. No private run storage is required for these merges.
+
+The [proposed migration inventory](#proposed-source-to-destination-inventory-for-review)
+records the source discrepancy and the separate strict-recall identity issue.
+The inventory is for review. No historical evidence was moved, retired or
+published. No hosted calls were made.
