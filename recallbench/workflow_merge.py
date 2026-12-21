@@ -22,7 +22,6 @@ from .workflow_results import (
     matching_rows,
     read_scores,
     score_digest,
-    selected_crystal,
     validate_scores,
 )
 from .workflow_runtime import SCORE_FIELDS, frozen_index
@@ -34,41 +33,67 @@ MEASUREMENT_FIELDS = set(SCORE_FIELDS) | {
     "condition_revision",
     "supersedes",
     "source_score_id",
+    "measurement_revision",
+    "presentation",
 }
 
 
-def _check_condition(record: dict, expected: dict) -> None:
-    # A matching revision can have different Git locations or embedded source text.
-    if not isinstance(record, dict) or set(record) - expected.keys() - {
-        "scorer_source",
-        "import_source",
-    }:
+def _check_condition(record: dict, expected: dict, measurement: str) -> None:
+    if (
+        not isinstance(record, dict)
+        or expected.keys() - record.keys()
+        or set(record)
+        - expected.keys()
+        - {
+            "scorer_source",
+            "import_source",
+            "measurement_revision",
+            "endpoint_sha256",
+            "overrides_sha256",
+        }
+    ):
         raise ValueError("Invalid condition record")
-    if any(
-        k not in record or record[k] != v for k, v in expected.items() if k != "crystal"
+    if (
+        not isinstance(record.get("overrides"), dict)
+        or set(record["overrides"])
+        - set(expected["overrides"])
+        - {
+            "enable_flex_processing",
+            "temperature",
+            "top_p",
+            "max_tokens",
+            "max_output_tokens",
+            "seed",
+        }
+        or record.get("measurement_revision") != measurement
+        or any(record.get(k) != expected[k] for k in ("scoring", "scorer_sha256"))
+        or any(
+            record["overrides"].get(k) != expected["overrides"][k]
+            for k in (
+                "model",
+                "reasoning_effort",
+                "disable_all_tools",
+                "enable_web_search",
+            )
+        )
     ):
         raise ValueError("Saved runtime or grader does not match the plan condition")
     for key in ("crystal", "scorer_source"):
-        ref = record.get(key)
+        ref = record[key]
         if (
             not isinstance(ref, dict)
-            or set(ref) not in ({"content"}, {"commit", "path"})
+            or set(ref)
+            not in ({"commit", "path"}, {"sha256"} if key == "crystal" else {"content"})
             or not all(isinstance(v, str) and v for v in ref.values())
         ):
             raise ValueError(f"Missing condition provenance for {key}")
-    if "import_source" in record:
-        source = record["import_source"]
-        if (
-            not isinstance(source, dict)
-            or set(source)
-            - {"source_run", "source_score_sha256", "source_journal_sha256"}
-            or not all(isinstance(v, str) for v in source.values())
-        ):
-            raise ValueError("Invalid import provenance")
-    if "content" in record["crystal"]:
-        crystal = json.loads(record["crystal"]["content"])
-        if selected_crystal(crystal, expected["agent"]) != expected["crystal"]:
-            raise ValueError("Embedded runtime differs from its recorded revision")
+    if "import_source" in record and (
+        not isinstance(record["import_source"], dict)
+        or not all(isinstance(v, str) for v in record["import_source"].values())
+        or set(record["import_source"])
+        - {"source_run", "source_score_sha256", "source_journal_sha256"}
+    ):
+        raise ValueError("Invalid import provenance")
     scorer = record["scorer_source"]
     if (
         "content" in scorer
@@ -116,11 +141,11 @@ def combine_scores(
     *,
     key: str,
     condition: dict,
+    measurement: str,
     samples: dict,
     ordered: bool = False,
 ) -> list[dict]:
     """Merge one evaluation into a staged store. The first path is the current destination."""
-    revision = score_digest(condition)
     indexed = {}
     identities = {}
     path = directory / "conditions.json"
@@ -142,34 +167,50 @@ def combine_scores(
             rows = [
                 r
                 for r in rows
-                if r["condition_revision"] == revision
+                if r["measurement_revision"] == measurement
+                and r["condition_revision"] in catalog
+                and catalog[r["condition_revision"]].get("measurement_revision")
+                == measurement
                 and (r["prompt_sha256"], r["answer_sha256"]) in identities_in_plan
             ]
         if not rows:
             continue
         conditions = source / "conditions.json"
-        saved = read_json(conditions).get(revision) if conditions.is_file() else None
-        if saved is None:
-            raise ValueError(f"Missing or incompatible condition for {key} in {source}")
-        _check_condition(saved, condition)
-        previous = catalog.setdefault(revision, saved)
-        _check_condition(previous, condition)
-        if "import_source" in saved:
-            if "import_source" not in previous:
-                catalog[revision] = {
-                    **previous,
-                    "import_source": saved["import_source"],
-                }
-            elif previous["import_source"] != saved["import_source"]:
-                raise ValueError(f"Conflicting import provenance for {key}")
-        matched = matching_rows(rows, revision, samples, include_superseded=True)
+        records = read_json(conditions) if conditions.is_file() else {}
+        for revision in {row["condition_revision"] for row in rows}:
+            if revision not in records:
+                raise ValueError(f"Incompatible condition for {key} in {source}")
+            saved = records[revision]
+            _check_condition(saved, condition, measurement)
+            previous = catalog.setdefault(revision, saved)
+            if any(
+                previous.get(k) != saved.get(k)
+                for k in saved.keys() | previous.keys()
+                if k not in ("scorer_source", "import_source", "crystal")
+            ):
+                raise ValueError(f"Conflicting condition provenance for {key}")
+            if (
+                "sha256" in previous["crystal"]
+                and "sha256" in saved["crystal"]
+                and previous["crystal"] != saved["crystal"]
+            ):
+                raise ValueError(f"Conflicting condition provenance for {key}")
+            if "import_source" in saved:
+                if (
+                    previous.setdefault("import_source", saved["import_source"])
+                    != saved["import_source"]
+                ):
+                    raise ValueError(f"Conflicting import provenance for {key}")
+        matched = matching_rows(rows, measurement, samples, include_superseded=True)
         if len(matched) != len(rows):
             raise ValueError(
                 f"Incompatible condition, prompt or answer for {key} in {source}"
             )
         for row, bound in zip(rows, matched, strict=True):
             sample = samples[bound["sample_id"]]
-            _check_attempt(row, sample, condition, key, allowed, ordered)
+            _check_attempt(
+                row, sample, records[row["condition_revision"]], key, allowed, ordered
+            )
             identity = (
                 row["invocation"],
                 row["prompt_sha256"],
@@ -196,7 +237,7 @@ def combine_scores(
     return combined
 
 
-def _frozen(plan: dict, key: str, sources: list[Path], output: Path) -> set[Path]:
+def merge_panel(plan: dict, key: str, sources: list[Path], output: Path) -> set[Path]:
     entry = plan["evaluations"][key]
     path = Path(plan["experiment"]["samples"])
     samples = frozen_index(read_json(path))
@@ -207,7 +248,12 @@ def _frozen(plan: dict, key: str, sources: list[Path], output: Path) -> set[Path
     }
     if consumed:
         combine_scores(
-            output, sources, key=key, condition=entry["condition"], samples=samples
+            output,
+            sources,
+            key=key,
+            condition=entry["condition"],
+            measurement=entry["measurement_revision"],
+            samples=samples,
         )
     if "run_stage" not in entry:
         return consumed
@@ -269,21 +315,12 @@ def _replace(path: Path, content: bytes) -> None:
 
 
 def _locations(
-    resolved: OrderedPlan | dict, from_results: Sequence[Path]
+    resolved: OrderedPlan, from_results: Sequence[Path]
 ) -> tuple[Path, dict[str, Path], dict[str, list[Path]]]:
-    if isinstance(resolved, OrderedPlan):
-        experiment_path = resolved.generation.experiment_path
-        experiment = resolved.generation.experiment
-        plan_id = resolved.generation.plan["id"]
-        targets = {key: e.results_dir for key, e in resolved.evaluations.items()}
-    else:
-        experiment_path = Path(resolved["experiment"]["config"])
-        experiment = read_json(experiment_path)
-        plan_id = resolved["plan"]["id"]
-        targets = {
-            key: Path(resolved["evaluations"][key]["results_dir"])
-            for key in resolved["selected_evaluations"]
-        }
+    experiment_path = resolved.generation.experiment_path
+    experiment = resolved.generation.experiment
+    plan_id = resolved.generation.plan["id"]
+    targets = {key: e.results_dir for key, e in resolved.evaluations.items()}
     inputs = {
         key: [
             configured_paths(experiment, experiment_path, plan_id, key, results_dir=p)[
@@ -359,29 +396,21 @@ def merge_plan(
         plan,
         evaluation_ids=evaluation_ids,
         results_dir=results_dir,
-        resolve_points=False,
-        discover_results=False,
     )
     experiment_path, targets, inputs = _locations(resolved, from_results)
     with ExitStack() as locks, tempfile.TemporaryDirectory() as tmp:
         locks.enter_context(exclusive_directory(experiment_path.parent))
-        if not isinstance(resolved, OrderedPlan):
-            for path in sorted(set(targets.values())):
-                if path != experiment_path.parent:
-                    locks.enter_context(exclusive_directory(path))
+        for path in sorted(set(targets.values())):
+            if path != experiment_path.parent:
+                locks.enter_context(exclusive_directory(path))
         consumed: set[Path] = set()
         staged: dict[Path, Path] = {}
-        frozen_roots: dict[Path, Path] = {}
+        shared: dict[Path, Path] = {}
         for key, destination in targets.items():
             sources = list(dict.fromkeys([destination, *inputs[key]]))
-            if isinstance(resolved, OrderedPlan):
-                staging = Path(tmp) / key
-                staging.mkdir()
-                consumed.update(_ordered(resolved, key, staging, sources))
-            else:
-                staging = frozen_roots.setdefault(destination, Path(tmp) / key)
-                staging.mkdir(exist_ok=True)
-                consumed.update(_frozen(resolved, key, sources, staging))
+            staging = shared.setdefault(destination, Path(tmp) / key)
+            staging.mkdir(exist_ok=True)
+            consumed.update(_ordered(resolved, key, staging, sources))
             staged[staging] = destination
         for i, template in enumerate(from_results):
             if not any(paths[i] in consumed for paths in inputs.values()):

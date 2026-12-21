@@ -19,6 +19,7 @@ from .workflow import csv_write
 from .workflow_report import (
     companion,
     cost_label,
+    execution_summary,
     route_summary,
     summary,
     table,
@@ -38,7 +39,9 @@ def population(model: ModelReportContext) -> ModelReportContext:
 def scope(model: ModelReportContext) -> dict:
     return {
         "evaluation": model.evaluation["id"],
-        "condition_revision": model.evaluation["condition_revision"],
+        "condition_revisions": sorted(
+            {r["condition_revision"] for r in model.all_attempts}
+        ),
         "model": model.evaluation["conditions"]["model"],
         "requested_effort": model.evaluation["conditions"]["effort"],
         "observed_efforts": sorted(
@@ -48,7 +51,7 @@ def scope(model: ModelReportContext) -> dict:
                 if r.get("observed_effort")
             }
         ),
-        "routes": route_summary(model.all_attempts) if model.all_attempts else None,
+        "routes": execution_summary(model) if model.all_attempts else None,
         "presentation": "shuffled-compact-js",
         "scheduled": len(model.samples),
         "repeats": model.evaluation["execution"]["repeats"],
@@ -112,7 +115,6 @@ def model(ctx: ModelReportContext, *, tables, fields, charts, note=""):
     cost = summary(ctx.all_attempts)
     points = report_points(selected, metrics, active, show_assumptions=False)
     conditions = scope(selected)
-    effort = ", ".join(conditions["observed_efforts"]) or "unavailable"
     result = (
         f"{stats['correct']}/{stats['scored']} correct"
         if stats["scored"]
@@ -133,7 +135,7 @@ def model(ctx: ModelReportContext, *, tables, fields, charts, note=""):
         f"and leaves {len(ctx.samples) - len(selected.samples)} out. It requests {conditions['repeats']} "
         f"{'answer' if conditions['repeats'] == 1 else 'answers'} per prompt.",
         "",
-        f"Requested effort was {conditions['requested_effort']}. Observed effort was {effort}. "
+        f"Requested effort was {conditions['requested_effort']}. "
         + (conditions["routes"] or "No recorded attempts."),
         "",
         note,
@@ -233,7 +235,8 @@ def verify_history(ctx: ComparisonReportContext) -> dict:
     for key, model in ctx.models.items():
         saved = archive["exports"][key]
         if (
-            model.evaluation["condition_revision"] != saved["condition_revision"]
+            {r["condition_revision"] for r in model.all_attempts}
+            != {saved["condition_revision"]}
             or digest(model.sources["evaluation"].read_bytes())
             != saved["evaluation_sha256"]
             or model.evaluation["execution"]["repeats"] != 1
@@ -264,7 +267,8 @@ def verify_extended(ctx: ComparisonReportContext, group: str) -> None:
     for key, model in ctx.models.items():
         expected = archive["views"][group][key]
         if (
-            model.evaluation["condition_revision"] != expected["condition_revision"]
+            {r["condition_revision"] for r in model.all_attempts}
+            != {expected["condition_revision"]}
             or digest(model.sources["evaluation"].read_bytes())
             != expected["evaluation_sha256"]
             or score_digest(sorted(model.all_attempts, key=lambda r: r["id"]))
@@ -534,12 +538,22 @@ def compare(
             "Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.",
             "",
             route_summary(all_attempts) if all_attempts else "No recorded attempts.",
+            "",
             f"Estimated total cost with coverage was {cost_label(summary(all_attempts), precision=6)}."
             if all_attempts
             else "",
             "",
             note,
         ]
+    )
+    lines.extend(["", "### Execution evidence", ""])
+    table(
+        lines,
+        ["Evaluation", "Recorded routes and effort"],
+        [
+            [m.evaluation["title"], t["recorded_routes"] or "No recorded attempts."]
+            for m, t in zip(models.values(), totals, strict=True)
+        ],
     )
     if history:
         lines.extend(

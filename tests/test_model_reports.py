@@ -2,16 +2,16 @@
 
 import csv
 import json
-from importlib.util import find_spec
-from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from importlib.util import find_spec
+from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import unquote
-import re
 
 from recallbench.runner import json_write
 from recallbench.workflow import read_json
@@ -21,8 +21,8 @@ PILOT = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 )
-LUNA = "gpt-6-luna-medium-flex"
-TERRA = "gpt-6.1-terra-medium-flex"
+LUNA = "gpt-6-luna-medium"
+TERRA = "gpt-6.1-terra-medium"
 
 
 def csv_rows(path):
@@ -145,7 +145,7 @@ class ModelReportsTests(unittest.TestCase):
         find_spec("matplotlib"), "rendering chart profiles needs the plots extra"
     )
     def test_empty_model_keeps_the_cohort_without_inventing_chart_points(self):
-        sol = "gpt-6-sol-medium-flex"
+        sol = "gpt-6-sol-medium"
         output = self.root.parent / "preview"
         paths = build_reports(
             self.root / "plans/gpt-coverage.json", evaluations=[sol], output=output
@@ -223,7 +223,7 @@ class ModelReportsTests(unittest.TestCase):
                 self.plan, evaluations=[LUNA], output=self.root / "evaluations"
             )
         previous = path.read_bytes()
-        metrics = self.root / "analysis/metrics.json"
+        metrics = self.root / "generation/freeze/metrics.json"
         metrics.write_text(metrics.read_text() + "\n")
         with self.assertRaisesRegex(ValueError, "Analysis differs"):
             build_reports(self.plan, evaluations=[LUNA])

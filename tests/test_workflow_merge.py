@@ -1,29 +1,30 @@
 """Merge separate public result stores through the plan CLI and its consumers."""
 
 import json
-from contextlib import nullcontext
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+import unittest
+from contextlib import nullcontext
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import Mock, patch
+
+from test_workflow_measurements import reply
 
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
 from recallbench.workflow_execute import execute_plan
 from recallbench.workflow_merge import merge_plan
 from recallbench.workflow_plan import inspect_plan
-from test_workflow_measurements import reply
 
 REPO = Path(__file__).resolve().parents[1]
 PILOT = REPO / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 GRID = REPO / "benchmarks/arithmetic/experiments/paired-grid"
 RECALL = REPO / "benchmarks/recall/experiments/batched-recall"
-LUNA = "gpt-6-luna-medium-flex"
-TERRA = "gpt-6.1-terra-medium-flex"
+LUNA = "gpt-6-luna-medium"
+TERRA = "gpt-6.1-terra-medium"
 
 
 def hashes(root: Path) -> dict:
@@ -112,7 +113,12 @@ class PlanMergeTests(unittest.TestCase):
             res = execute_plan(
                 self.plan, self.base / "scratch", results_dir=self.out, remaining=True
             )
-        self.assertEqual(res["remaining"], [])
+        self.assertTrue(
+            all(
+                not e["stages"][0]["result"]["submitted"]
+                for e in res["evaluations"].values()
+            )
+        )
         model = self.cli(
             "report",
             "--results-dir",
@@ -158,7 +164,7 @@ class PlanMergeTests(unittest.TestCase):
                 self.base / "run-0",
                 results_dir=self.first,
                 evaluation_ids=[LUNA],
-                replace=original["id"],
+                parameters={"replace": original["id"]},
             )
         self.merge("--evaluation", LUNA)
         rows = read_json(self.out / "scores.json")
@@ -262,7 +268,7 @@ class PlanMergeTests(unittest.TestCase):
         self.cli("merge", "--from-results", inputs, "--results-dir", self.out)
         self.assertEqual(len(list((self.out / "point-results").glob("*.json"))), 1)
         info = inspect_plan(self.plan, results_dir=self.out, saved_points_only=True)
-        sol = info["evaluations"]["gpt-6-sol-medium-flex"]
+        sol = info["evaluations"]["gpt-6-sol-medium"]
         self.assertEqual(len(sol["point_results"]), 2)
         self.assertEqual(sol["skipped_measurements"], 2)
         self.assertEqual(len(read_json(self.out / "scores.json")), 9)

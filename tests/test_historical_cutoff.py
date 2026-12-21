@@ -2,33 +2,35 @@
 
 import csv
 import io
+import json
+import shutil
+import subprocess
+import sys
+import unittest
 from collections import Counter
 from contextlib import nullcontext
 from decimal import Decimal
 from importlib.util import find_spec
-import json
 from pathlib import Path
-import shutil
-import subprocess
-import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import Mock, patch
+
+from test_workflow_measurements import reply
 
 from gridbench.workflow import read_csv
 from recallbench.runner import json_write
-from recallbench.workflow import digest, read_json, run_stage
+from recallbench.workflow import digest, read_json
 from recallbench.workflow_execute import execute_plan
+from recallbench.workflow_generation import GenerationWorkflow
 from recallbench.workflow_results import score_digest
 from recallbench.workflow_runtime import SCORE_FIELDS
-from test_workflow_measurements import reply
 
 STUDY = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff"
 )
-TERRA = "gpt-5.6-terra-medium-chatgpt"
+TERRA = "gpt-5.6-terra-medium"
 EXPECTED = {
     "gpt-6-luna": (62, 19, 62, "0.042609"),
     "gpt-5.6-luna": (44, 22, 44, "0.102613"),
@@ -98,7 +100,10 @@ class HistoricalCutoffTests(unittest.TestCase):
                 "excluded_ordered": 32,
             },
         )
-        samples = {x["id"]: x for x in read_json(self.root / "samples.lock.json")}
+        samples = {
+            x["id"]: x
+            for x in read_json(self.root / "generation/freeze/samples.lock.json")
+        }
         self.assertEqual(len(samples), 77)
         self.assertEqual(
             {s["presentation"] for s in samples.values()}, {"shuffled-compact-js"}
@@ -146,6 +151,8 @@ class HistoricalCutoffTests(unittest.TestCase):
                         "source_score_id",
                         "evaluation",
                         "condition_revision",
+                        "measurement_revision",
+                        "presentation",
                         "answer_sha256",
                     }
                 )
@@ -169,16 +176,18 @@ class HistoricalCutoffTests(unittest.TestCase):
         self.assertEqual(counts, sources)
 
     def test_regenerate_with_node_and_backfill_all_frozen_memberships(self):
-        dest = self.base / "regenerate"
-        for stage in ("render", "analyze", "select"):
-            run_stage(self.root / "generation.json", dest, stage)
-        for name, path in [
-            ("samples.lock.json", "samples.lock.json"),
-            ("metrics.json", "analysis/metrics.json"),
-            ("groups.json", "groups.json"),
-        ]:
+        dest = self.root / "generation/freeze"
+        shutil.rmtree(dest)
+        GenerationWorkflow.load(self.plan).prepare()
+        for name in (
+            "samples.lock.json",
+            "metrics.json",
+            "groups.json",
+            "stage-analyze.json",
+        ):
             self.assertEqual(
-                (dest / name).read_bytes(), (self.root / path).read_bytes()
+                (dest / name).read_bytes(),
+                (STUDY / "generation/freeze" / name).read_bytes(),
             )
 
     def table_profile(self):
@@ -196,7 +205,7 @@ class HistoricalCutoffTests(unittest.TestCase):
         self.assertEqual(len(gaps), 2)
         expected = {
             s["prompt"]
-            for s in read_json(self.root / "samples.lock.json")
+            for s in read_json(self.root / "generation/freeze/samples.lock.json")
             if s["id"] in gaps
         }
         invoke = Mock(return_value=reply("0"))
@@ -208,9 +217,21 @@ class HistoricalCutoffTests(unittest.TestCase):
             patch("recallbench.runner.RequestStartLimiter.wait"),
         ):
             result = execute_plan(self.plan, remaining=True)
-            self.assertEqual(result["remaining"], [])
-            self.assertEqual(result["evaluations"].keys(), {TERRA})
-            self.assertEqual(execute_plan(self.plan, remaining=True)["evaluations"], {})
+            self.assertTrue(
+                all(
+                    not e["missing_measurements"]
+                    for e in self.cli("inspect")["evaluations"].values()
+                )
+            )
+            self.assertEqual(
+                [
+                    k
+                    for k, e in result["evaluations"].items()
+                    if e["stages"][0]["result"]["submitted"]
+                ],
+                [TERRA],
+            )
+            execute_plan(self.plan, remaining=True)
         self.assertEqual(invoke.call_count, 2)
         self.assertEqual({c.args[0] for c in invoke.call_args_list}, expected)
         for call in invoke.call_args_list:
@@ -256,9 +277,14 @@ class HistoricalCutoffTests(unittest.TestCase):
                     evaluation_ids=selected,
                     remaining=True,
                 )
-            self.assertEqual(
-                execute_plan(self.plan, results_dir=fresh, remaining=True)["remaining"],
-                [],
+            execute_plan(self.plan, results_dir=fresh, remaining=True)
+            self.assertTrue(
+                all(
+                    not e["missing_measurements"]
+                    for e in self.cli("inspect", "--results-dir", fresh)[
+                        "evaluations"
+                    ].values()
+                )
             )
         expected = Counter(
             (row["model"], row["prompt_sha256"])

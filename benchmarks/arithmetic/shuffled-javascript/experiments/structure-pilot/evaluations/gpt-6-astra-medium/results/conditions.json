@@ -1,0 +1,32 @@
+{
+  "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "commit": "6ff523d24108ba23cb93aca18ebafcfc1db9ce61",
+      "path": "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-astra-medium-flex/crystal.json"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6-astra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": "api",
+    "required_service_tier": "flex",
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "scorer_source": {
+      "commit": "6ff523d24108ba23cb93aca18ebafcfc1db9ce61",
+      "path": "gridbench/sweep.py"
+    },
+    "import_source": {
+      "source_run": "shuffled-balanced-five/explicit-medium-reruns/gpt-6-astra",
+      "source_score_sha256": "47fa50730cde2c9ca2860778e8e3d533165a48e2e84f2e87f47eee07db28f30b",
+      "source_journal_sha256": "a5dcbb68229c6e3b382bb25b42d652c548ee348305f2784bd11330efe002c90d"
+    },
+    "measurement_revision": "598fcfd9a210659c8298e96871369bdc6149c674cc25718f4618318cca40c9c1",
+    "endpoint_sha256": null
+  }
+}

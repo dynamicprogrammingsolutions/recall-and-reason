@@ -4,11 +4,20 @@
   "evaluations": [
     {
       "evaluation": "javascript-medium",
-      "title": "GPT-6 Luna · medium · JavaScript (API · Flex)",
+      "title": "GPT-6 Luna · medium · JavaScript",
       "presentation": "shuffled-compact-js",
       "renderer": "positional-matrix-v4",
       "prompt_sha256": "5988730b302bdd770cd525fb3cb1a914e6fc6df2c35e6d5b7aec2cfdd62b2930",
       "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
+      "condition_revisions": [
+        "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+      ],
+      "agents": [
+        "api-flex-reason"
+      ],
+      "configured_endpoints": [
+        "unspecified"
+      ],
       "model": "gpt-6-luna",
       "requested_effort": "medium",
       "observed_efforts": [],

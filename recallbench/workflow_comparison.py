@@ -4,16 +4,16 @@ import os
 from pathlib import Path
 
 from .workflow import digest, read_json
+from .workflow_plan import inspect_plan
 from .workflow_report import (
     ComparisonReportContext,
     ModelReportContext,
+    model_destination,
     publish_report,
     report_inputs,
-    model_destination,
 )
-from .workflow_plan import inspect_plan
-from .workflow_runtime import SCORE_FIELDS
 from .workflow_results import check_overlap
+from .workflow_runtime import SCORE_FIELDS
 
 
 def distinct_attempts(rows):
@@ -121,7 +121,8 @@ def build_comparison(plan, comparison, *, profile=None, output=None, results_dir
             attempts,
         )
         records[key] = {
-            "condition_revision": entry["condition_revision"],
+            "measurement_revision": entry["measurement_revision"],
+            "condition_revisions": sorted({r["condition_revision"] for r in attempts}),
             "runs": [r["id"] for r in runs],
             "active_score_ids": [r["id"] for r in active],
             "attempt_ids": [r["id"] for r in attempts],

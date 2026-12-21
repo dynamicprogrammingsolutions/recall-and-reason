@@ -8,10 +8,10 @@
     "group": "sol"
   },
   "evaluations": {
-    "gpt-5.6-sol-medium-chatgpt": "../evaluations/gpt-5.6-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.1-sol-medium-chatgpt": "../evaluations/gpt-6.1-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.2-sol-medium-chatgpt": "../evaluations/gpt-6.2-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.2-sol-xhigh-standard": "../evaluations/gpt-6.2-sol-xhigh-standard/evaluation.json"
+    "gpt-5.6-sol-medium": "../evaluations/gpt-5.6-sol-medium/evaluation.json",
+    "gpt-6.1-sol-medium": "../evaluations/gpt-6.1-sol-medium/evaluation.json",
+    "gpt-6.2-sol-medium": "../evaluations/gpt-6.2-sol-medium/evaluation.json",
+    "gpt-6.2-sol-xhigh": "../evaluations/gpt-6.2-sol-xhigh/evaluation.json"
   },
   "comparison": "../comparisons/sol-extension/comparison.json"
 }

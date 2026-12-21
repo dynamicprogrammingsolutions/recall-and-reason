@@ -20,7 +20,7 @@ from .workflow_report import (
     WORK,
     cost_label,
     display_parameters,
-    route_summary,
+    execution_summary,
     scatter,
     summary,
     table,
@@ -339,19 +339,7 @@ def render(
             "",
             f"**{stats['correct']}/{stats['scored']} correct measured answers.** Unscored attempts: {stats['unscored']}. Estimated total cost: {cost_label(costs, precision=6)}.",
             "",
-            route_summary(ctx.all_attempts)
-            if ctx.all_attempts
-            else "No recorded attempts.",
-        ]
-        efforts = sorted(
-            {
-                str(r["observed_effort"])
-                for r in ctx.all_attempts
-                if r.get("observed_effort")
-            }
-        )
-        lines += [
-            f"Requested effort was {ctx.evaluation['conditions']['effort']}. Observed effort: {', '.join(efforts) if efforts else 'unavailable'}."
+            f"Requested effort was {ctx.evaluation['conditions']['effort']}. {execution_summary(ctx)}",
         ]
     write_tables(ctx, lines, tables, fields, points, active, attempts)
     correlations = write_charts(
@@ -359,7 +347,11 @@ def render(
         lines,
         charts,
         {None: points},
-        revisions={"condition_revision": ctx.evaluation["condition_revision"]},
+        revisions={
+            "condition_revisions": sorted(
+                {r["condition_revision"] for r in ctx.all_attempts}
+            )
+        },
     )
     links = [
         ctx.link(label, key)

@@ -5,7 +5,10 @@
       "use": "stages/migrate.py:reconcile",
       "options": {
         "archive_workflow": "../../../shuffled-cutoff/workflow.json",
-        "plan": "plans/cutoff.json"
+        "plan": "plans/cutoff.json",
+        "archived_configs": {
+          "codex-reason": "../../../shuffled-cutoff/crystal.json"
+        }
       }
     }
   }

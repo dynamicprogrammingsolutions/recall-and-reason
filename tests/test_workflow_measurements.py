@@ -1,16 +1,16 @@
 """Exercise the complete plan path offline, substituting only the hosted runtime."""
 
+import shutil
 from contextlib import nullcontext
 from pathlib import Path
-import shutil
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+
+from test_workflow_generation import OrderedWorkflowCase
 
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
 from recallbench.workflow_execute import execute_plan
-from test_workflow_generation import OrderedWorkflowCase
-
 
 TABLE = "table-medium"
 JS = "javascript-medium"
@@ -73,7 +73,6 @@ class OrderedMeasurementTests(OrderedWorkflowCase):
                 {
                     "model": "gpt-6-luna",
                     "reasoning_effort": "medium",
-                    "enable_flex_processing": True,
                     "disable_all_tools": True,
                     "enable_web_search": False,
                 },
@@ -167,6 +166,39 @@ class OrderedMeasurementTests(OrderedWorkflowCase):
             len(read_json(self.results(TABLE) / "execute/observations.json")), 1
         )
 
+    def test_paired_grid_reuses_another_route_and_keeps_real_attempts(self):
+        self.invoke.side_effect = [reply("0,1,4,0"), reply("1,1,1,1", tier="default")]
+        execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
+        config = (
+            Path(__file__).resolve().parents[1]
+            / "benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/crystal.json"
+        )
+        params = {"crystal": str(config), "agent": "api-standard-reason"}
+        execute_plan(
+            self.plan, evaluation_ids=[TABLE], remaining=True, parameters=params
+        )
+        self.assertEqual(self.invoke.call_count, 1)
+        execute_plan(self.plan, evaluation_ids=[TABLE], parameters=params)
+        self.assertEqual(
+            self.invoke.call_args.kwargs["agent_id"], "api-standard-reason"
+        )
+        self.assertNotIn(
+            "enable_flex_processing", self.invoke.call_args.kwargs["overrides"]
+        )
+        execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
+        self.assertEqual(self.invoke.call_count, 2)
+        rows = read_json(self.results(TABLE) / "score/scores.json")
+        self.assertEqual(len({r["condition_revision"] for r in rows}), 2)
+        self.assertEqual(len({r["measurement_revision"] for r in rows}), 1)
+        self.cli(
+            "report", "--report", "accuracy", "--stage", f"evaluations/{TABLE}/score"
+        )
+        (entry,) = read_json(self.results(TABLE) / "score/reports/accuracy/data.json")[
+            "evaluations"
+        ]
+        self.assertEqual(entry["agents"], ["api-flex-reason", "api-standard-reason"])
+        self.assertEqual((entry["attempts"], entry["covered"]), (2, 1))
+
     def test_changed_agent_condition_invalidates_only_its_measurement(self):
         execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
         config = self.results(TABLE).parent / "evaluation.json"
@@ -180,6 +212,10 @@ class OrderedMeasurementTests(OrderedWorkflowCase):
         self.assertEqual(len({r["condition_revision"] for r in scores}), 2)
 
     def test_route_failure_keeps_attempt_and_only_retries_the_open_measurement(self):
+        path = self.results(TABLE).parent / "evaluation.json"
+        config = read_json(path)
+        config["execution"]["expected_service_tier"] = "flex"
+        json_write(path, config)
         self.invoke.side_effect = [reply("0,1,4,0", tier="default"), reply("0,1,4,0")]
         with self.assertRaisesRegex(RuntimeError, "Unscored"):
             execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)

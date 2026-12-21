@@ -38,8 +38,7 @@ def point_provenance(entry, sample_path, plan_path, hashes):
         "evaluation": entry["id"],
         "plan_sha256": hashes[str(plan_path)],
         "samples_sha256": hashes[str(sample_path)],
-        "condition_revision": entry["condition_revision"],
-        "evaluation_sha256": hashes[entry["config"]],
+        "measurement_revision": entry["measurement_revision"],
         "run_stage": entry["run_stage"],
         **(
             {"selection_sha256": entry["selection_sha256"]}
@@ -66,7 +65,7 @@ def point_snapshot(entry, samples, sample_path, plan_path, hashes, *, saved_only
         rows = document["points"]
     elif saved_only:
         raise ValueError(
-            f"Prepare evaluator point results for {entry['id']} with execute --prepare-only before rebuilding this report"
+            f"Prepare evaluator point results for {entry['id']} with execute --param prepare_only=true before rebuilding this report"
         )
     else:
         # The same run stage handles preview and real execution. The preparation

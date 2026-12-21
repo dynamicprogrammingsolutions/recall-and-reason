@@ -1,0 +1,121 @@
+{
+  "evaluation": "gpt-5.6-terra-medium",
+  "measurement_revision": "ef8d71cc6abc234387e36ee8b7171ee77372dd6cf273dbbbc0b3645ff195c7fc",
+  "condition_revisions": [
+    "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+  ],
+  "invocations": [
+    "lower",
+    "upper-1",
+    "upper-2",
+    "upper-3",
+    "upper-4",
+    "upper-5",
+    "upper-6",
+    "upper-7"
+  ],
+  "report_stage": {
+    "implementation": "gridbench.cutoff_report:model",
+    "options": {
+      "fields": {
+        "setting": "Setting or band",
+        "work": "Listed / traced / effective",
+        "normative": "Normative work",
+        "open": "Cum. open",
+        "cache": "Cache reads",
+        "depth": "Depth",
+        "result": "Result points/raw",
+        "reasoning": "Reasoning correct/all",
+        "cost": "Est. cost (coverage)"
+      },
+      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+      "tables": [
+        {
+          "title": "Listed calculations",
+          "rows": "listed-work",
+          "note": "The original bands count every arithmetic operation in the program.",
+          "setting_separator": "<br>"
+        },
+        {
+          "title": "Effective calculations",
+          "rows": "effective-work",
+          "note": "These bands count traced operations whose result can change the answer.",
+          "setting_separator": "<br>"
+        },
+        {
+          "title": "Puzzle settings",
+          "rows": "setting"
+        }
+      ],
+      "charts": [
+        {
+          "view": "historical-liveness",
+          "title": "Listed work and peak live computed values",
+          "x_scale": "log",
+          "y_scale": "log",
+          "note": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+          "status": "historical"
+        },
+        {
+          "view": "open-formulas",
+          "title": "Effective work and open formulas",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+          "status": "current"
+        },
+        {
+          "view": "retrieval-intensity",
+          "title": "Cache reads per traced calculation",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "The product weights total traced cache retrievals by effective over traced work.",
+          "status": "current"
+        },
+        {
+          "view": "action-intensity",
+          "title": "Reference actions per traced calculation",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+          "status": "current"
+        },
+        {
+          "view": "dependency-depth",
+          "title": "Arithmetic dependency depth",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "The product weights effective calculations by the longest arithmetic dependency chain.",
+          "status": "current"
+        },
+        {
+          "view": "reasoning-vs-effective",
+          "title": "Reasoning on correct answers",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+          "status": "current"
+        }
+      ]
+    },
+    "config_sha256": "dee419de0bf7f0804f79acab52ce09d849f7116f1f89ed88b40a4d09deb625c1",
+    "implementation_sha256": "4ca723cae808e9ced0336aea0bbab5797ac24a1dd6e3a1bb0890b8497c296489",
+    "python": "3.12.1"
+  },
+  "sources_sha256": {
+    "../../../../plans/cutoff.json": "ceaa2d51df5d486a547c92d5bf1526dad9c332d1f4aa62fca13cec3aa1e6cc74",
+    "../../../../experiment.json": "69099971d04eb96ec327c95825a384a8fa7088180bc00429af9fbcf09eca0e32",
+    "../../../../generation/freeze/samples.lock.json": "7c0e1d331aa8c85e9f07e07d2cbf6275e2cf0259596be79fbbce1ab28a60a402",
+    "../../../../reports/per-model.json": "dee419de0bf7f0804f79acab52ce09d849f7116f1f89ed88b40a4d09deb625c1",
+    "../../../../generation/freeze/groups.json": "c169bbadd9198d589ea181b037ecc2a736d34a8c05d6bd54115fe2632b8fb61f",
+    "../../../../generation/freeze/metrics.json": "3e1a3ccddcf038e69e6826e11865626f458278dcbf541c8f958df77c4b9f6206",
+    "../../../../generation/freeze/stage-analyze.json": "baa60a2ade36a62c6ca5a5e725f80f99b81b09f05710e07e50744de471405190",
+    "../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
+    "../../../../generation.json": "a16aef4c3bf29f262cbf11b79d3d557964d351f0a01c850e3ab1e13dcdcfa20c",
+    "../../evaluation.json": "db8fbb0ba247c86cb519812e0230d25110d7f8588734be26d81676565371690d",
+    "../../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
+    "../point-results/cc188c47ad97af423228bebf18cd80955d946d78279a72cfd3473829f1c4fea8.json": "33789258fbb5426a6a6deaa7960688085f3bb8a9afdaa520faa6828edac09d7d",
+    "../scores.json": "97da7129c7692be22c59404ac550ad14e4809e1e34e68fc837c8e7a3ef0ff575",
+    "../conditions.json": "52d3492e31f65c29c0ab68847b9048d790f349ec552a0245898e929c29a855f5"
+  }
+}

@@ -245,6 +245,12 @@ benchmark-workflow execute --plan "$plan" --remaining --results-dir 'scratch/pai
 
 On an empty destination, `scratch/pairs/local-pair/trial/trials.json` now contains one complete pair. The [handler](../../examples/ordered-pair/pair.py) reads the recipe directly, constructs each request at the time of the call and checkpoints its real local byte counts. If only one call survives, the shared in-memory cache is gone. The next invocation retains that evidence and restarts the pair. Increase `options.repeats` in a copy to add a pair. This works because the recipe identity excludes the target count. The local measurements say nothing about a hosted cache.
 
+## Accept per-invocation values
+
+`execute --param 'device="cpu"' --param 'threads=8'` makes `ctx.parameters` available to each selected evaluation stage. It contains a string and an integer here. With no parameters the mapping is empty. Stage `options` still arrive as keyword arguments. Decide in the handler which keys to accept, how to apply defaults, and which changes invalidate completed work. Validate inputs before making requests. Keep private values out of report data and CLI output.
+
+The [grid implementation](../../gridbench/identity.py) defines how `agent` and `crystal` select the request configuration. Its `measurement_revision` function identifies the parts of a request that matter for the answer. `provenance` describes how the request ran. A benchmark comparing endpoints can include endpoint identity in its own key. A local evaluator can work entirely without agents. The [parameter tests](../../tests/test_workflow_evaluation.py) exercise that case.
+
 ## Connect a model and preserve evidence
 
 A new evaluator can use [Crystal Lattice](../crystal-lattice.md) through the existing adapter. Start from the [paired-grid evaluation](../../benchmarks/arithmetic/experiments/paired-grid/evaluations/table-medium/evaluation.json). Keep the display title, requested `conditions.model` and `conditions.effort`, `runtime.agent`, the path `runtime.crystal`, supported `runtime.overrides`, and `execution` settings together. Use local environment variables or a provider credential store for secrets. For this adapter, `expected_auth_mode` and `expected_service_tier` check observed routing. If a required route is absent or different, the attempt is unscored. A title cannot establish which route the provider used.
@@ -252,7 +258,7 @@ A new evaluator can use [Crystal Lattice](../crystal-lattice.md) through the exi
 For one prompt per repeat, the [grid stage code](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) demonstrates the optional `PromptMeasurement` facility.
 
 1. Construct a sample with `id`, `input_sha256`, `presentation`, exact UTF-8 `prompt`, its `prompt_sha256`, and a local `answer`. Configure `scoring.grader` as a callable taking the response and expected answer and returning `(correct, status)`.
-2. In the submitting stage, call `PromptMeasurement.from_sample(ctx, sample).collect()`. The facility uses the configured repeat count, concurrency, pacing and timeout. It journals the pending batch and runs isolated, tool-free sessions. `--through execute` in this plan **can spend money**. Use `--through render` for an offline preview.
+2. In the submitting stage, call `PromptMeasurement.from_sample(ctx, sample, identity=measurement_revision, provenance=provenance).collect()`. The facility uses the configured repeat count, concurrency, pacing and timeout. It journals the pending batch and runs isolated, tool-free sessions. `--through execute` in this plan **can spend money**. Use `--through render` for an offline preview.
 3. In the scoring stage, reconstruct the same sample and call `export_scores()` on the facility. The default score stage ID is `score`. Pass `score_stage` consistently if you change the ID. Keep the run workspace through export. A recorded reply can be recovered after interruption. A crash before any reply is journaled leaves the provider outcome uncertain.
 4. A reader can call `compatible_scores()` to select observations with the same evaluation, input, presentation, prompt, answer and condition. `observations.json` and `scores.json` share attempt IDs. Count each call once. Display missing usage as unavailable. Preserve the observed route separately from requested settings.
 
@@ -260,32 +266,26 @@ For one prompt per repeat, the [grid stage code](../../benchmarks/arithmetic/exp
 
 ## Change groups, charts or scoring rules
 
-The four-prompt [structure pilot](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) uses the older frozen-prompt facility. Its generation file contains a mapping of stage names. It uses `--config` and `--workspace` to freeze its inputs, while an ordered plan uses `prepare`. Use this existing example to study metric-based grouping, overlapping memberships and independent report profiles.
-
-The following offline commands require Node.js on `PATH` and `python -m pip install -e '.[plots]'`. Use a fresh workspace for a different grouping revision.
+The four-prompt [structure pilot](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) freezes its prompts, metrics and group membership inside one ordered generation stage. With Node.js and the plotting extra installed, rebuild the inputs offline.
 
 ```bash
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
-workspace=scratch/verified-groups
-benchmark-workflow render --config "$pilot/generation.json" --workspace "$workspace"
-benchmark-workflow analyze --config "$pilot/generation.json" --workspace "$workspace"
-benchmark-workflow select --config "$pilot/generation.json" --workspace "$workspace"
-cmp "$workspace/samples.lock.json" "$pilot/samples.lock.json"
-cmp "$workspace/groups.json" "$pilot/groups.json"
+benchmark-workflow prepare --plan "$pilot/plans/luna-terra.json"
+mkdir -p scratch
 ```
 
-In [generation.json](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/generation.json), `stages.select.options.dimensions` declares the groups. An interval `[8, 24]` includes values from 8 through 23. Explicit `sample_ids` allow the same baseline to appear in two directions. To regroup, copy the recipe, change the dimension rules and revision, refreeze in a new workspace, and check the new `groups.json` against the same sample and metric hashes. Point a copy of the experiment's `inputs.groups` at that file. Keep the previous revision available for reproducing earlier reports.
+In [generation.json](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/generation.json), `stages[0].options.groups.dimensions` declares the groups. An interval `[8, 24]` includes values from 8 through 23. Explicit `sample_ids` allow the same baseline to appear in two directions. To regroup, copy the recipe, change the dimension rules and revision, refreeze in a new workspace, and check the new `groups.json` against the same sample and metric hashes. Point a copy of the experiment's `inputs.groups` at that file. Keep the previous revision available for reproducing earlier reports.
 
 The [model profile](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/reports/per-model.json) chooses fields and charts through `stages.report.options`. `rows` assigns members to table rows, `sections` separates tables and `panels` separates plots. The [summary profile](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/reports/summary.json) independently defines cross-model views. To show only measured accuracy, try a copied profile with no charts.
 
 ```bash
 plan="$pilot/plans/luna-terra.json"
 cp "$pilot/reports/measured-accuracy.json" scratch/accuracy.json
-benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium-flex \
+benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium \
   --profile scratch/accuracy.json --output scratch/accuracy-preview
 ```
 
-The output is `scratch/accuracy-preview/gpt-6-luna-medium-flex/report.md`. Change the visible label in the copied profile, rebuild, and compare the underlying `tables.csv` and source scores. The measured values must stay the same. With a custom profile, resolve local `use` paths from the copy. A named report on an ordered stage instead gets its options from that stage’s `reports` list.
+The output is `scratch/accuracy-preview/gpt-6-luna-medium/report.md`. Change the visible label in the copied profile, rebuild, and compare the underlying `tables.csv` and source scores. The measured values must stay the same. With a custom profile, resolve local `use` paths from the copy. A named report on an ordered stage instead gets its options from that stage’s `reports` list.
 
 To add a model, copy the evaluation directory’s configuration files to a new ID, leaving measurements and journals behind. Set the ID, title, model, effort, agent and overrides consistently. Reference the new `evaluation.json` in `plan.evaluations`. Run `inspect` before submitting work. In a copy of the four-prompt pilot, adding the existing Sol evaluation to the Luna/Terra plan gives four open Sol repeats while both original evaluations stay complete. A comparison with pinned `runs` also needs an explicit entry for the new evaluation. An empty selection `[]` shows it with zero measured coverage. The [standalone Sol preview](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#read-or-rebuild-the-model-reports) shows how the chart handles missing measurements.
 
@@ -297,7 +297,7 @@ The [skip example](../../benchmarks/arithmetic/shuffled-javascript/experiments/s
 | Group membership or cohort filter | Verify the selected IDs, distinguish listed and effective bands, and deduplicate overall totals. A filter must preserve the stored measurements. |
 | Increased repeat count | Inspect the frozen plan’s missing slots, or exercise the ordered evaluator's own `--remaining` behavior. Existing matching repeats remain valid. |
 | Different prompt, answer or grading implementation | Require matching identities. The single-prompt facility fingerprints the grader source and the expected answer. Keep evidence for both versions. |
-| Changed model, effort, agent instructions or enforced route | Record a new measured condition. A new evaluation ID keeps artifacts independently addressable. |
+| Changed grid model, effort or agent instructions | Record a new measured condition. A new evaluation ID keeps artifacts independently addressable. |
 | Combining old runs | The [archived import workflow](../../benchmarks/arithmetic/balanced-panel/README.md) consumes scored source workspaces. Reimporting the same snapshot is idempotent. Use [plan merging](../benchmark-workflow.md#merge-independent-results-offline) for scored plan destinations. Preserve independent IDs and make overlap handling explicit. |
 
 ## Support merging when your evidence has a stable identity

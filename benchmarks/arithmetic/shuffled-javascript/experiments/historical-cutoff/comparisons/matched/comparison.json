@@ -7,17 +7,17 @@
   "archive_group": "matched",
   "inference": "off",
   "runs": {
-    "gpt-6-luna-medium-chatgpt": [
+    "gpt-6-luna-medium": [
       "loop-js-luna-medium",
       "loop-js-luna-medium-low",
       "lower"
     ],
-    "gpt-5.6-luna-medium-chatgpt": [
+    "gpt-5.6-luna-medium": [
       "lower",
       "upper-1",
       "upper-2"
     ],
-    "gpt-5.6-terra-medium-chatgpt": [
+    "gpt-5.6-terra-medium": [
       "lower",
       "upper-1",
       "upper-2",
@@ -27,7 +27,7 @@
       "upper-6",
       "upper-7"
     ],
-    "gpt-6.1-terra-medium-chatgpt": [
+    "gpt-6.1-terra-medium": [
       "lower",
       "upper-1",
       "upper-2",
@@ -35,37 +35,37 @@
       "upper-4",
       "upper-5"
     ],
-    "gpt-5.6-sol-medium-chatgpt": [
+    "gpt-5.6-sol-medium": [
       "sol-chatgpt"
     ],
-    "gpt-6.1-sol-medium-chatgpt": [
+    "gpt-6.1-sol-medium": [
       "sol-chatgpt"
     ],
-    "gpt-6.2-sol-medium-chatgpt": [
+    "gpt-6.2-sol-medium": [
       "sol-chatgpt"
     ],
-    "gpt-6.2-sol-xhigh-standard": [
+    "gpt-6.2-sol-xhigh": [
       "sol-xhigh"
     ],
-    "gpt-5.2-medium-flex": [
+    "gpt-5.2-medium": [
       "explicit-medium"
     ],
-    "gpt-5.4-medium-flex": [
+    "gpt-5.4-medium": [
       "explicit-medium"
     ],
-    "gpt-5.4-mini-medium-flex": [
+    "gpt-5.4-mini-medium": [
       "explicit-medium"
     ],
-    "gpt-5.5-medium-flex": [
+    "gpt-5.5-medium": [
       "explicit-medium"
     ],
-    "gpt-6-sol-medium-flex": [
+    "gpt-6-sol-medium": [
       "explicit-medium"
     ],
-    "gpt-6-astra-medium-flex": [
+    "gpt-6-astra-medium": [
       "explicit-medium"
     ],
-    "gpt-6.2-astra-medium-standard": [
+    "gpt-6.2-astra-medium": [
       "explicit-medium"
     ]
   },

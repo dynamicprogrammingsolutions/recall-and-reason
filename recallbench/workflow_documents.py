@@ -38,35 +38,6 @@ class Documents:
         identifier(data.get("id"), f"{kind} ID")
         return data
 
-    def workflows(self, owner: Path, references: dict) -> dict:
-        if not isinstance(references, dict):
-            raise ValueError(f"Expected workflow references in {owner}")
-        resolved = {}
-        for name, reference in references.items():
-            path = self.file(owner, reference)
-            workflow = read_json(path)
-            if workflow.get("version") != 1 or not isinstance(
-                workflow.get("stages"), dict
-            ):
-                raise ValueError(f"Invalid stage workflow: {path}")
-            for declaration in workflow["stages"].values():
-                if not isinstance(declaration, dict) or set(declaration) - {
-                    "use",
-                    "options",
-                }:
-                    raise ValueError(f"Invalid stage declaration: {path}")
-                if not isinstance(declaration.get("options", {}), dict):
-                    raise ValueError(f"Invalid stage options: {path}")
-                implementation = declaration.get("use")
-                if implementation is not None:
-                    module, separator, function = implementation.rpartition(":")
-                    if not separator or not function.isidentifier():
-                        raise ValueError(f"Invalid stage implementation: {path}")
-                    if module.endswith(".py"):
-                        self.file(path, module)
-            resolved[name] = {"config": str(path), "stages": workflow["stages"]}
-        return resolved
-
     def plan_and_experiment(self, plan_path: Path):
         plan = self.document(plan_path, "evaluation-plan")
         experiment_path = self.file(plan_path, plan["experiment"])

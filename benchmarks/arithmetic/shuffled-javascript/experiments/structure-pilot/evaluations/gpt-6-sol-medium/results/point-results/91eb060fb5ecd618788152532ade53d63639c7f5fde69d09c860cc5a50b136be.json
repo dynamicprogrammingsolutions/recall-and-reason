@@ -1,0 +1,38 @@
+{
+  "provenance": {
+    "evaluation": "gpt-6-sol-medium",
+    "plan_sha256": "1b240b1ae582418a9deda0ce9af38eed64eb3d98ac0ce6415187f661c1369d54",
+    "samples_sha256": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
+    "measurement_revision": "2f00eeba65a08a4ec8848f97a7310615a5d86507d5b95f9a29fd5b188408a6b2",
+    "run_stage": {
+      "use": "../stages/evaluate.py:evaluate",
+      "options": {
+        "skip": {
+          "assume_pass": {
+            "difficulty": [
+              "easy"
+            ]
+          },
+          "assume_fail": {
+            "instance_ids": [
+              "s4-k1-n56--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    },
+    "implementation_sha256": "cc27ff7a4e256c61f96edef6e95cb2f43d6b2b4dfd24c019b3906be184b30dce"
+  },
+  "points": [
+    {
+      "sample_id": "s4-k1-n4--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "pass"
+    },
+    {
+      "sample_id": "s4-k1-n56--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    }
+  ]
+}

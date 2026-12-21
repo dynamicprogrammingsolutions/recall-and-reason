@@ -27,78 +27,92 @@
     "status": "historical",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -133,78 +147,92 @@
     "status": "current",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -239,78 +267,92 @@
     "status": "current",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -345,78 +387,92 @@
     "status": "current",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -451,78 +507,92 @@
     "status": "current",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -557,78 +627,92 @@
     "status": "current",
     "populations": {
       "gpt-5.2": {
-        "evaluation": "gpt-5.2-medium-flex",
-        "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+        "evaluation": "gpt-5.2-medium",
+        "condition_revisions": [
+          "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+        ],
         "model": "gpt-5.2",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4": {
-        "evaluation": "gpt-5.4-medium-flex",
-        "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+        "evaluation": "gpt-5.4-medium",
+        "condition_revisions": [
+          "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+        ],
         "model": "gpt-5.4",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.4-mini": {
-        "evaluation": "gpt-5.4-mini-medium-flex",
-        "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+        "evaluation": "gpt-5.4-mini-medium",
+        "condition_revisions": [
+          "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+        ],
         "model": "gpt-5.4-mini",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-5.5": {
-        "evaluation": "gpt-5.5-medium-flex",
-        "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+        "evaluation": "gpt-5.5-medium",
+        "condition_revisions": [
+          "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+        ],
         "model": "gpt-5.5",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-sol": {
-        "evaluation": "gpt-6-sol-medium-flex",
-        "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+        "evaluation": "gpt-6-sol-medium",
+        "condition_revisions": [
+          "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+        ],
         "model": "gpt-6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6-astra": {
-        "evaluation": "gpt-6-astra-medium-flex",
-        "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+        "evaluation": "gpt-6-astra-medium",
+        "condition_revisions": [
+          "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+        ],
         "model": "gpt-6-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / flex (40).",
+        "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
       },
       "gpt-6.2-astra": {
-        "evaluation": "gpt-6.2-astra-medium-standard",
-        "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+        "evaluation": "gpt-6.2-astra-medium",
+        "condition_revisions": [
+          "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+        ],
         "model": "gpt-6.2-astra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (40).",
+        "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1

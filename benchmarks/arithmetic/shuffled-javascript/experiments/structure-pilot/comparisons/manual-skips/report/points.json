@@ -1,6 +1,6 @@
 [
   {
-    "evaluation": "gpt-6-luna-medium-flex",
+    "evaluation": "gpt-6-luna-medium",
     "sample_id": "s4-k1-n4--shuffled-compact-js",
     "outcome": "Pass",
     "correct": 1,
@@ -16,7 +16,7 @@
     ]
   },
   {
-    "evaluation": "gpt-6-luna-medium-flex",
+    "evaluation": "gpt-6-luna-medium",
     "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "outcome": "Fail",
     "correct": 0,
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "evaluation": "gpt-6-luna-medium-flex",
+    "evaluation": "gpt-6-luna-medium",
     "sample_id": "s4-k1-n56--shuffled-compact-js",
     "outcome": "Pass",
     "correct": 1,
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "evaluation": "gpt-6-luna-medium-flex",
+    "evaluation": "gpt-6-luna-medium",
     "sample_id": "s5-k1-n5--shuffled-compact-js",
     "outcome": "Pass",
     "correct": 1,
@@ -66,7 +66,7 @@
     ]
   },
   {
-    "evaluation": "gpt-6-sol-medium-flex",
+    "evaluation": "gpt-6-sol-medium",
     "sample_id": "s4-k1-n4--shuffled-compact-js",
     "outcome": "Assumed pass",
     "point_result": {
@@ -83,7 +83,7 @@
     "attempt_ids": []
   },
   {
-    "evaluation": "gpt-6-sol-medium-flex",
+    "evaluation": "gpt-6-sol-medium",
     "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "outcome": "Unknown",
     "correct": 0,
@@ -95,7 +95,7 @@
     "attempt_ids": []
   },
   {
-    "evaluation": "gpt-6-sol-medium-flex",
+    "evaluation": "gpt-6-sol-medium",
     "sample_id": "s4-k1-n56--shuffled-compact-js",
     "outcome": "Assumed fail",
     "point_result": {
@@ -112,7 +112,7 @@
     "attempt_ids": []
   },
   {
-    "evaluation": "gpt-6-sol-medium-flex",
+    "evaluation": "gpt-6-sol-medium",
     "sample_id": "s5-k1-n5--shuffled-compact-js",
     "outcome": "Unknown",
     "correct": 0,

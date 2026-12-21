@@ -7,8 +7,11 @@
     "s5-k1-n5--shuffled-compact-js"
   ],
   "models": {
-    "gpt-6-luna-medium-flex": {
-      "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
+    "gpt-6-luna-medium": {
+      "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
+      "condition_revisions": [
+        "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+      ],
       "runs": [
         "luna-terra-pilot"
       ],
@@ -27,8 +30,9 @@
         "luna-terra-pilot/gpt-6-luna-medium-flex/gpt-6-luna/medium/s5-k1-n5--shuffled-compact-js/1/2"
       ]
     },
-    "gpt-6-sol-medium-flex": {
-      "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+    "gpt-6-sol-medium": {
+      "measurement_revision": "2f00eeba65a08a4ec8848f97a7310615a5d86507d5b95f9a29fd5b188408a6b2",
+      "condition_revisions": [],
       "runs": [],
       "active_score_ids": [],
       "attempt_ids": []
@@ -36,8 +40,8 @@
   },
   "inference": "evaluator",
   "point_results": {
-    "gpt-6-luna-medium-flex": {},
-    "gpt-6-sol-medium-flex": {
+    "gpt-6-luna-medium": {},
+    "gpt-6-sol-medium": {
       "s4-k1-n4--shuffled-compact-js": {
         "sample_id": "s4-k1-n4--shuffled-compact-js",
         "basis": "assumed",
@@ -94,25 +98,25 @@
       ]
     },
     "config_sha256": "88967bd3568c6312a3491876ff5cc3150f12e5f841117402620a2512619a5e36",
-    "implementation_sha256": "f67086419eb890bd828b97e1428d9288e246708fdbd9f41ffacf3e851fd89142",
+    "implementation_sha256": "633430a54feac48a23209097ecbcbb9d05b3bb0405b05c6d65ff4ca465ec4ed6",
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../plans/manual-skips.json": "24d483cde3b95c6343e3bb15341ec337e375c457b360f34148e8945bdfb88a85",
-    "../../../experiment.json": "2228e1668337e5dfdce967b92e58f3c7f34ad8e9fbc9b1f54d40cadfbc5f00c5",
-    "../../../samples.lock.json": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
+    "../../../plans/manual-skips.json": "1b240b1ae582418a9deda0ce9af38eed64eb3d98ac0ce6415187f661c1369d54",
+    "../../../experiment.json": "2126831b3cb69d454a30467bac46942d8b54c7ce2de2e5b1390af8e7eeb050b2",
+    "../../../generation/freeze/samples.lock.json": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
     "../../../reports/manual-skips.json": "88967bd3568c6312a3491876ff5cc3150f12e5f841117402620a2512619a5e36",
-    "../../../groups.json": "64b8ee4bdc9d1d433fb2a348436979bce26ba5f30476e174b68569f215cb636d",
-    "../../../analysis/metrics.json": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
-    "../../../analysis/provenance.json": "f55ba23ae550dbe56da00feb206a870f127573f54bb65e4575974900ebd30c67",
-    "../comparison.json": "7db3df31c67927af323cb523f28188fc75a3a91de4665e74e43c64c86e9e8009",
-    "../../../evaluations/gpt-6-luna-medium-flex/evaluation.json": "c401cb8abc942e202c86be9a49e2651474ac5a59d500a9f762a442ebc9508036",
-    "../../../evaluations/gpt-6-luna-medium-flex/crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
-    "../../../evaluations/gpt-6-luna-medium-flex/results/scores.json": "205197be6f08be425023b8e98800518220d3a19f04e39292bd0c1a4de3f50da4",
-    "../../../evaluations/gpt-6-luna-medium-flex/results/conditions.json": "02d62c763a280deb5bfb5adab290d808f919d790c788fcfa3db42b7604435cd7",
-    "../../../evaluations/gpt-6-luna-medium-flex/results/report/report.md": "178b60ed79aac84de827f1770778d94f51e661324eb9ba0d677deb0d9c9b9be2",
-    "../../../evaluations/gpt-6-sol-medium-flex/evaluation.json": "c6b9c47b8929562c01d9542e49fe47d43b99a614be4ade174fc8e10837f4dd26",
-    "../../../evaluations/gpt-6-sol-medium-flex/crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
-    "../../../evaluations/gpt-6-sol-medium-flex/results/point-results/fefd78b41c4f4d410893a2a1e54dd54edb7baf61bace3ac65b36a6a733dfd487.json": "540a11cfccfcf0c093478924c8733d3ba4e6d923c17d643f3a702c042b2849bf"
+    "../../../generation/freeze/groups.json": "64b8ee4bdc9d1d433fb2a348436979bce26ba5f30476e174b68569f215cb636d",
+    "../../../generation/freeze/metrics.json": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
+    "../../../generation/freeze/stage-analyze.json": "981ef6f31c01f262cc709d13e9940d2bbb0137bb7c70e527f37d3fb0cfc12f6d",
+    "../comparison.json": "23feabb7fe014214a76b45a852f9659c73cc17be4da6c303f0b071fec83753ca",
+    "../../../evaluations/gpt-6-luna-medium/evaluation.json": "bc2a7b9eeba1e47262651e93def5173fe313ee60eeff9829d8467667b9a6ce2c",
+    "../../../evaluations/gpt-6-luna-medium/crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
+    "../../../evaluations/gpt-6-luna-medium/results/scores.json": "3a6df3d8b09133a8d64dcbba9c6469c706fe5072a72ad48a5f53bf3f10cbbdd4",
+    "../../../evaluations/gpt-6-luna-medium/results/conditions.json": "b4697f63f674801ce9726aba7e28ec26e36543ec0da7b0efd124092fbd01790f",
+    "../../../evaluations/gpt-6-luna-medium/results/report/report.md": "43f47c3e942bd4185e9010f669771293728c83e05fdee843a9a65850255ad335",
+    "../../../evaluations/gpt-6-sol-medium/evaluation.json": "2fe1bc9602b32f8b2ec56e1a1dd3f28195d5b24b2f9180efae2572a38da8d5e6",
+    "../../../evaluations/gpt-6-sol-medium/crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
+    "../../../evaluations/gpt-6-sol-medium/results/point-results/91eb060fb5ecd618788152532ade53d63639c7f5fde69d09c860cc5a50b136be.json": "aa10c372a1912c51b151bce20addf44de36cd3349e12c40408b381240d5b79f3"
   }
 }

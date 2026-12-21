@@ -1,37 +1,60 @@
-# Balanced panel · Historical model and effort settings
+# Balanced panel · Medium and xhigh
 
 **338/533 correct** across 15 evaluations · 1 unscored · 40 frozen shuffled JavaScript prompts.
 
 66 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
 
-All 15 historical conditions target the same 40 prompts. Seven ChatGPT conditions requested medium effort. The API conditions explicitly request medium or xhigh. A missing measurement has no grade. Compare coverage and routes before interpreting differences.
+All 15 model and effort combinations target the same 40 prompts. The historical ChatGPT requests specified medium effort without confirmation of effective effort. Missing measurements have no grade.
 
 ## Coverage and measured results
 
 | Evaluation | Prompts attempted | No attempt | Correct / scored | Unscored | Reasoning correct / all | Estimated cost (coverage) |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6 Luna · requested medium (ChatGPT) | 28 | 12 | 10/28 | 0 | 483 / 973 (n=10/28) | $0.0188 (28/28) |
-| GPT-5.6 Luna · requested medium (ChatGPT) | 19 | 21 | 10/19 | 0 | 950 / 1,693 (n=10/19) | $0.0427 (19/19) |
-| GPT-5.6 Terra · requested medium (ChatGPT) | 33 | 7 | 10/32 | 1 | 2,077 / 2,638 (n=10/32) | $1.2531 (32/33) |
-| GPT-6.1 Terra · requested medium (ChatGPT) | 26 | 14 | 13/26 | 0 | 676 / 504 (n=13/26) | $0.1258 (26/26) |
-| gpt-5.6-sol · medium (ChatGPT · requested effort) | 37 | 3 | 25/37 | 0 | 2,743 / 3,609 (n=25/37) | $3.1718 (37/37) |
-| gpt-6.1-sol · medium (ChatGPT · requested effort) | 37 | 3 | 30/37 | 0 | 1,459 / 1,976 (n=30/37) | $0.9818 (37/37) |
-| gpt-6.2-sol · medium (ChatGPT · requested effort) | 37 | 3 | 16/37 | 0 | 320 / 1,369 (n=16/37) | $0.7572 (37/37) |
-| gpt-6.2-sol · xhigh (API · explicit effort · Standard) | 37 | 3 | 25/37 | 0 | 2,095 / 5,502 (n=25/37) | $2.3444 (37/37) |
-| gpt-5.2 · medium (API · explicit effort · Flex) | 40 | 0 | 35/40 | 0 | 7,861 / 8,613 (n=35/40) | $2.5367 (40/40) |
-| gpt-5.4 · medium (API · explicit effort · Flex) | 40 | 0 | 31/40 | 0 | 8,811 / 11,299 (n=31/40) | $3.5663 (40/40) |
-| gpt-5.4-mini · medium (API · explicit effort · Flex) | 40 | 0 | 17/40 | 0 | 2,925 / 9,450 (n=17/40) | $0.9035 (40/40) |
-| gpt-5.5 · medium (API · explicit effort · Flex) | 40 | 0 | 26/40 | 0 | 4,469 / 6,796 (n=26/40) | $4.4311 (40/40) |
-| gpt-6-sol · medium (API · explicit effort · Flex) | 40 | 0 | 24/40 | 0 | 1,485 / 3,738 (n=24/40) | $0.9211 (40/40) |
-| gpt-6-astra · medium (API · explicit effort · Flex) | 40 | 0 | 35/40 | 0 | 2,242 / 2,327 (n=35/40) | $3.1947 (40/40) |
-| gpt-6.2-astra · medium (API · explicit effort · Standard) | 40 | 0 | 31/40 | 0 | 662 / 1,163 (n=31/40) | $3.2482 (40/40) |
+| GPT-6 Luna · medium | 28 | 12 | 10/28 | 0 | 483 / 973 (n=10/28) | $0.0188 (28/28) |
+| GPT-5.6 Luna · medium | 19 | 21 | 10/19 | 0 | 950 / 1,693 (n=10/19) | $0.0427 (19/19) |
+| GPT-5.6 Terra · medium | 33 | 7 | 10/32 | 1 | 2,077 / 2,638 (n=10/32) | $1.2531 (32/33) |
+| GPT-6.1 Terra · medium | 26 | 14 | 13/26 | 0 | 676 / 504 (n=13/26) | $0.1258 (26/26) |
+| GPT-5.6 Sol · medium | 37 | 3 | 25/37 | 0 | 2,743 / 3,609 (n=25/37) | $3.1718 (37/37) |
+| GPT-6.1 Sol · medium | 37 | 3 | 30/37 | 0 | 1,459 / 1,976 (n=30/37) | $0.9818 (37/37) |
+| GPT-6.2 Sol · medium | 37 | 3 | 16/37 | 0 | 320 / 1,369 (n=16/37) | $0.7572 (37/37) |
+| GPT-6.2 Sol · xhigh | 37 | 3 | 25/37 | 0 | 2,095 / 5,502 (n=25/37) | $2.3444 (37/37) |
+| GPT-5.2 · medium | 40 | 0 | 35/40 | 0 | 7,861 / 8,613 (n=35/40) | $2.5367 (40/40) |
+| GPT-5.4 · medium | 40 | 0 | 31/40 | 0 | 8,811 / 11,299 (n=31/40) | $3.5663 (40/40) |
+| GPT-5.4 mini · medium | 40 | 0 | 17/40 | 0 | 2,925 / 9,450 (n=17/40) | $0.9035 (40/40) |
+| GPT-5.5 · medium | 40 | 0 | 26/40 | 0 | 4,469 / 6,796 (n=26/40) | $4.4311 (40/40) |
+| GPT-6 Sol · medium | 40 | 0 | 24/40 | 0 | 1,485 / 3,738 (n=24/40) | $0.9211 (40/40) |
+| GPT-6 Astra · medium | 40 | 0 | 35/40 | 0 | 2,242 / 2,327 (n=35/40) | $3.1947 (40/40) |
+| GPT-6.2 Astra · medium | 40 | 0 | 31/40 | 0 | 662 / 1,163 (n=31/40) | $3.2482 (40/40) |
 
 Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.
 
 Recorded routes by observation are chatgpt / default (216), unknown authentication / unknown tier (1), api / default (77), api / flex (240).
+
 Estimated total cost with coverage was $27.497088 (533/534).
 
 Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.
+
+### Execution evidence
+
+
+| Evaluation | Recorded routes and effort |
+| --- | --- |
+| GPT-6 Luna · medium | chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts. |
+| GPT-5.6 Luna · medium | chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts. |
+| GPT-5.6 Terra · medium | chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts. |
+| GPT-6.1 Terra · medium | chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts. |
+| GPT-5.6 Sol · medium | chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts. |
+| GPT-6.1 Sol · medium | chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts. |
+| GPT-6.2 Sol · medium | chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts. |
+| GPT-6.2 Sol · xhigh | api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts. |
+| GPT-5.2 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.4 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.4 mini · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.5 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6 Sol · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6 Astra · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6.2 Astra · medium | api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts. |
+
 
 ## Effective calculations
 
@@ -167,78 +190,76 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 ## Evidence
 
 - [Evaluation plan](../../../plans/combined.json)
-- [Frozen prompts and keys](../../../extended/samples.lock.json)
-- [Frozen bands](../../../extended/groups.json)
-- [Full metrics](../../../extended/metrics.json)
-- [Analysis revision](../../../extended/provenance.json)
+- [Frozen prompts and keys](../../../generation/extended/samples.lock.json)
+- [Frozen bands](../../../generation/extended/groups.json)
+- [Full metrics](../../../generation/extended/metrics.json)
+- [Analysis revision](../../../generation/extended/stage-analyze.json)
 - [Original execution and archive reconciliation](../../../executions/extended.json)
 - [Original cutoff sources](../../../executions/historical.json)
 - [Instance and grouping recipe](../../../extended/generation.json)
 - [Report profile](../../../reports/extended-summary.json)
 - [Comparison selection](../comparison.json)
 - [Crystal Lattice configuration](../../../crystal.json)
-- [gpt-6-luna · report](../../../evaluations/gpt-6-luna-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-6-luna · attempts and usage](../../../evaluations/gpt-6-luna-medium-chatgpt/results/scores.json)
-- [gpt-6-luna · settings](../../../evaluations/gpt-6-luna-medium-chatgpt/evaluation.json)
-- [gpt-6-luna · conditions](../../../evaluations/gpt-6-luna-medium-chatgpt/results/conditions.json)
-- [gpt-5.6-luna · report](../../../evaluations/gpt-5.6-luna-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-5.6-luna · attempts and usage](../../../evaluations/gpt-5.6-luna-medium-chatgpt/results/scores.json)
-- [gpt-5.6-luna · settings](../../../evaluations/gpt-5.6-luna-medium-chatgpt/evaluation.json)
-- [gpt-5.6-luna · conditions](../../../evaluations/gpt-5.6-luna-medium-chatgpt/results/conditions.json)
-- [gpt-5.6-terra · report](../../../evaluations/gpt-5.6-terra-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-5.6-terra · attempts and usage](../../../evaluations/gpt-5.6-terra-medium-chatgpt/results/scores.json)
-- [gpt-5.6-terra · settings](../../../evaluations/gpt-5.6-terra-medium-chatgpt/evaluation.json)
-- [gpt-5.6-terra · conditions](../../../evaluations/gpt-5.6-terra-medium-chatgpt/results/conditions.json)
-- [gpt-6.1-terra · report](../../../evaluations/gpt-6.1-terra-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-6.1-terra · attempts and usage](../../../evaluations/gpt-6.1-terra-medium-chatgpt/results/scores.json)
-- [gpt-6.1-terra · settings](../../../evaluations/gpt-6.1-terra-medium-chatgpt/evaluation.json)
-- [gpt-6.1-terra · conditions](../../../evaluations/gpt-6.1-terra-medium-chatgpt/results/conditions.json)
-- [gpt-5.6-sol · report](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-5.6-sol · attempts and usage](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/scores.json)
-- [gpt-5.6-sol · settings](../../../evaluations/gpt-5.6-sol-medium-chatgpt/evaluation.json)
-- [gpt-5.6-sol · conditions](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/conditions.json)
-- [gpt-6.1-sol · report](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-6.1-sol · attempts and usage](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/scores.json)
-- [gpt-6.1-sol · settings](../../../evaluations/gpt-6.1-sol-medium-chatgpt/evaluation.json)
-- [gpt-6.1-sol · conditions](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/conditions.json)
-- [gpt-6.2-sol · medium · report](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/reports/combined/report.md)
-- [gpt-6.2-sol · medium · attempts and usage](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/scores.json)
-- [gpt-6.2-sol · medium · settings](../../../evaluations/gpt-6.2-sol-medium-chatgpt/evaluation.json)
-- [gpt-6.2-sol · medium · conditions](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/conditions.json)
-- [Crystal Lattice configuration](../../../crystal-api-standard.json)
-- [gpt-6.2-sol · xhigh · report](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/reports/combined/report.md)
-- [gpt-6.2-sol · xhigh · attempts and usage](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/scores.json)
-- [gpt-6.2-sol · xhigh · settings](../../../evaluations/gpt-6.2-sol-xhigh-standard/evaluation.json)
-- [gpt-6.2-sol · xhigh · conditions](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/conditions.json)
-- [Crystal Lattice configuration](../../../crystal-api-flex.json)
-- [gpt-5.2 · report](../../../evaluations/gpt-5.2-medium-flex/results/reports/combined/report.md)
-- [gpt-5.2 · attempts and usage](../../../evaluations/gpt-5.2-medium-flex/results/scores.json)
-- [gpt-5.2 · settings](../../../evaluations/gpt-5.2-medium-flex/evaluation.json)
-- [gpt-5.2 · conditions](../../../evaluations/gpt-5.2-medium-flex/results/conditions.json)
-- [gpt-5.4 · report](../../../evaluations/gpt-5.4-medium-flex/results/reports/combined/report.md)
-- [gpt-5.4 · attempts and usage](../../../evaluations/gpt-5.4-medium-flex/results/scores.json)
-- [gpt-5.4 · settings](../../../evaluations/gpt-5.4-medium-flex/evaluation.json)
-- [gpt-5.4 · conditions](../../../evaluations/gpt-5.4-medium-flex/results/conditions.json)
-- [gpt-5.4-mini · report](../../../evaluations/gpt-5.4-mini-medium-flex/results/reports/combined/report.md)
-- [gpt-5.4-mini · attempts and usage](../../../evaluations/gpt-5.4-mini-medium-flex/results/scores.json)
-- [gpt-5.4-mini · settings](../../../evaluations/gpt-5.4-mini-medium-flex/evaluation.json)
-- [gpt-5.4-mini · conditions](../../../evaluations/gpt-5.4-mini-medium-flex/results/conditions.json)
-- [gpt-5.5 · report](../../../evaluations/gpt-5.5-medium-flex/results/reports/combined/report.md)
-- [gpt-5.5 · attempts and usage](../../../evaluations/gpt-5.5-medium-flex/results/scores.json)
-- [gpt-5.5 · settings](../../../evaluations/gpt-5.5-medium-flex/evaluation.json)
-- [gpt-5.5 · conditions](../../../evaluations/gpt-5.5-medium-flex/results/conditions.json)
-- [gpt-6-sol · report](../../../evaluations/gpt-6-sol-medium-flex/results/reports/combined/report.md)
-- [gpt-6-sol · attempts and usage](../../../evaluations/gpt-6-sol-medium-flex/results/scores.json)
-- [gpt-6-sol · settings](../../../evaluations/gpt-6-sol-medium-flex/evaluation.json)
-- [gpt-6-sol · conditions](../../../evaluations/gpt-6-sol-medium-flex/results/conditions.json)
-- [gpt-6-astra · report](../../../evaluations/gpt-6-astra-medium-flex/results/reports/combined/report.md)
-- [gpt-6-astra · attempts and usage](../../../evaluations/gpt-6-astra-medium-flex/results/scores.json)
-- [gpt-6-astra · settings](../../../evaluations/gpt-6-astra-medium-flex/evaluation.json)
-- [gpt-6-astra · conditions](../../../evaluations/gpt-6-astra-medium-flex/results/conditions.json)
-- [gpt-6.2-astra · report](../../../evaluations/gpt-6.2-astra-medium-standard/results/reports/combined/report.md)
-- [gpt-6.2-astra · attempts and usage](../../../evaluations/gpt-6.2-astra-medium-standard/results/scores.json)
-- [gpt-6.2-astra · settings](../../../evaluations/gpt-6.2-astra-medium-standard/evaluation.json)
-- [gpt-6.2-astra · conditions](../../../evaluations/gpt-6.2-astra-medium-standard/results/conditions.json)
+- [gpt-6-luna · report](../../../evaluations/gpt-6-luna-medium/results/reports/combined/report.md)
+- [gpt-6-luna · attempts and usage](../../../evaluations/gpt-6-luna-medium/results/scores.json)
+- [gpt-6-luna · settings](../../../evaluations/gpt-6-luna-medium/evaluation.json)
+- [gpt-6-luna · conditions](../../../evaluations/gpt-6-luna-medium/results/conditions.json)
+- [gpt-5.6-luna · report](../../../evaluations/gpt-5.6-luna-medium/results/reports/combined/report.md)
+- [gpt-5.6-luna · attempts and usage](../../../evaluations/gpt-5.6-luna-medium/results/scores.json)
+- [gpt-5.6-luna · settings](../../../evaluations/gpt-5.6-luna-medium/evaluation.json)
+- [gpt-5.6-luna · conditions](../../../evaluations/gpt-5.6-luna-medium/results/conditions.json)
+- [gpt-5.6-terra · report](../../../evaluations/gpt-5.6-terra-medium/results/reports/combined/report.md)
+- [gpt-5.6-terra · attempts and usage](../../../evaluations/gpt-5.6-terra-medium/results/scores.json)
+- [gpt-5.6-terra · settings](../../../evaluations/gpt-5.6-terra-medium/evaluation.json)
+- [gpt-5.6-terra · conditions](../../../evaluations/gpt-5.6-terra-medium/results/conditions.json)
+- [gpt-6.1-terra · report](../../../evaluations/gpt-6.1-terra-medium/results/reports/combined/report.md)
+- [gpt-6.1-terra · attempts and usage](../../../evaluations/gpt-6.1-terra-medium/results/scores.json)
+- [gpt-6.1-terra · settings](../../../evaluations/gpt-6.1-terra-medium/evaluation.json)
+- [gpt-6.1-terra · conditions](../../../evaluations/gpt-6.1-terra-medium/results/conditions.json)
+- [gpt-5.6-sol · report](../../../evaluations/gpt-5.6-sol-medium/results/reports/combined/report.md)
+- [gpt-5.6-sol · attempts and usage](../../../evaluations/gpt-5.6-sol-medium/results/scores.json)
+- [gpt-5.6-sol · settings](../../../evaluations/gpt-5.6-sol-medium/evaluation.json)
+- [gpt-5.6-sol · conditions](../../../evaluations/gpt-5.6-sol-medium/results/conditions.json)
+- [gpt-6.1-sol · report](../../../evaluations/gpt-6.1-sol-medium/results/reports/combined/report.md)
+- [gpt-6.1-sol · attempts and usage](../../../evaluations/gpt-6.1-sol-medium/results/scores.json)
+- [gpt-6.1-sol · settings](../../../evaluations/gpt-6.1-sol-medium/evaluation.json)
+- [gpt-6.1-sol · conditions](../../../evaluations/gpt-6.1-sol-medium/results/conditions.json)
+- [gpt-6.2-sol · medium · report](../../../evaluations/gpt-6.2-sol-medium/results/reports/combined/report.md)
+- [gpt-6.2-sol · medium · attempts and usage](../../../evaluations/gpt-6.2-sol-medium/results/scores.json)
+- [gpt-6.2-sol · medium · settings](../../../evaluations/gpt-6.2-sol-medium/evaluation.json)
+- [gpt-6.2-sol · medium · conditions](../../../evaluations/gpt-6.2-sol-medium/results/conditions.json)
+- [gpt-6.2-sol · xhigh · report](../../../evaluations/gpt-6.2-sol-xhigh/results/reports/combined/report.md)
+- [gpt-6.2-sol · xhigh · attempts and usage](../../../evaluations/gpt-6.2-sol-xhigh/results/scores.json)
+- [gpt-6.2-sol · xhigh · settings](../../../evaluations/gpt-6.2-sol-xhigh/evaluation.json)
+- [gpt-6.2-sol · xhigh · conditions](../../../evaluations/gpt-6.2-sol-xhigh/results/conditions.json)
+- [gpt-5.2 · report](../../../evaluations/gpt-5.2-medium/results/reports/combined/report.md)
+- [gpt-5.2 · attempts and usage](../../../evaluations/gpt-5.2-medium/results/scores.json)
+- [gpt-5.2 · settings](../../../evaluations/gpt-5.2-medium/evaluation.json)
+- [gpt-5.2 · conditions](../../../evaluations/gpt-5.2-medium/results/conditions.json)
+- [gpt-5.4 · report](../../../evaluations/gpt-5.4-medium/results/reports/combined/report.md)
+- [gpt-5.4 · attempts and usage](../../../evaluations/gpt-5.4-medium/results/scores.json)
+- [gpt-5.4 · settings](../../../evaluations/gpt-5.4-medium/evaluation.json)
+- [gpt-5.4 · conditions](../../../evaluations/gpt-5.4-medium/results/conditions.json)
+- [gpt-5.4-mini · report](../../../evaluations/gpt-5.4-mini-medium/results/reports/combined/report.md)
+- [gpt-5.4-mini · attempts and usage](../../../evaluations/gpt-5.4-mini-medium/results/scores.json)
+- [gpt-5.4-mini · settings](../../../evaluations/gpt-5.4-mini-medium/evaluation.json)
+- [gpt-5.4-mini · conditions](../../../evaluations/gpt-5.4-mini-medium/results/conditions.json)
+- [gpt-5.5 · report](../../../evaluations/gpt-5.5-medium/results/reports/combined/report.md)
+- [gpt-5.5 · attempts and usage](../../../evaluations/gpt-5.5-medium/results/scores.json)
+- [gpt-5.5 · settings](../../../evaluations/gpt-5.5-medium/evaluation.json)
+- [gpt-5.5 · conditions](../../../evaluations/gpt-5.5-medium/results/conditions.json)
+- [gpt-6-sol · report](../../../evaluations/gpt-6-sol-medium/results/reports/combined/report.md)
+- [gpt-6-sol · attempts and usage](../../../evaluations/gpt-6-sol-medium/results/scores.json)
+- [gpt-6-sol · settings](../../../evaluations/gpt-6-sol-medium/evaluation.json)
+- [gpt-6-sol · conditions](../../../evaluations/gpt-6-sol-medium/results/conditions.json)
+- [gpt-6-astra · report](../../../evaluations/gpt-6-astra-medium/results/reports/combined/report.md)
+- [gpt-6-astra · attempts and usage](../../../evaluations/gpt-6-astra-medium/results/scores.json)
+- [gpt-6-astra · settings](../../../evaluations/gpt-6-astra-medium/evaluation.json)
+- [gpt-6-astra · conditions](../../../evaluations/gpt-6-astra-medium/results/conditions.json)
+- [gpt-6.2-astra · report](../../../evaluations/gpt-6.2-astra-medium/results/reports/combined/report.md)
+- [gpt-6.2-astra · attempts and usage](../../../evaluations/gpt-6.2-astra-medium/results/scores.json)
+- [gpt-6.2-astra · settings](../../../evaluations/gpt-6.2-astra-medium/evaluation.json)
+- [gpt-6.2-astra · conditions](../../../evaluations/gpt-6.2-astra-medium/results/conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)
 - [Detailed tables](tables.csv)
 - [Point outcomes and associated observations](points.json)

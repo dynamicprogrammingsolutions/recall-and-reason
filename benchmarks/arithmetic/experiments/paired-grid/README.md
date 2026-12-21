@@ -63,7 +63,9 @@ Both attempts recorded API authentication and Flex service tier. Medium effort w
 
 ## Collect or resume measurements
 
-Hosted execution requires the Crystal Lattice SDK, the plugins declared by the adjacent `crystal.json` files, a local `OPENAI_API_KEY`, and access to the configured model and tier. The [hosted setup](../../../../docs/crystal-lattice.md) lists the installation commands. Each model sees only the rendered prompt and its configured instructions. The reference answer stays with the grader.
+To use a different agent in the same file, pass `--param 'agent="my-agent"'` to `execute`. To choose another file, add `--param 'crystal="./my-config.json"'`. The evaluator keeps its model and effort overrides. `--remaining` reuses compatible scored repeats across authentication methods, endpoints and tiers. A change to instructions can invalidate reuse. Start with a separate result root to isolate a controlled run. Existing attempts retain their original routing evidence.
+
+The default hosted execution requires the Crystal Lattice SDK, the plugins declared by the adjacent `crystal.json` files, a local `OPENAI_API_KEY`, and access to the configured model and tier. The [hosted setup](../../../../docs/crystal-lattice.md) lists the installation commands. Each model sees only the rendered prompt and its configured instructions. The reference answer stays with the grader.
 
 ```bash
 # Fill gaps in the saved results. Complete coverage results in zero submissions.

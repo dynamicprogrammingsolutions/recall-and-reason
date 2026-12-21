@@ -159,7 +159,9 @@ def validate_scores(rows):
                 or any(
                     old[k] != row[k]
                     for k in (
-                        "condition_revision",
+                        "measurement_revision",
+                        "presentation",
+                        "evaluation",
                         "prompt_sha256",
                         "answer_sha256",
                         "repeat",
@@ -185,7 +187,8 @@ def matching_rows(rows, revision, samples, *, include_superseded=False):
         sample_id = identities.get((row["prompt_sha256"], row.get("answer_sha256")))
         if (
             sample_id is not None
-            and row.get("condition_revision") == revision
+            and row.get("measurement_revision") == revision
+            and row.get("presentation") == samples[sample_id].get("presentation")
             and (include_superseded or row["id"] not in superseded)
         ):
             selected.append({**row, "sample_id": sample_id})
@@ -275,19 +278,28 @@ def append_measurements(directory, existing, additions, revision, condition):
         json_write(directory / "scores.json", combined)
 
 
-def manifest_scores(path, manifest):
-    rows = read_json(path)
-    if "score_ids" not in manifest:  # Older manifests reference a run-specific file.
-        return rows
-    indexed = {row["id"]: row for row in rows}
-    ids = manifest["score_ids"]
-    if (
-        len(indexed) != len(rows)
-        or len(set(ids)) != len(ids)
-        or set(ids) - indexed.keys()
-    ):
-        raise ValueError(f"Missing or duplicate saved score identities: {path}")
-    selected = [indexed[key] for key in ids]
-    if score_digest(selected) != manifest["score_rows_sha256"]:
-        raise ValueError(f"Saved scores differ from the run manifest: {path}")
-    return selected
+def scored_rows(
+    directory: Path, key: str, measurement: str, *, rows=None
+) -> list[dict]:
+    """Use only rows backed by the execution catalog for this measurement."""
+    path = directory / "conditions.json"
+    catalog = read_json(path) if path.is_file() else {}
+    result = []
+    if rows is None:
+        rows = read_scores(directory)
+    for row in rows:
+        if (
+            row.get("evaluation") != key
+            or row.get("measurement_revision") != measurement
+        ):
+            continue
+        record = catalog.get(row["condition_revision"])
+        if not record or record.get("measurement_revision") != measurement:
+            continue
+        if (
+            row["model"] != record["overrides"]["model"]
+            or row["effort"] != record["overrides"]["reasoning_effort"]
+        ):
+            raise ValueError(f"Incompatible model or effort for {key}")
+        result.append(row)
+    return result

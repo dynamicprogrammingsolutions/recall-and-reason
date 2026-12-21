@@ -4,8 +4,8 @@
   "id": "historical-cutoff",
   "title": "Shuffled JavaScript across Luna, Terra, Sol and Astra",
   "inputs": {
-    "samples": "extended/samples.lock.json",
-    "groups": "extended/groups.json"
+    "samples": "generation/extended/samples.lock.json",
+    "groups": "generation/extended/groups.json"
   },
   "workflows": {
     "generation": "extended/generation.json"
@@ -18,8 +18,8 @@
     "results_dir": "evaluations/{evaluation}/results"
   },
   "analysis": {
-    "metrics": "extended/metrics.json",
-    "analysis_provenance": "extended/provenance.json",
+    "metrics": "generation/extended/metrics.json",
+    "analysis_provenance": "generation/extended/stage-analyze.json",
     "archive": "executions/extended.json",
     "generation": "extended/generation.json",
     "original_cutoff": "executions/historical.json"
@@ -27,5 +27,8 @@
   "reports": {
     "per_model": "reports/extended-model.json",
     "summary": "reports/extended-summary.json"
+  },
+  "inspection": {
+    "use": "gridbench.panel:inspect"
   }
 }

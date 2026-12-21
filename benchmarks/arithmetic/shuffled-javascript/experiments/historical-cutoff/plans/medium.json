@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "medium",
+  "experiment": "../extended.json",
+  "sample_group": {
+    "dimension": "cohort",
+    "group": "balanced"
+  },
+  "evaluations": {
+    "gpt-6-luna-medium": "../evaluations/gpt-6-luna-medium/evaluation.json",
+    "gpt-5.6-luna-medium": "../evaluations/gpt-5.6-luna-medium/evaluation.json",
+    "gpt-5.6-terra-medium": "../evaluations/gpt-5.6-terra-medium/evaluation.json",
+    "gpt-6.1-terra-medium": "../evaluations/gpt-6.1-terra-medium/evaluation.json",
+    "gpt-5.6-sol-medium": "../evaluations/gpt-5.6-sol-medium/evaluation.json",
+    "gpt-6.1-sol-medium": "../evaluations/gpt-6.1-sol-medium/evaluation.json",
+    "gpt-6.2-sol-medium": "../evaluations/gpt-6.2-sol-medium/evaluation.json",
+    "gpt-5.2-medium": "../evaluations/gpt-5.2-medium/evaluation.json",
+    "gpt-5.4-medium": "../evaluations/gpt-5.4-medium/evaluation.json",
+    "gpt-5.4-mini-medium": "../evaluations/gpt-5.4-mini-medium/evaluation.json",
+    "gpt-5.5-medium": "../evaluations/gpt-5.5-medium/evaluation.json",
+    "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json",
+    "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
+    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json"
+  },
+  "comparison": "../comparisons/medium/comparison.json"
+}

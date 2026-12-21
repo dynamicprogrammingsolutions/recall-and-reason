@@ -1,10 +1,10 @@
 import json
+import shutil
+import unittest
 from contextlib import nullcontext
 from pathlib import Path
-import shutil
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import Mock, patch
 
 from recallbench.workflow_execute import execute_plan
@@ -14,8 +14,8 @@ PILOT = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 )
-LUNA = "gpt-6-luna-medium-flex"
-TERRA = "gpt-6.1-terra-medium-flex"
+LUNA = "gpt-6-luna-medium"
+TERRA = "gpt-6.1-terra-medium"
 
 
 class PlanExecutionTests(unittest.TestCase):
@@ -31,7 +31,9 @@ class PlanExecutionTests(unittest.TestCase):
                 shutil.rmtree(result)
             plan = root / "plans/luna-terra.json"
             workspace = Path(tmp) / "test-execution"
-            samples = json.loads((root / "samples.lock.json").read_text())
+            samples = json.loads(
+                (root / "generation/freeze/samples.lock.json").read_text()
+            )
             answers = {r["prompt"]: ",".join(map(str, r["answer"])) for r in samples}
             submitted = []
 
@@ -40,7 +42,7 @@ class PlanExecutionTests(unittest.TestCase):
                     (agent_id, persistence), ("api-flex-reason", "ephemeral")
                 )
                 self.assertTrue(overrides["disable_all_tools"])
-                self.assertTrue(overrides["enable_flex_processing"])
+                self.assertNotIn("enable_flex_processing", overrides)
                 self.assertEqual(overrides["reasoning_effort"], "medium")
                 key = (overrides["model"], prompt)
                 failed = (
@@ -71,14 +73,29 @@ class PlanExecutionTests(unittest.TestCase):
                 patch("recallbench.runner.RequestStartLimiter.wait"),
             ):
                 first = execute_plan(plan, workspace, evaluation_ids=[LUNA])
-                self.assertEqual(first["remaining"], [LUNA, TERRA])
                 self.assertEqual(
-                    first["evaluations"][LUNA]["state"], "unscored-attempts"
+                    [
+                        k
+                        for k, e in inspect_plan(plan)["evaluations"].items()
+                        if e["missing_measurements"]
+                    ],
+                    [LUNA, TERRA],
+                )
+                self.assertEqual(
+                    first["evaluations"][LUNA]["stages"][0]["result"]["state"],
+                    "unscored-attempts",
                 )
                 second = execute_plan(plan, workspace, remaining=True)
-                self.assertEqual(second["remaining"], [])
+                self.assertTrue(
+                    all(
+                        not e["missing_measurements"]
+                        for e in inspect_plan(plan)["evaluations"].values()
+                    )
+                )
                 self.assertEqual(set(second["evaluations"]), {LUNA, TERRA})
-                self.assertEqual(second["evaluations"][LUNA]["submitted"], 1)
+                self.assertEqual(
+                    second["evaluations"][LUNA]["stages"][0]["result"]["submitted"], 1
+                )
                 evidence = inspect_plan(
                     plan, execution_path=workspace / "execution.json"
                 )
@@ -97,13 +114,25 @@ class PlanExecutionTests(unittest.TestCase):
                 self.assertEqual([row["attempt"] for row in attempts], [1, 2])
                 self.assertTrue(all("response" not in row for row in exported))
                 self.assertEqual(
-                    execute_plan(plan, workspace, remaining=True)["evaluations"], {}
+                    sum(
+                        e["stages"][0]["result"]["submitted"]
+                        for e in execute_plan(plan, workspace, remaining=True)[
+                            "evaluations"
+                        ].values()
+                    ),
+                    0,
                 )
                 self.assertEqual(len(submitted), 9)
                 config = root / "evaluations" / TERRA / "crystal.json"
                 config.write_text(config.read_text() + "\n")
                 self.assertEqual(
-                    execute_plan(plan, workspace, remaining=True)["evaluations"], {}
+                    sum(
+                        e["stages"][0]["result"]["submitted"]
+                        for e in execute_plan(plan, workspace, remaining=True)[
+                            "evaluations"
+                        ].values()
+                    ),
+                    0,
                 )
 
     def test_configured_results_survive_scratch_and_append_independent_runs(self):
@@ -140,20 +169,28 @@ class PlanExecutionTests(unittest.TestCase):
             scratch = root / "runs/luna-terra"
             original = root / "evaluations" / LUNA / "results/scores.json"
             saved_rows = json.loads(original.read_text())
-            execute_plan(plan, evaluation_ids=[LUNA], new_run=True)
+            execute_plan(plan, evaluation_ids=[LUNA], parameters={"new_run": True})
             rows = json.loads(original.read_text())
             self.assertEqual(rows[: len(saved_rows)], saved_rows)
             self.assertEqual(len(rows), len(saved_rows) + 4)
             resumed = execute_plan(plan, evaluation_ids=[LUNA])
-            self.assertEqual(resumed["evaluations"][LUNA]["submitted"], 0)
+            self.assertEqual(
+                resumed["evaluations"][LUNA]["stages"][0]["result"]["submitted"], 0
+            )
             self.assertEqual(rows, json.loads(original.read_text()))
             self.assertFalse((scratch / "private").exists())
             shutil.rmtree(scratch)
             seen = inspect_plan(plan)["evaluations"][LUNA]["runs"]
             self.assertEqual(sum(r["observations"] for r in seen), len(rows))
             self.assertFalse(scratch.exists())
-            self.assertEqual(execute_plan(plan, remaining=True)["evaluations"], {})
-            execute_plan(plan, evaluation_ids=[LUNA], new_run=True)
+            self.assertEqual(
+                sum(
+                    e["stages"][0]["result"]["submitted"]
+                    for e in execute_plan(plan, remaining=True)["evaluations"].values()
+                ),
+                0,
+            )
+            execute_plan(plan, evaluation_ids=[LUNA], parameters={"new_run": True})
             appended = json.loads(original.read_text())
             self.assertEqual(appended[: len(rows)], rows)
             self.assertEqual(len({r["id"] for r in appended}), len(rows) + 4)
@@ -220,7 +257,8 @@ class PlanExecutionTests(unittest.TestCase):
             self.assertEqual(invoke.call_count, 4)
             self.assertEqual(len(json.loads((dest / "scores.json").read_text())), 4)
             self.assertEqual(
-                {p.name for p in dest.iterdir()}, {"scores.json", "conditions.json"}
+                {p.name for p in dest.iterdir() if p.is_file()},
+                {"scores.json", "conditions.json"},
             )
 
     def test_interrupted_export_resumes_the_recorded_requests(self):
@@ -271,7 +309,7 @@ class PlanExecutionTests(unittest.TestCase):
                 evaluation_ids=[LUNA],
             )
             self.assertEqual(
-                result["evaluations"][LUNA],
+                result["evaluations"][LUNA]["stages"][0]["result"],
                 {"state": "complete", "submitted": 0, "scheduled": 4},
             )
             self.assertEqual(invoke.call_count, 4)

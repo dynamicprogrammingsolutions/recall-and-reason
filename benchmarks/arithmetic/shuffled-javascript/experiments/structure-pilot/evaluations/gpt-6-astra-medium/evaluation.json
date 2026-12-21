@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6-astra-medium",
+  "title": "GPT-6 Astra · medium",
+  "conditions": {
+    "model": "gpt-6-astra",
+    "effort": "medium"
+  },
+  "runtime": {
+    "crystal": "crystal.json",
+    "agent": "api-flex-reason",
+    "overrides": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "medium"
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 25,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900
+  },
+  "stages": [
+    {
+      "id": "evaluate",
+      "use": "gridbench.panel:evaluate"
+    }
+  ],
+  "merge": {
+    "use": "gridbench.panel:merge"
+  }
+}

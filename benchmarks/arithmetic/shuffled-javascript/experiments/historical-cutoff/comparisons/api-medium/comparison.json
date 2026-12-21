@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "kind": "comparison",
-  "id": "api-medium",
-  "title": "Balanced panel · Explicit medium via API",
-  "experiment": "../../extended.json",
-  "inference": "off",
-  "description": "Each of the 14 models targets the same 40 prompts through the API with explicit medium effort. Flex and Standard are identified in the evaluation titles. Missing measurements carry no assumed grade."
-}

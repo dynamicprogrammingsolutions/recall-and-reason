@@ -1,0 +1,206 @@
+[
+  {
+    "chart": "historical-liveness",
+    "x": "work_listed",
+    "x_scale": "log",
+    "y": "peak_live_computed_values",
+    "y_scale": "log",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/historical-liveness.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Listed work and peak live computed values",
+    "panel_dimension": null,
+    "interpretation": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+    "status": "historical",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/open-formulas.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective work and open formulas",
+    "panel_dimension": null,
+    "interpretation": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "retrieval-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_cache_retrievals",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/retrieval-intensity.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Cache reads per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The product weights total traced cache retrievals by effective over traced work.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "action-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_estimated_total_work",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/action-intensity.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Reference actions per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "dependency-depth",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "dependency_depth",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/dependency-depth.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Arithmetic dependency depth",
+    "panel_dimension": null,
+    "interpretation": "The product weights effective calculations by the longest arithmetic dependency chain.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "reasoning-vs-effective",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "mean_correct_reasoning",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/reasoning-vs-effective.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 22,
+    "title": "Reasoning on correct answers",
+    "panel_dimension": null,
+    "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.6-luna-medium",
+      "condition_revisions": [
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+      ],
+      "model": "gpt-5.6-luna",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 44,
+      "repeats": 1
+    }
+  }
+]

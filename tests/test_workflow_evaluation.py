@@ -3,18 +3,70 @@
 import re
 import subprocess
 
+from test_loop_render_suite import matrix_entries, table_answer
+from test_workflow_generation import EXAMPLE, OrderedWorkflowCase
+
 from gridbench.loop import LoopSpec, generate
 from gridbench.loop_render import expand, render_variants, shuffle
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
-from test_loop_render_suite import matrix_entries, table_answer
-from test_workflow_generation import EXAMPLE, OrderedWorkflowCase
 
 TABLE = "table-medium"
 JS = "javascript-medium"
 
 
 class OrderedEvaluationTests(OrderedWorkflowCase):
+    def test_parameters_are_typed_and_do_not_replace_stage_options(self):
+        json_write(self.recipe, {"stages": []})
+        path = self.root / "evaluations" / TABLE / "evaluation.json"
+        (path.parent / "local.py").write_text(
+            "def run(ctx, *, threads):\n"
+            "    ctx.output('seen', [threads, ctx.parameters, ctx.remaining])\n"
+        )
+        json_write(
+            path,
+            {
+                "version": 1,
+                "kind": "evaluation",
+                "id": TABLE,
+                "title": "local",
+                "stages": [
+                    {"id": k, "use": "local.py:run", "options": {"threads": 2}}
+                    for k in ("a", "b")
+                ],
+            },
+        )
+        before = path.read_bytes()
+        for args in [("bad",), ("device=cpu",), ("a=1", "a=2")]:
+            self.cli(
+                "execute",
+                "--evaluation",
+                TABLE,
+                *(v for arg in args for v in ("--param", arg)),
+                error="error:",
+            )
+        self.assertFalse((path.parent / "results").exists())
+        self.cli(
+            "execute",
+            "--evaluation",
+            TABLE,
+            "--remaining",
+            "--param",
+            'device="cpu=a"',
+            "--param",
+            "threads=8",
+            "--param",
+            "extra=[1,true,null]",
+        )
+        for k in ("a", "b"):
+            self.assertEqual(
+                read_json(path.parent / f"results/{k}/seen.json"),
+                [2, {"device": "cpu=a", "threads": 8, "extra": [1, True, None]}, True],
+            )
+        self.cli("execute", "--evaluation", TABLE)
+        self.assertEqual(read_json(path.parent / "results/a/seen.json"), [2, {}, False])
+        self.assertEqual(path.read_bytes(), before)
+
     def test_selected_renderers_share_the_program_and_match_reference_prompts(self):
         inspected = self.cli("inspect")
         self.assertEqual(inspected["selected_evaluations"], [TABLE, JS])
@@ -90,7 +142,7 @@ class OrderedEvaluationTests(OrderedWorkflowCase):
         self.assertEqual(js.stdout.strip(), ",".join(map(str, answer)))
         pilot = (
             EXAMPLE.parents[1]
-            / "shuffled-javascript/experiments/structure-pilot/samples.lock.json"
+            / "shuffled-javascript/experiments/structure-pilot/generation/freeze/samples.lock.json"
         )
         saved = next(
             x for x in read_json(pilot) if x["id"] == "s4-k1-n4--shuffled-compact-js"
@@ -206,7 +258,7 @@ def aggregate(ctx):
             TABLE,
             error="distinct evaluation IDs",
         )
-        self.cli("execute", "--new-run", error="only available for frozen-prompt")
+        self.cli("execute", "--new-run", error="unrecognized arguments")
         self.cli(
             "execute", "--run-dir", "work/{evaluation}", error="shares one run_dir"
         )

@@ -11,7 +11,7 @@ The [product specification](product-spec.md) defines the public contracts. The [
 | <a id="bwf-019"></a>BWF-019 | Configuration determines conventional stage and report directories. Handlers can write per-evaluation or shared artifacts, read other stages and define their own layouts without per-file declarations. | Implemented | Automated | Documented | [Generation directories][generation-test], [shared or separate outputs][evaluation-test] and [named report paths and previews][named-report-test]. [Example configuration][paired-grid]. |
 | <a id="bwf-021"></a>BWF-021 | A stage or comparison can declare zero or more independent named reports. Analysis can be reported before a model call. Omitting reports leaves subsequent stages usable. A cross-evaluation report belongs to its comparison. | Implemented | Automated | Documented | [Analysis report][generation-test], [execution with reports skipped][evaluation-test], [independent named reports][named-report-test] and [offline rebuild instructions][paired-reports]. |
 | <a id="bwf-023"></a>BWF-023 | A contributor can run a configured experiment outside Git. | Implemented | Automated | Documented | [Outside-Git inspection][plan-test], [preparation][generation-test] and [ordered evaluation][evaluation-test]. [Grid][paired-grid] and [recall][recall-example] examples. |
-| <a id="bwf-024"></a>BWF-024 | A caller can supply invocation-specific JSON parameters to evaluation handlers without editing a plan. The handler owns their names, meaning, validation and effect on reuse. Generic dispatch requires no model, effort, authentication or provider fields. | Pending | Unverified | Pending | — |
+| <a id="bwf-024"></a>BWF-024 | A caller can supply invocation-specific JSON parameters to evaluation handlers without editing a plan. The handler owns their names, meaning, validation and effect on reuse. Generic dispatch requires no model, effort, authentication or provider fields. | Implemented | Automated | Documented | [Typed CLI inputs and custom stages][evaluation-test], [parameter guide](../../../benchmark-workflow.md#pass-evaluation-parameters). |
 
 ## Model execution and scored evidence
 
@@ -66,8 +66,8 @@ The [product specification](product-spec.md) defines the public contracts. The [
 [generation-test]: ../../../../tests/test_workflow_generation.py
 [paired-grid]: ../../../../benchmarks/arithmetic/experiments/paired-grid/README.md
 [cutoff-evidence]: ../../../../benchmarks/arithmetic/shuffled-cutoff/experiment.md#inputs-and-coverage
-[luna-conditions]: ../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium-flex/results/conditions.json
-[luna-attempts]: ../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium-flex/results/scores.json
+[luna-conditions]: ../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium/results/conditions.json
+[luna-attempts]: ../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium/results/scores.json
 [measured-report]: ../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/comparisons/luna-terra/report/report.md
 [evaluation-test]: ../../../../tests/test_workflow_evaluation.py
 [measure-test]: ../../../../tests/test_workflow_measurements.py

@@ -1,14 +1,14 @@
 """Exercise plan references through the installed command and real pilot files."""
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
-from recallbench.workflow import run_stage
+from recallbench.workflow_generation import GenerationWorkflow
 from recallbench.workflow_plan import inspect_plan
 
 PILOT = (
@@ -54,7 +54,7 @@ class PlanInspectionTests(unittest.TestCase):
                     "--comparison",
                     str(comparison),
                     "--evaluation",
-                    "gpt-6-sol-medium-flex",
+                    "gpt-6-sol-medium",
                     "--output",
                     str(output),
                 ],
@@ -65,9 +65,9 @@ class PlanInspectionTests(unittest.TestCase):
             )
             result = json.loads(process.stdout)
             self.assertEqual(json.loads(output.read_text()), result)
-            self.assertEqual(result["selected_evaluations"], ["gpt-6-sol-medium-flex"])
+            self.assertEqual(result["selected_evaluations"], ["gpt-6-sol-medium"])
             self.assertEqual(result["experiment"]["instances"], 4)
-            astra = result["evaluations"]["gpt-6-astra-medium-flex"]
+            astra = result["evaluations"]["gpt-6-astra-medium"]
             self.assertEqual(astra["evidence"], "recorded")
             run = astra["runs"][0]
             self.assertEqual((run["observations"], run["recorded_instances"]), (3, 3))
@@ -82,7 +82,7 @@ class PlanInspectionTests(unittest.TestCase):
                 [group["correct"] for group in directions.values()], [1, 1]
             )
             self.assertEqual(
-                result["evaluations"]["gpt-6-sol-medium-flex"]["evidence"],
+                result["evaluations"]["gpt-6-sol-medium"]["evidence"],
                 "not-recorded",
             )
             self.assertTrue(
@@ -100,45 +100,57 @@ class PlanInspectionTests(unittest.TestCase):
     def test_generation_stage_reproduces_the_saved_prompt_records(self):
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy_experiment(Path(directory))
-            workspace = Path(directory) / "generated"
-            self.assertEqual(
-                run_stage(root / "generation.json", workspace, "render"),
-                {"verified_renderings": 4},
-            )
-            self.assertEqual(
-                json.loads((workspace / "samples.lock.json").read_text()),
-                json.loads((root / "samples.lock.json").read_text()),
-            )
+            frozen = root / "generation/freeze/samples.lock.json"
+            original = frozen.read_bytes()
+            frozen.unlink()
+            GenerationWorkflow.load(root / "plans/gpt-coverage.json").prepare()
+            self.assertEqual(frozen.read_bytes(), original)
 
     def test_group_freeze_and_backfill_do_not_reclassify_frozen_memberships(self):
+        from recallbench.workflow import Context, read_json
+        from recallbench.workflow_groups import freeze_groups
+
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy_experiment(Path(directory))
-            config = root / "generation.json"
-            workspace = Path(directory) / "generated"
-            for stage in ("render", "analyze", "select"):
-                run_stage(config, workspace, stage)
-            frozen = (root / "groups.json").read_bytes()
+            plan = root / "plans/gpt-coverage.json"
+            workspace = root / "generation/freeze"
+            frozen = (workspace / "groups.json").read_bytes()
+            GenerationWorkflow.load(plan).prepare()
             self.assertEqual((workspace / "groups.json").read_bytes(), frozen)
-
-            # A different analysis value would move the baseline to another band.
-            metrics_path = workspace / "metrics.json"
-            metrics = json.loads(metrics_path.read_text())
+            metrics = read_json(workspace / "metrics.json")
             metrics[0]["work_sensitive"] = 24
-            metrics_path.write_text(json.dumps(metrics))
+            ctx = Context(root / "generation.json", workspace)
+            ctx.output("metrics", metrics)
             with self.assertRaisesRegex(ValueError, "Frozen groups differ"):
-                run_stage(config, workspace, "select")
+                freeze_groups(
+                    ctx, **read_json(ctx.config)["stages"][0]["options"]["groups"]
+                )
             self.assertEqual((workspace / "groups.json").read_bytes(), frozen)
-            result = inspect_plan(root / "plans/gpt-coverage.json")
-            bands = result["experiment"]["groups"]["dimensions"][0]["groups"]
+            bands = inspect_plan(plan)["experiment"]["groups"]["dimensions"][0][
+                "groups"
+            ]
             self.assertEqual(bands[0]["interval"], [8, 24])
             self.assertIn(metrics[0]["id"], bands[0]["sample_ids"])
+
+    def test_failed_regeneration_preserves_entire_frozen_cohort(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.copy_experiment(Path(tmp))
+            directory = root / "generation/freeze"
+            before = {p.name: p.read_bytes() for p in directory.iterdir()}
+            recipe = root / "generation.json"
+            config = json.loads(recipe.read_text())
+            config["stages"][0]["options"]["instances"][0]["seed"] += 1
+            recipe.write_text(json.dumps(config))
+            with self.assertRaisesRegex(ValueError, "Frozen groups differ"):
+                GenerationWorkflow.load(root / "plans/gpt-coverage.json").prepare()
+            self.assertEqual(
+                before, {p.name: p.read_bytes() for p in directory.iterdir()}
+            )
 
     def test_group_coverage_keeps_repeats_and_retries_with_one_instance_count(self):
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy_experiment(Path(directory))
-            score_path = (
-                root / "evaluations/gpt-6-astra-medium-flex/results/scores.json"
-            )
+            score_path = root / "evaluations/gpt-6-astra-medium/results/scores.json"
             scores = json.loads(score_path.read_text())
             baseline = next(
                 row
@@ -171,7 +183,7 @@ class PlanInspectionTests(unittest.TestCase):
                 root / "plans/gpt-coverage.json",
                 execution_path=root / "executions/structure-review.json",
             )
-            (run,) = result["evaluations"]["gpt-6-astra-medium-flex"]["runs"]
+            (run,) = result["evaluations"]["gpt-6-astra-medium"]["runs"]
             self.assertEqual(
                 (
                     run["instances"],
@@ -203,7 +215,7 @@ class PlanInspectionTests(unittest.TestCase):
             execution = root / "executions/structure-review.json"
             with self.assertRaisesRegex(ValueError, "Select distinct evaluation IDs"):
                 inspect_plan(plan, evaluation_ids=["unknown"])
-            path = root / "evaluations/gpt-6-astra-medium-flex/evaluation.json"
+            path = root / "evaluations/gpt-6-astra-medium/evaluation.json"
             definition = json.loads(path.read_text())
             definition["runtime"]["overrides"]["reasoning_effort"] = "xhigh"
             path.write_text(json.dumps(definition))

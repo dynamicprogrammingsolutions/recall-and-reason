@@ -1,0 +1,100 @@
+{
+  "evaluation": "gpt-6.1-terra-medium",
+  "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
+  "condition_revisions": [
+    "a6837986e0c474eaf62536657a8614d486b1011029f920897e557ba2dd473e83"
+  ],
+  "invocations": [
+    "luna-terra-pilot"
+  ],
+  "report_stage": {
+    "implementation": "gridbench.model_report:render",
+    "options": {
+      "fields": {
+        "setting": "Width × height, calculations, repeat",
+        "work": "L/T/S",
+        "normative": "Normative work",
+        "open": "Cum. open",
+        "cache": "Cache reads",
+        "depth": "Depth",
+        "result": "Result points/raw",
+        "reasoning": "Reasoning correct/all",
+        "cost": "Cost"
+      },
+      "note": "This four-prompt pilot demonstrates grouping and reporting. Its few observations do not establish a model cutoff.",
+      "tables": [
+        {
+          "title": "Puzzle settings",
+          "rows": "setting",
+          "note": "L/T/S gives listed, traced, and effective calculations. Normative work and cache reads use the shuffled reference strategy. Results show solved/selected prompts followed by correct/scored attempts. A point requires a strict majority of the larger of target repeats and scored attempts. Reasoning shows mean tokens for correct/all scored attempts with usage; n gives their counts. Cost coverage includes retries."
+        },
+        {
+          "title": "Effective calculation bands",
+          "rows": "effective-work",
+          "note": "Structure columns are means over distinct prompts in each frozen band."
+        },
+        {
+          "title": "Effective bands by direction",
+          "sections": "direction",
+          "rows": "effective-work",
+          "note": "The starting puzzle belongs to both directions. Each overall row covers its direction; the puzzle-settings table counts each prompt once."
+        }
+      ],
+      "charts": [
+        {
+          "view": "open-formulas",
+          "title": "Mean open formulas and effective calculations",
+          "x_scale": "log",
+          "note": "The ordinate is cumulative open formulas divided by traced calculations. The raw product weights that cumulative count by effective/traced work."
+        },
+        {
+          "view": "retrieval-intensity",
+          "title": "Cache reads per traced calculation",
+          "x_scale": "log",
+          "note": "The raw product weights cumulative traced cache reads by effective/traced work."
+        },
+        {
+          "view": "action-intensity",
+          "title": "Normative work per traced calculation",
+          "x_scale": "log",
+          "note": "The raw product weights shuffled-strategy normative work by effective/traced work."
+        },
+        {
+          "view": "dependency-depth",
+          "title": "Dependency depth by direction",
+          "panels": "direction",
+          "x_scale": "log",
+          "note": "The raw product gives depth-weighted effective work. Panels use the frozen illustrative shape memberships."
+        },
+        {
+          "view": "accuracy",
+          "title": "Measured accuracy by prompt",
+          "x_scale": "log",
+          "note": "The ordinate is correct/scored attempts. The raw product is effective work weighted by measured accuracy."
+        },
+        {
+          "view": "reasoning-vs-effective",
+          "title": "Reasoning on correct answers",
+          "x_scale": "log",
+          "note": "Each dot represents a prompt with reasoning usage on a correct attempt. The raw product is effective work times mean correct-answer reasoning tokens."
+        }
+      ]
+    },
+    "config_sha256": "4041c491af2bd3b414c89682acb15bb1153eb1478e33cb979464aab2adbe660d",
+    "implementation_sha256": "81f099d7e623acbb56eb5d3045316545926edb9941f561c97ab370c91cd1db50",
+    "python": "3.12.1"
+  },
+  "sources_sha256": {
+    "../../../../plans/luna-terra.json": "7b5b1f2b944662bf99894730acd995c6ea6a8da0a45d794902b521b3090c91f9",
+    "../../../../experiment.json": "2126831b3cb69d454a30467bac46942d8b54c7ce2de2e5b1390af8e7eeb050b2",
+    "../../../../generation/freeze/samples.lock.json": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9",
+    "../../../../reports/per-model.json": "4041c491af2bd3b414c89682acb15bb1153eb1478e33cb979464aab2adbe660d",
+    "../../../../generation/freeze/groups.json": "64b8ee4bdc9d1d433fb2a348436979bce26ba5f30476e174b68569f215cb636d",
+    "../../../../generation/freeze/metrics.json": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
+    "../../../../generation/freeze/stage-analyze.json": "981ef6f31c01f262cc709d13e9940d2bbb0137bb7c70e527f37d3fb0cfc12f6d",
+    "../../evaluation.json": "133ca2ee9a52346ceee4841f2a0d16bb454a4d3a04770ca35662b0fbf904a7bd",
+    "../../crystal.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
+    "../scores.json": "1e0eaaad29b26b02cd751cbcf649085c449e3285f0cb98d3c30a056c7a135c17",
+    "../conditions.json": "d46b5492f7744cb372344fbbc6188458af20ecdb60f99eadacf75488949aa06c"
+  }
+}

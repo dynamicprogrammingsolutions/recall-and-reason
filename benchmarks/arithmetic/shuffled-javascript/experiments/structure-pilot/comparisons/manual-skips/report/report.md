@@ -2,14 +2,17 @@
 
 4 frozen prompts · 2 model conditions · measured outcomes and evaluator assumptions.
 
+- GPT-6 Luna · medium · api / flex (4), unknown authentication / unknown tier (1). Agent api-flex-reason. Effective effort unavailable for 5/5 attempts.
+- GPT-6 Sol · medium · No recorded attempts.
+
 This example assigns two Sol prompts by hand. Light green marks an assumed pass; orange marks an assumed fail. Gray prompts have no assigned outcome. Assumptions add no attempts, usage, or cost. Combined points count measured and assumed passes over all four prompts.
 
 ## Model totals
 
 | Evaluation | Measured correct/resolved | Combined passes/cohort | Assumed pass | Assumed fail | Unknown | Correct/scored attempts | Reasoning correct/all | Estimated cost (coverage) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna · medium (API · explicit effort · Flex) | 3/4 | 3/4 | 0 | 0 | 0 | 3/4 | 3,954 / 3,522 (n=3/4) | $0.003834 (4/5) |
-| gpt-6-sol · medium (API · explicit effort · Flex) | — | 1/4 | 1 | 1 | 2 | — | — / — (n=0/0) | — (0/0) |
+| GPT-6 Luna · medium | 3/4 | 3/4 | 0 | 0 | 0 | 3/4 | 3,954 / 3,522 (n=3/4) | $0.003834 (4/5) |
+| GPT-6 Sol · medium | — | 1/4 | 1 | 1 | 2 | — | — / — (n=0/0) | — (0/0) |
 
 
 ## Per frozen setting
@@ -18,32 +21,32 @@ This example assigns two Sol prompts by hand. Light green marks an assumed pass;
 
 | Evaluation | Measured correct/resolved | Combined passes/cohort | Assumed pass | Assumed fail | Unknown | Correct/scored attempts |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna · medium (API · explicit effort · Flex) | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
-| gpt-6-sol · medium (API · explicit effort · Flex) | — | 1/1 | 1 | 0 | 0 | — |
+| GPT-6 Luna · medium | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
+| GPT-6 Sol · medium | — | 1/1 | 1 | 0 | 0 | — |
 
 
 ### 2×2, 1, 23
 
 | Evaluation | Measured correct/resolved | Combined passes/cohort | Assumed pass | Assumed fail | Unknown | Correct/scored attempts |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna · medium (API · explicit effort · Flex) | 0/1 | 0/1 | 0 | 0 | 0 | 0/1 |
-| gpt-6-sol · medium (API · explicit effort · Flex) | — | 0/1 | 0 | 0 | 1 | — |
+| GPT-6 Luna · medium | 0/1 | 0/1 | 0 | 0 | 0 | 0/1 |
+| GPT-6 Sol · medium | — | 0/1 | 0 | 0 | 1 | — |
 
 
 ### 4×4, 1, 14
 
 | Evaluation | Measured correct/resolved | Combined passes/cohort | Assumed pass | Assumed fail | Unknown | Correct/scored attempts |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna · medium (API · explicit effort · Flex) | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
-| gpt-6-sol · medium (API · explicit effort · Flex) | — | 0/1 | 0 | 1 | 0 | — |
+| GPT-6 Luna · medium | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
+| GPT-6 Sol · medium | — | 0/1 | 0 | 1 | 0 | — |
 
 
 ### 5×5, 1, 1
 
 | Evaluation | Measured correct/resolved | Combined passes/cohort | Assumed pass | Assumed fail | Unknown | Correct/scored attempts |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna · medium (API · explicit effort · Flex) | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
-| gpt-6-sol · medium (API · explicit effort · Flex) | — | 0/1 | 0 | 0 | 1 | — |
+| GPT-6 Luna · medium | 1/1 | 1/1 | 0 | 0 | 0 | 1/1 |
+| GPT-6 Sol · medium | — | 0/1 | 0 | 0 | 1 | — |
 
 
 ## Effective calculations and mean open formulas
@@ -56,7 +59,7 @@ Each circle is one prompt. Mean open formulas divides cumulative open formulas b
 
 ## Evidence
 
-- gpt-6-luna · medium (API · explicit effort · Flex) · [Evaluation](../../../evaluations/gpt-6-luna-medium-flex/evaluation.json) · [Full standalone report](../../../evaluations/gpt-6-luna-medium-flex/results/report/report.md) · [Scored attempts and usage](../../../evaluations/gpt-6-luna-medium-flex/results/scores.json) · [Conditions](../../../evaluations/gpt-6-luna-medium-flex/results/conditions.json)
-- gpt-6-sol · medium (API · explicit effort · Flex) · [Evaluation](../../../evaluations/gpt-6-sol-medium-flex/evaluation.json) · [Evaluator point results](../../../evaluations/gpt-6-sol-medium-flex/results/point-results/fefd78b41c4f4d410893a2a1e54dd54edb7baf61bace3ac65b36a6a733dfd487.json)
+- GPT-6 Luna · medium · [Evaluation](../../../evaluations/gpt-6-luna-medium/evaluation.json) · [Full standalone report](../../../evaluations/gpt-6-luna-medium/results/report/report.md) · [Scored attempts and usage](../../../evaluations/gpt-6-luna-medium/results/scores.json) · [Conditions](../../../evaluations/gpt-6-luna-medium/results/conditions.json)
+- GPT-6 Sol · medium · [Evaluation](../../../evaluations/gpt-6-sol-medium/evaluation.json) · [Evaluator point results](../../../evaluations/gpt-6-sol-medium/results/point-results/91eb060fb5ecd618788152532ade53d63639c7f5fde69d09c860cc5a50b136be.json)
 
-[Comparison selection](../comparison.json) · [Summary profile](../../../reports/manual-skips.json) · [Frozen prompts](../../../samples.lock.json) · [Full metrics](../../../analysis/metrics.json) · [Frozen memberships](../../../groups.json) · [Point outcomes and source observations](points.json) · [Resolved inputs](report-inputs.json) · [Table data](tables.csv) · [Chart definitions](chart-metadata.json) · [Sampled correlations](correlations.csv)
+[Comparison selection](../comparison.json) · [Summary profile](../../../reports/manual-skips.json) · [Frozen prompts](../../../generation/freeze/samples.lock.json) · [Full metrics](../../../generation/freeze/metrics.json) · [Frozen memberships](../../../generation/freeze/groups.json) · [Point outcomes and source observations](points.json) · [Resolved inputs](report-inputs.json) · [Table data](tables.csv) · [Chart definitions](chart-metadata.json) · [Sampled correlations](correlations.csv)

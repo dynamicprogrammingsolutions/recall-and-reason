@@ -1,10 +1,10 @@
 # Shuffled JavaScript cutoff
 
-[Balanced comparison](comparisons/combined/report/report.md) · [Explicit-medium API comparison](comparisons/api-medium/report/report.md) · [Original historical observations](comparisons/historical/report/report.md) · [Shared prompts](comparisons/matched/report/report.md)
+[Balanced comparison](comparisons/combined/report/report.md) · [Medium comparison](comparisons/medium/report/report.md) · [Original historical observations](comparisons/historical/report/report.md) · [Shared prompts](comparisons/matched/report/report.md)
 
 ## Run the final selection across all models
 
-The [combined plan](plans/combined.json) gives every evaluation the same 40 shuffled programs, five in each of eight effective-work bands. It includes 14 different models. GPT-6.2 Sol appears twice, once at requested medium through ChatGPT and once with explicit xhigh through the API. For one explicit-medium API evaluation per model, choose [api-medium.json](plans/api-medium.json).
+The [combined plan](plans/combined.json) gives all 14 models the same 40 shuffled programs, five in each of eight effective-work bands. GPT-6.2 Sol appears at medium and xhigh. The [medium plan](plans/medium.json) selects just the 14 medium evaluations. The plans share those scores. Completing the medium plan first leaves only the open xhigh measurements in the combined plan.
 
 From the repository root with Python 3.10+ and an activated virtual environment, install the plotting extra. **The following report command runs offline.** It uses the included scored evidence. Each summary links to the standalone reports, raw counts and coverage. Missing answers are never inferred from other models.
 
@@ -17,23 +17,29 @@ benchmark-workflow report --plan "$plan" --with-summary --output scratch/combine
 
 Open `scratch/combined/comparisons/combined/report.md`. Omit `--output` to write the default reports under `evaluations/<id>/results/reports/combined/` and `comparisons/combined/report/`.
 
-**Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) first. The combined plan needs an existing ChatGPT login through `RECALL_CHATGPT_CREDENTIALS` and an API key through `OPENAI_API_KEY`. The API-only plan requires only the latter. Verify access to the named models and requested tiers on your account. The implementation and local verification do not establish live model availability.
+**Hosted execution can cost money.** Complete [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) and check account access. The [Crystal Lattice configuration](crystal.json) defines `codex-reason` for a ChatGPT login at `~/.crystal/auth/chatgpt-auth.json` and `api-standard-reason` and `api-flex-reason` for an `OPENAI_API_KEY`. The defaults follow the original routes. Only new requests need credentials.
 
 ```bash
+benchmark-workflow inspect --plan "$plan"
 benchmark-workflow execute --plan "$plan" --remaining
 benchmark-workflow report --plan "$plan" --with-summary
 ```
 
-To use a separate results directory for a fresh run, give both commands the same override. The example uses the API-only plan. You can substitute `combined.json` to run the historical conditions on the same panel.
+### Change agents or collect an independent sample
+
+To fill gaps using a single API agent, add `--param 'agent="api-standard-reason"'` to `execute`. The same option works on `inspect` for this study. `--param 'crystal="./my-config.json"'` selects a different file relative to your working directory. Supply either parameter or both. The chosen agent must exist in the selected file. The evaluation still sets the model and reasoning effort and disables tools.
+
+Changing the route alone reuses completed repeats, including incorrect answers. To collect an API-only sample, start with an empty result directory and use the same path for subsequent commands. This example can submit **560 requests**. The first execution selects Luna. The second completes the panel.
 
 ```bash
-plan="$study/plans/api-medium.json"
+plan="$study/plans/medium.json"
 fresh='scratch/api-reproduction/{evaluation}'
-benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh"
+benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" --param 'agent="api-standard-reason"' --evaluation gpt-6-luna-medium
+benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" --param 'agent="api-standard-reason"'
 benchmark-workflow report --plan "$plan" --results-dir "$fresh" --with-summary --output scratch/api-reports
 ```
 
-The first command can also take `--evaluation ID`. Running it again without that filter fills the rest. The second command selects the plan's default comparison automatically. A repeated `--remaining` uses the full compatible score history. A wrong answer completes its repeat. A cancelled request stays eligible. Supply `--results-dir` consistently when inspecting or continuing a separate run.
+For an intentional independent repeat in the **same** store use `--param new_run=true` in place of `--remaining`. Both attempts survive. Select the desired invocations with `report --run ID` or the comparison’s `runs`, or explicitly pool them. A second observation of repeat 1 does not fill repeat 2. A new system instruction, prompt, reference answer or grading revision can require new measurements. Reports use the saved execution evidence. A local configuration containing credentials must stay private. The offline matcher reads declared settings. If a custom plugin generates instructions dynamically or reads them from other files, use a separate results directory when those inputs change. To reproduce a different set of instructions in a standalone report, set the corresponding agent and file in a copy of the evaluation configuration.
 
 ### Which plan to choose
 
@@ -42,17 +48,17 @@ Counts describe the included evidence at one repeat. `Open` counts both unmeasur
 | Plan | Frozen prompts | Conditions | Target | Scored | Open | Comparison |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Combined](plans/combined.json) | 40 | 15 | 600 | 533 | 67 | [Balanced panel, original conditions](comparisons/combined/report/report.md) |
-| [API medium](plans/api-medium.json) | 40 | 14 | 560 | 280 | 280 | [Uniform requested effort](comparisons/api-medium/report/report.md) |
+| [Medium](plans/medium.json) | 40 | 14 | 560 | 496 | 64 | [One effort per model](comparisons/medium/report/report.md) |
 | [Balanced medium](plans/balanced-medium.json) | 40 | 7 | 280 | 280 | 0 | [Corrected seven-model panel](comparisons/balanced-medium/report/report.md) |
 | [Sol extension](plans/sol-extension.json) | 73 | 4 | 292 | 292 | 0 | [Three Sol models](comparisons/sol-extension/report/report.md) |
 | [Full coverage](plans/full-coverage.json) | 80 | 15 | 1,200 | 800 | 400 | [Complete prompt union](comparisons/full-coverage/report/report.md) |
 | [Original cutoff](plans/cutoff.json) | 77 | 4 | 230 | 228 | 2 | [Original selection](comparisons/cutoff/report/report.md) |
 
-The combined plan has 66 missing requests and one unscored GPT-5.6 Terra attempt. In the API plan the seven historical explicit-medium conditions are complete. The other seven conditions have no qualifying measurements. Flex is selected for GPT-6 Luna, GPT-6.1 Terra and GPT-6.1 Sol. Standard is configured for the three GPT-5.6 models and GPT-6.2 Sol. These are presets for new measurements. Historical ChatGPT scores and the structure pilot remain separate. Provider-confirmed effort is unavailable in the archived evidence.
+The combined plan has 66 missing requests and one unscored GPT-5.6 Terra attempt. The medium subset has 280 API and 216 ChatGPT scores, 63 missing requests and the same cancellation. These are comparisons of **requested** effort. The historical records lack confirmation of effective effort. The seven-model view uses the corrected explicit-medium API runs. The structure pilot remains a separate experiment.
 
 ## How the panels relate
 
-[The extended revision](extended.json) preserves the same experiment and evaluation stores. Its [80-prompt recipe](extended/generation.json) adds three prompts to the original 77. The Sol study used 73 of the original prompts. The balanced panel reused 37 of those and added the three new ones. The [frozen groups](extended/groups.json) identify each population and the 8–23 through 512–799 effective bands. Every extended plan uses `sample_group` to select a population. The original 77-prompt revision, its original bands and its per-model omissions remain in [experiment.json](experiment.json) and [cutoff.json](plans/cutoff.json).
+[The extended revision](extended.json) preserves the same experiment and evaluation stores. Its [80-prompt recipe](extended/generation.json) adds three prompts to the original 77. The Sol study used 73 of the original prompts. The balanced panel reused 37 of those and added the three new ones. The [frozen groups](generation/extended/groups.json) identify each population and the 8–23 through 512–799 effective bands. Every extended plan uses `sample_group` to select a population. The original 77-prompt revision, its original bands and its per-model omissions remain in [experiment.json](experiment.json) and [cutoff.json](plans/cutoff.json).
 
 The [combined comparison](comparisons/combined/comparison.json) uses compatible current measurements. The [model](reports/extended-model.json) and [summary](reports/extended-summary.json) profiles control the tables and charts. New plans can reference additional evaluation files or choose another frozen group. Keep a distinct plan ID and comparison path for each report set. The shared `scores.json` stores are independent of plan and group membership.
 
@@ -67,17 +73,7 @@ benchmark-workflow report --plan "$all" --comparison "$study/comparisons/matched
 
 The [historical view](comparisons/historical/report/report.md) covers 802 observations, including two cancellations. The [shared view](comparisons/matched/report/report.md) retains all 555 model–prompt combinations across 37 prompts. Its [coverage file](comparisons/matched/report/prompt-coverage.csv) includes 513 recorded requests and 42 gaps. Charts include the 11 conditions with complete request coverage. The historical API xhigh condition uses the corrected Standard run. The seven-model panel uses `explicit-medium-reruns` for all seven models. The pre-retry GPT-5.4 cancellation, superseded effort runs, older `verified-medium` snapshot and 95 ordered observations from the extension remain outside the selected scores.
 
-To verify the extended inputs with Node.js available, run the three generation commands below. Each `cmp` succeeds silently for identical files.
-
-```bash
-work=scratch/extended-check
-benchmark-workflow render --config "$study/extended/generation.json" --workspace "$work"
-benchmark-workflow analyze --config "$study/extended/generation.json" --workspace "$work"
-benchmark-workflow select --config "$study/extended/generation.json" --workspace "$work"
-cmp "$work/samples.lock.json" "$study/extended/samples.lock.json"
-cmp "$work/metrics.json" "$study/extended/metrics.json"
-cmp "$work/groups.json" "$study/extended/groups.json"
-```
+With Node.js on `PATH`, `benchmark-workflow prepare --plan "$all"` regenerates the 80 prompts, checks their answers and freezes the memberships in `generation/extended/`. The [recipe](extended/generation.json) declares the stage and its options. The original 77 prompts remain separate.
 
 ## Original Luna and Terra study
 
@@ -87,10 +83,10 @@ How far could four Luna and Terra models get as arithmetic puzzles grew? Each pr
 
 | Evaluation and report | Selected | Correct / scored | Unscored | Outside schedule |
 | --- | ---: | ---: | ---: | ---: |
-| [GPT-6 Luna](evaluations/gpt-6-luna-medium-chatgpt/results/report/report.md) | 62 | 19/62 | 0 | 15 |
-| [GPT-5.6 Luna](evaluations/gpt-5.6-luna-medium-chatgpt/results/report/report.md) | 44 | 22/44 | 0 | 33 |
-| [GPT-5.6 Terra](evaluations/gpt-5.6-terra-medium-chatgpt/results/report/report.md) | 67 | 26/65 | 2 | 10 |
-| [GPT-6.1 Terra](evaluations/gpt-6.1-terra-medium-chatgpt/results/report/report.md) | 57 | 27/57 | 0 | 20 |
+| [GPT-6 Luna](evaluations/gpt-6-luna-medium/results/report/report.md) | 62 | 19/62 | 0 | 15 |
+| [GPT-5.6 Luna](evaluations/gpt-5.6-luna-medium/results/report/report.md) | 44 | 22/44 | 0 | 33 |
+| [GPT-5.6 Terra](evaluations/gpt-5.6-terra-medium/results/report/report.md) | 67 | 26/65 | 2 | 10 |
+| [GPT-6.1 Terra](evaluations/gpt-6.1-terra-medium/results/report/report.md) | 57 | 27/57 | 0 | 20 |
 
 The models received different subsets of 77 puzzles. Overall fractions therefore describe different workloads. The [listed-work view](comparisons/cutoff/report/charts/historical-liveness.png) reproduces the original axes. The [effective-work view](comparisons/cutoff/report/charts/open-formulas.png) counts calculations where changing the result can change the final answer. For example, GPT-5.6 Luna scored 4/6 in the 108–141 listed band and 0/6 in the corresponding effective band. Changing the metric changes which prompts fall into the band. The answers are the same.
 
@@ -111,7 +107,7 @@ To inspect the request selection and preview a shorter, table-only report for on
 
 ```bash
 benchmark-workflow inspect --plan "$plan" --execution "$study/executions/historical.json"
-benchmark-workflow report --plan "$plan" --evaluation gpt-5.6-terra-medium-chatgpt \
+benchmark-workflow report --plan "$plan" --evaluation gpt-5.6-terra-medium \
   --profile "$study/reports/measured-accuracy.json" --output scratch/accuracy
 ```
 
@@ -119,30 +115,24 @@ The [model profile](reports/per-model.json) selects fields, tables and charts. T
 
 ## Reproduce the puzzles and bands
 
-The [generation recipe](generation.json) contains the seed, grid parameters and JavaScript variant for every selected puzzle. With Node.js available on `PATH`, run the following offline checks in a fresh workspace. The renderer executes the generated JavaScript under Node and checks the answer against the Python evaluator. The analyzer verifies the text, answer and generator versions again. The final stage freezes group membership.
+The [generation recipe](generation.json) contains the seed, grid parameters and JavaScript variant for every selected puzzle. With Node.js available on `PATH`, run the following command offline.
 
 ```bash
-work=scratch/cutoff-check
-benchmark-workflow render --config "$study/generation.json" --workspace "$work"
-benchmark-workflow analyze --config "$study/generation.json" --workspace "$work"
-benchmark-workflow select --config "$study/generation.json" --workspace "$work"
-cmp "$study/samples.lock.json" "$work/samples.lock.json"
-cmp "$study/analysis/metrics.json" "$work/metrics.json"
-cmp "$study/groups.json" "$work/groups.json"
+benchmark-workflow prepare --plan "$study/plans/cutoff.json"
 ```
 
-The [frozen inputs](samples.lock.json) include exact prompts and keys. Only the prompt is submitted. The [metrics](analysis/metrics.json) and [analysis revision](analysis/provenance.json) support offline backfill. The [groups](groups.json) preserve the original 13 listed bands and 14 effective bands including 8–11. The upper endpoint in each JSON interval is exclusive. A new analysis can be reviewed independently of the frozen grouping.
+The `freeze` stage checks the executable JavaScript against the Python answer. Its [frozen inputs](generation/freeze/samples.lock.json) include exact prompts and keys. Only the prompt is submitted. The [metrics](generation/freeze/metrics.json) and [analysis revision](generation/freeze/stage-analyze.json) support offline backfill. The [groups](generation/freeze/groups.json) preserve 13 listed bands and 14 effective bands including 8–11. The upper endpoint of each interval is exclusive.
 
 ## Collect fresh answers
 
-**These commands can submit up to 230 model requests on a fresh run.** Complete [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) and supply `RECALL_CHATGPT_CREDENTIALS` for an existing local login. Check model availability on that account. The [original configuration](crystal.json) uses the `codex-reason` agent. Each evaluation requests medium effort by override. All 228 scored records reported ChatGPT authentication and the default tier. The provider did not report effective effort. New answers, timing, costs and routing can differ.
+**These commands can submit up to 230 model requests on a fresh run.** Complete [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) and use your existing local login or select an API agent. Check model availability on that account. The default agent for these four evaluations is `codex-reason` in [crystal.json](crystal.json). Each evaluation requests medium effort by override. All 228 scored records reported ChatGPT authentication and the default tier. The provider did not report effective effort. New answers, timing, costs and routing can differ.
 
 The [plan](plans/cutoff.json) preserves the exact historical schedule. Run one evaluation first, then fill the rest. The last two commands generate standalone reports and an unpinned comparison for these new invocations.
 
 ```bash
 fresh='scratch/fresh-cutoff/{evaluation}'
 benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" \
-  --evaluation gpt-6-luna-medium-chatgpt
+  --evaluation gpt-6-luna-medium
 benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh"
 benchmark-workflow report --plan "$plan" --results-dir "$fresh" --output scratch/fresh-reports
 benchmark-workflow report --plan "$plan" --results-dir "$fresh" \
@@ -151,7 +141,7 @@ benchmark-workflow report --plan "$plan" --results-dir "$fresh" \
 
 The fresh comparison is `scratch/fresh-reports/comparisons/current/report.md`. Reusing the same `--results-dir` appends evidence and skips completed repeats. **With the included scores and no override, `execute --remaining` would retry the two cancelled GPT-5.6 Terra requests.** The 78 unscheduled combinations remain outside execution. The default summary stays pinned to the original invocations. Use the [current comparison](comparisons/current/comparison.json) to include additional results.
 
-To change conditions, copy the experiment, edit the evaluation definition and its plan entry, and select the current comparison. `run.options.omit` gives explicit instance IDs grouped by reason. Removing an ID makes it eligible. For offline reporting after changing a selection, use `execute --prepare-only` with the revised plan and results directory to save the new classifications. See the [plan guide](../../../../../docs/benchmark-workflow.md) for merge and path options.
+To change conditions, copy the experiment, edit the evaluation definition and its plan entry, and select the current comparison. `run.options.omit` gives explicit instance IDs grouped by reason. Removing an ID makes it eligible. For offline reporting after changing a selection, use `execute --param prepare_only=true` with the revised plan and results directory to save the new classifications. See the [plan guide](../../../../../docs/benchmark-workflow.md) for merge and path options.
 
 ## Historical scope and verification
 

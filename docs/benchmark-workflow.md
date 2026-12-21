@@ -14,7 +14,7 @@ benchmark-workflow report --plan "$plan" --report summary --output preview
 
 Open `preview/comparisons/table-and-javascript/reports/summary/report.md`. Both presentations should have one correct answer and one covered repeat. The report links its table data and the original evidence. The two measurements use the same puzzle. They do not establish which presentation performs better.
 
-`inspect` lists evaluation IDs, stages and report directories. It can run classification code for the older frozen-prompt plans. Only use trusted configurations and Python code, including for offline reports.
+`inspect` lists evaluation IDs, stages and report directories. A configured inspector can run benchmark code to calculate coverage. Only use trusted configurations and Python code, including for offline reports.
 
 ## Choose what to run
 
@@ -25,7 +25,7 @@ Open `preview/comparisons/table-and-javascript/reports/summary/report.md`. Both 
 | [Ordered pair](../examples/ordered-pair/README.md) | Makes two local calls per trial and records input bytes and prefix reuse. | `examples/ordered-pair/plan.json` |
 | [Frozen JavaScript pilot](../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) | Measures four frozen prompts per selected model. Its report profiles require `python -m pip install -e '.[plots]'`. | `benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json` |
 | [Historical cutoff](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) | The included results leave two cancelled requests eligible for `--remaining`. Use `report --with-summary` to rebuild without calls. | `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/cutoff.json` |
-| [Balanced JavaScript plans](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) | Selects the same 40 prompts for all 15 historical conditions, or one explicit-medium API condition per model. The two plans reuse compatible evidence. | `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json` or `plans/api-medium.json` in that study |
+| [Balanced JavaScript plans](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) | Selects the same 40 prompts for all 15 historical conditions, or one medium condition per model. The two plans reuse compatible evidence. | `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json` or `plans/medium.json` in that study |
 | [Mixed recall](../benchmarks/recall/experiments/mixed-efforts/README.md) and [strict paper-depth recall](../benchmarks/recall/experiments/paper-depth-strict/README.md) | `--remaining` fills ungraded requests. `report --report summary` uses only saved grades. | `plans/efforts.json` in either study |
 
 ## Select an input, evaluation or report
@@ -52,7 +52,18 @@ benchmark-workflow execute --plan "$plan" --remaining --results-dir 'fresh/{eval
 benchmark-workflow report --plan "$plan" --report summary --results-dir 'fresh/{evaluation}' --output preview
 ```
 
-The first command measures the table. The second runs the plan and fills gaps, including the JavaScript measurement. A completed wrong answer fills a repeat. An unscored request leaves work open. A plain paired-grid `execute` can append independent measurements. Other experiments define their own completion rules. Structural inspection of an ordered plan does not calculate the number of paid requests.
+The first command measures the table. The second runs the plan and fills gaps, including the JavaScript measurement. A completed wrong answer fills a repeat. An unscored request leaves work open. A plain paired-grid `execute` can append independent measurements. Other experiments define their own completion rules. Structural inspection lists stages and paths. The shuffled grid studies also show pending measurements.
+
+## Pass evaluation parameters
+
+`execute` accepts repeated `--param NAME=JSON` options. Keep the double quotes inside the shell quotes for a JSON string. Each evaluation determines the names it supports. For example, the shuffled grid study accepts a configuration file and agent independently. This preview uses the declared API agent and makes no requests.
+
+```bash
+study=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff
+benchmark-workflow inspect --plan "$study/plans/medium.json" --param 'agent="api-standard-reason"'
+```
+
+Supply the same parameter to `execute --remaining` to fill only the gaps using that agent. Existing eligible answers retain their original routes. See [agent selection and independent runs](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#change-agents-or-collect-an-independent-sample) for a separate results directory and a different configuration file.
 
 ## Merge independent results offline
 

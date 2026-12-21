@@ -10,17 +10,29 @@ The three Sol models share 73 prompts. GPT-6.2 Sol also has a corrected xhigh AP
 
 | Evaluation | Prompts attempted | No attempt | Correct / scored | Unscored | Reasoning correct / all | Estimated cost (coverage) |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-5.6-sol · medium (ChatGPT · requested effort) | 73 | 0 | 55/73 | 0 | 2,407 / 3,175 (n=55/73) | $5.4209 (73/73) |
-| gpt-6.1-sol · medium (ChatGPT · requested effort) | 73 | 0 | 60/73 | 0 | 1,151 / 1,549 (n=60/73) | $1.5236 (73/73) |
-| gpt-6.2-sol · medium (ChatGPT · requested effort) | 73 | 0 | 35/73 | 0 | 399 / 1,099 (n=35/73) | $1.1951 (73/73) |
-| gpt-6.2-sol · xhigh (API · explicit effort · Standard) | 73 | 0 | 54/73 | 0 | 2,407 / 4,142 (n=54/73) | $3.5045 (73/73) |
+| GPT-5.6 Sol · medium | 73 | 0 | 55/73 | 0 | 2,407 / 3,175 (n=55/73) | $5.4209 (73/73) |
+| GPT-6.1 Sol · medium | 73 | 0 | 60/73 | 0 | 1,151 / 1,549 (n=60/73) | $1.5236 (73/73) |
+| GPT-6.2 Sol · medium | 73 | 0 | 35/73 | 0 | 399 / 1,099 (n=35/73) | $1.1951 (73/73) |
+| GPT-6.2 Sol · xhigh | 73 | 0 | 54/73 | 0 | 2,407 / 4,142 (n=54/73) | $3.5045 (73/73) |
 
 Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.
 
 Recorded routes by observation are chatgpt / default (219), api / default (73).
+
 Estimated total cost with coverage was $11.644141 (292/292).
 
 Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.
+
+### Execution evidence
+
+
+| Evaluation | Recorded routes and effort |
+| --- | --- |
+| GPT-5.6 Sol · medium | chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts. |
+| GPT-6.1 Sol · medium | chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts. |
+| GPT-6.2 Sol · medium | chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts. |
+| GPT-6.2 Sol · xhigh | api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts. |
+
 
 ## Effective calculations
 
@@ -103,33 +115,32 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 ## Evidence
 
 - [Evaluation plan](../../../plans/sol-extension.json)
-- [Frozen prompts and keys](../../../extended/samples.lock.json)
-- [Frozen bands](../../../extended/groups.json)
-- [Full metrics](../../../extended/metrics.json)
-- [Analysis revision](../../../extended/provenance.json)
+- [Frozen prompts and keys](../../../generation/extended/samples.lock.json)
+- [Frozen bands](../../../generation/extended/groups.json)
+- [Full metrics](../../../generation/extended/metrics.json)
+- [Analysis revision](../../../generation/extended/stage-analyze.json)
 - [Original execution and archive reconciliation](../../../executions/extended.json)
 - [Original cutoff sources](../../../executions/historical.json)
 - [Instance and grouping recipe](../../../extended/generation.json)
 - [Report profile](../../../reports/extended-summary.json)
 - [Comparison selection](../comparison.json)
 - [Crystal Lattice configuration](../../../crystal.json)
-- [gpt-5.6-sol · report](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/reports/sol-extension/report.md)
-- [gpt-5.6-sol · attempts and usage](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/scores.json)
-- [gpt-5.6-sol · settings](../../../evaluations/gpt-5.6-sol-medium-chatgpt/evaluation.json)
-- [gpt-5.6-sol · conditions](../../../evaluations/gpt-5.6-sol-medium-chatgpt/results/conditions.json)
-- [gpt-6.1-sol · report](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/reports/sol-extension/report.md)
-- [gpt-6.1-sol · attempts and usage](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/scores.json)
-- [gpt-6.1-sol · settings](../../../evaluations/gpt-6.1-sol-medium-chatgpt/evaluation.json)
-- [gpt-6.1-sol · conditions](../../../evaluations/gpt-6.1-sol-medium-chatgpt/results/conditions.json)
-- [gpt-6.2-sol · medium · report](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/reports/sol-extension/report.md)
-- [gpt-6.2-sol · medium · attempts and usage](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/scores.json)
-- [gpt-6.2-sol · medium · settings](../../../evaluations/gpt-6.2-sol-medium-chatgpt/evaluation.json)
-- [gpt-6.2-sol · medium · conditions](../../../evaluations/gpt-6.2-sol-medium-chatgpt/results/conditions.json)
-- [Crystal Lattice configuration](../../../crystal-api-standard.json)
-- [gpt-6.2-sol · xhigh · report](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/reports/sol-extension/report.md)
-- [gpt-6.2-sol · xhigh · attempts and usage](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/scores.json)
-- [gpt-6.2-sol · xhigh · settings](../../../evaluations/gpt-6.2-sol-xhigh-standard/evaluation.json)
-- [gpt-6.2-sol · xhigh · conditions](../../../evaluations/gpt-6.2-sol-xhigh-standard/results/conditions.json)
+- [gpt-5.6-sol · report](../../../evaluations/gpt-5.6-sol-medium/results/reports/sol-extension/report.md)
+- [gpt-5.6-sol · attempts and usage](../../../evaluations/gpt-5.6-sol-medium/results/scores.json)
+- [gpt-5.6-sol · settings](../../../evaluations/gpt-5.6-sol-medium/evaluation.json)
+- [gpt-5.6-sol · conditions](../../../evaluations/gpt-5.6-sol-medium/results/conditions.json)
+- [gpt-6.1-sol · report](../../../evaluations/gpt-6.1-sol-medium/results/reports/sol-extension/report.md)
+- [gpt-6.1-sol · attempts and usage](../../../evaluations/gpt-6.1-sol-medium/results/scores.json)
+- [gpt-6.1-sol · settings](../../../evaluations/gpt-6.1-sol-medium/evaluation.json)
+- [gpt-6.1-sol · conditions](../../../evaluations/gpt-6.1-sol-medium/results/conditions.json)
+- [gpt-6.2-sol · medium · report](../../../evaluations/gpt-6.2-sol-medium/results/reports/sol-extension/report.md)
+- [gpt-6.2-sol · medium · attempts and usage](../../../evaluations/gpt-6.2-sol-medium/results/scores.json)
+- [gpt-6.2-sol · medium · settings](../../../evaluations/gpt-6.2-sol-medium/evaluation.json)
+- [gpt-6.2-sol · medium · conditions](../../../evaluations/gpt-6.2-sol-medium/results/conditions.json)
+- [gpt-6.2-sol · xhigh · report](../../../evaluations/gpt-6.2-sol-xhigh/results/reports/sol-extension/report.md)
+- [gpt-6.2-sol · xhigh · attempts and usage](../../../evaluations/gpt-6.2-sol-xhigh/results/scores.json)
+- [gpt-6.2-sol · xhigh · settings](../../../evaluations/gpt-6.2-sol-xhigh/evaluation.json)
+- [gpt-6.2-sol · xhigh · conditions](../../../evaluations/gpt-6.2-sol-xhigh/results/conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)
 - [Detailed tables](tables.csv)
 - [Point outcomes and associated observations](points.json)

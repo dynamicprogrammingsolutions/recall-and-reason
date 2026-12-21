@@ -8,21 +8,21 @@
     "group": "all"
   },
   "evaluations": {
-    "gpt-6-luna-medium-chatgpt": "../evaluations/gpt-6-luna-medium-chatgpt/evaluation.json",
-    "gpt-5.6-luna-medium-chatgpt": "../evaluations/gpt-5.6-luna-medium-chatgpt/evaluation.json",
-    "gpt-5.6-terra-medium-chatgpt": "../evaluations/gpt-5.6-terra-medium-chatgpt/evaluation.json",
-    "gpt-6.1-terra-medium-chatgpt": "../evaluations/gpt-6.1-terra-medium-chatgpt/evaluation.json",
-    "gpt-5.6-sol-medium-chatgpt": "../evaluations/gpt-5.6-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.1-sol-medium-chatgpt": "../evaluations/gpt-6.1-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.2-sol-medium-chatgpt": "../evaluations/gpt-6.2-sol-medium-chatgpt/evaluation.json",
-    "gpt-6.2-sol-xhigh-standard": "../evaluations/gpt-6.2-sol-xhigh-standard/evaluation.json",
-    "gpt-5.2-medium-flex": "../evaluations/gpt-5.2-medium-flex/evaluation.json",
-    "gpt-5.4-medium-flex": "../evaluations/gpt-5.4-medium-flex/evaluation.json",
-    "gpt-5.4-mini-medium-flex": "../evaluations/gpt-5.4-mini-medium-flex/evaluation.json",
-    "gpt-5.5-medium-flex": "../evaluations/gpt-5.5-medium-flex/evaluation.json",
-    "gpt-6-sol-medium-flex": "../evaluations/gpt-6-sol-medium-flex/evaluation.json",
-    "gpt-6-astra-medium-flex": "../evaluations/gpt-6-astra-medium-flex/evaluation.json",
-    "gpt-6.2-astra-medium-standard": "../evaluations/gpt-6.2-astra-medium-standard/evaluation.json"
+    "gpt-6-luna-medium": "../evaluations/gpt-6-luna-medium/evaluation.json",
+    "gpt-5.6-luna-medium": "../evaluations/gpt-5.6-luna-medium/evaluation.json",
+    "gpt-5.6-terra-medium": "../evaluations/gpt-5.6-terra-medium/evaluation.json",
+    "gpt-6.1-terra-medium": "../evaluations/gpt-6.1-terra-medium/evaluation.json",
+    "gpt-5.6-sol-medium": "../evaluations/gpt-5.6-sol-medium/evaluation.json",
+    "gpt-6.1-sol-medium": "../evaluations/gpt-6.1-sol-medium/evaluation.json",
+    "gpt-6.2-sol-medium": "../evaluations/gpt-6.2-sol-medium/evaluation.json",
+    "gpt-6.2-sol-xhigh": "../evaluations/gpt-6.2-sol-xhigh/evaluation.json",
+    "gpt-5.2-medium": "../evaluations/gpt-5.2-medium/evaluation.json",
+    "gpt-5.4-medium": "../evaluations/gpt-5.4-medium/evaluation.json",
+    "gpt-5.4-mini-medium": "../evaluations/gpt-5.4-mini-medium/evaluation.json",
+    "gpt-5.5-medium": "../evaluations/gpt-5.5-medium/evaluation.json",
+    "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json",
+    "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
+    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json"
   },
   "comparison": "../comparisons/full-coverage/comparison.json"
 }

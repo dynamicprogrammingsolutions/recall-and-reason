@@ -2,10 +2,12 @@
 
 from pathlib import Path
 
+from gridbench.identity import archived_entry
+from gridbench.panel import selected_samples
 from gridbench.sweep import grade
 from recallbench.runner import fingerprint, json_write, read_attempts
 from recallbench.workflow import Context, read_json, run_stage
-from recallbench.workflow_plan import resolve_plan, selected_samples
+from recallbench.workflow_plan import inspect_plan
 from recallbench.workflow_results import (
     condition_provenance,
     score_digest,
@@ -64,11 +66,17 @@ def check_condition(entry, manifest, suite):
         if (
             settings["agent"] != runtime["agent"]
             or settings["model"] != model
-            or settings["required_auth_mode"] != schedule["expected_auth_mode"]
-            or settings["required_service_tier"] != schedule["expected_service_tier"]
+            or settings["required_auth_mode"] != "api"
+            or settings["required_service_tier"] not in ("flex", "standard")
             or manifest["suites"] != {effort: fingerprint(suite)}
         ):
             raise ValueError(f"Archived route or suite changed for {model}")
+        entry["condition"] = {
+            **entry["condition"],
+            "required_auth_mode": "api",
+            "required_service_tier": settings["required_service_tier"],
+        }
+        entry["condition_revision"] = score_digest(entry["condition"])
     else:
         settings = manifest
         if runtime["agent"] != "codex-reason" or effort != "medium":
@@ -123,7 +131,7 @@ def import_source(ctx, source, owner, entries, samples, members):
             or usage["service_tier"]
             != (
                 "flex"
-                if entries[key]["execution"].get("expected_service_tier") == "flex"
+                if entries[key]["condition"]["required_service_tier"] == "flex"
                 else "default"
             )
             or grade(request["response"], sample["answer"])
@@ -136,15 +144,18 @@ def import_source(ctx, source, owner, entries, samples, members):
         scored = checked_scores(
             [{**item, **usage, "started_at_unix": request["started_at_unix"]}], samples
         )[0]
+        route = entries[key]["condition"]["required_service_tier"] or "chatgpt"
         by_key[key].append(
             {
                 **scored,
-                "id": f"{phase}/{key}/{item['id']}",
+                "id": f"{phase}/{key}-{route}/{item['id']}",
                 "invocation": phase,
                 "source_score_id": item["id"],
                 "evaluation": key,
                 "answer_sha256": score_digest(sample["answer"]),
                 "condition_revision": entries[key]["condition_revision"],
+                "measurement_revision": entries[key]["measurement_revision"],
+                "presentation": sample["presentation"],
             }
         )
     if any(remaining for _, remaining, _ in sources.values()):
@@ -161,21 +172,37 @@ def import_source(ctx, source, owner, entries, samples, members):
             Path(entry["runtime"]["crystal"]),
             Path(entry["grader_path"]),
         )
+        condition.update(
+            measurement_revision=entry["measurement_revision"], endpoint_sha256=None
+        )
         json_write(output / "conditions.json", {entry["condition_revision"]: condition})
         json_write(output / "scores.json", rows)
     return by_key, [record for _, _, record in sources.values()]
 
 
-def reconcile(ctx: Context, *, plan: str, cutoff: str, sol: str, panel: str) -> dict:
+def reconcile(
+    ctx: Context,
+    *,
+    archived_configs: dict,
+    plan: str,
+    cutoff: str,
+    sol: str,
+    panel: str,
+) -> dict:
     if any(ctx.workspace.iterdir()):
         raise ValueError("Choose an empty workspace for archive reconciliation")
     plan_path = ctx.path(plan)
-    resolved = resolve_plan(
+    resolved = inspect_plan(
         plan_path,
         discover_results=False,
         results_dir=ctx.workspace / "evaluations/{evaluation}/results",
     )
-    entries = resolved["evaluations"]
+    entries = {
+        key: archived_entry(
+            entry, ctx.path(archived_configs[entry["runtime"]["agent"]])
+        )
+        for key, entry in resolved["evaluations"].items()
+    }
     samples = selected_samples(resolved)
     experiment = resolved["experiment"]
     groups = {

@@ -15,13 +15,13 @@ grid and recall examples to qualify the workflow for later historical migration.
   construction and the completion/resume boundary for a trial.
 - [x] Expose predictable scoped stage/report directories and optional named
   reports independent of later stages, without mandatory per-file declarations.
-- [ ] A caller can pass invocation parameters to evaluation handlers. The
+- [x] A caller can pass invocation parameters to evaluation handlers. The
   generic workflow assigns no plugin-specific meaning to their keys.
-- [ ] Grid contributors can edit or select a Crystal Lattice configuration
+- [x] Grid contributors can edit or select a Crystal Lattice configuration
   and change agents while retaining evaluation overrides. Equivalent scores
   count across endpoints, authentication methods and tiers by default.
   Deliberate independent reruns preserve each observation.
-- [ ] Grid reports disclose mixed execution conditions and missing evidence
+- [x] Grid reports disclose mixed execution conditions and missing evidence
   while preserving original provenance and pinned historical selections.
 - [ ] Maintain a shared product specification, technical specification,
   and requirements for the benchmark workflow and reporting. Update
@@ -124,12 +124,9 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Scope and open design questions
 
-**Awaiting implementation confirmation.** The new work covers generic execution
-parameters and grid-specific measurement reuse. The [parameter contract](../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-parameters)
-and [grid behavior](../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse)
-are targets. Confirm the [proposed decisions](#agent-selection-and-reuse-decisions)
-before changing code, configuration, score stores or reports. Prior approval
-of the historical migrations does not authorize this revision.
+The user approved the simplified [agent selection and reuse decisions](#agent-selection-and-reuse-decisions).
+Commit `6d38a90` preserves the intermediate layout, the historical scores and
+the prior proposal. Reconcile against this baseline before later migrations.
 
 The shared specification covers both benchmark workstreams. Establish
 its contracts first with the small paired-grid and batched-recall examples.
@@ -310,12 +307,9 @@ Record any irrecoverable inputs or differences before claiming equivalence.
 
 ### Measurement reuse baseline
 
-The frozen adapter resolves full condition revisions in
-[plan resolution](../../recallbench/workflow_plan.py) and [score matching](../../recallbench/workflow_results.py)
-before the [executor](../../recallbench/workflow_execute.py) dispatches a run
-handler. A change to the final request alone cannot change remaining work.
-The balanced plans also reference different evaluation IDs and stores for
-some model and effort pairs. Both boundaries matter for cross-agent reuse.
+At `6d38a90` the frozen adapter compared complete execution revisions before
+the selected evaluator ran. Seven pairs of evaluation IDs differed by route.
+The extra API definitions held no independent measurements.
 
 For the 40-prompt panel, the [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
 contains 496 distinct scored medium repeats across 14 models, comprising
@@ -323,9 +317,9 @@ contains 496 distinct scored medium repeats across 14 models, comprising
 without confirmation of effective effort. The configured system messages
 and scorer hashes agree across those sources. If all meet the final rules,
 a route-independent medium selection would have 64 open repeats out of 560.
-This is a conditional estimate. The existing [explicit-medium API plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json)
-has 280 open repeats. The combined plan also includes 37 scored xhigh repeats
-and has 67 open repeats out of 600. No coverage figure authorizes purchases.
+The original API-only definition had 280 open repeats. The combined plan
+also includes 37 scored xhigh repeats and has 67 open repeats out of 600.
+No coverage figure authorizes purchases.
 
 ### Verified current workflow
 
@@ -366,20 +360,12 @@ and has 67 open repeats out of 600. No coverage figure authorizes purchases.
   decisions currently expressed as Python constants and path conventions.
 
 ## Execution plan
-Status: Draft
+Status: Approved
 
-This revision adds the agent selection and measurement reuse work below.
-The earlier approved checkpoints and their evidence stand. Implementation
-of the revision waits for explicit user confirmation. After confirmation,
-start with parameter forwarding and verify each step before extending the
-remaining historical migrations. Hosted submissions, publication and
-retirement of source data remain separate decisions.
-
-The user approved the combined and API-only balanced plans after the cutoff
-migration. Keep the original cutoff revision reproducible and preserve the
-original schedule. Review the mixed factual recall and strict paper-depth
-studies before the full historical arithmetic comparison. No new hosted
-requests are authorized.
+The revised scope covers agent selection and measurement reuse, the one-time
+conversion of maintained grid plans and the verification of their existing
+measurements and reports. Continue to hold hosted requests, publication,
+source retirement and later historical studies for separate review.
 
 ### Design and ownership
 
@@ -571,29 +557,21 @@ work; independent approved work can continue.
 
 #### Agent selection and reuse decisions
 
-Proposed for confirmation before implementation, in addition to the agreed
-parameter mechanism and grid-owned equivalence rule.
-
-- **Evidence eligibility.** Keep `combined.json` permissive for equivalent
-  measurements. Retain `api-medium.json` as an explicit API-only, controlled
-  medium study. A contributor choosing an API agent for an ordinary evaluation
-  can reuse eligible ChatGPT answers. Selecting an API agent alone supplies
-  no evidence about how earlier requests ran. Treat the archived requested
-  effort as requested only and disclose uncertainty. Never restore invalidated
-  or superseded attempts to active coverage.
-- **Route checks.** Separate `expected_auth_mode` and `expected_service_tier`
-  checks for a particular execution from study eligibility. Keep deliberate
-  restrictions enforceable. A general plan should allow an agent change
-  without carrying over the original agent’s auth or tier expectations.
-- **Historical compatibility.** Prefer an explicit benchmark-owned association
-  between equivalent existing evaluation IDs over renaming directories or
-  rewriting scores. Store new observations with their own execution revision.
-  A shared measurement key alone cannot deduplicate independent observations.
-  Preserve existing report selection, supersession and explicit pooling rules.
-- **Delivery boundary.** Preserve the frozen plans and their CLI, including
-  `--new-run` and `--with-summary`. A wholesale conversion to ordered stages,
-  provider-specific CLI flags and changes to recall equivalence are outside
-  this proposal. Generic handlers can accept unrelated parameter names.
+- Use one ordered stage dispatcher. Retain the grid scheduling, scoring,
+  journal recovery, inspection and reporting code as opt-in facilities. Migrate
+  both shuffled grid studies and exercise equivalent routes in paired grid.
+- Give each logical grid evaluation one store independent of route. Convert
+  IDs and historical selections once, preserving original request and source
+  identities, scores, exact inputs, settings, reported metadata and exclusions.
+  Keep historical observations distinguishable without a permanent ID map.
+- The grid evaluator defines measurement identity. Operational differences
+  alone leave a repeat covered. Keep execution checks and provenance separate
+  from that decision. An independent rerun preserves both observations.
+- Replace the API-only plan with a medium plan over all 14 models. Use a
+  separate results directory for a controlled collection. There is no new
+  eligibility language. Preserve the seven-model and original historical views.
+- The generic CLI passes JSON parameters. Only the arithmetic handlers assign
+  meaning to `crystal` and `agent` in these studies. No preset abstraction.
 
 #### Earlier decisions and review boundaries
 
@@ -661,7 +639,7 @@ parameter mechanism and grid-owned equivalence rule.
 After implementation and verification, document `--param` and its handler
 context in the workflow and contributor guides. Put agent selection, grid
 eligibility, reruns, route checks and mixed-evidence examples in the grid
-experiment instructions. Keep the current user guides unchanged during review.
+experiment instructions. Check every maintained example after conversion.
 
 Maintain shared workflow and arithmetic product/technical specifications and
 requirements during each checkpoint. Keep the report fields, arithmetic
@@ -768,14 +746,16 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Reconcile isolated strict paper-depth prompts, reused batch ordinals and
   effort-specific answer keys against the four archived grade sets.
 - [ ] Review the recall studies and extended arithmetic results with the user.
-- [ ] Obtain explicit user confirmation of the agent selection and reuse revision.
-- [ ] Forward generic parameters and demonstrate an evaluator without model,
+- [x] Obtain explicit user confirmation of the agent selection and reuse revision.
+- [x] Forward generic parameters and demonstrate an evaluator without model,
   agent, effort or provider concepts.
-- [ ] Resolve grid configuration and agent overrides and establish measurement
+- [x] Resolve grid configuration and agent overrides and establish measurement
   compatibility before scheduling. Verify changed instructions and recovery.
-- [ ] Reconcile eligible legacy and new observations through inspection, merge
+- [x] Convert both shuffled studies to ordered stages, consolidate scored
+  exports once and regenerate the selection checksums and reports.
+- [x] Reconcile eligible legacy and new observations through inspection, merge
   and reports. Verify route disclosure and the unchanged pinned views.
-- [ ] Verify and document the contributor workflow before later migrations.
+- [x] Verify and document the contributor workflow before later migrations.
 - [ ] Migrate and reconcile the scaling studies and
   earlier grid presentations (batches 3 and 4). Include source-to-report comparisons.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
@@ -797,7 +777,7 @@ must work as a reader's first entry point; shared installation details can be li
   instruction, model, effort, presentation, key, scorer or additional repeat
   must not reuse an incompatible measurement. An independent rerun produces
   a second observation of one repeat. Recover interrupted work under the
-  original binding. Verify any confirmed restriction separately.
+  original binding. Verify a controlled rerun in a separate store.
 - **[AGB-009](../../benchmarks/arithmetic/specification/requirements.md#agb-009)**
   Merge complementary and overlapping observations, then rebuild standalone
   and summary reports without external configuration or journals. Check the
@@ -1004,8 +984,8 @@ must work as a reader's first entry point; shared installation details can be li
   replaceable `results/report/` directory alongside its durable scores and
   condition records. The public plan command dispatches the selected standalone
   report profile. Review the [default and alternate profiles](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/reports/),
-  [Luna report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium-flex/results/report/report.md)
-  and [Terra report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6.1-terra-medium-flex/results/report/report.md).
+  [Luna report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6-luna-medium/results/report/report.md)
+  and [Terra report](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/evaluations/gpt-6.1-terra-medium/results/report/report.md).
   The alternate Luna preview is `runs/task-240/2d-accuracy/gpt-6-luna-medium-flex/report.md`.
   The analysis stage reproduced the frozen grouping metric checksum. Real saved
   scores drive the tables and charts; no new model measurements were needed.
@@ -1302,7 +1282,7 @@ keeps its 77-prompt manifest, scores, schedule and comparison. The 80-prompt
 revision supplies the balanced 40, Sol 73, shared 37 and all 80 selections.
 The [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
 reuses 533 scored requests, including misses, leaving 66 missing requests and
-one cancelled Terra measurement. The [API-only plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json)
+one cancelled Terra measurement. The API-only plan in `6d38a90`
 reuses 280 explicit-medium answers. The seven further model conditions need
 280 submissions. The unmeasured GPT-5.6 API entries default to Standard.
 Availability on a contributor's account remains unknown. Review live scope
@@ -1344,3 +1324,36 @@ All 746 archived file checksums and all 3,181 selected private request records
 were verified. No hosted submissions, external publication or removal of
 original evidence took place. Human review, any additional coverage and the
 remaining scaling and earlier presentation studies stay open.
+
+### Ordered grid migration
+
+The user approved the simplification after reviewing the compatibility costs.
+`6d38a90` is the reference for the migration. Earlier notes about API-only
+coverage and route-specific IDs describe that checkpoint.
+
+The shared CLI passes JSON parameters to ordered stages. Both shuffled studies
+use the grid panel stage and the paired demonstration uses the same measurement
+revision. The combined and medium plans share stores. A replay of the original
+private archives reproduced every one of the 802 score records and both pinned
+selection files. Offline execution now finds 64 open medium measurements and 67
+open combined measurements. All 168 tests passed at this checkpoint, including
+cross-agent reruns, interrupted export, merging, overlap and original source
+checks. A local Crystal Lattice provider verified the actual tool restrictions,
+model and effort overrides. No hosted submissions were made.
+
+The [medium report](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/medium/report/report.md)
+uses 313 correct answers out of 496 scored repeats. The combined plan retains
+338 correct out of 533. The new [multi-agent config](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/crystal.json)
+loaded all three agents in the SDK. No live model or tier availability check
+was made. New agent selections have no implied restrictions on prior scores.
+The archived effort values remain requests, with effective effort unavailable.
+
+The baseline comparison covered 816 observations across the three grid studies
+and 25,651 rows of retained comparison and chart CSVs. Observation identity,
+original grades and numerical results matched. An isolated install without
+Git history, private inputs, credentials or Crystal Lattice reproduced the
+three prepared cohorts and reports with all 948 checked files unchanged.
+The source check verified 1,307 report input hashes. The CLI examples and
+handler contracts are in the [workflow guide](../../docs/benchmark-workflow.md#pass-evaluation-parameters)
+and [authoring guide](../../docs/development/creating-benchmarks.md#accept-per-invocation-values).
+Review the new comparison and the existing recall studies before batch 3.

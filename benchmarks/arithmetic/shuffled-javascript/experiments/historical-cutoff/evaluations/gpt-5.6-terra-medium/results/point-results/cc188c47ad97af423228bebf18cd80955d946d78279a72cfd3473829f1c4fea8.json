@@ -1,0 +1,80 @@
+{
+  "provenance": {
+    "evaluation": "gpt-5.6-terra-medium",
+    "plan_sha256": "ceaa2d51df5d486a547c92d5bf1526dad9c332d1f4aa62fca13cec3aa1e6cc74",
+    "samples_sha256": "7c0e1d331aa8c85e9f07e07d2cbf6275e2cf0259596be79fbbce1ab28a60a402",
+    "measurement_revision": "ef8d71cc6abc234387e36ee8b7171ee77372dd6cf273dbbbc0b3645ff195c7fc",
+    "run_stage": {
+      "use": "../stages/selection.py:evaluate",
+      "options": {
+        "omit": {
+          "below-start": [
+            "s3-k2-n3--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+          ]
+        }
+      }
+    },
+    "implementation_sha256": "a88ca86f1869fdf0f8c184606d5463a606e388dc8ee4a6d1e8c8cae51b232240"
+  },
+  "points": [
+    {
+      "sample_id": "s3-k2-n3--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s5-k1-n5--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n4--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n8--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n5--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s4-k1-n7--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s4-k1-n4--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s2-k1-n11--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    }
+  ]
+}

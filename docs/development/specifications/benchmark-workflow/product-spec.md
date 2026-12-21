@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-The [requirements](requirements.md) track delivery and verification. [Invocation parameters](#evaluation-parameters) and [grid-specific matching](../../../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse) are proposed changes awaiting implementation. [BWF-024](requirements.md#bwf-024)
+The [requirements](requirements.md) track delivery and verification.
 
 ## Concepts and ownership
 
@@ -27,14 +27,14 @@ Version 1 plan, experiment, evaluation and comparison documents have an `id` and
 | Document | Fields interpreted by the workflow |
 | --- | --- |
 | Plan | `experiment` references the study. `evaluations` maps explicit IDs to evaluation files. A file joins a plan only through this mapping. An empty mapping permits preparation alone. `comparison` can reference a default comparison. |
-| Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. |
+| Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. A benchmark can provide `inspection.use` for coverage inspection. |
 | Generation | `stages` is an ordered list. Other input keys and their structure belong to the author. With `stages: []`, preparation performs no transformation and evaluation consumes the original configuration. |
 | Evaluation | The `id` matches the plan key. `title` supplies the display name. Its ordered `stages` define the procedure. An optional `merge` declaration selects the handler for combining independently stored results. Model, agent, scoring and execution settings depend on the handlers selected. |
 | Comparison | `experiment` identifies the study. Its optional `reports` list declares independent readers of the saved evidence. Selection of specific scored runs and samples is part of the scored comparison facility. |
 
 ### Trust and external effects
 
-A `use` reference can load an installed Python module or a local Python file. Configurations, profiles, and referenced code require the same trust as a Python program run by the caller. The workflow provides no sandbox. An offline operation may execute Python and access local files. The no-provider-call guarantees below assume conforming handlers. Inspection of ordered generation and evaluation stages reads declarations without running handlers. Frozen-prompt inspection can run an evaluator’s classification logic when a saved classification is absent. Report generation runs the selected reporter.
+A `use` reference can load an installed Python module or a local Python file. Configurations, profiles, and referenced code require the same trust as a Python program run by the caller. The workflow provides no sandbox. An offline operation may execute Python and access local files. The no-provider-call guarantees below assume conforming handlers. Structural inspection reads declarations without running handlers. An optional `inspection.use` can execute trusted Python to inspect coverage. The grid inspector can run classification logic when a saved classification is absent. Report generation runs the selected reporter.
 
 <a id="obtain-fresh-measurements"></a>
 <a id="use-separate-output-locations"></a>
@@ -88,7 +88,7 @@ The runner creates or reuses the selected directory. A handler controls its file
 
 ### Handler interface
 
-The invocation is `handler(ctx, **options)`. An artifact-producing handler may return `None`. Files can have any format and nesting. A raised exception fails the operation and stops the sequence. A successful return establishes that the handler ran successfully. Only an evaluator can establish which measurements are complete.
+The stage invocation is `handler(ctx, **options)`. An artifact-producing handler may return `None`. Files can have any format and nesting. A raised exception fails the operation and stops the sequence. A successful return establishes that the handler ran successfully. Only an evaluator can establish which measurements are complete.
 
 | Context member | Meaning |
 | --- | --- |
@@ -106,13 +106,17 @@ An evaluation stage also receives the following members. Its `use` and paths pas
 | `ctx.evaluation_config` | The selected evaluation document, including its `id`, `title`, ordered declarations and any handler-owned settings. |
 | `ctx.results_dir` | The resolved results root for this evaluation. `ctx.output_dir` is the stage’s directory beneath it. |
 | `ctx.run_dir` | The resolved disposable plan workspace. A stage can create it if required. Resolving the path alone creates no run journal. |
+| `ctx.plan` | The resolved ordered plan with the selected evaluation declarations, plan path and shared generation workflow. |
+| `ctx.parameters` | Invocation parameters supplied to `execute`, separate from stage options. |
 | `ctx.remaining` | Boolean set by `execute --remaining`. The handler decides which work remains and what earlier evidence can be reused. |
 
-An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. Structural inspection does not run handlers or infer trial completion. Optional evaluator-specific coverage inspection remains open.
+An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. Structural inspection does not run handlers or infer trial completion. A declared inspector may additionally calculate coverage.
+
+An evaluation handler can return `StageResult(summary, failed=False)` from `recallbench.workflow_evaluation`. The JSON-compatible summary appears under the stage’s `result`. `failed=True` marks that stage and causes a nonzero command exit after the recorded results are printed. Returning no summary is valid.
 
 ### Evaluation parameters
 
-`benchmark-workflow execute --plan PLAN --param NAME=JSON` supplies an invocation parameter. The option is repeatable for multiple names and works with `--evaluation` and `--remaining`. Each selected evaluation handler receives the mapping as `ctx.parameters`, empty when no parameters are supplied. A value retains its JSON type. For example, `--param 'device="cpu"' --param 'threads=8'` supplies a string and a number to a handler that accepts those names.
+`benchmark-workflow execute --plan PLAN --param NAME=JSON` supplies an invocation parameter. The option is repeatable for multiple names and works with `--evaluation` and `--remaining`. Each selected evaluation handler receives the mapping as `ctx.parameters`, empty when no parameters are supplied. Names must be nonempty and distinct. A value retains its JSON type. For example, `--param 'device="cpu"' --param 'threads=8'` supplies a string and a number to a handler that accepts those names.
 
 Parameters are separate from the stage’s `options` and the stored configuration. The handler defines accepted names, precedence, validation, measurement equivalence and completion. A report interprets saved evidence under its own contract. No parameter name has a workflow-wide meaning. The [arithmetic selection contract](../../../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse) is one application. [BWF-024](requirements.md#bwf-024)
 
@@ -135,7 +139,7 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 
 | Operation | Effect |
 | --- | --- |
-| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and named report directories without invoking handlers. Includes the default comparison when configured. `--comparison FILE` selects a different comparison for inspection. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
+| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and named report directories without invoking producers. A configured inspector can supply evaluation-specific coverage. Structural inspection includes the default comparison when configured. `--comparison FILE` selects a different comparison for inspection. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
 | `prepare --plan PLAN` | Runs generation in order. With an empty list it creates no stage artifacts. |
 | `execute --plan PLAN --evaluation ID` | Runs only the selected evaluation’s declared stages. The selector may be repeated. With no selector, all plan entries run. Preparation and reports are separate operations. The returned `evaluations` map identifies the dispatched stages and output paths. |
 | `execute --plan PLAN --through STAGE` | Runs the declared stages from the start through the named stage, inclusive. The ID must exist in every selected evaluation before dispatch begins. The result describes only the dispatched prefix. A prefix can include paid work if any included handler submits requests. |
@@ -145,7 +149,9 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 | `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. Its `experiment` reference must resolve to the plan’s experiment file. |
 | `report --plan PLAN --report REPORT` | Selects a named report on the default comparison referenced by `plan.comparison`. |
 
-For an ordered evaluation, the basic `execute` command invokes the selected sequence on each call. The other frozen-prompt modes `--new-run`, `--replace`, `--retry-unscored` and `--prepare-only` remain specific to that workflow. `--through` applies to ordered evaluations. CLI progress goes to standard error. A successful `execute` prints its JSON result on standard output.
+`execute` invokes each selected evaluation’s sequence. `--through` stops at the requested stage. Progress goes to standard error. The CLI result is JSON on standard output.
+
+An experiment may declare an `inspection` object with a `use` reference relative to the experiment. `inspect` passes the ordered plan, `evaluation_ids`, `execution_path`, `comparison_path` and `parameters` to that callable. The plan exposes resolved evaluation paths, generation configuration and document hashes. The inspector returns a JSON object with `files` and `evaluations`. Inspection makes no model requests. `--param` on `inspect` applies to plans with a configured inspector. Other plans use structural inspection.
 
 `--stage` and `--comparison` are mutually exclusive. The named report selector resolves within one owner. A missing owner or report fails without invoking a producer. `--profile`, `--run`, `--evaluation` and `--with-summary` belong to the separate scored profile commands and cannot accompany `--report`. Successful named reporting returns the selected `report` ID and its resolved `output_dir`.
 
@@ -240,7 +246,7 @@ The table definition below and the [JavaScript definition](../../../../benchmark
   "version": 1,
   "kind": "evaluation",
   "id": "table-medium",
-  "title": "GPT-6 Luna · medium · positional table (API · Flex)",
+  "title": "GPT-6 Luna · medium · positional table",
   "conditions": {
     "model": "gpt-6-luna",
     "effort": "medium"
@@ -250,17 +256,14 @@ The table definition below and the [JavaScript definition](../../../../benchmark
     "agent": "api-flex-reason",
     "overrides": {
       "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "enable_flex_processing": true
+      "reasoning_effort": "medium"
     }
   },
   "execution": {
     "repeats": 1,
     "concurrency": 1,
     "requests_per_minute": 60,
-    "timeout_seconds": 900,
-    "expected_auth_mode": "api",
-    "expected_service_tier": "flex"
+    "timeout_seconds": 900
   },
   "stages": [
     {
@@ -412,22 +415,22 @@ The adapter supplies `crystal`, `agent`, `model`, `effort`, `overrides`, `repeat
 
 ### Single-prompt measurements in ordered stages
 
-The optional `PromptMeasurement` facility connects a rendered sample to the shared Crystal Lattice runtime and grader. The evaluation supplies the model condition, runtime, execution settings and `scoring.grader`. `PromptMeasurement.from_sample(ctx, sample)` consumes `id`, `prompt`, `prompt_sha256`, `input_sha256`, `presentation` and `answer`. Only the rendered prompt is sent as the model's task. The reference answer stays with the grader.
+The optional `PromptMeasurement` facility connects a rendered sample to the shared Crystal Lattice runtime and grader. The evaluation supplies the model condition, runtime, execution settings and `scoring.grader`. `PromptMeasurement.from_sample(ctx, sample, identity=identity, provenance=provenance)` consumes `id`, `prompt`, `prompt_sha256`, `input_sha256`, `presentation` and `answer`. The caller supplies `identity(condition)`, returning a measurement revision, and `provenance(condition, grader_path)`, returning the publishable record. Only the rendered prompt is sent as the model's task. The reference answer stays with the grader.
 
 `collect()` submits the selected repeats and records allowlisted observations. `export_scores()` grades journaled responses, exports scored attempts and records the condition revision. Each observation and corresponding score share one attempt ID. Their token and cost fields describe the same request and count once. Missing cost or observed effort remains unavailable. An operational failure is retained as an unscored attempt and reported as a failed operation. A successful score export releases the dependency on disposable run storage. [Request accounting](requirements.md#bwf-022) · [Recovery](requirements.md#bwf-003)
 
 ### Command interface and measurement lifecycle
 
-For frozen prompts, `inspect --plan PLAN` returns resolved conditions, targets and missing measurements. `--evaluation ID`, `--execution FILE` or `--comparison FILE` narrows inspection. Hosted submissions require access to the configured agent. The execution modes differ in their treatment of earlier attempts.
+For the shuffled grid panel, `inspect --plan PLAN` returns resolved conditions, targets and missing measurements. `--evaluation ID`, `--execution FILE` or `--comparison FILE` narrows inspection. Hosted submissions require access to the configured agent. The following parameters belong to that evaluator. Independent, replacement, retry, preparation and remaining modes are mutually exclusive.
 
 | Operation after `benchmark-workflow` | Selection and observable effect |
 | --- | --- |
 | `execute --plan PLAN` | Starts or resumes the invocation. After recovery of any pending batch it submits compatible missing work that has no attempt in the current invocation. |
 | `execute --plan PLAN --remaining` | Fills every missing compatible measurement in the selection, including operationally unscored gaps. A scored incorrect answer completes a repeat. A complete selection generates zero submissions. |
-| `execute --plan PLAN --retry-unscored` | Retries eligible unscored attempts and preserves their history. |
-| `execute --plan PLAN --new-run` | Appends independent observations under a fresh invocation ID, including previously completed points. |
-| `execute --plan PLAN --evaluation ID --replace OBSERVATION_ID` | A scored replacement supersedes the designated observation. Both remain inspectable. |
-| `execute --plan PLAN --prepare-only` | Saves evaluator classifications without provider calls. This operation concerns the selection of measurement points. The separate `prepare` command runs ordered generation. |
+| `execute --plan PLAN --param retry_unscored=true` | Retries eligible unscored attempts and preserves their history. |
+| `execute --plan PLAN --param new_run=true` | Appends independent observations under a fresh invocation ID, including previously completed points. |
+| `execute --plan PLAN --evaluation ID --param 'replace="OBSERVATION_ID"'` | A scored replacement supersedes the designated observation. Both remain inspectable. |
+| `execute --plan PLAN --param prepare_only=true` | Saves evaluator classifications without provider calls. This operation concerns the selection of measurement points. The separate `prepare` command runs ordered generation. |
 
 `--evaluation ID` restricts execution to plan entries. Increasing repeat targets or adding instances requests only additional compatible coverage. Changed answer keys or measured conditions can require new observations. Relabeling an evaluation or editing report groupings preserves compatible measurements. Concurrent runs filling gaps in the same score destination avoid duplicate submissions. An interrupted export is recoverable. [BWF-003](requirements.md#bwf-003) · [BWF-013](requirements.md#bwf-013)
 
@@ -439,7 +442,7 @@ The operation preserves original observations and their invocation IDs. Identica
 
 | Evidence format | Compatibility and coverage |
 | --- | --- |
-| Frozen-prompt scores | The evaluator determines compatible measured conditions. The default matcher requires the full runtime and scoring revision, model, effort and exact prompt and answer hashes. A benchmark can use its own equivalence rule while retaining each observation’s execution provenance. Attempt and replacement identities survive. The current saved point classifications are merged separately when the selected evaluation uses them. |
+| Frozen-prompt scores | The evaluator determines compatible measured conditions. The grid panel checks its measurement revision, presentation, model, effort and exact prompt and answer hashes. Each observation retains its execution provenance. Attempt and replacement identities survive. The current saved point classifications are merged separately when the selected evaluation uses them. |
 | Paired-grid example | The grid handler verifies the shared puzzle, rendered bytes and version, presentation, request observations and matching scores. Each evaluation needs its own destination for the fixed artifact names. |
 | Batched-recall example | The recall handler reconciles request keys, ordered item grades, usage, batch and evaluation identity. Complementary sources must together cover all repeats of the original batch. |
 
@@ -449,7 +452,7 @@ The separate `benchmark-workflow import --config WORKFLOW --workspace DIR --from
 
 ### Files after execution
 
-A frozen-prompt run that exports measurements produces the following entries under the default roots. Placeholders denote IDs from the plan or completed execution. Files listed under the batch are local recovery artifacts.
+A shuffled grid panel run that exports measurements produces the following entries under the default roots. Placeholders denote IDs from the plan or completed execution. Files listed under the batch are local recovery artifacts.
 
 ```text
 <experiment>/
@@ -459,12 +462,14 @@ A frozen-prompt run that exports measurements produces the following entries und
     point-results/<revision>.json     only for an evaluator that exports classifications
   runs/<plan-id>/
     execution.json                    current invocation and participating evaluations
-    <invocation-id>/<evaluation-id>/<batch-id>/
-      invocation.json                 resolved settings for this batch
-      selection.json                  selected instance IDs
-      samples.lock.json               local copy of the frozen input
-      requests.jsonl                  private request and response journal
-      scores.json                     this batch's local scored rows
+    <evaluation-id>/<destination-hash>/
+      execution.json                  per-evaluation recovery state
+      <invocation-id>/<batch-id>/
+        invocation.json               resolved settings for this batch
+        selection.json                  selected instance IDs
+        samples.lock.json               local copy of the frozen input
+        requests.jsonl                  private request and response journal
+        scores.json                     this batch's local scored rows
 ```
 
 `evaluations/<evaluation-id>/results/scores.json` accumulates measured attempts across invocations. Each row identifies the evaluation, invocation, input, repeat, attempt, outcome and its revision in `conditions.json`. When present, `point-results/` stores evaluator classifications separately. Offline reports and subsequent coverage checks read the durable results. An interrupted invocation uses its local workspace for recovery. The complete `runs/` tree is disposable after export. Raw messages and journals remain private. [Durable results](requirements.md#bwf-004)
@@ -489,11 +494,11 @@ When several evaluations resolve to one results directory, their standalone repo
 
 ### Example — published arithmetic pilot
 
-The example plan is `benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json`. `benchmark-workflow report --plan PLAN --with-summary` produces its pinned comparison at `comparisons/luna-terra/report/report.md` beneath the experiment. For `--evaluation gpt-6-luna-medium-flex --profile PROFILE --output preview`, the pilot's `reports/measured-accuracy.json` profile produces `preview/gpt-6-luna-medium-flex/report.md`. The example selects `api-flex-reason` from the evaluation’s `crystal.json`. Its published configuration supplies the model, reasoning effort and Flex overrides. The pilot uses Python 3.10+ and the `plots` package extra. Hosted measurements additionally require its Crystal Lattice plugins and `OPENAI_API_KEY`. These prerequisites and selections are scoped to this example. [Pilot plan](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json) · [Installation and runnable examples](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) · [Hosted setup](../../../../docs/crystal-lattice.md)
+The example plan is `benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json`. `benchmark-workflow report --plan PLAN --with-summary` produces its pinned comparison at `comparisons/luna-terra/report/report.md` beneath the experiment. For `--evaluation gpt-6-luna-medium --profile PROFILE --output preview`, the pilot's `reports/measured-accuracy.json` profile produces `preview/gpt-6-luna-medium/report.md`. The example selects `api-flex-reason` from the evaluation’s `crystal.json`. Its evaluation supplies the model and effort overrides. Its agent selects Flex. The pilot uses Python 3.10+ and the `plots` package extra. Hosted measurements additionally require its Crystal Lattice plugins and `OPENAI_API_KEY`. These prerequisites and selections are scoped to this example. [Pilot plan](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json) · [Installation and runnable examples](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) · [Hosted setup](../../../../docs/crystal-lattice.md)
 
 ## Configurable reports
 
-A profile chooses what readers see without changing the saved evidence. The frozen-prompt adapter selects `reports.per_model` for each evaluation and `reports.summary` for the comparison. Each profile selects its own `stages.report.use` callable. The configured reporter owns its `options`, including metric IDs, visible labels, charts, scales, grouping roles, titles, and commentary. A calculation-dependent finding is recomputed from the selected measurements. A static note remains author text. Per-model and summary choices are independent. [Report profiles](requirements.md#bwf-009) · [Interpretable statistics](requirements.md#bwf-006)
+A profile chooses what readers see without changing the saved evidence. The grid panel selects `reports.per_model` for each evaluation and `reports.summary` for the comparison. Each profile selects its own `stages.report.use` callable. The configured reporter owns its `options`, including metric IDs, visible labels, charts, scales, grouping roles, titles, and commentary. A calculation-dependent finding is recomputed from the selected measurements. A static note remains author text. Per-model and summary choices are independent. [Report profiles](requirements.md#bwf-009) · [Interpretable statistics](requirements.md#bwf-006)
 
 The frozen cohort includes skipped points. In `groups.json`, a dimension can identify workload bands and a second dimension experimental directions. For example, an integer workload band `[8,24)` includes values 8 through 23. A report can show one table per direction and one row per band. One instance may appear in multiple tables. Overall totals count the instance once. Attempts retain their own identities. Backfilling metrics leaves frozen membership intact until a different grouping revision is selected. [Frozen membership](requirements.md#bwf-010)
 

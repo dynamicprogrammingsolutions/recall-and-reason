@@ -2,13 +2,13 @@
 
 import csv
 import json
-from importlib.util import find_spec
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from importlib.util import find_spec
+from pathlib import Path
 from unittest.mock import patch
 
 from recallbench.runner import json_write
@@ -19,9 +19,9 @@ PILOT = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 )
-LUNA = "gpt-6-luna-medium-flex"
-TERRA = "gpt-6.1-terra-medium-flex"
-ASTRA = "gpt-6-astra-medium-flex"
+LUNA = "gpt-6-luna-medium"
+TERRA = "gpt-6.1-terra-medium"
+ASTRA = "gpt-6-astra-medium"
 
 
 def records(path):

@@ -1,0 +1,15 @@
+evaluation,model,scheduled,unscheduled,no_attempt,requested_effort,recorded_routes,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,cost_attempts
+gpt-6-luna-medium,gpt-6-luna,40,0,12,medium,chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.,10,28,0,0.35714285714285715,973.0,28,483.4,10,0.01879769999999999983,28,28,28
+gpt-5.6-luna-medium,gpt-5.6-luna,40,0,21,medium,chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.,10,19,0,0.5263157894736842,1693.1052631578948,19,949.8,10,0.04266099999999999875,19,19,19
+gpt-5.6-terra-medium,gpt-5.6-terra,40,0,7,medium,"chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",10,32,1,0.3125,2638.5,32,2077.2,10,1.253112,32,33,33
+gpt-6.1-terra-medium,gpt-6.1-terra,40,0,14,medium,chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.,13,26,0,0.5,503.53846153846155,26,676.4615384615385,13,0.125820,26,26,26
+gpt-5.6-sol-medium,gpt-5.6-sol,40,0,3,medium,chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.,25,37,0,0.6756756756756757,3608.891891891892,37,2742.88,25,3.171820,37,37,37
+gpt-6.1-sol-medium,gpt-6.1-sol,40,0,3,medium,chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.,30,37,0,0.8108108108108109,1976.027027027027,37,1458.7666666666667,30,0.981750,37,37,37
+gpt-6.2-sol-medium,gpt-6.2-sol,40,0,3,medium,chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.,16,37,0,0.43243243243243246,1369.0,37,319.8125,16,0.757150,37,37,37
+gpt-5.2-medium,gpt-5.2,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,35,40,0,0.875,8612.65,40,7861.457142857143,35,2.536683625,40,40,40
+gpt-5.4-medium,gpt-5.4,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,31,40,0,0.775,11298.65,40,8810.677419354839,31,3.56631875,40,40,40
+gpt-5.4-mini-medium,gpt-5.4-mini,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,17,40,0,0.425,9450.175,40,2924.8823529411766,17,0.903532875,40,40,40
+gpt-5.5-medium,gpt-5.5,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,26,40,0,0.65,6796.125,40,4468.576923076923,26,4.4311225,40,40,40
+gpt-6-sol-medium,gpt-6-sol,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,24,40,0,0.6,3738.275,40,1485.2916666666667,24,0.92109800,40,40,40
+gpt-6-astra-medium,gpt-6-astra,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,35,40,0,0.875,2327.4,40,2241.6,35,3.19469000,40,40,40
+gpt-6.2-astra-medium,gpt-6.2-astra,40,0,0,medium,api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.,31,40,0,0.775,1163.45,40,661.5806451612904,31,3.248176,40,40,40

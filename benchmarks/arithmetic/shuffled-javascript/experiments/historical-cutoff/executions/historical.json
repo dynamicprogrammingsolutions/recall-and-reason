@@ -3,19 +3,19 @@
   "kind": "plan-execution",
   "id": "historical",
   "plan": "../plans/cutoff.json",
-  "plan_sha256": "6bc7f3eb99cd970ec957add952d7c508b94422cd1da55941bb643cd9de046ce6",
+  "plan_sha256": "ceaa2d51df5d486a547c92d5bf1526dad9c332d1f4aa62fca13cec3aa1e6cc74",
   "runs": {
-    "gpt-6-luna-medium-chatgpt": [
+    "gpt-6-luna-medium": [
       "loop-js-luna-medium",
       "loop-js-luna-medium-low",
       "lower"
     ],
-    "gpt-5.6-luna-medium-chatgpt": [
+    "gpt-5.6-luna-medium": [
       "lower",
       "upper-1",
       "upper-2"
     ],
-    "gpt-5.6-terra-medium-chatgpt": [
+    "gpt-5.6-terra-medium": [
       "lower",
       "upper-1",
       "upper-2",
@@ -25,7 +25,7 @@
       "upper-6",
       "upper-7"
     ],
-    "gpt-6.1-terra-medium-chatgpt": [
+    "gpt-6.1-terra-medium": [
       "lower",
       "upper-1",
       "upper-2",
@@ -51,38 +51,38 @@
   "samples_sha256": "7c0e1d331aa8c85e9f07e07d2cbf6275e2cf0259596be79fbbce1ab28a60a402",
   "groups_sha256": "c169bbadd9198d589ea181b037ecc2a736d34a8c05d6bd54115fe2632b8fb61f",
   "exports": {
-    "gpt-6-luna-medium-chatgpt": {
+    "gpt-6-luna-medium": {
       "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
-      "evaluation_sha256": "9ae543575e154b3640829f097c6cb5143adc9a45c796110645c8305262399e78",
+      "evaluation_sha256": "502ed5c79bd3236f19b3bd062f1cb60b79ccec4459a5ac2687825d4cd8909f12",
       "observations": 62,
-      "observations_sha256": "e50aa2da0b7b19bfc4f55b9683b7619e663c0e81cee3e037e5da6789a3ff2dba",
-      "scores_sha256": "4f12fc814dc616b8c4c7a42fcb68e680423f712cac6a0277bdc87cb554a53455"
+      "observations_sha256": "5c31eb068882025a23c339f024e00425aef05fdb3b7d7532b1c665d2e95d4086",
+      "scores_sha256": "e10cb0d75e25647875f71bcad639f48ba94d02dabedede28757db5725ebafb82"
     },
-    "gpt-5.6-luna-medium-chatgpt": {
+    "gpt-5.6-luna-medium": {
       "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
-      "evaluation_sha256": "330fb9788a191cb101f1d381de26a24d50ac74e0930b130606f9d395201e48e6",
+      "evaluation_sha256": "58ee783ad0ebf6368c1e3aa22a8d36b9354836ece7107c687fa8af8e08536a3e",
       "observations": 44,
-      "observations_sha256": "3593ec7f3dc1ddfbdb8119b305dc32dd94579e215dd5829e2d9b149a2ab0698d",
-      "scores_sha256": "c5bb100bce2d2df8fc06edaba325f1583bdb81548c7346874d367a70358fae5e"
+      "observations_sha256": "49b2c9a4a0560bdde678d40a236402e407f390b3e7585386d154653512a12cf3",
+      "scores_sha256": "a47dba056317d7271e63a06e45f490912b6789e335fc840dc5ca149b7f5f2506"
     },
-    "gpt-5.6-terra-medium-chatgpt": {
+    "gpt-5.6-terra-medium": {
       "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
-      "evaluation_sha256": "c1ac937a9f00f1bbc88be5c895d2b75117c75396665729b0c39923ae752c1a42",
+      "evaluation_sha256": "db8fbb0ba247c86cb519812e0230d25110d7f8588734be26d81676565371690d",
       "observations": 67,
-      "observations_sha256": "58373b4b34d35c1023df4ae9f65adad06c841b6d05589e1ba9270dc7f92dea30",
-      "scores_sha256": "e0eea8dfd67c945248fb0e1f8c8b5e3d686abb60ed39c73d84cb78b1a177c974"
+      "observations_sha256": "d3928463d5068ca96a56b6f33028faf1ed3432969500da15812eed1d87114484",
+      "scores_sha256": "97da7129c7692be22c59404ac550ad14e4809e1e34e68fc837c8e7a3ef0ff575"
     },
-    "gpt-6.1-terra-medium-chatgpt": {
+    "gpt-6.1-terra-medium": {
       "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
-      "evaluation_sha256": "e048a2612d2f1d69fa07bfa5e2fba6481d9eaed3bdf864698682982b0e27f3dc",
+      "evaluation_sha256": "ceda5402b77580264659f585e684239a23a127d7f8290161d6db998bd9d560da",
       "observations": 57,
-      "observations_sha256": "b7e5877b4706848e2a7b936b838c88de3fc97ee2dfc2f41923971249930c772c",
-      "scores_sha256": "f14bf45e48ccb65ece53bba4829c7d5ae268af9dacd3cbc8eb5b8d0783ce4987"
+      "observations_sha256": "d1e92cd92a2be2eb18fbdd0dbcb5f9ad89b4a99ef0ed315e3ca30dff3a489a73",
+      "scores_sha256": "9509398d382b86dce6bf33438ae89e95c905380ab1369ffcb10a516bd60992f6"
     }
   },
   "sources": [
     {
-      "evaluation": "gpt-6-luna-medium-chatgpt",
+      "evaluation": "gpt-6-luna-medium",
       "invocation": "loop-js-luna-medium",
       "source": "results/grid-work/loop-js-luna-medium",
       "selected": 32,
@@ -97,7 +97,7 @@
       }
     },
     {
-      "evaluation": "gpt-6-luna-medium-chatgpt",
+      "evaluation": "gpt-6-luna-medium",
       "invocation": "loop-js-luna-medium-low",
       "source": "results/grid-work/loop-js-luna-medium-low",
       "selected": 21,
@@ -112,7 +112,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-luna-medium-chatgpt",
+      "evaluation": "gpt-5.6-luna-medium",
       "invocation": "lower",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-luna/lower",
       "selected": 30,
@@ -127,7 +127,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-luna-medium-chatgpt",
+      "evaluation": "gpt-5.6-luna-medium",
       "invocation": "upper-1",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-luna/upper-1",
       "selected": 6,
@@ -142,7 +142,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-luna-medium-chatgpt",
+      "evaluation": "gpt-5.6-luna-medium",
       "invocation": "upper-2",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-luna/upper-2",
       "selected": 8,
@@ -157,7 +157,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "lower",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/lower",
       "selected": 20,
@@ -172,7 +172,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-1",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-1",
       "selected": 6,
@@ -187,7 +187,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-2",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-2",
       "selected": 8,
@@ -202,7 +202,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-3",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-3",
       "selected": 9,
@@ -217,7 +217,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-4",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-4",
       "selected": 9,
@@ -232,7 +232,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-5",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-5",
       "selected": 5,
@@ -247,7 +247,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-6",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-6",
       "selected": 5,
@@ -262,7 +262,7 @@
       }
     },
     {
-      "evaluation": "gpt-5.6-terra-medium-chatgpt",
+      "evaluation": "gpt-5.6-terra-medium",
       "invocation": "upper-7",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-5.6-terra/upper-7",
       "selected": 5,
@@ -277,7 +277,7 @@
       }
     },
     {
-      "evaluation": "gpt-6-luna-medium-chatgpt",
+      "evaluation": "gpt-6-luna-medium",
       "invocation": "lower",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6-luna/lower",
       "selected": 9,
@@ -292,7 +292,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "lower",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/lower",
       "selected": 20,
@@ -307,7 +307,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "upper-1",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/upper-1",
       "selected": 6,
@@ -322,7 +322,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "upper-2",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/upper-2",
       "selected": 8,
@@ -337,7 +337,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "upper-3",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/upper-3",
       "selected": 9,
@@ -352,7 +352,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "upper-4",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/upper-4",
       "selected": 9,
@@ -367,7 +367,7 @@
       }
     },
     {
-      "evaluation": "gpt-6.1-terra-medium-chatgpt",
+      "evaluation": "gpt-6.1-terra-medium",
       "invocation": "upper-5",
       "source": "results/grid-work/loop-js-cutoff-models-medium/runs/gpt-6.1-terra/upper-5",
       "selected": 5,

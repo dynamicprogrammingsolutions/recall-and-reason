@@ -11,8 +11,8 @@
     "unit": "one frozen prompt per panel",
     "source": "open-formulas.csv",
     "panels": [
-      "gpt-6-luna-medium-flex",
-      "gpt-6-sol-medium-flex"
+      "gpt-6-luna-medium",
+      "gpt-6-sol-medium"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -20,8 +20,10 @@
     "panel_dimension": null,
     "interpretation": "Each circle is one prompt. Mean open formulas divides cumulative open formulas by traced calculations. The raw product is cumulative open formulas weighted by effective/traced work.",
     "condition_revisions": {
-      "gpt-6-luna-medium-flex": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
-      "gpt-6-sol-medium-flex": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+      "gpt-6-luna-medium": [
+        "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614"
+      ],
+      "gpt-6-sol-medium": []
     }
   }
 ]

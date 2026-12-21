@@ -1,5 +1,5 @@
 evaluation,model,scheduled,unscheduled,no_attempt,requested_effort,recorded_routes,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,cost_attempts
-gpt-5.6-sol-medium-chatgpt,gpt-5.6-sol,73,0,0,medium,Recorded routes by observation are chatgpt / default (73).,55,73,0,0.7534246575342466,3174.931506849315,73,2407.0363636363636,55,5.420872,73,73,73
-gpt-6.1-sol-medium-chatgpt,gpt-6.1-sol,73,0,0,medium,Recorded routes by observation are chatgpt / default (73).,60,73,0,0.821917808219178,1549.1917808219177,73,1150.55,60,1.523646,73,73,73
-gpt-6.2-sol-medium-chatgpt,gpt-6.2-sol · medium,73,0,0,medium,Recorded routes by observation are chatgpt / default (73).,35,73,0,0.4794520547945205,1099.150684931507,73,399.3142857142857,35,1.195096,73,73,73
-gpt-6.2-sol-xhigh-standard,gpt-6.2-sol · xhigh,73,0,0,xhigh,Recorded routes by observation are api / default (73).,54,73,0,0.7397260273972602,4141.917808219178,73,2406.759259259259,54,3.5045270,73,73,73
+gpt-5.6-sol-medium,gpt-5.6-sol,73,0,0,medium,chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.,55,73,0,0.7534246575342466,3174.931506849315,73,2407.0363636363636,55,5.420872,73,73,73
+gpt-6.1-sol-medium,gpt-6.1-sol,73,0,0,medium,chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.,60,73,0,0.821917808219178,1549.1917808219177,73,1150.55,60,1.523646,73,73,73
+gpt-6.2-sol-medium,gpt-6.2-sol · medium,73,0,0,medium,chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.,35,73,0,0.4794520547945205,1099.150684931507,73,399.3142857142857,35,1.195096,73,73,73
+gpt-6.2-sol-xhigh,gpt-6.2-sol · xhigh,73,0,0,xhigh,api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.,54,73,0,0.7397260273972602,4141.917808219178,73,2406.759259259259,54,3.5045270,73,73,73

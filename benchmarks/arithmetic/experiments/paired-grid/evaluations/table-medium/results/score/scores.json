@@ -26,6 +26,7 @@
     "condition_revision": "11e9d45b34b1afdffbcbbba76f8e6fd1d0279ff54b3b4dbc8415060004e6c614",
     "answer_sha256": "efba0f45fc2d5898d67897abb83ffbeeb15d8dd24f40ea747a86b8a40d08cc02",
     "presentation": "shuffled-table",
-    "input_sha256": "73e936f123fa33e185bb6fa1ffd80b3f3082380ff572ed54492bc74ea26dc21c"
+    "input_sha256": "73e936f123fa33e185bb6fa1ffd80b3f3082380ff572ed54492bc74ea26dc21c",
+    "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564"
   }
 ]

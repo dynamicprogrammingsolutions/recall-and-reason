@@ -1,29 +1,44 @@
-# Seven original explicit-medium evaluations
+# Seven original medium evaluations
 
 **199/280 correct** across 7 evaluations · 0 unscored · 40 frozen shuffled JavaScript prompts.
 
 0 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
 
-The seven explicit-medium API evaluations use the same five prompts in each of eight effective-work bands.
+These seven models share the same five prompts in each of eight effective-work bands. Their original measurements used the corrected explicit-medium API runs.
 
 ## Coverage and measured results
 
 | Evaluation | Prompts attempted | No attempt | Correct / scored | Unscored | Reasoning correct / all | Estimated cost (coverage) |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-5.2 · medium (API · explicit effort · Flex) | 40 | 0 | 35/40 | 0 | 7,861 / 8,613 (n=35/40) | $2.5367 (40/40) |
-| gpt-5.4 · medium (API · explicit effort · Flex) | 40 | 0 | 31/40 | 0 | 8,811 / 11,299 (n=31/40) | $3.5663 (40/40) |
-| gpt-5.4-mini · medium (API · explicit effort · Flex) | 40 | 0 | 17/40 | 0 | 2,925 / 9,450 (n=17/40) | $0.9035 (40/40) |
-| gpt-5.5 · medium (API · explicit effort · Flex) | 40 | 0 | 26/40 | 0 | 4,469 / 6,796 (n=26/40) | $4.4311 (40/40) |
-| gpt-6-sol · medium (API · explicit effort · Flex) | 40 | 0 | 24/40 | 0 | 1,485 / 3,738 (n=24/40) | $0.9211 (40/40) |
-| gpt-6-astra · medium (API · explicit effort · Flex) | 40 | 0 | 35/40 | 0 | 2,242 / 2,327 (n=35/40) | $3.1947 (40/40) |
-| gpt-6.2-astra · medium (API · explicit effort · Standard) | 40 | 0 | 31/40 | 0 | 662 / 1,163 (n=31/40) | $3.2482 (40/40) |
+| GPT-5.2 · medium | 40 | 0 | 35/40 | 0 | 7,861 / 8,613 (n=35/40) | $2.5367 (40/40) |
+| GPT-5.4 · medium | 40 | 0 | 31/40 | 0 | 8,811 / 11,299 (n=31/40) | $3.5663 (40/40) |
+| GPT-5.4 mini · medium | 40 | 0 | 17/40 | 0 | 2,925 / 9,450 (n=17/40) | $0.9035 (40/40) |
+| GPT-5.5 · medium | 40 | 0 | 26/40 | 0 | 4,469 / 6,796 (n=26/40) | $4.4311 (40/40) |
+| GPT-6 Sol · medium | 40 | 0 | 24/40 | 0 | 1,485 / 3,738 (n=24/40) | $0.9211 (40/40) |
+| GPT-6 Astra · medium | 40 | 0 | 35/40 | 0 | 2,242 / 2,327 (n=35/40) | $3.1947 (40/40) |
+| GPT-6.2 Astra · medium | 40 | 0 | 31/40 | 0 | 662 / 1,163 (n=31/40) | $3.2482 (40/40) |
 
 Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.
 
 Recorded routes by observation are api / flex (240), api / default (40).
+
 Estimated total cost with coverage was $18.801622 (280/280).
 
 Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.
+
+### Execution evidence
+
+
+| Evaluation | Recorded routes and effort |
+| --- | --- |
+| GPT-5.2 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.4 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.4 mini · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-5.5 · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6 Sol · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6 Astra · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
+| GPT-6.2 Astra · medium | api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts. |
+
 
 ## Effective calculations
 
@@ -123,45 +138,44 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 ## Evidence
 
 - [Evaluation plan](../../../plans/balanced-medium.json)
-- [Frozen prompts and keys](../../../extended/samples.lock.json)
-- [Frozen bands](../../../extended/groups.json)
-- [Full metrics](../../../extended/metrics.json)
-- [Analysis revision](../../../extended/provenance.json)
+- [Frozen prompts and keys](../../../generation/extended/samples.lock.json)
+- [Frozen bands](../../../generation/extended/groups.json)
+- [Full metrics](../../../generation/extended/metrics.json)
+- [Analysis revision](../../../generation/extended/stage-analyze.json)
 - [Original execution and archive reconciliation](../../../executions/extended.json)
 - [Original cutoff sources](../../../executions/historical.json)
 - [Instance and grouping recipe](../../../extended/generation.json)
 - [Report profile](../../../reports/extended-summary.json)
 - [Comparison selection](../comparison.json)
-- [Crystal Lattice configuration](../../../crystal-api-flex.json)
-- [gpt-5.2 · report](../../../evaluations/gpt-5.2-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-5.2 · attempts and usage](../../../evaluations/gpt-5.2-medium-flex/results/scores.json)
-- [gpt-5.2 · settings](../../../evaluations/gpt-5.2-medium-flex/evaluation.json)
-- [gpt-5.2 · conditions](../../../evaluations/gpt-5.2-medium-flex/results/conditions.json)
-- [gpt-5.4 · report](../../../evaluations/gpt-5.4-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-5.4 · attempts and usage](../../../evaluations/gpt-5.4-medium-flex/results/scores.json)
-- [gpt-5.4 · settings](../../../evaluations/gpt-5.4-medium-flex/evaluation.json)
-- [gpt-5.4 · conditions](../../../evaluations/gpt-5.4-medium-flex/results/conditions.json)
-- [gpt-5.4-mini · report](../../../evaluations/gpt-5.4-mini-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-5.4-mini · attempts and usage](../../../evaluations/gpt-5.4-mini-medium-flex/results/scores.json)
-- [gpt-5.4-mini · settings](../../../evaluations/gpt-5.4-mini-medium-flex/evaluation.json)
-- [gpt-5.4-mini · conditions](../../../evaluations/gpt-5.4-mini-medium-flex/results/conditions.json)
-- [gpt-5.5 · report](../../../evaluations/gpt-5.5-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-5.5 · attempts and usage](../../../evaluations/gpt-5.5-medium-flex/results/scores.json)
-- [gpt-5.5 · settings](../../../evaluations/gpt-5.5-medium-flex/evaluation.json)
-- [gpt-5.5 · conditions](../../../evaluations/gpt-5.5-medium-flex/results/conditions.json)
-- [gpt-6-sol · report](../../../evaluations/gpt-6-sol-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-6-sol · attempts and usage](../../../evaluations/gpt-6-sol-medium-flex/results/scores.json)
-- [gpt-6-sol · settings](../../../evaluations/gpt-6-sol-medium-flex/evaluation.json)
-- [gpt-6-sol · conditions](../../../evaluations/gpt-6-sol-medium-flex/results/conditions.json)
-- [gpt-6-astra · report](../../../evaluations/gpt-6-astra-medium-flex/results/reports/balanced-medium/report.md)
-- [gpt-6-astra · attempts and usage](../../../evaluations/gpt-6-astra-medium-flex/results/scores.json)
-- [gpt-6-astra · settings](../../../evaluations/gpt-6-astra-medium-flex/evaluation.json)
-- [gpt-6-astra · conditions](../../../evaluations/gpt-6-astra-medium-flex/results/conditions.json)
-- [Crystal Lattice configuration](../../../crystal-api-standard.json)
-- [gpt-6.2-astra · report](../../../evaluations/gpt-6.2-astra-medium-standard/results/reports/balanced-medium/report.md)
-- [gpt-6.2-astra · attempts and usage](../../../evaluations/gpt-6.2-astra-medium-standard/results/scores.json)
-- [gpt-6.2-astra · settings](../../../evaluations/gpt-6.2-astra-medium-standard/evaluation.json)
-- [gpt-6.2-astra · conditions](../../../evaluations/gpt-6.2-astra-medium-standard/results/conditions.json)
+- [Crystal Lattice configuration](../../../crystal.json)
+- [gpt-5.2 · report](../../../evaluations/gpt-5.2-medium/results/reports/balanced-medium/report.md)
+- [gpt-5.2 · attempts and usage](../../../evaluations/gpt-5.2-medium/results/scores.json)
+- [gpt-5.2 · settings](../../../evaluations/gpt-5.2-medium/evaluation.json)
+- [gpt-5.2 · conditions](../../../evaluations/gpt-5.2-medium/results/conditions.json)
+- [gpt-5.4 · report](../../../evaluations/gpt-5.4-medium/results/reports/balanced-medium/report.md)
+- [gpt-5.4 · attempts and usage](../../../evaluations/gpt-5.4-medium/results/scores.json)
+- [gpt-5.4 · settings](../../../evaluations/gpt-5.4-medium/evaluation.json)
+- [gpt-5.4 · conditions](../../../evaluations/gpt-5.4-medium/results/conditions.json)
+- [gpt-5.4-mini · report](../../../evaluations/gpt-5.4-mini-medium/results/reports/balanced-medium/report.md)
+- [gpt-5.4-mini · attempts and usage](../../../evaluations/gpt-5.4-mini-medium/results/scores.json)
+- [gpt-5.4-mini · settings](../../../evaluations/gpt-5.4-mini-medium/evaluation.json)
+- [gpt-5.4-mini · conditions](../../../evaluations/gpt-5.4-mini-medium/results/conditions.json)
+- [gpt-5.5 · report](../../../evaluations/gpt-5.5-medium/results/reports/balanced-medium/report.md)
+- [gpt-5.5 · attempts and usage](../../../evaluations/gpt-5.5-medium/results/scores.json)
+- [gpt-5.5 · settings](../../../evaluations/gpt-5.5-medium/evaluation.json)
+- [gpt-5.5 · conditions](../../../evaluations/gpt-5.5-medium/results/conditions.json)
+- [gpt-6-sol · report](../../../evaluations/gpt-6-sol-medium/results/reports/balanced-medium/report.md)
+- [gpt-6-sol · attempts and usage](../../../evaluations/gpt-6-sol-medium/results/scores.json)
+- [gpt-6-sol · settings](../../../evaluations/gpt-6-sol-medium/evaluation.json)
+- [gpt-6-sol · conditions](../../../evaluations/gpt-6-sol-medium/results/conditions.json)
+- [gpt-6-astra · report](../../../evaluations/gpt-6-astra-medium/results/reports/balanced-medium/report.md)
+- [gpt-6-astra · attempts and usage](../../../evaluations/gpt-6-astra-medium/results/scores.json)
+- [gpt-6-astra · settings](../../../evaluations/gpt-6-astra-medium/evaluation.json)
+- [gpt-6-astra · conditions](../../../evaluations/gpt-6-astra-medium/results/conditions.json)
+- [gpt-6.2-astra · report](../../../evaluations/gpt-6.2-astra-medium/results/reports/balanced-medium/report.md)
+- [gpt-6.2-astra · attempts and usage](../../../evaluations/gpt-6.2-astra-medium/results/scores.json)
+- [gpt-6.2-astra · settings](../../../evaluations/gpt-6.2-astra-medium/evaluation.json)
+- [gpt-6.2-astra · conditions](../../../evaluations/gpt-6.2-astra-medium/results/conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)
 - [Detailed tables](tables.csv)
 - [Point outcomes and associated observations](points.json)

@@ -7,7 +7,12 @@
         "plan": "../plans/full-coverage.json",
         "cutoff": "../executions/historical.json",
         "sol": "../../../../balanced-panel/sol-archive.json",
-        "panel": "../../../../balanced-panel/workflow.json"
+        "panel": "../../../../balanced-panel/workflow.json",
+        "archived_configs": {
+          "codex-reason": "../../../../shuffled-cutoff/crystal.json",
+          "api-flex-reason": "../../../../../../examples/reasoning/crystal-api-flex.json",
+          "api-standard-reason": "../../../../../../examples/reasoning/crystal-api-standard.json"
+        }
       }
     }
   }

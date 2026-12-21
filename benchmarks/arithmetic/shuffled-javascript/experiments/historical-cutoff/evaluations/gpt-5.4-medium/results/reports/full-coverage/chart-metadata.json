@@ -1,0 +1,70 @@
+[
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/open-formulas.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective work and open formulas",
+    "panel_dimension": null,
+    "interpretation": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.4-medium",
+      "condition_revisions": [
+        "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+      ],
+      "model": "gpt-5.4",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 80,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "reasoning-vs-effective",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "mean_correct_reasoning",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/reasoning-vs-effective.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 9,
+    "title": "Reasoning on correct answers",
+    "panel_dimension": null,
+    "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-5.4-medium",
+      "condition_revisions": [
+        "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+      ],
+      "model": "gpt-5.4",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 80,
+      "repeats": 1
+    }
+  }
+]

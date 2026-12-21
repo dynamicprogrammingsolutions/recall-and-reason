@@ -1,25 +1,26 @@
 """Exercise plan edits, precise replacement, and report selection on the four-prompt pilot."""
 
+import unittest
 from contextlib import nullcontext
 from pathlib import Path
 from shutil import copytree, ignore_patterns
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import Mock, patch
 
 from recallbench.runner import json_write
-from recallbench.workflow import read_json, run_stage
+from recallbench.workflow import read_json
 from recallbench.workflow_execute import execute_plan
+from recallbench.workflow_generation import GenerationWorkflow
 from recallbench.workflow_plan import inspect_plan
 
 PILOT = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 )
-LUNA = "gpt-6-luna-medium-flex"
-TERRA = "gpt-6.1-terra-medium-flex"
-SOL = "gpt-6.1-sol-medium-flex"
+LUNA = "gpt-6-luna-medium"
+TERRA = "gpt-6.1-terra-medium"
+SOL = "gpt-6.1-sol-medium"
 
 
 class IncrementalMeasurementsTests(unittest.TestCase):
@@ -98,14 +99,11 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         # Add a new seeded prompt through the actual render/analyze/group stages.
         recipe = self.root / "generation.json"
         config = read_json(recipe)
-        points = config["stages"]["render"]["options"]["instances"]
+        points = config["stages"][0]["options"]["instances"]
         points.append({**points[0], "id": "extra-seed", "seed": points[0]["seed"] + 1})
         json_write(recipe, config)
-        generated = self.root / "generated"
-        for stage in ["render", "analyze", "select"]:
-            run_stage(recipe, generated, stage)
-        for name in ["samples.lock.json", "groups.json"]:
-            (self.root / name).write_bytes((generated / name).read_bytes())
+        (self.root / "generation/freeze/groups.json").unlink()
+        GenerationWorkflow.load(self.plan).prepare()
         self.evaluate(9, remaining=True)
         status = inspect_plan(self.plan)
         self.assertEqual(
@@ -114,7 +112,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         self.assertTrue(
             all(not e["missing_measurements"] for e in status["evaluations"].values())
         )
-        samples = read_json(self.root / "samples.lock.json")
+        samples = read_json(self.root / "generation/freeze/samples.lock.json")
         path = self.root / "comparisons/subset.json"
         json_write(
             path,
@@ -139,7 +137,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         self.evaluate(0, remaining=True)
 
     def test_answer_key_and_scorer_version_invalidate_only_affected_measurements(self):
-        path = self.root / "samples.lock.json"
+        path = self.root / "generation/freeze/samples.lock.json"
         samples = read_json(path)
         samples[0]["answer"] = [999]
         json_write(path, samples)
@@ -161,7 +159,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         rows = read_json(path)
         target = next(r for r in rows if r["correct"] is True)
         self.invoke.return_value.status = "failed"
-        self.evaluate(1, evaluation_ids=[LUNA], replace=target["id"])
+        self.evaluate(1, evaluation_ids=[LUNA], parameters={"replace": target["id"]})
         self.assertNotIn("supersedes", read_json(path)[-1])
         self.evaluate(0, remaining=True)
         self.invoke.return_value.status = "succeeded"
@@ -172,7 +170,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
             ),
             self.assertRaisesRegex(RuntimeError, "interrupted"),
         ):
-            execute_plan(self.plan, evaluation_ids=[LUNA], new_run=True)
+            execute_plan(self.plan, evaluation_ids=[LUNA], parameters={"new_run": True})
         self.evaluate(0, evaluation_ids=[LUNA])
         self.assertEqual(len(read_json(path)), len(rows) + 5)
 
@@ -180,7 +178,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         path = self.root / "evaluations" / LUNA / "results/scores.json"
         original = read_json(path)
         target = next(r for r in original if r["correct"] is False)
-        self.evaluate(1, evaluation_ids=[LUNA], replace=target["id"])
+        self.evaluate(1, evaluation_ids=[LUNA], parameters={"replace": target["id"]})
         new = read_json(path)
         self.assertEqual(new[:-1], original)
         self.assertEqual(new[-1]["supersedes"], target["id"])
@@ -190,11 +188,13 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         self.assertEqual(status["coverage"]["observations"], len(original))
         self.assertEqual(status["coverage"]["unscored"], 1)
         with self.assertRaisesRegex(ValueError, "No active compatible"):
-            self.evaluate(0, evaluation_ids=[LUNA], replace=target["id"])
+            self.evaluate(
+                0, evaluation_ids=[LUNA], parameters={"replace": target["id"]}
+            )
         config = self.root / "evaluations" / LUNA / "crystal.json"
         d = read_json(config)
         d["agents"]["api-flex-reason"]["system_message"] = "One changed instruction."
         json_write(config, d)
         self.evaluate(4, remaining=True)
         self.assertEqual(len(read_json(path)), len(new) + 4)
-        self.assertEqual(len(read_json(path.with_name("conditions.json"))), 2)
+        self.assertEqual(len(read_json(path.with_name("conditions.json"))), 3)

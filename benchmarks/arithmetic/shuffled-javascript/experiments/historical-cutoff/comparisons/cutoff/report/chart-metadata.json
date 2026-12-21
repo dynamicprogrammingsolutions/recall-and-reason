@@ -15,45 +15,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -85,45 +93,53 @@
     "status": "historical",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -155,45 +171,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -225,45 +249,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -295,45 +327,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -365,45 +405,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -435,45 +483,53 @@
     "status": "current",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -505,45 +561,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -575,45 +639,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -645,45 +717,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -715,45 +795,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -785,45 +873,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -855,45 +951,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -925,45 +1029,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1
@@ -995,45 +1107,53 @@
     "status": "diagnostic",
     "populations": {
       "gpt-6-luna": {
-        "evaluation": "gpt-6-luna-medium-chatgpt",
-        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "evaluation": "gpt-6-luna-medium",
+        "condition_revisions": [
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "routes": "chatgpt / default (62). Agent codex-reason. Effective effort unavailable for 62/62 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 62,
         "repeats": 1
       },
       "gpt-5.6-luna": {
-        "evaluation": "gpt-5.6-luna-medium-chatgpt",
-        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "evaluation": "gpt-5.6-luna-medium",
+        "condition_revisions": [
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+        ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "routes": "chatgpt / default (44). Agent codex-reason. Effective effort unavailable for 44/44 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 44,
         "repeats": 1
       },
       "gpt-5.6-terra": {
-        "evaluation": "gpt-5.6-terra-medium-chatgpt",
-        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "evaluation": "gpt-5.6-terra-medium",
+        "condition_revisions": [
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+        ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "routes": "chatgpt / default (65), unknown authentication / unknown tier (2). Agent codex-reason. Effective effort unavailable for 67/67 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 67,
         "repeats": 1
       },
       "gpt-6.1-terra": {
-        "evaluation": "gpt-6.1-terra-medium-chatgpt",
-        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "evaluation": "gpt-6.1-terra-medium",
+        "condition_revisions": [
+          "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "routes": "chatgpt / default (57). Agent codex-reason. Effective effort unavailable for 57/57 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 57,
         "repeats": 1

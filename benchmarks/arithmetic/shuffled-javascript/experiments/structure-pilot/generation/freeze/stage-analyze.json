@@ -1,0 +1,7 @@
+{
+  "implementation": "gridbench.workflow:analyze",
+  "config_sha256": "04921e0f04abf693af0ba004e05c56e273c4bb1459ef8f4d1990125d1d3c6cf8",
+  "implementation_sha256": "1d069f6b3ee194c192f72ce414b1a5670a56b93be183f74671ab9e65eecace02",
+  "metrics_sha256": "8742121bb656250c0fcba674200aa785d281245c921e1aefb9b7c4990d1d3e6d",
+  "samples_sha256": "49e4a007110edae02373aaf685671242e2162f2bdced02ddab6a1d7dfa0d47f9"
+}

@@ -1,14 +1,14 @@
 """Compare a frozen arithmetic cohort across independently selected evaluations."""
 
 from .model_report import (
-    write_charts,
     grouped_attempts,
     groups_for,
     report_points,
     verified_metrics,
+    write_charts,
 )
 from .workflow import csv_write
-from .workflow_report import cost_label, summary, table, token_label
+from .workflow_report import cost_label, execution_summary, summary, table, token_label
 
 
 def fraction(numerator, denominator):
@@ -111,6 +111,15 @@ def render(ctx, *, fields, tables, charts, note=None):
         "",
         f"{len(ids)} frozen prompts · {len(ctx.models)} model conditions · {population}.",
     ]
+    lines.extend(
+        [
+            "",
+            *[
+                f"- {m.evaluation['title']} · {execution_summary(m)}"
+                for m in ctx.models.values()
+            ],
+        ]
+    )
     if note:
         lines.extend(["", note])
     exported = []
@@ -151,7 +160,8 @@ def render(ctx, *, fields, tables, charts, note=None):
         points,
         revisions={
             "condition_revisions": {
-                k: m.evaluation["condition_revision"] for k, m in ctx.models.items()
+                k: sorted({r["condition_revision"] for r in m.all_attempts})
+                for k, m in ctx.models.items()
             }
         },
     )

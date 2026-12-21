@@ -5,7 +5,8 @@ from dataclasses import asdict
 from pathlib import Path
 from urllib.parse import quote
 
-from gridbench.loop import LoopSpec, generate as generate_loop
+from gridbench.loop import LoopSpec
+from gridbench.loop import generate as generate_loop
 from gridbench.loop_analyze import evaluate
 from gridbench.loop_render import (
     RENDERER_VERSION,
@@ -126,6 +127,9 @@ def render(ctx, *, presentation: str, source_stage: str = "generate") -> None:
 
 
 def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
+    unknown = set(ctx.parameters) - {"agent", "crystal"}
+    if unknown:
+        raise ValueError(f"Unknown grid parameters: {sorted(unknown)}")
     key = ctx.evaluation_config["id"]
     if rendered is None:
         rendered = ctx.stage_dir("render", evaluation=key)
@@ -138,8 +142,14 @@ def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
         raise ValueError(
             "Rendered grid does not match the selected evaluation and input"
         )
+    from dataclasses import replace
+
+    from gridbench.identity import measurement_revision, provenance, select_runtime
+
+    runtime, _, _ = select_runtime(ctx.config, ctx.evaluation_config, ctx.parameters)
+    config = {**ctx.evaluation_config, "runtime": runtime}
     return PromptMeasurement.from_sample(
-        ctx,
+        replace(ctx, evaluation=replace(ctx.evaluation, config=config)),
         {
             "id": metadata["puzzle_id"],
             "presentation": metadata["presentation"],
@@ -148,6 +158,8 @@ def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
             "prompt_sha256": metadata["prompt_sha256"],
             "answer": puzzle["answer"],
         },
+        identity=measurement_revision,
+        provenance=provenance,
     )
 
 
@@ -215,7 +227,7 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
     presentation = VARIANTS[render_stage["options"]["presentation"]]
     attempts = []
     span = None
-    prompt_sha256 = renderer = revision = None
+    prompt_sha256 = renderer = None
     rendered = ctx.stage_dir("render", evaluation=key)
     if (rendered / "presentation.json").exists():
         source = measurement(ctx)
@@ -228,7 +240,7 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
             )
         renderer = read_json(rendered / "presentation.json")["renderer"]
         prompt_sha256 = source.sample["prompt_sha256"]
-        revision = source.revision
+
         span = peak_span(puzzle, presentation, source.sample["prompt"])
         attempts = [
             row
@@ -239,6 +251,12 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
         rendered / "prompt.txt"
     ).exists():
         raise ValueError(f"Missing presentation metadata for {key}")
+    revisions = sorted({row["condition_revision"] for row in attempts})
+    catalog = read_json(source.score_dir / "conditions.json") if attempts else {}
+    agents = sorted({catalog[r]["agent"] for r in revisions})
+    endpoints = sorted(
+        {(catalog[r].get("endpoint_sha256") or "unspecified")[:12] for r in revisions}
+    )
     stats = attempt_statistics(attempts)
     covered = {row["repeat"] for row in attempts if row["correct"] is not None}
     if stats["scored"] > len(covered) and overlap != "pool-attempts":
@@ -249,7 +267,10 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
         "presentation": presentation,
         "renderer": renderer,
         "prompt_sha256": prompt_sha256,
-        "condition_revision": revision,
+        "condition_revision": revisions[0] if len(revisions) == 1 else None,
+        "condition_revisions": revisions,
+        "agents": agents,
+        "configured_endpoints": endpoints,
         "model": config["conditions"]["model"],
         "requested_effort": config["conditions"]["effort"],
         "observed_efforts": sorted(
@@ -363,6 +384,8 @@ def write_report(
         renderer = row["renderer"] or "unavailable"
         routes = ", ".join(row["routes"]) or "unavailable"
         effort = ", ".join(row["observed_efforts"]) or "unavailable"
+        agents = ", ".join(row["agents"]) or "unavailable"
+        endpoints = ", ".join(row["configured_endpoints"]) or "unavailable"
         paths = {
             "Evaluation": evaluation.config,
             "Runtime": evaluation.path(
@@ -380,7 +403,7 @@ def write_report(
             [
                 f"### {row['title']}",
                 "",
-                f"`{row['presentation']}` · renderer `{renderer}` · {row['model']} · requested effort {row['requested_effort']} · observed effort {effort} · recorded route {routes}",
+                f"`{row['presentation']}` · renderer `{renderer}` · {row['model']} · requested effort {row['requested_effort']} · observed effort {effort} · recorded route {routes} · agent {agents} · configured endpoint fingerprint {endpoints}",
                 "",
                 links,
                 "",
@@ -506,6 +529,7 @@ def merge(ctx, *, sources: list[Path]) -> set[Path]:
         ],
         key=key,
         condition=source.condition,
+        measurement=source.measurement_revision,
         samples={source.sample["id"]: source.sample},
         ordered=True,
     )

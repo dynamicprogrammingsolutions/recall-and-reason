@@ -6,9 +6,9 @@
   "experiment": "../../experiment.json",
   "profile": "../../reports/manual-skips.json",
   "runs": {
-    "gpt-6-luna-medium-flex": [
+    "gpt-6-luna-medium": [
       "luna-terra-pilot"
     ],
-    "gpt-6-sol-medium-flex": null
+    "gpt-6-sol-medium": null
   }
 }

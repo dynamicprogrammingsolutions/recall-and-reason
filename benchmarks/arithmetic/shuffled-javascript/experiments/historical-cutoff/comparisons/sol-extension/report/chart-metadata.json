@@ -24,45 +24,53 @@
     "status": "historical",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
@@ -94,45 +102,53 @@
     "status": "current",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
@@ -164,45 +180,53 @@
     "status": "current",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
@@ -234,45 +258,53 @@
     "status": "current",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
@@ -304,45 +336,53 @@
     "status": "current",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
@@ -374,45 +414,53 @@
     "status": "current",
     "populations": {
       "gpt-5.6-sol": {
-        "evaluation": "gpt-5.6-sol-medium-chatgpt",
-        "condition_revision": "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705",
+        "evaluation": "gpt-5.6-sol-medium",
+        "condition_revisions": [
+          "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+        ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.1-sol": {
-        "evaluation": "gpt-6.1-sol-medium-chatgpt",
-        "condition_revision": "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d",
+        "evaluation": "gpt-6.1-sol-medium",
+        "condition_revisions": [
+          "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+        ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · medium": {
-        "evaluation": "gpt-6.2-sol-medium-chatgpt",
-        "condition_revision": "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "evaluation": "gpt-6.2-sol-medium",
+        "condition_revisions": [
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are chatgpt / default (73).",
+        "routes": "chatgpt / default (73). Agent codex-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1
       },
       "gpt-6.2-sol · xhigh": {
-        "evaluation": "gpt-6.2-sol-xhigh-standard",
-        "condition_revision": "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "evaluation": "gpt-6.2-sol-xhigh",
+        "condition_revisions": [
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "Recorded routes by observation are api / default (73).",
+        "routes": "api / default (73). Agent api-standard-reason. Effective effort unavailable for 73/73 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 73,
         "repeats": 1

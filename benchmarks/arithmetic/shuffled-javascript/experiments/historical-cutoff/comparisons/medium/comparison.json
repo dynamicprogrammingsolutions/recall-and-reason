@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "medium",
+  "title": "Balanced panel · Medium effort",
+  "experiment": "../../extended.json",
+  "inference": "off",
+  "description": "The same 40 prompts are selected for each of 14 models. Requested medium effort includes historical ChatGPT answers with no provider confirmation of effective effort."
+}

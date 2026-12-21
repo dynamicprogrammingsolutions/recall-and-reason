@@ -4,7 +4,7 @@
   "id": "structure-review",
   "experiment": "../../experiment.json",
   "runs": {
-    "gpt-6-astra-medium-flex": [
+    "gpt-6-astra-medium": [
       "imported"
     ]
   }

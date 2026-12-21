@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .workflow_documents import Documents, identifier
@@ -14,6 +14,14 @@ from .workflow_generation import (
     declarations,
 )
 from .workflow_results import configured_paths, exclusive_directory
+
+
+@dataclass(frozen=True)
+class StageResult:
+    """Optional JSON summary and command exit status supplied by a handler."""
+
+    summary: dict
+    failed: bool = False
 
 
 @dataclass(frozen=True)
@@ -40,7 +48,9 @@ class Evaluation:
 @dataclass(frozen=True)
 class EvaluationContext(GenerationContext):
     evaluation: Evaluation
+    plan: OrderedPlan
     remaining: bool = False
+    parameters: dict = field(default_factory=dict)
 
     @property
     def evaluation_config(self) -> dict:
@@ -125,7 +135,7 @@ class OrderedPlan:
         }
 
     def context(
-        self, key: str, directory: Path, *, remaining: bool = False
+        self, key: str, directory: Path, *, remaining: bool = False, parameters=None
     ) -> EvaluationContext:
         evaluation = self.evaluations[key]
         return EvaluationContext(
@@ -134,10 +144,14 @@ class OrderedPlan:
             workflow=self.generation,
             results_override=self.results_override,
             evaluation=evaluation,
+            plan=self,
             remaining=remaining,
+            parameters=parameters or {},
         )
 
-    def execute(self, *, remaining: bool = False, through: str | None = None) -> dict:
+    def execute(
+        self, *, remaining: bool = False, through: str | None = None, parameters=None
+    ) -> dict:
         if through is not None:
             # Validate every selection before calling even the first handler.
             for key, evaluation in self.evaluations.items():
@@ -148,12 +162,20 @@ class OrderedPlan:
             for key, evaluation in self.evaluations.items():
                 stages = []
                 for stage in evaluation.stages.values():
-                    stage.invoke(
+                    value = stage.invoke(
                         self.context(
-                            key, evaluation.results_dir / stage.id, remaining=remaining
+                            key,
+                            evaluation.results_dir / stage.id,
+                            remaining=remaining,
+                            parameters=parameters,
                         )
                     )
-                    stages.append(stage.describe(evaluation.results_dir))
+                    info = stage.describe(evaluation.results_dir)
+                    if isinstance(value, StageResult):
+                        info["result"] = value.summary
+                        if value.failed:
+                            info["failed"] = True
+                    stages.append(info)
                     if stage.id == through:
                         break
                 dispatched[key] = {**evaluation.description(), "stages": stages}

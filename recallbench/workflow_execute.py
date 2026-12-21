@@ -4,33 +4,24 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
-from uuid import uuid4
 
 from .runner import json_write
 from .workflow import Context, read_json
-from .workflow_evaluation import OrderedPlan
-from .workflow_plan import inspect_plan, resolve_plan, selected_samples
-from .workflow_points import invoke_run, save_points
+from .workflow_plan import resolve_plan
+from .workflow_points import invoke_run
 from .workflow_results import (
     append_measurements,
-    condition_provenance,
-    configured_paths,
-    exclusive_directory,
     matching_rows,
     measurement_slots,
     missing_slots,
     read_scores,
     score_digest,
+    scored_rows,
 )
 from .workflow_runtime import score
-
-
-def relative(owner: Path, target: Path) -> str:
-    return os.path.relpath(target, owner.parent)
 
 
 def retain(path: Path, data: bytes) -> None:
@@ -46,7 +37,8 @@ def retain(path: Path, data: bytes) -> None:
 
 
 def run_evaluation(
-    resolved,
+    entry,
+    samples,
     key,
     workspace,
     results,
@@ -58,19 +50,18 @@ def run_evaluation(
     incremental,
     retry_only,
 ):
-    entry = resolved["evaluations"][key]
-    samples_path = Path(resolved["experiment"]["samples"])
-    samples = selected_samples(resolved)
     all_slots = measurement_slots(
         samples, entry["execution"]["repeats"], entry["point_results"]
     )
     revision = entry["condition_revision"]
     existing = read_scores(results)
     compatible = matching_rows(
-        [row for row in existing if row["evaluation"] == key], revision, samples
+        scored_rows(results, key, entry["measurement_revision"], rows=existing),
+        entry["measurement_revision"],
+        samples,
     )
     current = [row for row in compatible if row["invocation"] == ledger["id"]]
-    entry_dir = workspace / ledger["id"] / key
+    entry_dir = workspace / ledger["id"]
     pending = entry_dir / "pending.json"
     requested = entry["conditions"]
 
@@ -139,12 +130,8 @@ def run_evaluation(
     raw_dir.mkdir(parents=True, exist_ok=True)
     # The runtime and optional classifier must receive exactly the same population.
     snapshot = (
-        (
-            json.dumps(list(samples.values()), ensure_ascii=False, indent=2) + "\n"
-        ).encode()
-        if "sample_group" in resolved["experiment"]
-        else samples_path.read_bytes()
-    )
+        json.dumps(list(samples.values()), ensure_ascii=False, indent=2) + "\n"
+    ).encode()
     retain(raw_dir / "samples.lock.json", snapshot)
     context = Context(Path(entry.get("run_owner", entry["config"])), raw_dir)
     context.output(
@@ -171,6 +158,8 @@ def run_evaluation(
             invocation=ledger["id"],
             evaluation=key,
             condition_revision=revision,
+            measurement_revision=entry["measurement_revision"],
+            presentation=samples[row["sample_id"]]["presentation"],
             answer_sha256=score_digest(samples[row["sample_id"]]["answer"]),
         )
         if replacement and row["correct"] is not None:
@@ -180,11 +169,7 @@ def run_evaluation(
         existing,
         rows,
         revision,
-        lambda: condition_provenance(
-            entry["condition"],
-            Path(entry["runtime"]["crystal"]),
-            Path(entry["grader_path"]),
-        ),
+        entry["provenance"],
     )
     pending.unlink()
     state = (
@@ -200,122 +185,42 @@ def execute_plan(
     workspace: Path | None = None,
     *,
     results_dir=None,
-    new_run=False,
     evaluation_ids=(),
     remaining=False,
-    retry_unscored=False,
-    replace=None,
-    prepare_only=False,
     through=None,
+    parameters=None,
 ):
-    plan = plan.resolve()
-    resolved = resolve_plan(
-        plan,
-        evaluation_ids=evaluation_ids,
-        run_dir=workspace,
-        discover_results=False,
-        results_dir=results_dir,
+    ordered = resolve_plan(
+        plan, evaluation_ids=evaluation_ids, run_dir=workspace, results_dir=results_dir
     )
-    if isinstance(resolved, OrderedPlan):
-        if new_run or retry_unscored or replace is not None or prepare_only:
-            raise ValueError(
-                "This measurement mode is only available for frozen-prompt evaluations"
-            )
-        return resolved.execute(remaining=remaining, through=through)
-    if through is not None:
-        raise ValueError("--through requires an ordered evaluation")
-    if prepare_only:
-        if new_run or retry_unscored or replace or remaining:
-            raise ValueError("Preparation cannot be combined with request modes")
-        prepared = {}
-        for key in resolved["selected_evaluations"]:
-            entry = resolved["evaluations"][key]
-            if entry.get("run_stage"):
-                with exclusive_directory(Path(entry["results_dir"])):
-                    save_points(entry)
-                prepared[key] = entry["point_results_path"]
-        return {"evaluations": {}, "point_results": prepared, "submitted": 0}
-    if replace and (new_run or len(resolved["selected_evaluations"]) != 1):
-        raise ValueError(
-            "Replacement requires one selected evaluation and one observation ID"
-        )
-    if new_run and (remaining or retry_unscored):
-        raise ValueError("Choose independent measurements or missing measurements")
-    experiment_path = Path(resolved["experiment"]["config"])
-    experiment = read_json(experiment_path)
-    grader = experiment["scoring"]["grader"]
-    module, _, name = grader.rpartition(":")
-    if module.endswith(".py"):
-        grader = f"{(experiment_path.parent / module).resolve()}:{name}"
-    destinations = {}
-    for key in resolved["evaluations"]:
-        root, destinations[key] = configured_paths(
-            experiment,
-            experiment_path,
-            resolved["plan"]["id"],
-            key,
-            workspace,
-            results_dir,
-        )
-    with exclusive_directory(root):
-        ledger_path = root / "execution.json"
-        # Revise disposable journal context when inputs change. Durable coverage is
-        # queried independently for individual prompt/repeat slots in every revision.
-        inputs = score_digest(
-            {
-                "files": resolved["files"],
-                "conditions": {
-                    k: v["condition_revision"]
-                    for k, v in resolved["evaluations"].items()
-                },
-                "destinations": {k: str(v) for k, v in destinations.items()},
-            }
-        )
-        ledger = read_json(ledger_path) if ledger_path.exists() else {}
-        if ledger.get("inputs") != inputs or new_run or replace:
-            ledger = {
-                "version": 1,
-                "kind": "plan-execution",
-                "id": uuid4().hex,
-                "plan": relative(ledger_path, plan),
-                "plan_sha256": resolved["files"][str(plan)],
-                "inputs": inputs,
-                "runs": {},
-            }
-            json_write(ledger_path, ledger)
-        outcomes = {}
-        for key in resolved["selected_evaluations"]:
-            # Hold the destination lock across the coverage check and submission so
-            # concurrent --remaining executions cannot request the same missing slot.
-            with exclusive_directory(destinations[key]):
-                save_points(resolved["evaluations"][key])
-                outcome, contributes = run_evaluation(
-                    resolved,
-                    key,
-                    root,
-                    destinations[key],
-                    ledger,
-                    grader,
-                    force=new_run,
-                    replacement=replace,
-                    incremental=remaining or retry_unscored,
-                    retry_only=retry_unscored,
-                )
-            if contributes:
-                ledger["runs"][key] = [ledger["id"]]
-                json_write(ledger_path, ledger)
-            if not remaining or outcome["submitted"] or outcome["state"] != "complete":
-                outcomes[key] = outcome
-        status = inspect_plan(plan, run_dir=workspace, results_dir=results_dir)
-        return {
-            "execution": str(ledger_path),
-            "evaluations": outcomes,
-            "remaining": [
-                key
-                for key, entry in status["evaluations"].items()
-                if entry["missing_measurements"]
-            ],
-        }
+    return ordered.execute(remaining=remaining, through=through, parameters=parameters)
+
+
+def add_parameters(parser):
+    parser.add_argument(
+        "--param",
+        action="append",
+        default=[],
+        metavar="NAME=JSON",
+        help="Supply a JSON value to evaluation handlers. Repeat for distinct names.",
+    )
+
+
+def reject_constant(value):
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def parse_parameters(parser, items):
+    parameters = {}
+    for item in items:
+        name, sep, raw = item.partition("=")
+        if not sep or not name.strip() or name in parameters:
+            parser.error("--param requires distinct NAME=JSON arguments")
+        try:
+            parameters[name] = json.loads(raw, parse_constant=reject_constant)
+        except ValueError:
+            parser.error(f"Expected a JSON value for {name}")
+    return parameters
 
 
 def execute_main(argv):
@@ -333,16 +238,6 @@ def execute_main(argv):
         type=Path,
         help="Override the configured results directory, optionally with {evaluation}",
     )
-    parser.add_argument(
-        "--new-run",
-        action="store_true",
-        help="Start an independent execution and append its observations",
-    )
-    parser.add_argument(
-        "--replace",
-        metavar="OBSERVATION_ID",
-        help="Remeasure a scored observation; record which observation the new answer supersedes",
-    )
     parser.add_argument("--evaluation", action="append", default=[])
     parser.add_argument(
         "--through",
@@ -354,17 +249,9 @@ def execute_main(argv):
         action="store_true",
         help="Fill missing work according to the selected evaluator",
     )
-    parser.add_argument(
-        "--retry-unscored",
-        action="store_true",
-        help="Retry operationally unscored requests once, retaining prior attempts",
-    )
-    parser.add_argument(
-        "--prepare-only",
-        action="store_true",
-        help="Export non-measured point results from the configured evaluator without provider requests",
-    )
+    add_parameters(parser)
     args = parser.parse_args(argv)
+    parameters = parse_parameters(parser, args.param)
     # Keep the CLI result machine-readable when a handler prints progress.
     with redirect_stdout(sys.stderr):
         result = execute_plan(
@@ -372,16 +259,14 @@ def execute_main(argv):
             args.workspace,
             evaluation_ids=args.evaluation,
             results_dir=args.results_dir,
-            new_run=args.new_run,
-            replace=args.replace,
-            prepare_only=args.prepare_only,
             remaining=args.remaining,
             through=args.through,
-            retry_unscored=args.retry_unscored,
+            parameters=parameters,
         )
     print(json.dumps(result, indent=2))
     if any(
-        entry.get("state") == "unscored-attempts"
+        stage.get("failed")
         for entry in result["evaluations"].values()
+        for stage in entry["stages"]
     ):
         raise SystemExit(1)

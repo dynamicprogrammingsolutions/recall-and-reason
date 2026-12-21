@@ -7,7 +7,7 @@ Task 180 and was outside the imported Astra batch.
 
 ## Read or rebuild the model reports
 
-The published examples give each model its own [Luna report](evaluations/gpt-6-luna-medium-flex/results/report/report.md) and [Terra report](evaluations/gpt-6.1-terra-medium-flex/results/report/report.md). Both use the same four frozen prompts. Links below each chart open its plotted points.
+The published examples give each model its own [Luna report](evaluations/gpt-6-luna-medium/results/report/report.md) and [Terra report](evaluations/gpt-6.1-terra-medium/results/report/report.md). Both use the same four frozen prompts. Links below each chart open its plotted points.
 
 From the repository root, install the plotting extra and rebuild offline:
 
@@ -29,11 +29,11 @@ on rebuild. Inputs and measurements are outside that directory.
 To preview the two-column accuracy profile in a separate location:
 
 ```bash
-benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium-flex \
+benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium \
   --profile "$pilot/reports/measured-accuracy.json" --output runs/accuracy-preview
 ```
 
-Open `runs/accuracy-preview/gpt-6-luna-medium-flex/report.md`. It shows
+Open `runs/accuracy-preview/gpt-6-luna-medium/report.md`. It shows
 measured accuracy for each effective-work band and links the full evidence.
 The [default profile](reports/per-model.json) specifies table fields and labels,
 tables, charts, scales, and accompanying text. `rows` assigns group members to
@@ -48,10 +48,10 @@ earlier inspection plan. This command runs offline.
 ```bash
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
 benchmark-workflow report --plan "$pilot/plans/gpt-coverage.json" \
-  --evaluation gpt-6-sol-medium-flex --output runs/sol-preview
+  --evaluation gpt-6-sol-medium --output runs/sol-preview
 ```
 
-Open `runs/sol-preview/gpt-6-sol-medium-flex/report.md`. Structure plots retain
+Open `runs/sol-preview/gpt-6-sol-medium/report.md`. Structure plots retain
 all four prompts in gray. Accuracy and reasoning panels display “No eligible
 measurements” and have no plotted rows. There is no scored attempt to count as
 a pass or a miss.
@@ -113,8 +113,8 @@ for the last command.
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
 plan="$pilot/plans/luna-terra.json"
 benchmark-workflow merge --plan "$plan" \
-  --from-results "$pilot/evaluations/gpt-6-luna-medium-flex/results" \
-  --from-results "$pilot/evaluations/gpt-6.1-terra-medium-flex/results" \
+  --from-results "$pilot/evaluations/gpt-6-luna-medium/results" \
+  --from-results "$pilot/evaluations/gpt-6.1-terra-medium/results" \
   --results-dir scratch/merged-pilot
 benchmark-workflow inspect --plan "$plan" --results-dir scratch/merged-pilot
 benchmark-workflow report --plan "$plan" --results-dir scratch/merged-pilot \
@@ -136,7 +136,7 @@ The Sol entry in the [demonstration plan](plans/manual-skips.json) selects the
 keyword arguments. The handler understands `skip.assume_pass`, `skip.assume_fail`
 and `skip.unclassified`. A selector can name difficulty labels, exact instance
 IDs, or both. The [generation recipe](generation.json) sets `metadata.difficulty`
-on two instances and preserves it in the [frozen manifest](samples.lock.json).
+on two instances and preserves it in the [frozen manifest](generation/freeze/samples.lock.json).
 The first selector matches `easy`; the second names a specific prompt ID.
 All matching happens on metadata outside the model prompt.
 
@@ -155,22 +155,22 @@ From the repository root, inspect the runnable subset and rebuild the example of
 ```bash
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
 plan="$pilot/plans/manual-skips.json"
-benchmark-workflow inspect --plan "$plan" --evaluation gpt-6-sol-medium-flex
-benchmark-workflow execute --plan "$plan" --evaluation gpt-6-sol-medium-flex --prepare-only
+benchmark-workflow inspect --plan "$plan" --evaluation gpt-6-sol-medium
+benchmark-workflow execute --plan "$plan" --evaluation gpt-6-sol-medium --param prepare_only=true
 benchmark-workflow report --plan "$plan" --comparison "$pilot/comparisons/manual-skips/comparison.json"
 ```
 
-The prepared file under `evaluations/gpt-6-sol-medium-flex/results/point-results/`
+The prepared file under `evaluations/gpt-6-sol-medium/results/point-results/`
 contains the evaluator's `basis` and `outcome` for each classified prompt,
-plus the hashes of the plan, frozen samples, execution condition and handler.
+plus the hashes of the plan, frozen samples, measurement revision and handler.
 A normal execution saves the same file before provider submission. A published
 copy can rebuild the report directly. After changing options or frozen metadata,
-use `--prepare-only` to produce the new revision offline. Removing a matching
+use `--param prepare_only=true` to produce the new revision offline. Removing a matching
 selector makes the instance runnable again. Existing measured answers remain
 usable when the prompt, key, and measured condition still match.
 
 Sol has two runnable measurements and two explicitly skipped measurements at one
-repeat. A paid `execute --plan "$plan" --evaluation gpt-6-sol-medium-flex --remaining`
+repeat. A paid `execute --plan "$plan" --evaluation gpt-6-sol-medium --remaining`
 would request only the two runnable prompts. The published demo uses saved evidence.
 The report shows one combined pass out of four, zero measured Sol attempts and
 zero cost estimates. A previously recorded score takes precedence. Set a
@@ -214,13 +214,15 @@ same repeat.
 | Add a prompt | Extend the generation recipe and freeze the extended cohort and group revision. | Nine for a plan with three models at three repeats each. |
 | Report on selected points | Put the desired `sample_ids` in the comparison config and inspect that comparison. | Zero. All original observations remain saved. |
 
-Use `--evaluation ID --remaining` to fill just one condition. Use `--new-run`
+Use `--evaluation ID --remaining` to fill just one condition. To select a different configuration file and agent, pass `--param 'crystal="./my-config.json"' --param 'agent="my-agent"'` to `inspect` and `execute`. Each parameter is optional. The model and effort overrides still apply. The [historical study](../historical-cutoff/README.md#change-agents-or-collect-an-independent-sample) demonstrates an alternative agent from one shared file. Select an empty results directory to isolate a controlled run.
+
+Use `--param new_run=true`
 to deliberately collect independent answers for the full selection. Those
 answers coexist. To replace a particular answer, identify the observation:
 
 ```bash
-benchmark-workflow execute --plan "$plan" --evaluation gpt-6-luna-medium-flex \
-  --replace OBSERVATION_ID
+benchmark-workflow execute --plan "$plan" --evaluation gpt-6-luna-medium \
+  --param 'replace="OBSERVATION_ID"'
 ```
 
 A scored replacement carries `supersedes` and the original row stays in the
@@ -233,10 +235,12 @@ Git revision pins the data and profile used for a particular report.
 ```text
 structure-pilot/
   experiment.json                     # input references, grader, and path defaults
-  samples.lock.json                    # four exact prompts, seeds and keys
-  groups.json                          # frozen group rules and memberships
+  generation/freeze/
+    samples.lock.json                  # four exact prompts, seeds and keys
+    groups.json                        # frozen group rules and memberships
+    metrics.json                       # per-prompt metrics
+    stage-analyze.json                 # metric and analyzer checksums
   generation.json                      # render, analyze and group-freeze options
-  analysis/                            # full metrics and verified analysis revision
   reports/                             # per-model, accuracy-only and summary profiles
   plans/luna-terra.json                # live four-prompt example
   plans/gpt-coverage.json              # earlier offline review
@@ -245,11 +249,11 @@ structure-pilot/
     crystal.json                       # credential-free runtime config
     results/
       scores.json                      # all scored attempts, including operational failures
-      conditions.json                  # recoverable sources once per condition revision
+      conditions.json                  # execution and scorer provenance
       report/                          # generated model report and its supporting data
   runs/luna-terra/                      # disposable, ignored execution workspace
     execution.json                     # active execution and resume state
-    <id>/<evaluation>/                 # disposable job batches, journals and sessions
+    <evaluation>/<destination-hash>/    # resumable batches, journals and sessions
   executions/structure-review.json     # historical inspection example
   comparisons/luna-terra/comparison.json  # pinned invocation IDs
   comparisons/luna-terra/report/          # generated summary, charts, point and table data
@@ -261,20 +265,16 @@ The `paths` object in `experiment.json` sets `run_dir` to `runs/{plan}` and
 that file. CLI overrides resolve from the shell's working directory. For example:
 
 ```bash
-benchmark-workflow execute --plan "$plan" --new-run \
+benchmark-workflow execute --plan "$plan" --param new_run=true \
   --run-dir /tmp/pilot-work --results-dir /tmp/pilot-results
 benchmark-workflow inspect --plan "$plan" --results-dir /tmp/pilot-results
 ```
 
 A literal results override allows multiple evaluations to append to one
 `scores.json`. Include `{evaluation}` in the path for separate destinations.
-Each score identifies its evaluation, invocation, prompt and answer hashes,
-condition revision, repeat, and attempt. `conditions.json` records the runtime
-settings and grader once per condition. A commit and path recover an identical
-tracked source; uncommitted source bytes are retained when needed. Repeat
-targets, cohort membership, concurrency, and report selection do not change the
-condition revision. A different instruction, model override, or scoring
-implementation does. Changing an expected answer affects that prompt alone.
+An attempt retains its original invocation and execution revision. `conditions.json` identifies the agent and request settings. New runs fingerprint the selected configuration and overrides. Keep a credential-free copy of any custom configuration needed for reproduction. A different route, tier, pacing or repeat target leaves existing measurements available. Changing the system instructions, model, effort or scoring implementation changes the measurement. A different expected answer affects that prompt alone.
+
+A failed `prepare` leaves the published generation intact. To revise the cohort, copy the experiment and select a fresh generation directory.
 
 The `runs/` tree holds disposable request journals and in-progress recovery
 state. `inspect` and `--remaining` can use the durable observations without this
@@ -306,29 +306,18 @@ has no measured or inferred outcome.
 `groups.json` is tied to `samples.lock.json` by checksum. It records the metric
 file checksum and analyzer implementation used to derive numeric bands. The
 inspector reads frozen memberships directly without consulting current metrics.
-The `analyze` stage can refresh metrics independently. To intentionally regroup,
-generate a new grouping revision in a fresh workspace and review it before
-selecting it for a report.
+To regroup, use a copy of the experiment and a fresh generation stage directory. Review the new memberships before selecting them for reports.
 
 ## Verify frozen prompt and group regeneration
 
-With Node.js on `PATH`, run these three offline stages from the repository root.
-Each stage reads its options from `generation.json`. The `cmp` commands verify
-that the regenerated artifacts match the pilot's frozen files byte for byte.
+With Node.js on `PATH`, run this command from the repository root.
 
 ```bash
 pilot=benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot
-workspace=runs/task-240/grouping-review
-
-benchmark-workflow render --config "$pilot/generation.json" --workspace "$workspace" &&
-benchmark-workflow analyze --config "$pilot/generation.json" --workspace "$workspace" &&
-benchmark-workflow select --config "$pilot/generation.json" --workspace "$workspace" &&
-cmp "$pilot/samples.lock.json" "$workspace/samples.lock.json" &&
-cmp "$pilot/groups.json" "$workspace/groups.json"
+benchmark-workflow prepare --plan "$pilot/plans/luna-terra.json"
 ```
 
-`render` recreates the prompts and checks their answers in Node. `analyze`
-computes the metrics. `select` freezes the band assignments and explicit
-memberships. An existing grouping snapshot that differs from a new freeze is
-preserved and the command reports the conflict. Inspection can read the saved
-frozen files directly; regenerating them is an optional verification step.
+The `freeze` stage renders the four prompts, checks their answers in Node,
+computes the metrics and freezes the groups. The [generation recipe](generation.json)
+contains its options. `generation/freeze/` holds the output. Inspection and
+reporting can read the included files without running preparation again.

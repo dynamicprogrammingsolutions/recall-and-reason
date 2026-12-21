@@ -3,9 +3,9 @@
   "kind": "plan-execution",
   "id": "structure-review",
   "plan": "../plans/gpt-coverage.json",
-  "plan_sha256": "0471f7e616b565204798d7077228f2b012c7e0a14f8f033c3fffb04f7dd4da0b",
+  "plan_sha256": "3c510dec20fe227d2db08b0c691049eda1b31edde919c0b2cc8e5e2f7fe04bc5",
   "runs": {
-    "gpt-6-astra-medium-flex": [
+    "gpt-6-astra-medium": [
       "imported"
     ]
   }

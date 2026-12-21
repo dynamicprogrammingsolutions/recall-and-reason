@@ -1,27 +1,29 @@
 """Exercise the balanced plans through production scheduling, scoring and CLI reporting."""
 
-from collections import Counter
-from contextlib import nullcontext
-from importlib.util import find_spec
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+import unittest
+from collections import Counter
+from contextlib import nullcontext
+from importlib.util import find_spec
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import patch
+
+from test_historical_cutoff import STUDY
+from test_workflow_measurements import reply
 
 from gridbench.workflow import read_csv
 from recallbench.runner import json_write
-from recallbench.workflow import digest, read_json, run_stage
+from recallbench.workflow import digest, read_json
+from recallbench.workflow_comparison import build_comparison
 from recallbench.workflow_execute import execute_plan
+from recallbench.workflow_generation import GenerationWorkflow
 from recallbench.workflow_plan import inspect_plan
 from recallbench.workflow_report import build_reports
-from recallbench.workflow_comparison import build_comparison
-from test_historical_cutoff import STUDY
-from test_workflow_measurements import reply
 
 
 class CombinedCutoffTests(unittest.TestCase):
@@ -39,14 +41,17 @@ class CombinedCutoffTests(unittest.TestCase):
 
         shutil.copytree(STUDY, self.root, ignore=exclude)
         self.plan = self.root / "plans/combined.json"
-        self.api = self.root / "plans/api-medium.json"
+        self.medium = self.root / "plans/medium.json"
         self.full = self.root / "plans/full-coverage.json"
         self.samples = {
-            x["id"]: x for x in read_json(self.root / "extended/samples.lock.json")
+            x["id"]: x
+            for x in read_json(self.root / "generation/extended/samples.lock.json")
         }
         self.groups = {
             g["id"]: g["sample_ids"]
-            for d in read_json(self.root / "extended/groups.json")["dimensions"]
+            for d in read_json(self.root / "generation/extended/groups.json")[
+                "dimensions"
+            ]
             if d["id"] == "cohort"
             for g in d["groups"]
         }
@@ -107,15 +112,22 @@ class CombinedCutoffTests(unittest.TestCase):
             json_write(path, profile)
 
     def test_union_matches_both_revisions_and_recreates_five_per_band(self):
-        dest = self.base / "workspace"
-        for stage in ("render", "analyze", "select"):
-            run_stage(self.root / "extended/generation.json", dest, stage)
-        for name in ("samples.lock.json", "groups.json", "metrics.json"):
+        dest = self.root / "generation/extended"
+        shutil.rmtree(dest)
+        GenerationWorkflow.load(self.plan).prepare()
+        for name in (
+            "samples.lock.json",
+            "metrics.json",
+            "groups.json",
+            "stage-analyze.json",
+        ):
             self.assertEqual(
-                (self.root / "extended" / name).read_bytes(), (dest / name).read_bytes()
+                (dest / name).read_bytes(),
+                (STUDY / "generation/extended" / name).read_bytes(),
             )
         self.assertEqual(
-            list(self.samples.values())[:77], read_json(self.root / "samples.lock.json")
+            list(self.samples.values())[:77],
+            read_json(self.root / "generation/freeze/samples.lock.json"),
         )
         self.assertEqual(len(self.samples), 80)
         self.assertEqual(
@@ -139,7 +151,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.without_plots()
         for name, group, conditions, scored, unscored in [
             ("combined", "balanced", 15, 533, 1),
-            ("api-medium", "balanced", 14, 280, 0),
+            ("medium", "balanced", 14, 496, 1),
             ("full-coverage", "all", 15, 800, 2),
             ("balanced-medium", "balanced", 7, 280, 0),
             ("sol-extension", "sol", 4, 292, 0),
@@ -166,21 +178,12 @@ class CombinedCutoffTests(unittest.TestCase):
             for entry in info["evaluations"].values():
                 self.assertEqual(entry["target_measurements"], len(members))
                 self.assertEqual(entry["skipped_measurements"], 0)
-                if name == "api-medium":
+                if name == "medium":
                     self.assertEqual(
                         entry["runtime"]["overrides"]["reasoning_effort"], "medium"
                     )
-                    self.assertEqual(entry["execution"]["expected_auth_mode"], "api")
-                    self.assertIn(
-                        entry["execution"]["expected_service_tier"],
-                        ("flex", "standard"),
-                    )
-                    self.assertTrue(
-                        any(
-                            "feature-request-options" in p
-                            for p in entry["condition"]["crystal"]["plugins"]
-                        )
-                    )
+                    self.assertNotIn("expected_auth_mode", entry["execution"])
+                    self.assertNotIn("expected_service_tier", entry["execution"])
             result = self.cli(plan, "--with-summary")
             self.assertEqual(len(result["evaluations"]), conditions)
             for path in result["evaluations"].values():
@@ -210,7 +213,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self,
     ):
         self.without_plots()
-        for plan, count in [(self.plan, 600), (self.api, 560)]:
+        for plan, count in [(self.plan, 600), (self.medium, 560)]:
             fresh = self.base / plan.stem / "{evaluation}"
             info = inspect_plan(plan, results_dir=fresh)
             expected = Counter(
@@ -228,12 +231,16 @@ class CombinedCutoffTests(unittest.TestCase):
                 plan, remaining=True, results_dir=fresh, evaluation_ids=[first]
             )
             self.assertEqual(len(self.invocations), 40)
-            self.assertEqual(
-                execute_plan(plan, remaining=True, results_dir=fresh)["remaining"], []
+            execute_plan(plan, remaining=True, results_dir=fresh)
+            self.assertTrue(
+                all(
+                    not e["missing_measurements"]
+                    for e in inspect_plan(plan, results_dir=fresh)[
+                        "evaluations"
+                    ].values()
+                )
             )
-            self.assertEqual(
-                execute_plan(plan, remaining=True, results_dir=fresh)["evaluations"], {}
-            )
+            execute_plan(plan, remaining=True, results_dir=fresh)
             self.assertEqual(len(self.invocations), count)
             self.assertEqual(Counter(self.invocations), expected)
             output = self.cli(
@@ -251,7 +258,7 @@ class CombinedCutoffTests(unittest.TestCase):
 
     def test_only_gaps_run_and_new_attempts_preserve_pinned_archive(self):
         self.without_plots()
-        for plan, n in [(self.plan, 67), (self.api, 280)]:
+        for plan, n in [(self.medium, 64), (self.plan, 3)]:
             before = inspect_plan(plan)
             expected = Counter(
                 (
@@ -266,7 +273,8 @@ class CombinedCutoffTests(unittest.TestCase):
             execute_plan(plan, remaining=True)
             self.assertEqual(len(self.invocations), n)
             self.assertEqual(Counter(self.invocations), expected)
-            self.assertEqual(execute_plan(plan, remaining=True)["remaining"], [])
+            execute_plan(plan, remaining=True)
+            self.assertEqual(len(self.invocations), n)
             self.invocations.clear()
         for name, size, correct, scored, missing in [
             ("historical", 1200, 497, 800, 398),
@@ -285,7 +293,7 @@ class CombinedCutoffTests(unittest.TestCase):
                 sum(c["outcome"] in ("Pass", "Fail") for c in cells), scored
             )
         exported = read_json(self.root / "executions/extended.json")
-        key = "gpt-6.2-sol-xhigh-standard"
+        key = "gpt-6.2-sol-xhigh"
         self.assertEqual(exported["views"]["matched"][key]["observations"], 37)
         path = self.root / "evaluations" / key / "results/scores.json"
         rows = read_json(path)
@@ -313,7 +321,7 @@ class CombinedCutoffTests(unittest.TestCase):
         json_write(comparison, {**read_json(comparison), "sample_ids": [invalid]})
         with self.assertRaisesRegex(ValueError, "Invalid comparison sample"):
             build_comparison(self.plan, comparison)
-        path = self.root / "extended/groups.json"
+        path = self.root / "generation/extended/groups.json"
         groups = read_json(path)
         for dimension in groups["dimensions"]:
             if dimension["id"] == "cohort":
@@ -339,7 +347,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.assertEqual(len(read_csv(report / "workload-bands.csv")), 120)
 
     def test_selection_reuses_scores_without_changing_original_report(self):
-        key = "gpt-6-luna-medium-chatgpt"
+        key = "gpt-6-luna-medium"
         self.without_plots()
         original = build_reports(
             self.root / "plans/cutoff.json",

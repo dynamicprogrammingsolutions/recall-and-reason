@@ -1,7 +1,0 @@
-chart,panel,outcome,axis,n,spearman
-open-formulas,All prompts,accuracy,x,0,
-open-formulas,All prompts,accuracy,y,0,
-open-formulas,All prompts,accuracy,xy,0,
-open-formulas,All prompts,correct_reasoning,x,0,
-open-formulas,All prompts,correct_reasoning,y,0,
-open-formulas,All prompts,correct_reasoning,xy,0,

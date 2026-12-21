@@ -433,6 +433,48 @@ def table(lines, headers, rows):
     lines.append("")
 
 
+def execution_summary(model):
+    """Use each attempt's own provenance, even when execution defaults changed."""
+    from recallbench.workflow import read_json
+
+    rows = model.all_attempts
+    if not rows:
+        return "No recorded attempts."
+    catalog = (
+        read_json(model.sources["conditions"]) if "conditions" in model.sources else {}
+    )
+    revisions = {r["condition_revision"] for r in rows}
+    agents = sorted({catalog.get(key, {}).get("agent", "unknown") for key in revisions})
+    endpoints = sorted(
+        {
+            (catalog.get(key, {}).get("endpoint_sha256") or "unspecified")[:12]
+            for key in revisions
+        }
+    )
+    unknown = sum(not r.get("observed_effort") for r in rows)
+    observed = sorted({r["observed_effort"] for r in rows if r.get("observed_effort")})
+    routes = defaultdict(int)
+    for r in rows:
+        routes[(r.get("auth_mode"), r.get("service_tier"))] += 1
+    parts = [
+        ", ".join(
+            f"{a or 'unknown authentication'} / {t or 'unknown tier'} ({n})"
+            for (a, t), n in routes.items()
+        )
+        + ".",
+        "Agent" + ("s " if len(agents) > 1 else " ") + ", ".join(agents) + ".",
+    ]
+    if endpoints != ["unspecified"]:
+        parts.append("Configured endpoint fingerprints " + ", ".join(endpoints) + ".")
+    if observed:
+        parts.append("Observed effort " + ", ".join(observed) + ".")
+    if unknown:
+        parts.append(
+            f"Effective effort unavailable for {unknown}/{len(rows)} attempts."
+        )
+    return " ".join(parts)
+
+
 def route_summary(rows):
     routes = defaultdict(int)
     for row in rows:

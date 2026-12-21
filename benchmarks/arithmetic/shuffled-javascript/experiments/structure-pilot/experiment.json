@@ -4,8 +4,8 @@
   "id": "shuffled-structure-pilot",
   "title": "Shuffled JavaScript workflow structure pilot",
   "inputs": {
-    "samples": "samples.lock.json",
-    "groups": "groups.json"
+    "samples": "generation/freeze/samples.lock.json",
+    "groups": "generation/freeze/groups.json"
   },
   "workflows": {
     "generation": "generation.json"
@@ -19,11 +19,14 @@
     "results_dir": "evaluations/{evaluation}/results"
   },
   "analysis": {
-    "metrics": "analysis/metrics.json",
-    "analysis_provenance": "analysis/provenance.json"
+    "metrics": "generation/freeze/metrics.json",
+    "analysis_provenance": "generation/freeze/stage-analyze.json"
   },
   "reports": {
     "per_model": "reports/per-model.json",
     "summary": "reports/summary.json"
+  },
+  "inspection": {
+    "use": "gridbench.panel:inspect"
   }
 }

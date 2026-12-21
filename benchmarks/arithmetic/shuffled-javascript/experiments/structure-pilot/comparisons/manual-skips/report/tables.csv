@@ -1,11 +1,11 @@
 table,group,evaluation,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,sample_ids,selected_points,measured_pass,measured_fail,inferred_pass,inferred_fail,unknown,unresolved,measured_point_accuracy,combined_point_success,cost_attempts
-Model totals,All prompts,gpt-6-luna-medium-flex,3,4,1,0.75,3521.75,4,3954.3333333333335,3,0.00383431249999999999,4,5,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,3,1,0,0,0,0,0.75,0.75,5
-Model totals,All prompts,gpt-6-sol-medium-flex,0,0,0,,,0,,0,,0,0,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,0,0,1,1,2,0,,0.25,0
-Per frozen setting,"4×4, 1, 1",gpt-6-luna-medium-flex,1,1,0,1.0,257.0,1,257.0,1,0.00008609999999999999,1,1,s4-k1-n4--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
-Per frozen setting,"4×4, 1, 1",gpt-6-sol-medium-flex,0,0,0,,,0,,0,,0,0,s4-k1-n4--shuffled-compact-js,1,0,0,1,0,0,0,,1.0,0
-Per frozen setting,"2×2, 1, 23",gpt-6-luna-medium-flex,0,1,0,0.0,2224.0,1,,0,0.0006339,1,1,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,0,1,0,0,0,0,0.0,0.0,1
-Per frozen setting,"2×2, 1, 23",gpt-6-sol-medium-flex,0,0,0,,,0,,0,,0,0,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,0,0,0,0,1,0,,0.0,0
-Per frozen setting,"4×4, 1, 14",gpt-6-luna-medium-flex,1,1,0,1.0,11189.0,1,11189.0,1,0.0029797125,1,1,s4-k1-n56--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
-Per frozen setting,"4×4, 1, 14",gpt-6-sol-medium-flex,0,0,0,,,0,,0,,0,0,s4-k1-n56--shuffled-compact-js,1,0,0,0,1,0,0,,0.0,0
-Per frozen setting,"5×5, 1, 1",gpt-6-luna-medium-flex,1,1,1,1.0,417.0,1,417.0,1,0.0001346,1,2,s5-k1-n5--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,2
-Per frozen setting,"5×5, 1, 1",gpt-6-sol-medium-flex,0,0,0,,,0,,0,,0,0,s5-k1-n5--shuffled-compact-js,1,0,0,0,0,1,0,,0.0,0
+Model totals,All prompts,gpt-6-luna-medium,3,4,1,0.75,3521.75,4,3954.3333333333335,3,0.00383431249999999999,4,5,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,3,1,0,0,0,0,0.75,0.75,5
+Model totals,All prompts,gpt-6-sol-medium,0,0,0,,,0,,0,,0,0,s4-k1-n4--shuffled-compact-js new-s2-k1-n46-729955b292513--shuffled-compact-js s4-k1-n56--shuffled-compact-js s5-k1-n5--shuffled-compact-js,4,0,0,1,1,2,0,,0.25,0
+Per frozen setting,"4×4, 1, 1",gpt-6-luna-medium,1,1,0,1.0,257.0,1,257.0,1,0.00008609999999999999,1,1,s4-k1-n4--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
+Per frozen setting,"4×4, 1, 1",gpt-6-sol-medium,0,0,0,,,0,,0,,0,0,s4-k1-n4--shuffled-compact-js,1,0,0,1,0,0,0,,1.0,0
+Per frozen setting,"2×2, 1, 23",gpt-6-luna-medium,0,1,0,0.0,2224.0,1,,0,0.0006339,1,1,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,0,1,0,0,0,0,0.0,0.0,1
+Per frozen setting,"2×2, 1, 23",gpt-6-sol-medium,0,0,0,,,0,,0,,0,0,new-s2-k1-n46-729955b292513--shuffled-compact-js,1,0,0,0,0,1,0,,0.0,0
+Per frozen setting,"4×4, 1, 14",gpt-6-luna-medium,1,1,0,1.0,11189.0,1,11189.0,1,0.0029797125,1,1,s4-k1-n56--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,1
+Per frozen setting,"4×4, 1, 14",gpt-6-sol-medium,0,0,0,,,0,,0,,0,0,s4-k1-n56--shuffled-compact-js,1,0,0,0,1,0,0,,0.0,0
+Per frozen setting,"5×5, 1, 1",gpt-6-luna-medium,1,1,1,1.0,417.0,1,417.0,1,0.0001346,1,2,s5-k1-n5--shuffled-compact-js,1,1,0,0,0,0,0,1.0,1.0,2
+Per frozen setting,"5×5, 1, 1",gpt-6-sol-medium,0,0,0,,,0,,0,,0,0,s5-k1-n5--shuffled-compact-js,1,0,0,0,0,1,0,,0.0,0

@@ -5,10 +5,10 @@
   "title": "Luna and Terra on four shuffled JavaScript prompts",
   "experiment": "../../experiment.json",
   "runs": {
-    "gpt-6-luna-medium-flex": [
+    "gpt-6-luna-medium": [
       "luna-terra-pilot"
     ],
-    "gpt-6.1-terra-medium-flex": [
+    "gpt-6.1-terra-medium": [
       "luna-terra-pilot"
     ]
   },

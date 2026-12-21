@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6.1-sol-medium",
+  "title": "GPT-6.1 Sol · medium",
+  "conditions": {
+    "model": "gpt-6.1-sol",
+    "effort": "medium"
+  },
+  "runtime": {
+    "agent": "codex-reason",
+    "crystal": "../../crystal.json",
+    "overrides": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium"
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 10,
+    "requests_per_minute": 60,
+    "timeout_seconds": 240
+  },
+  "stages": [
+    {
+      "id": "evaluate",
+      "use": "gridbench.panel:evaluate"
+    }
+  ],
+  "merge": {
+    "use": "gridbench.panel:merge"
+  }
+}

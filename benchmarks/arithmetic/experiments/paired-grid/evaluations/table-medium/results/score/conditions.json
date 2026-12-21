@@ -21,6 +21,8 @@
     "scorer_source": {
       "commit": "e04029d6126dc41eb3302905fc159fec354f2cec",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
+    "endpoint_sha256": null
   }
 }

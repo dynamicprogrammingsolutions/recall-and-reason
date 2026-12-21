@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "evaluation",
   "id": "table-medium",
-  "title": "GPT-6 Luna · medium · positional table (API · Flex)",
+  "title": "GPT-6 Luna · medium · positional table",
   "conditions": {
     "model": "gpt-6-luna",
     "effort": "medium"
@@ -12,17 +12,14 @@
     "agent": "api-flex-reason",
     "overrides": {
       "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "enable_flex_processing": true
+      "reasoning_effort": "medium"
     }
   },
   "execution": {
     "repeats": 1,
     "concurrency": 1,
     "requests_per_minute": 60,
-    "timeout_seconds": 900,
-    "expected_auth_mode": "api",
-    "expected_service_tier": "flex"
+    "timeout_seconds": 900
   },
   "stages": [
     {

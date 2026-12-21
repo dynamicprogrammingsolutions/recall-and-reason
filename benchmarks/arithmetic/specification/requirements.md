@@ -14,8 +14,8 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="agb-008"></a>AGB-008 | Contributors can edit or select a Crystal Lattice configuration and choose its agent independently while retaining evaluation overrides. By default an equivalent scored grid repeat satisfies coverage across endpoints, login methods and service tiers. A deliberate independent rerun preserves both observations. | Pending | Unverified | Pending | — |
-| <a id="agb-009"></a>AGB-009 | Grid reports identify execution differences in the selected evidence, including mixed routes and missing observations of routing or effort. Reuse preserves original conditions and pinned historical results. | Pending | Unverified | Pending | — |
+| <a id="agb-008"></a>AGB-008 | Contributors can edit or select a Crystal Lattice configuration and choose its agent independently while retaining evaluation overrides. By default an equivalent scored grid repeat satisfies coverage across endpoints, login methods and service tiers. A deliberate independent rerun preserves both observations. | Implemented | Automated | Documented | [Grid agent and reuse checks](../../../tests/test_grid_agents.py), [medium plan checks][combined-test], [agent selection](../shuffled-javascript/experiments/historical-cutoff/README.md#change-agents-or-collect-an-independent-sample). |
+| <a id="agb-009"></a>AGB-009 | Grid reports identify execution differences in the selected evidence, including mixed routes and missing observations of routing or effort. Reuse preserves original conditions and pinned historical results. | Implemented | Automated | Documented | [Grid agent and reuse checks](../../../tests/test_grid_agents.py), [medium plan checks][combined-test], [agent selection](../shuffled-javascript/experiments/historical-cutoff/README.md#change-agents-or-collect-an-independent-sample). |
 
 ## Arithmetic reporting defaults
 
@@ -29,7 +29,7 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | <a id="agb-004"></a>AGB-004 | The focused comparison has a published shuffled cutoff control traceable to the original study. It preserves the original scores, distinguishes listed-work and effective-work views, and discloses replay and backfill coverage. | In progress | Partial | Partial | [Migrated report][cutoff-report], [standalone reproduction][cutoff-guide] and [offline checks][cutoff-test] preserve the original 52 model-band rows. Human review and publication pending. |
-| <a id="agb-006"></a>AGB-006 | Final reports cover the selected Luna, Terra, Sol and seven-model cohorts, including corrected xhigh and post-direction follow-ups in their owning experiments. Readers can identify the original presentation, run condition, reconciled scores, and measured or assumed coverage. Invalidated or superseded evidence stays identifiable in the archive and excluded from current comparisons. | In progress | Partial | Partial | [Combined plans][combined-test], [fixed history][history], [shared coverage][shared] and [API-only selection][api]. Scaling follow-ups and publication pending. |
+| <a id="agb-006"></a>AGB-006 | Final reports cover the selected Luna, Terra, Sol and seven-model cohorts, including corrected xhigh and post-direction follow-ups in their owning experiments. Readers can identify the original presentation, run condition, reconciled scores, and measured or assumed coverage. Invalidated or superseded evidence stays identifiable in the archive and excluded from current comparisons. | In progress | Partial | Partial | [Combined plans][combined-test], [fixed history][history], [shared coverage][shared] and [medium selection][api]. Scaling follow-ups and publication pending. |
 
 The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-task] tracks the remaining historical work.
 
@@ -44,7 +44,7 @@ The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-t
 [trace-test]: ../../../tests/test_loop_trace.py
 [group-test]: ../../../tests/test_workflow_plan.py
 [table-test]: ../../../tests/test_model_reports.py
-[groups]: ../shuffled-javascript/experiments/structure-pilot/groups.json
+[groups]: ../shuffled-javascript/experiments/structure-pilot/generation/freeze/groups.json
 [scope]: ../../../tasks/20261126-llm-recall-and-reasoning-benchmarks/240-standardize-reasoning-reports-and-charts.md#scope-and-open-design-questions
 [grid-generation]: ../../../tests/test_workflow_generation.py
 [grid-cutoff-evidence]: ../shuffled-cutoff/experiment.md#inputs-and-coverage
@@ -61,4 +61,4 @@ The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-t
 [combined-test]: ../../../tests/test_combined_cutoff.py
 [history]: ../shuffled-javascript/experiments/historical-cutoff/comparisons/historical/report/report.md
 [shared]: ../shuffled-javascript/experiments/historical-cutoff/comparisons/matched/report/prompt-coverage.csv
-[api]: ../shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json
+[api]: ../shuffled-javascript/experiments/historical-cutoff/plans/medium.json

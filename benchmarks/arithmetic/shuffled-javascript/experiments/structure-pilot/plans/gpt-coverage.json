@@ -4,7 +4,7 @@
   "id": "gpt-coverage",
   "experiment": "../experiment.json",
   "evaluations": {
-    "gpt-6-astra-medium-flex": "../evaluations/gpt-6-astra-medium-flex/evaluation.json",
-    "gpt-6-sol-medium-flex": "../evaluations/gpt-6-sol-medium-flex/evaluation.json"
+    "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
+    "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json"
   }
 }

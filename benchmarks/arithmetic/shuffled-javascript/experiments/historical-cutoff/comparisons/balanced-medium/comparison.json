@@ -2,8 +2,8 @@
   "version": 1,
   "kind": "comparison",
   "id": "balanced-medium",
-  "title": "Seven original explicit-medium evaluations",
+  "title": "Seven original medium evaluations",
   "experiment": "../../extended.json",
   "inference": "off",
-  "description": "The seven explicit-medium API evaluations use the same five prompts in each of eight effective-work bands."
+  "description": "These seven models share the same five prompts in each of eight effective-work bands. Their original measurements used the corrected explicit-medium API runs."
 }

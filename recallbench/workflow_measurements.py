@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
@@ -13,13 +14,13 @@ from .workflow_evaluation import EvaluationContext
 from .workflow_points import invoke_run
 from .workflow_results import (
     append_measurements,
-    condition_provenance,
     condition_record,
     matching_rows,
     measurement_slots,
     missing_slots,
     read_scores,
     score_digest,
+    scored_rows,
 )
 from .workflow_runtime import USAGE_FIELDS, frozen_index, score
 
@@ -34,10 +35,18 @@ class PromptMeasurement:
     grader_path: Path
     crystal_path: Path
     score_dir: Path
+    measurement_revision: str
+    provenance: Callable[[], dict]
 
     @classmethod
     def from_sample(
-        cls, ctx: EvaluationContext, sample: dict, *, score_stage: str = "score"
+        cls,
+        ctx: EvaluationContext,
+        sample: dict,
+        *,
+        identity,
+        provenance,
+        score_stage: str = "score",
     ) -> PromptMeasurement:
         config = ctx.evaluation_config
         frozen_index([sample])
@@ -59,6 +68,8 @@ class PromptMeasurement:
             grader_path,
             crystal_path,
             ctx.stage_dir(score_stage, evaluation=config["id"]),
+            identity(condition),
+            lambda: provenance(condition, grader_path),
         )
 
     @property
@@ -95,14 +106,17 @@ class PromptMeasurement:
         """Use the same measurement identity for reporting and remaining work."""
         rows = [
             row
-            for row in read_scores(self.score_dir)
-            if row["evaluation"] == self.ctx.evaluation_config["id"]
-            and row.get("input_sha256") == self.sample["input_sha256"]
+            for row in scored_rows(
+                self.score_dir,
+                self.ctx.evaluation_config["id"],
+                self.measurement_revision,
+            )
+            if row.get("input_sha256") == self.sample["input_sha256"]
             and row.get("presentation") == self.sample["presentation"]
         ]
         return matching_rows(
             rows,
-            self.revision,
+            self.measurement_revision,
             {self.sample["id"]: self.sample},
             include_superseded=include_superseded,
         )
@@ -194,6 +208,7 @@ class PromptMeasurement:
                 "evaluation": config["id"],
                 "runtime_version": invocation["runtime_version"],
                 "condition_revision": self.revision,
+                "measurement_revision": self.measurement_revision,
                 "answer_sha256": score_digest(self.sample["answer"]),
                 "presentation": self.sample["presentation"],
                 "input_sha256": self.sample["input_sha256"],
@@ -205,9 +220,7 @@ class PromptMeasurement:
             read_scores(self.score_dir),
             additions,
             self.revision,
-            lambda: condition_provenance(
-                self.condition, self.crystal_path, self.grader_path
-            ),
+            self.provenance,
         )
         self.pending.unlink()
         if any(row["correct"] is None for row in rows):

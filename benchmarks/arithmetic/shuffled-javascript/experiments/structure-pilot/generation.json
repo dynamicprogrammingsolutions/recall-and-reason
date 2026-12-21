@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "stages": {
-    "render": {
-      "use": "gridbench.workflow:render_instances",
+  "stages": [
+    {
+      "id": "freeze",
+      "use": "gridbench.frozen:prepare",
       "options": {
         "instances": [
           {
@@ -75,264 +76,258 @@
             },
             "variant": "shuffled"
           }
-        ]
-      }
-    },
-    "analyze": {
-      "use": "gridbench.workflow:analyze"
-    },
-    "select": {
-      "use": "recallbench.workflow_groups:freeze_groups",
-      "options": {
-        "revision": "structure-pilot-v1",
-        "dimensions": [
-          {
-            "id": "effective-work",
-            "label": "Effective calculations",
-            "metric": "work_sensitive",
-            "groups": [
-              {
-                "id": "8-23",
-                "label": "8–23",
-                "interval": [
-                  8,
-                  24
-                ]
-              },
-              {
-                "id": "24-47",
-                "label": "24–47",
-                "interval": [
-                  24,
-                  48
-                ]
-              },
-              {
-                "id": "48-79",
-                "label": "48–79",
-                "interval": [
-                  48,
-                  80
-                ]
-              },
-              {
-                "id": "80-127",
-                "label": "80–127",
-                "interval": [
-                  80,
-                  128
-                ]
-              },
-              {
-                "id": "128-199",
-                "label": "128–199",
-                "interval": [
-                  128,
-                  200
-                ]
-              },
-              {
-                "id": "200-319",
-                "label": "200–319",
-                "interval": [
-                  200,
-                  320
-                ]
-              },
-              {
-                "id": "320-511",
-                "label": "320–511",
-                "interval": [
-                  320,
-                  512
-                ]
-              },
-              {
-                "id": "512-799",
-                "label": "512–799",
-                "interval": [
-                  512,
-                  800
-                ]
-              }
-            ]
-          },
-          {
-            "id": "historical-listed-work",
-            "label": "Historical listed calculations",
-            "metric": "work_listed",
-            "groups": [
-              {
-                "id": "12-18",
-                "label": "12–18",
-                "interval": [
-                  12,
-                  19
-                ]
-              },
-              {
-                "id": "19-28",
-                "label": "19–28",
-                "interval": [
-                  19,
-                  29
-                ]
-              },
-              {
-                "id": "29-43",
-                "label": "29–43",
-                "interval": [
-                  29,
-                  44
-                ]
-              },
-              {
-                "id": "44-66",
-                "label": "44–66",
-                "interval": [
-                  44,
-                  67
-                ]
-              },
-              {
-                "id": "67-89",
-                "label": "67–89",
-                "interval": [
-                  67,
-                  90
-                ]
-              },
-              {
-                "id": "90-107",
-                "label": "90–107",
-                "interval": [
-                  90,
-                  108
-                ]
-              },
-              {
-                "id": "108-141",
-                "label": "108–141",
-                "interval": [
-                  108,
-                  142
-                ]
-              },
-              {
-                "id": "142-199",
-                "label": "142–199",
-                "interval": [
-                  142,
-                  200
-                ]
-              },
-              {
-                "id": "200-282",
-                "label": "200–282",
-                "interval": [
-                  200,
-                  283
-                ]
-              },
-              {
-                "id": "283-400",
-                "label": "283–400",
-                "interval": [
-                  283,
-                  401
-                ]
-              },
-              {
-                "id": "401-565",
-                "label": "401–565",
-                "interval": [
-                  401,
-                  566
-                ]
-              },
-              {
-                "id": "566-800",
-                "label": "566–800",
-                "interval": [
-                  566,
-                  801
-                ]
-              },
-              {
-                "id": "801-1131",
-                "label": "801–1131",
-                "interval": [
-                  801,
-                  1132
-                ]
-              }
-            ]
-          },
-          {
-            "id": "direction",
-            "label": "Illustrative shape directions",
-            "groups": [
-              {
-                "id": "repeat",
-                "label": "Increase repeat",
-                "sample_ids": [
-                  "s4-k1-n4--shuffled-compact-js",
-                  "s4-k1-n56--shuffled-compact-js"
-                ]
-              },
-              {
-                "id": "width",
-                "label": "Increase square size",
-                "sample_ids": [
-                  "s4-k1-n4--shuffled-compact-js",
-                  "s5-k1-n5--shuffled-compact-js"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "presentation",
-            "label": "Presentation",
-            "groups": [
-              {
-                "id": "shuffled-js",
-                "label": "Shuffled JavaScript",
-                "sample_ids": [
-                  "s4-k1-n4--shuffled-compact-js",
-                  "new-s2-k1-n46-729955b292513--shuffled-compact-js",
-                  "s4-k1-n56--shuffled-compact-js",
-                  "s5-k1-n5--shuffled-compact-js"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "source-cohort",
-            "label": "Source cohort",
-            "groups": [
-              {
-                "id": "balanced-panel",
-                "label": "Balanced panel",
-                "sample_ids": [
-                  "s4-k1-n4--shuffled-compact-js",
-                  "new-s2-k1-n46-729955b292513--shuffled-compact-js",
-                  "s4-k1-n56--shuffled-compact-js"
-                ]
-              },
-              {
-                "id": "task-180",
-                "label": "Task 180 cutoff",
-                "sample_ids": [
-                  "s4-k1-n4--shuffled-compact-js",
-                  "new-s2-k1-n46-729955b292513--shuffled-compact-js",
-                  "s4-k1-n56--shuffled-compact-js",
-                  "s5-k1-n5--shuffled-compact-js"
-                ]
-              }
-            ]
-          }
-        ]
+        ],
+        "groups": {
+          "revision": "structure-pilot-v1",
+          "dimensions": [
+            {
+              "id": "effective-work",
+              "label": "Effective calculations",
+              "metric": "work_sensitive",
+              "groups": [
+                {
+                  "id": "8-23",
+                  "label": "8–23",
+                  "interval": [
+                    8,
+                    24
+                  ]
+                },
+                {
+                  "id": "24-47",
+                  "label": "24–47",
+                  "interval": [
+                    24,
+                    48
+                  ]
+                },
+                {
+                  "id": "48-79",
+                  "label": "48–79",
+                  "interval": [
+                    48,
+                    80
+                  ]
+                },
+                {
+                  "id": "80-127",
+                  "label": "80–127",
+                  "interval": [
+                    80,
+                    128
+                  ]
+                },
+                {
+                  "id": "128-199",
+                  "label": "128–199",
+                  "interval": [
+                    128,
+                    200
+                  ]
+                },
+                {
+                  "id": "200-319",
+                  "label": "200–319",
+                  "interval": [
+                    200,
+                    320
+                  ]
+                },
+                {
+                  "id": "320-511",
+                  "label": "320–511",
+                  "interval": [
+                    320,
+                    512
+                  ]
+                },
+                {
+                  "id": "512-799",
+                  "label": "512–799",
+                  "interval": [
+                    512,
+                    800
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "historical-listed-work",
+              "label": "Historical listed calculations",
+              "metric": "work_listed",
+              "groups": [
+                {
+                  "id": "12-18",
+                  "label": "12–18",
+                  "interval": [
+                    12,
+                    19
+                  ]
+                },
+                {
+                  "id": "19-28",
+                  "label": "19–28",
+                  "interval": [
+                    19,
+                    29
+                  ]
+                },
+                {
+                  "id": "29-43",
+                  "label": "29–43",
+                  "interval": [
+                    29,
+                    44
+                  ]
+                },
+                {
+                  "id": "44-66",
+                  "label": "44–66",
+                  "interval": [
+                    44,
+                    67
+                  ]
+                },
+                {
+                  "id": "67-89",
+                  "label": "67–89",
+                  "interval": [
+                    67,
+                    90
+                  ]
+                },
+                {
+                  "id": "90-107",
+                  "label": "90–107",
+                  "interval": [
+                    90,
+                    108
+                  ]
+                },
+                {
+                  "id": "108-141",
+                  "label": "108–141",
+                  "interval": [
+                    108,
+                    142
+                  ]
+                },
+                {
+                  "id": "142-199",
+                  "label": "142–199",
+                  "interval": [
+                    142,
+                    200
+                  ]
+                },
+                {
+                  "id": "200-282",
+                  "label": "200–282",
+                  "interval": [
+                    200,
+                    283
+                  ]
+                },
+                {
+                  "id": "283-400",
+                  "label": "283–400",
+                  "interval": [
+                    283,
+                    401
+                  ]
+                },
+                {
+                  "id": "401-565",
+                  "label": "401–565",
+                  "interval": [
+                    401,
+                    566
+                  ]
+                },
+                {
+                  "id": "566-800",
+                  "label": "566–800",
+                  "interval": [
+                    566,
+                    801
+                  ]
+                },
+                {
+                  "id": "801-1131",
+                  "label": "801–1131",
+                  "interval": [
+                    801,
+                    1132
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "direction",
+              "label": "Illustrative shape directions",
+              "groups": [
+                {
+                  "id": "repeat",
+                  "label": "Increase repeat",
+                  "sample_ids": [
+                    "s4-k1-n4--shuffled-compact-js",
+                    "s4-k1-n56--shuffled-compact-js"
+                  ]
+                },
+                {
+                  "id": "width",
+                  "label": "Increase square size",
+                  "sample_ids": [
+                    "s4-k1-n4--shuffled-compact-js",
+                    "s5-k1-n5--shuffled-compact-js"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "presentation",
+              "label": "Presentation",
+              "groups": [
+                {
+                  "id": "shuffled-js",
+                  "label": "Shuffled JavaScript",
+                  "sample_ids": [
+                    "s4-k1-n4--shuffled-compact-js",
+                    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+                    "s4-k1-n56--shuffled-compact-js",
+                    "s5-k1-n5--shuffled-compact-js"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "source-cohort",
+              "label": "Source cohort",
+              "groups": [
+                {
+                  "id": "balanced-panel",
+                  "label": "Balanced panel",
+                  "sample_ids": [
+                    "s4-k1-n4--shuffled-compact-js",
+                    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+                    "s4-k1-n56--shuffled-compact-js"
+                  ]
+                },
+                {
+                  "id": "task-180",
+                  "label": "Task 180 cutoff",
+                  "sample_ids": [
+                    "s4-k1-n4--shuffled-compact-js",
+                    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+                    "s4-k1-n56--shuffled-compact-js",
+                    "s5-k1-n5--shuffled-compact-js"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     }
-  }
+  ]
 }

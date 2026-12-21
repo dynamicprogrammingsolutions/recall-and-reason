@@ -8,13 +8,13 @@
     "group": "balanced"
   },
   "evaluations": {
-    "gpt-5.2-medium-flex": "../evaluations/gpt-5.2-medium-flex/evaluation.json",
-    "gpt-5.4-medium-flex": "../evaluations/gpt-5.4-medium-flex/evaluation.json",
-    "gpt-5.4-mini-medium-flex": "../evaluations/gpt-5.4-mini-medium-flex/evaluation.json",
-    "gpt-5.5-medium-flex": "../evaluations/gpt-5.5-medium-flex/evaluation.json",
-    "gpt-6-sol-medium-flex": "../evaluations/gpt-6-sol-medium-flex/evaluation.json",
-    "gpt-6-astra-medium-flex": "../evaluations/gpt-6-astra-medium-flex/evaluation.json",
-    "gpt-6.2-astra-medium-standard": "../evaluations/gpt-6.2-astra-medium-standard/evaluation.json"
+    "gpt-5.2-medium": "../evaluations/gpt-5.2-medium/evaluation.json",
+    "gpt-5.4-medium": "../evaluations/gpt-5.4-medium/evaluation.json",
+    "gpt-5.4-mini-medium": "../evaluations/gpt-5.4-mini-medium/evaluation.json",
+    "gpt-5.5-medium": "../evaluations/gpt-5.5-medium/evaluation.json",
+    "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json",
+    "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
+    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json"
   },
   "comparison": "../comparisons/balanced-medium/comparison.json"
 }

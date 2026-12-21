@@ -43,8 +43,11 @@
     "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
   ],
   "models": {
-    "gpt-5.2-medium-flex": {
-      "condition_revision": "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037",
+    "gpt-5.2-medium": {
+      "measurement_revision": "af36e41f306aa960ec909ff0c164126d9fd056d2da369a95365c9e7146674fa1",
+      "condition_revisions": [
+        "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -133,8 +136,11 @@
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js"
       ]
     },
-    "gpt-5.4-medium-flex": {
-      "condition_revision": "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8",
+    "gpt-5.4-medium": {
+      "measurement_revision": "af24f42c713b153d91f51f54bf8fed4e11eac1f9de298ffdfa4af57f42a8f065",
+      "condition_revisions": [
+        "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -223,8 +229,11 @@
         "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
       ]
     },
-    "gpt-5.4-mini-medium-flex": {
-      "condition_revision": "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323",
+    "gpt-5.4-mini-medium": {
+      "measurement_revision": "7518fa61b7b3b8ae5c93136adb273d62595d12536126fa8a3acb249c4d33b805",
+      "condition_revisions": [
+        "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -313,8 +322,11 @@
         "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
       ]
     },
-    "gpt-5.5-medium-flex": {
-      "condition_revision": "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95",
+    "gpt-5.5-medium": {
+      "measurement_revision": "c50665a2ba7da1c9eb49a575883ba6aea15f46c80a7d1744a72a391dbab96500",
+      "condition_revisions": [
+        "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -403,8 +415,11 @@
         "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n4--shuffled-compact-js"
       ]
     },
-    "gpt-6-sol-medium-flex": {
-      "condition_revision": "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063",
+    "gpt-6-sol-medium": {
+      "measurement_revision": "2f00eeba65a08a4ec8848f97a7310615a5d86507d5b95f9a29fd5b188408a6b2",
+      "condition_revisions": [
+        "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -493,8 +508,11 @@
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js"
       ]
     },
-    "gpt-6-astra-medium-flex": {
-      "condition_revision": "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e",
+    "gpt-6-astra-medium": {
+      "measurement_revision": "598fcfd9a210659c8298e96871369bdc6149c674cc25718f4618318cca40c9c1",
+      "condition_revisions": [
+        "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -583,8 +601,11 @@
         "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
       ]
     },
-    "gpt-6.2-astra-medium-standard": {
-      "condition_revision": "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a",
+    "gpt-6.2-astra-medium": {
+      "measurement_revision": "42432fed221a56190c28b419d4791eef8e1c8abe02948a0887eb13304042cc55",
+      "condition_revisions": [
+        "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+      ],
       "runs": [
         "explicit-medium"
       ],
@@ -752,50 +773,49 @@
       }
     },
     "config_sha256": "f07b02d8c96a673120c4502cc002e5d78565bbbaf33c4f0cf0334344094f3d39",
-    "implementation_sha256": "e16fa6a8bf071104c7673b415f2923e7c4920103b57c86b7d0f746ad494bc159",
+    "implementation_sha256": "4ca723cae808e9ced0336aea0bbab5797ac24a1dd6e3a1bb0890b8497c296489",
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../plans/balanced-medium.json": "e5d233af4555c656df4c3c5d87c8c7a3e2e968a0fdd5f6f969f1df96851df358",
-    "../../../extended.json": "93e39c316c4b9b9231ceee83f3149e4eae7b303682c5b57e129c51c3b51b6299",
-    "../../../extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
+    "../../../plans/balanced-medium.json": "5c37b69259694e6a474598286bf2903928d7b7670ddac69a48b64273ab7c7780",
+    "../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
+    "../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../reports/extended-summary.json": "f07b02d8c96a673120c4502cc002e5d78565bbbaf33c4f0cf0334344094f3d39",
-    "../../../extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
-    "../../../extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
-    "../../../extended/provenance.json": "74ec421a35bf239a05c0e467a4bc0a04b3600dcc40ec742a0bdfbd6bbb3d5830",
-    "../../../executions/extended.json": "a2a15e62043f47fc813a81228bab4ffd1d944054fd4de0942b4b6af2d6211378",
-    "../../../extended/generation.json": "c5f5a388e6f881cb5117dfc880bbea2ab75b03fcc2a5f5f83284f1450d0b94bf",
-    "../../../executions/historical.json": "55b37bdbf36c0d42f522344a5675a0e86fbb97ea5254ce6922cacb24411ef3ca",
-    "../comparison.json": "6b1e09b806a6d127d93d210108cb920b335f511be0bb554af349e03950269d80",
-    "../../../evaluations/gpt-5.2-medium-flex/evaluation.json": "7dd84b446c80ce8272aa70c592094e477cf0de58759f0e39521db1a85edf978a",
-    "../../../crystal-api-flex.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84",
-    "../../../evaluations/gpt-5.2-medium-flex/results/scores.json": "dd7a2252c50b90192855966eb7190bcef5e2fc98ed3c8b34f9445f5d1fa9c9ab",
-    "../../../evaluations/gpt-5.2-medium-flex/results/conditions.json": "de22b1a5d2e3f733429104bcbb1b61a5352d8764ddf177598db802c44c54a067",
-    "../../../evaluations/gpt-5.2-medium-flex/results/reports/balanced-medium/report.md": "0edbd38bdacef48a4d5ae22308bb42a41401cc3c28e1ed87ee831184fc635803",
-    "../../../evaluations/gpt-5.4-medium-flex/evaluation.json": "9144af7769f2c65c56b535a934f9969d39d3dafebe7ecbdf3e680a72caf80cdf",
-    "../../../evaluations/gpt-5.4-medium-flex/results/scores.json": "222f8289d669e0e8e9ce4643cbda9837a0a5b7188c87645a010075dd7c5a7b24",
-    "../../../evaluations/gpt-5.4-medium-flex/results/conditions.json": "0c19a5f95827257441a2cf46176b7f7acf8ba06e910e3bbc51dab2d6c411945e",
-    "../../../evaluations/gpt-5.4-medium-flex/results/reports/balanced-medium/report.md": "b839db360825b14bd7ab22667a7d681f760466b30947f12e23cbd0ca915892f9",
-    "../../../evaluations/gpt-5.4-mini-medium-flex/evaluation.json": "b104770b18f4289fc14f253f1dc1a804df0d9bb34781defdee3e65549065722c",
-    "../../../evaluations/gpt-5.4-mini-medium-flex/results/scores.json": "9b96887d71427b91f162ea10894d0431cf9c90c73291482cfd357b54ec3755a0",
-    "../../../evaluations/gpt-5.4-mini-medium-flex/results/conditions.json": "f4f8972c75800d16c18e3525c5aaa9fabbfdddf53dca3674d089d64e5fb6fe2f",
-    "../../../evaluations/gpt-5.4-mini-medium-flex/results/reports/balanced-medium/report.md": "959b3e9b6efd9a6538984d556d524fa125d853b1627249c555f0dbf71b8379ea",
-    "../../../evaluations/gpt-5.5-medium-flex/evaluation.json": "1e6c7c650b2081cb743205038ef296e3e0a9f04b43ce98c67d9ead152f56ee51",
-    "../../../evaluations/gpt-5.5-medium-flex/results/scores.json": "ea0ec8a3fafadc502c21b18e0dcb4974e8833c5dba2caf455b823b0410905983",
-    "../../../evaluations/gpt-5.5-medium-flex/results/conditions.json": "c423ba7a9c42742ae1c33275f5aee8ece9d783ea695db0a7cb80926e5fe903a2",
-    "../../../evaluations/gpt-5.5-medium-flex/results/reports/balanced-medium/report.md": "2e7b6eecbaad96feb6d63ca5bc820820b85c4690a93d3fb40023eab7418f6b54",
-    "../../../evaluations/gpt-6-sol-medium-flex/evaluation.json": "b440fc7d07d0ae9ec042b3ebff9a4d24cf85c42c4c6a5ea4027ac26518feb2f3",
-    "../../../evaluations/gpt-6-sol-medium-flex/results/scores.json": "cbbf1ef80bf1b2b92ea7855a5832aa35828e7fe124b52edf781074b629910992",
-    "../../../evaluations/gpt-6-sol-medium-flex/results/conditions.json": "63e7c477b47b5bdbe312b396c27c9d397225f752feab427a6bc56c5ba6bee977",
-    "../../../evaluations/gpt-6-sol-medium-flex/results/reports/balanced-medium/report.md": "c3dae14c3d8bf4bca2b7ff88cd3b860379bf03d6b27b4e3ce4d48bb73585c080",
-    "../../../evaluations/gpt-6-astra-medium-flex/evaluation.json": "7c8e3f73686dfe0acdf83871021877f22f26a018923b9209144256ef7c6de2ae",
-    "../../../evaluations/gpt-6-astra-medium-flex/results/scores.json": "0f48f9fff98256bec69d4eb07c5346e4b69065c0c743e1191d9790271d870d12",
-    "../../../evaluations/gpt-6-astra-medium-flex/results/conditions.json": "aa4a89b537d165e176af1494d730abe52e4026f76606da7c8d269f73028d3a7a",
-    "../../../evaluations/gpt-6-astra-medium-flex/results/reports/balanced-medium/report.md": "730d89c2946a096bdcfa7119b0000793f7182e0bd0a77728aef71f847dec9a7a",
-    "../../../evaluations/gpt-6.2-astra-medium-standard/evaluation.json": "bfff6be22ce97fe15acf033a6f68b00c36682a4ccd69af153e3ba4c4d52a7eed",
-    "../../../crystal-api-standard.json": "721d73cfbf5f5866bf628e03c8802f335619eba537a1f358485cb94c133404b5",
-    "../../../evaluations/gpt-6.2-astra-medium-standard/results/scores.json": "e08f91f88a215885ca622e65f5c934ecfb152d46abc749b15a76982b6fc85e7f",
-    "../../../evaluations/gpt-6.2-astra-medium-standard/results/conditions.json": "cee03fd9c45e9541f8b10cf82db10a8b8ca60ff27647084adaf7958f1f8b29f2",
-    "../../../evaluations/gpt-6.2-astra-medium-standard/results/reports/balanced-medium/report.md": "5246b9c23ed22fd556b75ef30551951d6a8a9a2f8e3ba7713b85f005e94d1ff3"
+    "../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
+    "../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
+    "../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",
+    "../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
+    "../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
+    "../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
+    "../comparison.json": "f9265c956c9e48eb5b61a750725671517a31f1ba789c4c03b693c2bc26deb269",
+    "../../../evaluations/gpt-5.2-medium/evaluation.json": "f1d4cd38f20623c3ceecb26983141f4c213ac30a48ad5a3158a1563a8df7bb65",
+    "../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
+    "../../../evaluations/gpt-5.2-medium/results/scores.json": "f7af5d6e3f5f964f44654c1b253143d7dc141f4d0dbb6f97bd4911f7877c10ba",
+    "../../../evaluations/gpt-5.2-medium/results/conditions.json": "6ab2a0e6f28148e89cd85443142b3a2f0c74097409530540ac7052acd6e19592",
+    "../../../evaluations/gpt-5.2-medium/results/reports/balanced-medium/report.md": "6dad7531899acdcde884a4112f397463c0e41dbdb39e32ce9f7ef67f4b4b44b3",
+    "../../../evaluations/gpt-5.4-medium/evaluation.json": "da401d9737db257af157a08e89eaf12c8b13fb06a490b961c7d9db4c044add3d",
+    "../../../evaluations/gpt-5.4-medium/results/scores.json": "d5ec9c83f82efd5d6780a6a266f5323da6eef559ce0abdf389c9a9d894b35c5c",
+    "../../../evaluations/gpt-5.4-medium/results/conditions.json": "68bf8e8254b1f133213afbd73b19db1f7aaf1c1d00973a04030c8231f2578978",
+    "../../../evaluations/gpt-5.4-medium/results/reports/balanced-medium/report.md": "b43ca35d042292744f9fea47df2e436a3611853d8ed6891543d3ef62da3d2557",
+    "../../../evaluations/gpt-5.4-mini-medium/evaluation.json": "babe9bf7eac0b55128cbf4ed9ae58698d2449283d20dc2799c156cfd0e724285",
+    "../../../evaluations/gpt-5.4-mini-medium/results/scores.json": "5f19d25dbf5be8c5a08bc29cdcecbffe9fb2a4ba6627ed7315d73208df34bcbc",
+    "../../../evaluations/gpt-5.4-mini-medium/results/conditions.json": "ace17bfa6917f45a2d8983045ebc83c68b34981b3df0b579e91bbadcaf290121",
+    "../../../evaluations/gpt-5.4-mini-medium/results/reports/balanced-medium/report.md": "ccd5ac429a2782cbc52397f8940eb71fedf3b14716e536256ebeaaa54c3bfe1e",
+    "../../../evaluations/gpt-5.5-medium/evaluation.json": "527f28131ad4cf03f68ba75b9c0c920c71f536ef4cd3cdca755c239b787ede33",
+    "../../../evaluations/gpt-5.5-medium/results/scores.json": "57d65400c912b8600378518dd9f73a36d25ccdccaeda0e6ca60559b9bcc13611",
+    "../../../evaluations/gpt-5.5-medium/results/conditions.json": "649b98e394f0e12dc4cea1a9a864359aa0244d4bd1a8240426072198f59bdff3",
+    "../../../evaluations/gpt-5.5-medium/results/reports/balanced-medium/report.md": "ad8c6e6d8e6d30b10462ac741de08357b21f61247f2ebc1953664451599d586d",
+    "../../../evaluations/gpt-6-sol-medium/evaluation.json": "bb91b3aef78553f41729d1a4131a0bf14f88b2136226a247f0933f6f78ecbddf",
+    "../../../evaluations/gpt-6-sol-medium/results/scores.json": "15973b6ad3891a675febbcf1cd169258adea40a31b9133b71978e3c9b00775b3",
+    "../../../evaluations/gpt-6-sol-medium/results/conditions.json": "ef6791780bb25485ae7362648d8b88263d505d33f31feb5800a7667aab05fb0c",
+    "../../../evaluations/gpt-6-sol-medium/results/reports/balanced-medium/report.md": "1db0334dcedcc32f66a0a9798b538df6991e632d5f3fea3f983752562c244d51",
+    "../../../evaluations/gpt-6-astra-medium/evaluation.json": "ebdf9e6c1a6aa5e75b0350241eaca2182a69055a2cba385c188f8698606bf8f8",
+    "../../../evaluations/gpt-6-astra-medium/results/scores.json": "2c7622b43a229c6993bcc82e2f4d16113855a4a59222713568bb1bd9ef5159ca",
+    "../../../evaluations/gpt-6-astra-medium/results/conditions.json": "6f520332843e936a6ec609304d4a151d4df40378e60b27d8f426be4f240f8eee",
+    "../../../evaluations/gpt-6-astra-medium/results/reports/balanced-medium/report.md": "d29fa16189aa7248e7f39665a92e903413a9b8198ad614182508764ccddaa765",
+    "../../../evaluations/gpt-6.2-astra-medium/evaluation.json": "f105d5d9de03e7df63bca469df4fce669cf82c16a99e854a01dfc650dfa3c2be",
+    "../../../evaluations/gpt-6.2-astra-medium/results/scores.json": "ee28d4a5cc5dc338024b4fdbc176492c959d347647ad0cbb18f098c87b51254a",
+    "../../../evaluations/gpt-6.2-astra-medium/results/conditions.json": "508c2c9ea9f820719acb7bbea43d138b0927ee782bbdfa1eff5a6672d9c49f58",
+    "../../../evaluations/gpt-6.2-astra-medium/results/reports/balanced-medium/report.md": "c9373437404ecd9c9d67fe5cad308088ed4b040599950942fdb056c2602cc3e5"
   }
 }

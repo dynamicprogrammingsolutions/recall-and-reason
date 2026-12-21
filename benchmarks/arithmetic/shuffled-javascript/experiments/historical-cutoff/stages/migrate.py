@@ -2,11 +2,12 @@
 
 from pathlib import Path
 
+from gridbench.identity import archived_entry
 from gridbench.sweep import grade
 from gridbench.workflow import read_csv
 from recallbench.runner import json_write, read_attempts
 from recallbench.workflow import Context, digest, read_json, run_stage
-from recallbench.workflow_plan import resolve_plan
+from recallbench.workflow_plan import inspect_plan
 from recallbench.workflow_points import save_points
 from recallbench.workflow_results import (
     condition_provenance,
@@ -20,17 +21,24 @@ def checksum(path: Path) -> str:
     return digest(path.read_bytes())
 
 
-def reconcile(ctx: Context, *, archive_workflow: str, plan: str) -> dict:
+def reconcile(
+    ctx: Context, *, archived_configs: dict, archive_workflow: str, plan: str
+) -> dict:
     if any(ctx.workspace.iterdir()):
         raise ValueError("Import into an empty workspace to preserve existing evidence")
     owner = ctx.path(archive_workflow)
     plan_path = ctx.path(plan)
-    resolved = resolve_plan(
+    resolved = inspect_plan(
         plan_path,
         discover_results=False,
         results_dir=ctx.workspace / "evaluations/{evaluation}/results",
     )
-    entries = resolved["evaluations"]
+    entries = {
+        key: archived_entry(
+            entry, ctx.path(archived_configs[entry["runtime"]["agent"]])
+        )
+        for key, entry in resolved["evaluations"].items()
+    }
     by_model = {e["conditions"]["model"]: key for key, e in entries.items()}
     selection = read_json(plan_path.parent / read_json(plan_path)["comparison"])["runs"]
     root = ctx.workspace / "replay"
@@ -96,13 +104,15 @@ def reconcile(ctx: Context, *, archive_workflow: str, plan: str) -> dict:
             scores[key].append(
                 {
                     **item,
-                    "id": f"{phase}/{key}/{request_id}",
+                    "id": f"{phase}/{key}-chatgpt/{request_id}",
                     "source_score_id": request_id,
                     "invocation": phase,
                     "evaluation": key,
                     "started_at_unix": attempt["started_at_unix"],
                     "answer_sha256": score_digest(sample["answer"]),
                     "condition_revision": entry["condition_revision"],
+                    "measurement_revision": entry["measurement_revision"],
+                    "presentation": sample["presentation"],
                 }
             )
             kept += 1
@@ -188,6 +198,9 @@ def reconcile(ctx: Context, *, archive_workflow: str, plan: str) -> dict:
             entry["condition"],
             Path(entry["runtime"]["crystal"]),
             Path(entry["grader_path"]),
+        )
+        condition.update(
+            measurement_revision=entry["measurement_revision"], endpoint_sha256=None
         )
         json_write(
             directory / "conditions.json", {entry["condition_revision"]: condition}

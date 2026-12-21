@@ -4,9 +4,9 @@
   "id": "manual-skips",
   "experiment": "../experiment.json",
   "evaluations": {
-    "gpt-6-luna-medium-flex": "../evaluations/gpt-6-luna-medium-flex/evaluation.json",
-    "gpt-6-sol-medium-flex": {
-      "evaluation": "../evaluations/gpt-6-sol-medium-flex/evaluation.json",
+    "gpt-6-luna-medium": "../evaluations/gpt-6-luna-medium/evaluation.json",
+    "gpt-6-sol-medium": {
+      "evaluation": "../evaluations/gpt-6-sol-medium/evaluation.json",
       "run": {
         "use": "../stages/evaluate.py:evaluate",
         "options": {

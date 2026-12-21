@@ -66,10 +66,10 @@ class Stage:
             },
         }
 
-    def invoke(self, context: Context) -> None:
+    def invoke(self, context: Context):
         handler, _ = implementation(self.use, context)
         context.workspace.mkdir(parents=True, exist_ok=True)
-        handler(context, **self.options)
+        return handler(context, **self.options)
 
 
 @dataclass(frozen=True)
@@ -85,11 +85,11 @@ class GenerationWorkflow:
     def from_experiment(cls, documents, plan, experiment_path, experiment):
         reference = experiment.get("workflows", {}).get("generation")
         if reference is None:
-            return None
+            raise ValueError("The experiment must reference a generation recipe")
         path = documents.file(experiment_path, reference)
         recipe = read_json(path)
         if not isinstance(recipe, dict) or not isinstance(recipe.get("stages"), list):
-            return None
+            raise ValueError("Expected an ordered generation.stages list")
         if recipe.get("version", 1) != 1:
             raise ValueError(f"Unsupported generation recipe version in {path}")
         stages = declarations(recipe["stages"], path, documents, allow_reports=True)
@@ -100,10 +100,7 @@ class GenerationWorkflow:
         documents = Documents()
         plan_path = plan_path.resolve()
         plan, path, experiment = documents.plan_and_experiment(plan_path)
-        workflow = cls.from_experiment(documents, plan, path, experiment)
-        if workflow is None:
-            raise ValueError("This command requires an ordered generation.stages list")
-        return workflow
+        return cls.from_experiment(documents, plan, path, experiment)
 
     @property
     def root(self):

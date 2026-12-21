@@ -1,12 +1,12 @@
 """An explicit instance selection controls scheduling and offline reporting."""
 
-from contextlib import nullcontext
 import csv
-from pathlib import Path
 import shutil
 import tempfile
-from types import SimpleNamespace
 import unittest
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from gridbench.comparison_report import model_statistics
@@ -21,8 +21,8 @@ PILOT = (
     Path(__file__).resolve().parents[1]
     / "benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot"
 )
-LUNA = "gpt-6-luna-medium-flex"
-SOL = "gpt-6-sol-medium-flex"
+LUNA = "gpt-6-luna-medium"
+SOL = "gpt-6-sol-medium"
 
 
 class ManualSkipTests(unittest.TestCase):
@@ -42,7 +42,10 @@ class ManualSkipTests(unittest.TestCase):
         self.p = read_json(self.plan)
         self.options = self.p["evaluations"][SOL]["run"]["options"]
         self.decisions = inspect_plan(self.plan)["evaluations"][SOL]["point_results"]
-        self.samples = {r["id"]: r for r in read_json(self.root / "samples.lock.json")}
+        self.samples = {
+            r["id"]: r
+            for r in read_json(self.root / "generation/freeze/samples.lock.json")
+        }
         self.profile = self.root / "reports/manual-skips.json"
         report = read_json(self.profile)
         report["stages"]["report"]["options"]["charts"] = []
@@ -97,7 +100,7 @@ class ManualSkipTests(unittest.TestCase):
             self.assertEqual(set(seen), eligible)
             execute_plan(self.plan, evaluation_ids=[SOL], remaining=True)
             self.assertEqual(len(seen), 4)
-            execute_plan(self.plan, evaluation_ids=[SOL], new_run=True)
+            execute_plan(self.plan, evaluation_ids=[SOL], parameters={"new_run": True})
             self.assertEqual(len(seen), 8)
             self.assertEqual(set(seen), eligible)
             scores = self.root / "evaluations" / SOL / "results/scores.json"
@@ -123,7 +126,7 @@ class ManualSkipTests(unittest.TestCase):
             },
         }
         json_write(self.plan, self.p)
-        execute_plan(self.plan, prepare_only=True)
+        execute_plan(self.plan, parameters={"prepare_only": True})
         with patch(
             "recallbench.workflow_points.invoke_run",
             side_effect=AssertionError("Reporting executed the evaluator"),
@@ -202,7 +205,7 @@ class ManualSkipTests(unittest.TestCase):
         first = next(iter(self.decisions))
         self.options["skip"]["unclassified"] = self.options["skip"].pop("assume_pass")
         json_write(self.plan, self.p)
-        execute_plan(self.plan, prepare_only=True)
+        execute_plan(self.plan, parameters={"prepare_only": True})
         with patch(
             "recallbench.workflow_points.invoke_run",
             side_effect=AssertionError("Reporting executed the evaluator"),
@@ -248,14 +251,18 @@ class ManualSkipTests(unittest.TestCase):
             "recallbench.workflow_points.invoke_run",
             side_effect=AssertionError("Reporting invoked run"),
         ):
-            with self.assertRaisesRegex(ValueError, "prepare-only"):
+            with self.assertRaisesRegex(ValueError, "prepare_only"):
                 build_comparison(self.plan, self.comparison)
         with patch(
             "recallbench.workflow_runtime.connect",
             side_effect=AssertionError("A skipped prompt reached provider"),
         ):
-            result = execute_plan(self.plan, evaluation_ids=[SOL], new_run=True)
-        self.assertEqual(result["evaluations"][SOL]["submitted"], 0)
+            result = execute_plan(
+                self.plan, evaluation_ids=[SOL], parameters={"new_run": True}
+            )
+        self.assertEqual(
+            result["evaluations"][SOL]["stages"][0]["result"]["submitted"], 0
+        )
         entry = inspect_plan(self.plan)["evaluations"][SOL]
         self.assertEqual(entry["target_measurements"], 0)
         saved = Path(entry["point_results_path"])

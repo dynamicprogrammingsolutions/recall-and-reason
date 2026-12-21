@@ -9,13 +9,14 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .workflow import Context, digest, dispatch_stage, read_json
-from .workflow_plan import inspect_plan, selected_samples
+from .workflow_plan import inspect_plan
 from .workflow_results import (
     check_overlap,
     exclusive_directory,
     matching_rows,
-    read_scores,
+    scored_rows,
 )
+from .workflow_runtime import frozen_index
 
 
 @dataclass(frozen=True)
@@ -55,7 +56,8 @@ def report_inputs(resolved, profile, role):
         if profile
         else experiment_path.parent / experiment["reports"][role]
     )
-    samples = selected_samples(resolved)
+    manifest = frozen_index(read_json(Path(exp["samples"])))
+    samples = {k: manifest[k] for k in exp.get("sample_ids", manifest)}
     inputs = {
         "plan": plan,
         "experiment": experiment_path,
@@ -97,7 +99,6 @@ def build_reports(
         plan,
         evaluation_ids=evaluations,
         results_dir=results_dir,
-        require_frozen_samples=True,
         discover_results=False,
         saved_points_only=True,
     )
@@ -132,10 +133,10 @@ def build_reports(
             or digest(path.read_bytes())
             for path in sources.values()
         }
-        raw = [r for r in read_scores(results) if r.get("evaluation") == key]
+        raw = scored_rows(results, key, entry["measurement_revision"])
         if invocations:
             raw = [r for r in raw if r["invocation"] in invocations]
-        revision = entry["condition_revision"]
+        revision = entry["measurement_revision"]
         attempts = matching_rows(raw, revision, samples, include_superseded=True)
         active = matching_rows(raw, revision, samples)
         if set(invocations) - {r["invocation"] for r in attempts}:
@@ -165,7 +166,10 @@ def build_reports(
                     if "sample_group" in resolved["experiment"]
                     else {}
                 ),
-                "condition_revision": revision,
+                "measurement_revision": revision,
+                "condition_revisions": sorted(
+                    {r["condition_revision"] for r in attempts}
+                ),
                 "invocations": sorted({r["invocation"] for r in attempts}),
             },
             [results / "scores.json"] if "scores" not in sources else [],
