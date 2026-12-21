@@ -29,6 +29,8 @@ measured metrics. Both commands run locally.
 - [Rebuild paired-grid reports offline or collect new measurements](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Rebuild the batched recall comparison offline](benchmarks/recall/experiments/batched-recall/README.md)
 - [Run a deterministic two-call trial with local recovery](examples/ordered-pair/README.md)
+- [Run all 14 models on the balanced JavaScript panel](benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
+- [Rebuild the four-model shuffled JavaScript cutoff](benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)
 - [Benchmark workflow specification](docs/development/specifications/benchmark-workflow/product-spec.md) and [handler implementations](docs/development/benchmark-handlers.md)
@@ -74,6 +76,8 @@ python -m recallbench.cli rescore --plan examples/final.json \
 For the Astra follow-up, use `examples/astra.json` and `results/astra` in both commands. The config, question manifest, and verified answer aliases stay the same.
 
 ### PopQA mixed-set effort comparison
+
+The [portable mixed study](benchmarks/recall/experiments/mixed-efforts/README.md) includes all four effort settings and their [reports](benchmarks/recall/experiments/mixed-efforts/comparisons/efforts/reports/summary/report.md). The following references describe the earlier source runs.
 
 `examples/frozen-20.json` contains eight PopQA items and twelve paper questions.
 The original low-effort runs are `results/final/` and `results/astra/`.
@@ -138,6 +142,8 @@ python -m recallbench.cli rescore --plan examples/paper-depth/plan.json \
 This plan asks one question per fresh session, three times per model. The reviewed aliases cover alternate ways to write `conv3` and `channel concatenation`.
 
 ### Strict paper-depth set
+
+The [portable strict study](benchmarks/recall/experiments/paper-depth-strict/README.md) preserves the four effort settings, reviewed aliases and [isolated results](benchmarks/recall/experiments/paper-depth-strict/comparisons/efforts/reports/summary/report.md).
 
 `examples/paper-depth-strict/questions.json` is a separate 20-question set.
 It retains only items GPT‑5.6 Luna missed on all three isolated confirmation

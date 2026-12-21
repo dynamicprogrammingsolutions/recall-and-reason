@@ -1,0 +1,7 @@
+chart,panel,outcome,axis,n,spearman
+open-formulas,All prompts,accuracy,x,73,-0.6297635894041749
+open-formulas,All prompts,accuracy,y,73,-0.4132772323732228
+open-formulas,All prompts,accuracy,xy,73,-0.5957828714869453
+open-formulas,All prompts,correct_reasoning,x,55,0.9516885652582349
+open-formulas,All prompts,correct_reasoning,y,55,0.7135642135642135
+open-formulas,All prompts,correct_reasoning,xy,55,0.9051948051948052

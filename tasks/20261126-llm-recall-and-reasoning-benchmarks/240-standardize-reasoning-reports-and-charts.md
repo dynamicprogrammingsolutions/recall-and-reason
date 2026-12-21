@@ -15,8 +15,14 @@ grid and recall examples to qualify the workflow for later historical migration.
   construction and the completion/resume boundary for a trial.
 - [x] Expose predictable scoped stage/report directories and optional named
   reports independent of later stages, without mandatory per-file declarations.
-
-
+- [ ] A caller can pass invocation parameters to evaluation handlers. The
+  generic workflow assigns no plugin-specific meaning to their keys.
+- [ ] Grid contributors can edit or select a Crystal Lattice configuration
+  and change agents while retaining evaluation overrides. Equivalent scores
+  count across endpoints, authentication methods and tiers by default.
+  Deliberate independent reruns preserve each observation.
+- [ ] Grid reports disclose mixed execution conditions and missing evidence
+  while preserving original provenance and pinned historical selections.
 - [ ] Maintain a shared product specification, technical specification,
   and requirements for the benchmark workflow and reporting. Update
   them during cleanup and record implementation, verification, and
@@ -118,6 +124,13 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Scope and open design questions
 
+**Awaiting implementation confirmation.** The new work covers generic execution
+parameters and grid-specific measurement reuse. The [parameter contract](../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-parameters)
+and [grid behavior](../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse)
+are targets. Confirm the [proposed decisions](#agent-selection-and-reuse-decisions)
+before changing code, configuration, score stores or reports. Prior approval
+of the historical migrations does not authorize this revision.
+
 The shared specification covers both benchmark workstreams. Establish
 its contracts first with the small paired-grid and batched-recall examples.
 The six-direction arithmetic benchmark and Task 180's shuffled control supply
@@ -184,7 +197,7 @@ evidence for inferred points, including legacy procedural predictions.
 
 #### Proposed source-to-destination inventory for review
 
-No historical records have been moved. The proposed first experiment is
+The original records remain in place. The first migrated experiment is
 `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/`,
 alongside the small `structure-pilot/`. Keep the original mixed trees in place
 until copied private evidence and public exports reconcile. For each experiment
@@ -196,9 +209,10 @@ an ignored archive, with checksums and a mapping back to their relative paths.
 Do not use a model ID as the only identity of an invocation or a historical record.
 
 **Migration order.** Keep the original batch numbers for existing references.
-After the first shuffled-cutoff migration (Task 180, batch 1), migrate mixed
-factual recall and then strict paper-depth recall (batch 5). Resume the
-remaining arithmetic work with batches 2, 3 and 4. The table follows that order.
+The order is Task 180 (batch 1), mixed factual recall and strict paper-depth
+recall (batch 5), the combined arithmetic extension (batch 2), then batches 3
+and 4. The combined plan implementation uses batch 2 source evidence to test
+execution and reporting. Keep the final migration review in the agreed order.
 
 | Batch and question | Historical sources relative to `results/` | Proposed destination and decisive check |
 | --- | --- | --- |
@@ -260,14 +274,14 @@ The Task 180 cohort contains only shuffled requests. The earlier Luna paired
 comparison intentionally includes both formats. The mixed Sol/Terra job also
 explicitly selected 219 shuffled Sol and 35 ordered Terra prompts.
 
-**Source discrepancy for review.** The reasoning-control audit names
+**Source discrepancy and approved treatment.** The reasoning-control audit names
 `shuffled-balanced-five/verified-medium` for GPT-5.2, GPT-5.4 and GPT-5.4-mini.
 The current balanced workflow and the corrected explicit-medium report agree
 on the `explicit-medium-reruns/<model>` exports for all seven models. Of the
 120 rows for those three models, four differ. For `s5-k2-n16`, GPT-5.2 and
 GPT-5.4 have different timing and usage, and GPT-5.4-mini changes from wrong
 to correct. The GPT-5.4 `high-s7-k1-n130-4db208dd6e6b6` cancellation becomes
-a correct answer. **Recommendation** — use the explicit reruns for the balanced
+a correct answer. Use the explicit reruns for the balanced
 comparison and preserve the earlier versions, cancellation and audit note as
 separate evidence. Do not combine the two snapshots as independent repeats.
 The selected reruns reproduce all 56 corrected model-band cells.
@@ -293,6 +307,25 @@ Select additional historical cohorts during the inventory review based on the
 scientific result, recoverable evidence and usefulness in explaining a change
 of method. Keep simplified examples and migrated studies independently named.
 Record any irrecoverable inputs or differences before claiming equivalence.
+
+### Measurement reuse baseline
+
+The frozen adapter resolves full condition revisions in
+[plan resolution](../../recallbench/workflow_plan.py) and [score matching](../../recallbench/workflow_results.py)
+before the [executor](../../recallbench/workflow_execute.py) dispatches a run
+handler. A change to the final request alone cannot change remaining work.
+The balanced plans also reference different evaluation IDs and stores for
+some model and effort pairs. Both boundaries matter for cross-agent reuse.
+
+For the 40-prompt panel, the [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
+contains 496 distinct scored medium repeats across 14 models, comprising
+280 API and 216 ChatGPT observations. The latter have requested medium effort
+without confirmation of effective effort. The configured system messages
+and scorer hashes agree across those sources. If all meet the final rules,
+a route-independent medium selection would have 64 open repeats out of 560.
+This is a conditional estimate. The existing [explicit-medium API plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json)
+has 280 open repeats. The combined plan also includes 37 scored xhigh repeats
+and has 67 open repeats out of 600. No coverage figure authorizes purchases.
 
 ### Verified current workflow
 
@@ -333,19 +366,27 @@ Record any irrecoverable inputs or differences before claiming equivalence.
   decisions currently expressed as Python constants and path conventions.
 
 ## Execution plan
-Status: Approved
+Status: Draft
 
-The user approved checkpoint 3g after the 3f compatibility review. Combine
-independent result stores offline before starting the migration inventory.
-Keep the source directories, existing destination evidence and pinned
-comparisons intact. No new hosted measurements or historical migration in 3g.
+This revision adds the agent selection and measurement reuse work below.
+The earlier approved checkpoints and their evidence stand. Implementation
+of the revision waits for explicit user confirmation. After confirmation,
+start with parameter forwarding and verify each step before extending the
+remaining historical migrations. Hosted submissions, publication and
+retirement of source data remain separate decisions.
+
+The user approved the combined and API-only balanced plans after the cutoff
+migration. Keep the original cutoff revision reproducible and preserve the
+original schedule. Review the mixed factual recall and strict paper-depth
+studies before the full historical arithmetic comparison. No new hosted
+requests are authorized.
 
 ### Design and ownership
 
 Use the benchmark → experiment → evaluation → run → comparison hierarchy in
 the [shared product specification](../../docs/development/specifications/benchmark-workflow/product-spec.md).
 An experiment owns the instance definition and generation stages. Each
-evaluation owns its model condition and its ordered stages. Handlers own their
+evaluation owns its trial definition and its ordered stages. Handlers own their
 artifacts. A stage can host reader reports and a comparison can own a report
 over several evaluations. In the existing pilot, the reports selected for
 publication are the standalone model reports and the cross-model summary.
@@ -376,6 +417,24 @@ selection so procedural reruns can repeat the original request set. A measured
 point overrides an inference. The evaluation's existing run handler interprets its plan options and custom
 instance metadata and exports one classified point per omitted prompt. The
 report consumes that saved output.
+
+### Agent selection and reuse
+
+Keep `runtime.crystal`, `runtime.agent` and `runtime.overrides` in the grid
+configuration. The CLI passes `--param NAME=JSON` values through
+`ctx.parameters`. The grid implementation defines `crystal` and `agent` for
+its own use. Either value can override its default independently. Crystal Lattice
+resolves the selected file and agent with the evaluation overrides. There is
+no preset file, registry, hierarchy or dedicated runtime selector.
+
+The evaluator must decide which previous answers qualify before scheduling.
+Separate the identity of a requested repeat from the execution revision and
+the identity of each attempt. Reuse shared storage, locking, recovery and
+scoring facilities. Preserve the existing default matcher for consumers that
+have not adopted grid equivalence. Carry the grid decision through inspection,
+remaining work, merge and both report types. A reporter reads the selected
+observations and owns disclosure. It must not infer the original route from
+the currently selected agent.
 
 ### Execution order and review checkpoints
 
@@ -470,7 +529,7 @@ report consumes that saved output.
    the historical sources in the migration inventory. Keep `structure-pilot/`
    available as the small workflow example. Present the source-to-final
    inventory before bulk copying. Follow the [migration order](#proposed-source-to-destination-inventory-for-review)
-   of 1 → 5 → 2 → 3 → 4. Review the Task 180 migration first, then handle
+   of 1 → 5 → 2 → 3 → 4. After the Task 180 inputs, handle
    mixed factual recall and strict paper-depth recall before the remaining
    grid studies. Preserve each study's original references, scientific question
    and evidence for report parity.
@@ -509,6 +568,34 @@ facts and decisions emerge. A material change requires review before dependent
 work; independent approved work can continue.
 
 ### Implementation decisions and open questions
+
+#### Agent selection and reuse decisions
+
+Proposed for confirmation before implementation, in addition to the agreed
+parameter mechanism and grid-owned equivalence rule.
+
+- **Evidence eligibility.** Keep `combined.json` permissive for equivalent
+  measurements. Retain `api-medium.json` as an explicit API-only, controlled
+  medium study. A contributor choosing an API agent for an ordinary evaluation
+  can reuse eligible ChatGPT answers. Selecting an API agent alone supplies
+  no evidence about how earlier requests ran. Treat the archived requested
+  effort as requested only and disclose uncertainty. Never restore invalidated
+  or superseded attempts to active coverage.
+- **Route checks.** Separate `expected_auth_mode` and `expected_service_tier`
+  checks for a particular execution from study eligibility. Keep deliberate
+  restrictions enforceable. A general plan should allow an agent change
+  without carrying over the original agent’s auth or tier expectations.
+- **Historical compatibility.** Prefer an explicit benchmark-owned association
+  between equivalent existing evaluation IDs over renaming directories or
+  rewriting scores. Store new observations with their own execution revision.
+  A shared measurement key alone cannot deduplicate independent observations.
+  Preserve existing report selection, supersession and explicit pooling rules.
+- **Delivery boundary.** Preserve the frozen plans and their CLI, including
+  `--new-run` and `--with-summary`. A wholesale conversion to ordered stages,
+  provider-specific CLI flags and changes to recall equivalence are outside
+  this proposal. Generic handlers can accept unrelated parameter names.
+
+#### Earlier decisions and review boundaries
 
 - **Stage reruns:** the workflow creates or reuses the configured directory.
   Handlers own their files and any write coordination. There is no implicit
@@ -570,6 +657,11 @@ work; independent approved work can continue.
   synthesize reasoning/costs or repeated attempts for inferred points.
 
 ### Documentation
+
+After implementation and verification, document `--param` and its handler
+context in the workflow and contributor guides. Put agent selection, grid
+eligibility, reruns, route checks and mixed-evidence examples in the grid
+experiment instructions. Keep the current user guides unchanged during review.
 
 Maintain shared workflow and arithmetic product/technical specifications and
 requirements during each checkpoint. Keep the report fields, arithmetic
@@ -653,22 +745,66 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] 3g: adapt the paired grid and the complete recall replay format and
   prove source preservation, idempotency, conflicts and downstream reuse.
 - [x] 3g: document verified command flows and update the living specifications.
-- [ ] Review 3g and the proposed historical inventory before bulk migration.
+- [x] Review 3g and the proposed historical inventory before bulk migration.
 - [x] Route normal plan operations through the selected stages and review any
   material configuration or persistent-data decisions before dependent changes.
 - [x] Review the small paired-presentation and batched-recall examples, including
   report parity, request accounting and the existing pilot's merge checks.
 - [x] Verify the authoring guide, general user workflow and standalone instructions
   by following their commands from the documented starting points.
-- [ ] Migrate and reconcile the Task 180 shuffled cutoff (batch 1) and review its reports.
-- [ ] Migrate and review mixed factual recall, then strict paper-depth recall (batch 5).
-- [ ] Migrate and reconcile the Sol and balanced extension, scaling studies and
-  earlier grid presentations (batches 2, 3 and 4). Include source-to-report comparisons.
+- [x] 4a: preserve the mixed sources and verify the private copies, score
+  mappings, frozen prompts, keys, original conditions and membership.
+- [x] 4a: rebuild the four model reports and the pinned Task 180 comparison.
+- [x] 4a: verify fresh generation, resume and independent offline reporting,
+  then update the specifications, evidence and standalone documentation.
+- [ ] Review the migrated Task 180 report and reconciliation with the user.
+- [x] Extend the cutoff with the 80-prompt revision, retaining the 77-prompt
+  cutoff. Reconcile the Sol archive and corrected seven-model panel.
+- [x] Provide the 40-prompt combined plan with all 15 conditions and the
+  separate explicit-medium API plan for 14 models, plus source and full plans.
+- [x] Verify request selection, resume, reports from the two commands,
+  preserved historical and matched views, documentation and clean reproduction.
+- [x] Reconcile the mixed factual recall source requests and original matrices.
+- [x] Reconcile isolated strict paper-depth prompts, reused batch ordinals and
+  effort-specific answer keys against the four archived grade sets.
+- [ ] Review the recall studies and extended arithmetic results with the user.
+- [ ] Obtain explicit user confirmation of the agent selection and reuse revision.
+- [ ] Forward generic parameters and demonstrate an evaluator without model,
+  agent, effort or provider concepts.
+- [ ] Resolve grid configuration and agent overrides and establish measurement
+  compatibility before scheduling. Verify changed instructions and recovery.
+- [ ] Reconcile eligible legacy and new observations through inspection, merge
+  and reports. Verify route disclosure and the unchanged pinned views.
+- [ ] Verify and document the contributor workflow before later migrations.
+- [ ] Migrate and reconcile the scaling studies and
+  earlier grid presentations (batches 3 and 4). Include source-to-report comparisons.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
 - [ ] Review missing coverage and perform only the approved complement requests.
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
 ### Requirement verification
+
+- **[BWF-024](../../docs/development/specifications/benchmark-workflow/requirements.md#bwf-024)**
+  Exercise `execute` with multiple JSON values and a local evaluation whose
+  output records the types received. Check empty defaults, unchanged stored
+  options and selected evaluations without Crystal Lattice.
+- **[AGB-008](../../benchmarks/arithmetic/specification/requirements.md#agb-008)**
+  Use the public CLI with a copied grid plan, a multi-agent file and an
+  alternate file. Exercise file edits, agent-only and file-only changes, and
+  both together. Use the actual Crystal Lattice config and override resolution
+  with a local provider boundary. Check the outgoing settings and request
+  count. A change of route alone leaves an eligible repeat complete. A changed
+  instruction, model, effort, presentation, key, scorer or additional repeat
+  must not reuse an incompatible measurement. An independent rerun produces
+  a second observation of one repeat. Recover interrupted work under the
+  original binding. Verify any confirmed restriction separately.
+- **[AGB-009](../../benchmarks/arithmetic/specification/requirements.md#agb-009)**
+  Merge complementary and overlapping observations, then rebuild standalone
+  and summary reports without external configuration or journals. Check the
+  selected populations, mixed and unknown routes, effort limitations, costs,
+  explicit overlap handling and original observation IDs. Rebuild the pinned
+  cutoff, historical and matched views against the recorded selections and
+  verify that existing evidence and private files remain protected.
 
 - **BWF-001/002/003/009/016/019 and AGB-001:** exercise the phase 3 checks
   above through normal commands. Compare the existing pilot's frozen prompts,
@@ -1107,3 +1243,104 @@ The [proposed migration inventory](#proposed-source-to-destination-inventory-for
 records the source discrepancy and the separate strict-recall identity issue.
 The inventory is for review. No historical evidence was moved, retired or
 published. No hosted calls were made.
+
+### Checkpoint 4a shuffled cutoff
+
+The approved treatment keeps valid current evidence in the main comparison,
+earlier experimental designs in separate views, superseded or incorrectly
+configured runs in the archive with their replacement identified, and rejected
+designs as excluded methodology evidence. The 32 ordered Luna rows belong to
+the earlier paired study. Preserve them in the archive and keep them outside
+this shuffled cohort. Record the observed route and the requested effort
+separately. The 20 run manifests identify a shared ChatGPT configuration
+with medium requested by override. Provider-confirmed effort is unavailable.
+
+The [standalone study](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md)
+contains the frozen recipe, groups, four model configurations and reports, and
+[historical comparison](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/cutoff/report/report.md).
+The [execution record](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/executions/historical.json)
+identifies all 20 sources, scheduled measurements and original file checksums.
+All 349 files in `.migration/archive/task-180/` match their original bytes.
+The ignored `runs/imported/<evaluation>/<invocation>/requests.jsonl` files
+contain the 230 selected raw records byte-for-byte. The archived mixed study
+retains the additional 32 ordered controls. No original files were removed.
+
+Reimport regraded the private requests and reconciled timestamps, route, usage,
+keys, scores, both cancellations and the full original listed-band CSV. All 77
+prompts, keys and metric records regenerated, with independent Node verification.
+The 108 band rows, eight transition rows, 312 correlation rows and all 15 plot
+datasets agree with the prior offline replay. The two unscored points are gray
+and labeled unresolved. No outcome is assigned to the 78 unscheduled pairs.
+The [CLI tests](../../tests/test_historical_cutoff.py) use a substituted runtime
+to verify all 230 model and prompt pairs on a fresh schedule and exactly two
+requests on resume. The pinned comparison still selects the original scores
+after retries. A separate current comparison accepts fresh measurements.
+
+An isolated installation without Git, credentials, the SDK, private evidence or
+legacy sources rebuilt all 106 generated report files byte-for-byte. The preview
+also reproduced 39 PNGs, 51 CSVs and six JSON data files. Human review of this
+checkpoint precedes mixed factual recall and then strict paper-depth recall.
+No external publication, new hosted calls or retirement of working copies.
+
+Verification passed for all 148 tests, including seven cutoff checks. Ruff lint
+and format checks, local report links, input checksums and private-file exclusion
+passed. The review and publication requirements remain open.
+
+### Combined and explicit-medium plans
+
+The approved combined plan selects the same 40 balanced puzzles for 14 model
+IDs and 15 historical conditions. GPT-6.2 Sol has separate medium and xhigh
+conditions. A second plan uses one explicit-medium API condition per model.
+Keep both independent of the historical stopping decisions. Preserve prior
+selections, including the 37 shared prompts and original seven-model panel,
+while supporting new invocations in the same evidence stores. Approval covers
+implementation, migration and offline checks. The missing-coverage decision
+still precedes any actual model calls.
+
+The extended arithmetic plans use a frozen `sample_group`. The original control
+keeps its 77-prompt manifest, scores, schedule and comparison. The 80-prompt
+revision supplies the balanced 40, Sol 73, shared 37 and all 80 selections.
+The [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
+reuses 533 scored requests, including misses, leaving 66 missing requests and
+one cancelled Terra measurement. The [API-only plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json)
+reuses 280 explicit-medium answers. The seven further model conditions need
+280 submissions. The unmeasured GPT-5.6 API entries default to Standard.
+Availability on a contributor's account remains unknown. Review live scope
+and costs separately. No inferred outcomes are assigned.
+
+### Mixed factual recall and strict paper-depth recall
+
+The [mixed comparison](../../benchmarks/recall/experiments/mixed-efforts/comparisons/efforts/reports/summary/report.md)
+reproduces all 2,160 grades in 216 completed requests, plus two cancelled
+attempts. Both the full and PopQA-only matrices reconcile. The [strict comparison](../../benchmarks/recall/experiments/paper-depth-strict/comparisons/efforts/reports/summary/report.md)
+reproduces all 2,160 grades from as many completed isolated requests, plus
+one failed attempt. The original source and prompt identify all 540 low-effort
+calls despite only 510 distinct source-local keys. Confirmation coverage was
+checked against the selection metadata. Only two questions have depth labels.
+The medium and high strict scores require their own alias review. Applying
+only the xhigh list would change two medium and seven high grades. The full
+archived matrices and raw journals are kept locally, with source checksums,
+per-evaluation export checksums and private copies of the selected requests.
+
+### Arithmetic extension reconciliation
+
+The [historical view](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/historical/report/report.md)
+contains all 802 selected observations. The [matched coverage](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/matched/report/prompt-coverage.csv)
+includes 555 cells, 513 recorded requests, one unresolved cancellation and 42
+gaps. Per-view checks matched all 135 original band and total rows and all
+five shared chart datasets. The shared charts reproduce 407 structural points
+and 284 successful answers with usage. The extension adds 572 verified raw
+records and excludes 95 ordered observations. Earlier requested-effort,
+incorrectly configured, pre-retry and superseded sources remain distinct.
+
+### Verification of the migrated selections
+
+All 159 tests passed, including simulated fresh and incremental executions of
+both balanced plans, historical selection isolation, and recall retry recovery.
+An isolated installation without the SDK, Git metadata or historical input
+trees reproduced all 1,002 checked report and evidence files byte-for-byte.
+The local link check covered 3,464 references and 30 requirement anchors.
+All 746 archived file checksums and all 3,181 selected private request records
+were verified. No hosted submissions, external publication or removal of
+original evidence took place. Human review, any additional coverage and the
+remaining scaling and earlier presentation studies stay open.

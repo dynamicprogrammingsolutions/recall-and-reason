@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "efforts",
+  "title": "Mixed factual recall · Four requested efforts",
+  "experiment": "../../experiment.json",
+  "reports": [
+    {
+      "id": "summary",
+      "use": "recallbench.effort_reports:compare",
+      "options": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "note": "Twenty questions in two ordered batches of ten, three passes per model and effort. Eight PopQA questions and twelve paper questions share those requests. The two subset tables filter the same item grades.",
+        "subsets": {
+          "popqa": "Eight PopQA questions in their original batches",
+          "papers": "Twelve paper questions in their original batches"
+        }
+      }
+    }
+  ]
+}

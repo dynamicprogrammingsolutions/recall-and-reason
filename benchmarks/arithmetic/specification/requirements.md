@@ -10,6 +10,13 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 | <a id="agb-002"></a>AGB-002 | A reader can distinguish listed, traced, and effective calculations, quantify masking, and reproduce the grid's dependency, state, and action measures for the stated presentation and trace strategy. | Implemented | Automated | Documented | [Worked trace and masking][trace-test] and [metric definitions][metrics]. |
 | <a id="agb-005"></a>AGB-005 | Arithmetic comparisons identify the workload bands, experimental directions, presentations, and control or treatment cohorts to which an instance belongs. Historical listed-work bands remain distinguishable from effective-work bands when metrics are backfilled. Overlap and reuse follow [BWF-010][membership]. | In progress | Partial | Partial | [Frozen groups][groups], [backfill][group-test] and [grouping contract][grouping]. Final historical views pending. |
 
+## Execution and measurement reuse
+
+| ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| <a id="agb-008"></a>AGB-008 | Contributors can edit or select a Crystal Lattice configuration and choose its agent independently while retaining evaluation overrides. By default an equivalent scored grid repeat satisfies coverage across endpoints, login methods and service tiers. A deliberate independent rerun preserves both observations. | Pending | Unverified | Pending | — |
+| <a id="agb-009"></a>AGB-009 | Grid reports identify execution differences in the selected evidence, including mixed routes and missing observations of routing or effort. Reuse preserves original conditions and pinned historical results. | Pending | Unverified | Pending | — |
+
 ## Arithmetic reporting defaults
 
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
@@ -21,8 +28,8 @@ These outcomes apply to the arithmetic family, its reporting defaults and the se
 
 | ID | Required outcome or constraint | Implementation | Verification | Documentation | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="agb-004"></a>AGB-004 | The focused comparison has a published shuffled cutoff control traceable to the original study. It preserves the original scores, distinguishes listed-work and effective-work views, and discloses replay and backfill coverage. | In progress | Partial | Partial | [Cutoff replay][grid-cutoff-evidence] reconciled 230 observations and 52 model-band rows. Final publication pending. |
-| <a id="agb-006"></a>AGB-006 | Final reports cover the selected Luna, Terra, Sol and seven-model cohorts, including corrected xhigh and post-direction follow-ups in their owning experiments. Readers can identify the original presentation, run condition, reconciled scores, and measured or assumed coverage. Invalidated or superseded evidence stays identifiable in the archive and excluded from current comparisons. | In progress | Unverified | Pending | [Approved cohorts][scope]. Final comparison reconciliation pending. |
+| <a id="agb-004"></a>AGB-004 | The focused comparison has a published shuffled cutoff control traceable to the original study. It preserves the original scores, distinguishes listed-work and effective-work views, and discloses replay and backfill coverage. | In progress | Partial | Partial | [Migrated report][cutoff-report], [standalone reproduction][cutoff-guide] and [offline checks][cutoff-test] preserve the original 52 model-band rows. Human review and publication pending. |
+| <a id="agb-006"></a>AGB-006 | Final reports cover the selected Luna, Terra, Sol and seven-model cohorts, including corrected xhigh and post-direction follow-ups in their owning experiments. Readers can identify the original presentation, run condition, reconciled scores, and measured or assumed coverage. Invalidated or superseded evidence stays identifiable in the archive and excluded from current comparisons. | In progress | Partial | Partial | [Combined plans][combined-test], [fixed history][history], [shared coverage][shared] and [API-only selection][api]. Scaling follow-ups and publication pending. |
 
 The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-task] tracks the remaining historical work.
 
@@ -48,3 +55,10 @@ The [pilot guide][grid-pilot] records the existing experiment. [Task 240][grid-t
 [paired-scores]: ../experiments/paired-grid/README.md#read-the-saved-demonstration
 [paired-summary]: ../experiments/paired-grid/comparisons/table-and-javascript/reports/summary/report.md
 [empty-panel]: ../../../tests/test_model_reports.py
+[cutoff-report]: ../shuffled-javascript/experiments/historical-cutoff/comparisons/cutoff/report/report.md
+[cutoff-guide]: ../shuffled-javascript/experiments/historical-cutoff/README.md
+[cutoff-test]: ../../../tests/test_historical_cutoff.py
+[combined-test]: ../../../tests/test_combined_cutoff.py
+[history]: ../shuffled-javascript/experiments/historical-cutoff/comparisons/historical/report/report.md
+[shared]: ../shuffled-javascript/experiments/historical-cutoff/comparisons/matched/report/prompt-coverage.csv
+[api]: ../shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json

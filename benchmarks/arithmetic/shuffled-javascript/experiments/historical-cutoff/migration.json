@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "use": "stages/migrate.py:reconcile",
+      "options": {
+        "archive_workflow": "../../../shuffled-cutoff/workflow.json",
+        "plan": "plans/cutoff.json"
+      }
+    }
+  }
+}

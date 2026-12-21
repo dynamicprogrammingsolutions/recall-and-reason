@@ -2,6 +2,13 @@
 
 A recall evaluation presents factual questions in a fixed order and grades each short answer against a reviewed key. Questions can share a request. Each question has its own outcome, while the call has one token record and one cost estimate.
 
+## Historical effort comparisons
+
+- [Mixed factual recall](experiments/mixed-efforts/README.md) preserves two ten-question requests per pass. The [comparison](experiments/mixed-efforts/comparisons/efforts/reports/summary/report.md) also shows the PopQA and paper subsets.
+- [Strict paper-depth recall](experiments/paper-depth-strict/README.md) uses twenty isolated questions per pass. The [comparison](experiments/paper-depth-strict/comparisons/efforts/reports/summary/report.md) describes the low-effort selection and effort-specific reviews.
+
+Both studies include the full scored evidence, per-evaluation results, and instructions for independent measurements on the same questions.
+
 ## Start with the offline example
 
 From the repository root in an activated Python 3.10+ environment, install with `python -m pip install -e .` and run

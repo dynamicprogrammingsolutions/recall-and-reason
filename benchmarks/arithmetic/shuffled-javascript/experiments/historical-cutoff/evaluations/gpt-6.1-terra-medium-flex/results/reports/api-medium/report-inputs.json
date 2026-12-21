@@ -1,0 +1,112 @@
+{
+  "evaluation": "gpt-6.1-terra-medium-flex",
+  "sample_ids": [
+    "s4-k1-n4--shuffled-compact-js",
+    "s3-k1-n5--shuffled-compact-js",
+    "s4-k1-n7--shuffled-compact-js",
+    "s3-k2-n3--shuffled-compact-js",
+    "s6-k1-n6--shuffled-compact-js",
+    "s4-k1-n12--shuffled-compact-js",
+    "s4-k2-n4--shuffled-compact-js",
+    "s3-k2-n6--shuffled-compact-js",
+    "s5-k2-n5--shuffled-compact-js",
+    "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "s2-k1-n25--shuffled-compact-js",
+    "s5-k2-n16--shuffled-compact-js",
+    "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "s7-k2-n9--shuffled-compact-js",
+    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "s6-k2-n10--shuffled-compact-js",
+    "s4-k2-n16--shuffled-compact-js",
+    "s9-k1-n24--shuffled-compact-js",
+    "s8-k1-n24--shuffled-compact-js",
+    "s5-k1-n35--shuffled-compact-js",
+    "s4-k1-n56--shuffled-compact-js",
+    "s9-k1-n31--shuffled-compact-js",
+    "s8-k1-n40--shuffled-compact-js",
+    "s4-k1-n89--shuffled-compact-js",
+    "s4-k2-n31--shuffled-compact-js",
+    "s7-k2-n25--shuffled-compact-js",
+    "s6-k2-n27--shuffled-compact-js",
+    "s5-k1-n64--shuffled-compact-js",
+    "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+  ],
+  "attempt_ids": [],
+  "condition_revision": "ea15cdb2293204a744cf483875d22c9f4778f55c84572560833053282adb2902",
+  "invocations": [],
+  "report_stage": {
+    "implementation": "gridbench.cutoff_report:model",
+    "options": {
+      "fields": {
+        "setting": "Setting or band",
+        "work": "Listed / traced / effective",
+        "normative": "Normative work",
+        "open": "Cum. open",
+        "cache": "Cache reads",
+        "depth": "Depth",
+        "result": "Result points/raw",
+        "reasoning": "Reasoning correct/all",
+        "cost": "Est. cost (coverage)"
+      },
+      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+      "tables": [
+        {
+          "title": "Effective calculations",
+          "rows": "effective-work",
+          "note": "These bands count traced operations whose result can change the answer.",
+          "setting_separator": "<br>"
+        },
+        {
+          "title": "Puzzle settings",
+          "rows": "setting"
+        }
+      ],
+      "charts": [
+        {
+          "view": "open-formulas",
+          "title": "Effective work and open formulas",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+          "status": "current"
+        },
+        {
+          "view": "reasoning-vs-effective",
+          "title": "Reasoning on correct answers",
+          "x_scale": "log",
+          "y_scale": "linear",
+          "note": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+          "status": "current"
+        }
+      ]
+    },
+    "config_sha256": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
+    "implementation_sha256": "e16fa6a8bf071104c7673b415f2923e7c4920103b57c86b7d0f746ad494bc159",
+    "python": "3.12.1"
+  },
+  "sources_sha256": {
+    "../../../../../plans/api-medium.json": "8494415f51a76e317a1019a7687da8d2336c0066863b70a9d0147b5a1312fa98",
+    "../../../../../extended.json": "93e39c316c4b9b9231ceee83f3149e4eae7b303682c5b57e129c51c3b51b6299",
+    "../../../../../extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
+    "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
+    "../../../../../extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
+    "../../../../../extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
+    "../../../../../extended/provenance.json": "74ec421a35bf239a05c0e467a4bc0a04b3600dcc40ec742a0bdfbd6bbb3d5830",
+    "../../../../../executions/extended.json": "a2a15e62043f47fc813a81228bab4ffd1d944054fd4de0942b4b6af2d6211378",
+    "../../../../../extended/generation.json": "c5f5a388e6f881cb5117dfc880bbea2ab75b03fcc2a5f5f83284f1450d0b94bf",
+    "../../../../../executions/historical.json": "55b37bdbf36c0d42f522344a5675a0e86fbb97ea5254ce6922cacb24411ef3ca",
+    "../../../evaluation.json": "ecb17ecbe70852ae59dfceae103b2f6379676f4eec5bec10892ddd56c3785dd9",
+    "../../../../../crystal-api-flex.json": "de22afd3c88263fd5a8b726ccc957560a031076be7d2a46ef1ffd84e23268b84"
+  }
+}

@@ -1,5 +1,9 @@
 # Historical results
 
+The [shuffled JavaScript cutoff](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) includes its frozen prompts, measured scores and analysis in this repository. Its [four-model comparison](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/cutoff/report/report.md) can be rebuilt offline without downloading the archive.
+
+The [combined arithmetic comparison](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/combined/report/report.md), [mixed recall comparison](../benchmarks/recall/experiments/mixed-efforts/comparisons/efforts/reports/summary/report.md) and [strict paper-depth comparison](../benchmarks/recall/experiments/paper-depth-strict/comparisons/efforts/reports/summary/report.md) also rebuild from their per-evaluation results. Each experiment has its own instructions for generating new measurements.
+
 The [historical-results release](https://github.com/dynamicprogrammingsolutions/recall-and-reason/releases/tag/historical-results-v1)
 contains `historical-results-v1.tar.gz` and its SHA-256 checksum. From the
 repository root, download and verify the archive to restore the `results/`

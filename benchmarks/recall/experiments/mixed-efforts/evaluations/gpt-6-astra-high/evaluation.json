@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6-astra-high",
+  "title": "Mixed factual recall · gpt-6-astra · requested high (ChatGPT)",
+  "conditions": {
+    "model": "gpt-6-astra",
+    "effort": "high"
+  },
+  "runtime": {
+    "crystal": "../../runtime/high.json",
+    "agent": "codex-recall",
+    "overrides": {
+      "model": "gpt-6-astra"
+    }
+  },
+  "execution": {
+    "repeats": 3,
+    "concurrency": 10,
+    "attempts": 3,
+    "timeout_seconds": 240
+  },
+  "scoring": {
+    "aliases": "../../aliases/verified-answer-aliases.json"
+  },
+  "stages": [
+    {
+      "id": "score",
+      "use": "recallbench.effort_study:measure",
+      "reports": [
+        {
+          "id": "accuracy",
+          "use": "recallbench.effort_reports:accuracy",
+          "options": {
+            "show_groups": true
+          }
+        }
+      ]
+    }
+  ]
+}

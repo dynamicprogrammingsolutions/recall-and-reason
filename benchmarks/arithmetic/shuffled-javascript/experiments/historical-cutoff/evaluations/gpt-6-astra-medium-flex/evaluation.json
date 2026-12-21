@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6-astra-medium-flex",
+  "title": "gpt-6-astra · medium (API · explicit effort · Flex)",
+  "conditions": {
+    "model": "gpt-6-astra",
+    "effort": "medium"
+  },
+  "runtime": {
+    "agent": "api-flex-reason",
+    "crystal": "../../crystal-api-flex.json",
+    "overrides": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "medium"
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 25,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900,
+    "expected_auth_mode": "api",
+    "expected_service_tier": "flex"
+  }
+}

@@ -1,0 +1,1043 @@
+[
+  {
+    "chart": "accuracy-and-efficiency",
+    "source": "charts/accuracy-and-efficiency.csv",
+    "product": "No product statistic for the two band series",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "aggregation": "geometric midpoint of inclusive band endpoints",
+    "y": [
+      "correct / scored",
+      "mean reasoning tokens on correct attempts with usage"
+    ],
+    "y_scale": "linear",
+    "outcomes": "measured only",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "historical-liveness",
+    "x": "work_listed",
+    "x_scale": "log",
+    "y": "peak_live_computed_values",
+    "y_scale": "log",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/historical-liveness.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Listed work and peak live computed values",
+    "panel_dimension": null,
+    "interpretation": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+    "status": "historical",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/open-formulas.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective work and open formulas",
+    "panel_dimension": null,
+    "interpretation": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "retrieval-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_cache_retrievals",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/retrieval-intensity.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Cache reads per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The product weights total traced cache retrievals by effective over traced work.",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "action-intensity",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "shuffled_work_estimated_total_work",
+    "y_scale": "linear",
+    "y_denominator": "work_traced",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/action-intensity.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Reference actions per traced calculation",
+    "panel_dimension": null,
+    "interpretation": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "dependency-depth",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "dependency_depth",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/dependency-depth.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Arithmetic dependency depth",
+    "panel_dimension": null,
+    "interpretation": "The product weights effective calculations by the longest arithmetic dependency chain.",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "reasoning-vs-effective",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "mean_correct_reasoning",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/reasoning-vs-effective.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 136,
+    "title": "Reasoning on correct answers",
+    "panel_dimension": null,
+    "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+    "status": "current",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "traced-state",
+    "x": "work_traced",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/traced-state.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Traced calculations and open formulas",
+    "panel_dimension": null,
+    "interpretation": "The product recovers the sum of open formulas over all traced steps.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "normative-state",
+    "x": "shuffled_work_estimated_total_work",
+    "x_scale": "log",
+    "y": "all_open_formulas_sum",
+    "y_scale": "linear",
+    "y_denominator": "shuffled_work_estimated_total_work",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/normative-state.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "State per reference action",
+    "panel_dimension": null,
+    "interpretation": "The product recovers cumulative open formulas over traced steps.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "cache-reuse",
+    "x": "traced_computed_result_reads",
+    "x_scale": "log",
+    "y": "shuffled_work_cache_retrievals",
+    "y_scale": "linear",
+    "y_denominator": "traced_computed_result_reads",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/cache-reuse.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Share of computed reads served by the cache",
+    "panel_dimension": null,
+    "interpretation": "The product recovers cache retrievals across the traced computation.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "effective-state",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "sensitive_open_formulas_sum",
+    "y_scale": "linear",
+    "y_denominator": "work_sensitive",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/effective-state.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Open formulas per effective calculation",
+    "panel_dimension": null,
+    "interpretation": "The product recovers the sum of open formulas at effective steps.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "effective-retrieval",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "sensitive_retrieved_results_sum",
+    "y_scale": "linear",
+    "y_denominator": "work_sensitive",
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/effective-retrieval.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Retrieved results per effective calculation",
+    "panel_dimension": null,
+    "interpretation": "The product recovers total retrieved results at effective steps.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "reference-density",
+    "x": "work_listed",
+    "x_scale": "log",
+    "y": "mean_density",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/reference-density.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Reference density and listed work",
+    "panel_dimension": null,
+    "interpretation": "The product weights listed operations by mean per-phase reference density.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "formula-depth",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "formula_depth",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/formula-depth.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Formula depth",
+    "panel_dimension": null,
+    "interpretation": "The product weights effective calculations by the longest chain of dependent formulas.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  },
+  {
+    "chart": "dependency-breadth",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "peak_dependency_breadth",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/dependency-breadth.csv",
+    "panels": [
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-6.1-terra"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Peak dependency breadth",
+    "panel_dimension": null,
+    "interpretation": "The product weights effective calculations by the largest dependency level.",
+    "status": "diagnostic",
+    "populations": {
+      "gpt-6-luna": {
+        "evaluation": "gpt-6-luna-medium-chatgpt",
+        "condition_revision": "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "model": "gpt-6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (62).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 62,
+        "repeats": 1
+      },
+      "gpt-5.6-luna": {
+        "evaluation": "gpt-5.6-luna-medium-chatgpt",
+        "condition_revision": "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "model": "gpt-5.6-luna",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (44).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 44,
+        "repeats": 1
+      },
+      "gpt-5.6-terra": {
+        "evaluation": "gpt-5.6-terra-medium-chatgpt",
+        "condition_revision": "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "model": "gpt-5.6-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 67,
+        "repeats": 1
+      },
+      "gpt-6.1-terra": {
+        "evaluation": "gpt-6.1-terra-medium-chatgpt",
+        "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "model": "gpt-6.1-terra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "Recorded routes by observation are chatgpt / default (57).",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 57,
+        "repeats": 1
+      }
+    }
+  }
+]

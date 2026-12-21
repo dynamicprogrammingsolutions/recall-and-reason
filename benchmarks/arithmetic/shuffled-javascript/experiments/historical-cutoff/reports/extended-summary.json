@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.cutoff_report:compare",
+      "options": {
+        "fields": {
+          "title": "Evaluation",
+          "recorded": "Prompts attempted",
+          "no_attempt": "No attempt",
+          "result": "Correct / scored",
+          "unscored": "Unscored",
+          "reasoning": "Reasoning correct / all",
+          "cost": "Estimated cost (coverage)"
+        },
+        "note": "Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.",
+        "tables": [
+          {
+            "title": "Effective calculations",
+            "rows": "effective-work",
+            "note": "Each cell gives correct / scored and mean reasoning tokens over scored answers with usage. A dash means no scored answers. Unscored attempts are marked separately.",
+            "columns": 4
+          }
+        ],
+        "charts": [
+          {
+            "view": "historical-liveness",
+            "title": "Listed work and peak live computed values",
+            "x_scale": "log",
+            "y_scale": "log",
+            "note": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+            "status": "historical"
+          },
+          {
+            "view": "open-formulas",
+            "title": "Effective work and open formulas",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+            "status": "current"
+          },
+          {
+            "view": "retrieval-intensity",
+            "title": "Cache reads per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights total traced cache retrievals by effective over traced work.",
+            "status": "current"
+          },
+          {
+            "view": "action-intensity",
+            "title": "Reference actions per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+            "status": "current"
+          },
+          {
+            "view": "dependency-depth",
+            "title": "Arithmetic dependency depth",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights effective calculations by the longest arithmetic dependency chain.",
+            "status": "current"
+          },
+          {
+            "view": "reasoning-vs-effective",
+            "title": "Reasoning on correct answers",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+            "status": "current"
+          }
+        ],
+        "transition_axes": {
+          "work_sensitive": "Effective"
+        }
+      }
+    }
+  }
+}

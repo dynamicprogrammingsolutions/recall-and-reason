@@ -1,0 +1,12 @@
+{
+  "stages": [
+    {
+      "id": "prepare",
+      "use": "recallbench.effort_study:prepare",
+      "options": {
+        "manifest": "questions.json",
+        "batch_size": 1
+      }
+    }
+  ]
+}

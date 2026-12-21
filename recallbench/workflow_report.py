@@ -9,14 +9,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .workflow import Context, digest, dispatch_stage, read_json
-from .workflow_plan import inspect_plan
+from .workflow_plan import inspect_plan, selected_samples
 from .workflow_results import (
     check_overlap,
     exclusive_directory,
     matching_rows,
     read_scores,
 )
-from .workflow_runtime import frozen_index
 
 
 @dataclass(frozen=True)
@@ -56,7 +55,7 @@ def report_inputs(resolved, profile, role):
         if profile
         else experiment_path.parent / experiment["reports"][role]
     )
-    samples = frozen_index(read_json(Path(exp["samples"])))
+    samples = selected_samples(resolved)
     inputs = {
         "plan": plan,
         "experiment": experiment_path,
@@ -70,6 +69,24 @@ def report_inputs(resolved, profile, role):
     for key, path in experiment.get("analysis", {}).items():
         inputs[key] = (experiment_path.parent / path).resolve()
     return profile, samples, groups, inputs
+
+
+def model_destination(resolved, key, output=None):
+    if output:
+        return Path(output).resolve() / key
+    results = Path(resolved["evaluations"][key]["results_dir"])
+    # Several plans can reuse an evaluation without overwriting its original report.
+    destination = (
+        results / "reports" / resolved["plan"]["id"]
+        if "sample_group" in resolved["experiment"]
+        else results / "report"
+    )
+    if any(
+        other["id"] != key and other["results_dir"] == str(results)
+        for other in resolved["evaluations"].values()
+    ):
+        destination /= key
+    return destination
 
 
 def build_reports(
@@ -89,12 +106,7 @@ def build_reports(
     for key in resolved["selected_evaluations"]:
         entry = resolved["evaluations"][key]
         results = Path(entry["results_dir"])
-        destination = Path(output).resolve() / key if output else results / "report"
-        if not output and any(
-            other["id"] != key and other["results_dir"] == str(results)
-            for other in resolved["evaluations"].values()
-        ):
-            destination = results / "report" / key
+        destination = model_destination(resolved, key, output)
         sources = {
             **inputs,
             "evaluation": Path(entry["config"]),
@@ -145,6 +157,14 @@ def build_reports(
             source_hashes,
             {
                 "evaluation": key,
+                **(
+                    {
+                        "sample_ids": list(samples),
+                        "attempt_ids": [r["id"] for r in attempts],
+                    }
+                    if "sample_group" in resolved["experiment"]
+                    else {}
+                ),
                 "condition_revision": revision,
                 "invocations": sorted({r["invocation"] for r in attempts}),
             },

@@ -1,0 +1,8 @@
+model,metric,first_fail,last_pass,midpoint,overlap
+gpt-5.2,work_sensitive,398,652,525.0,254
+gpt-5.4,work_sensitive,64,764,414.0,700
+gpt-5.4-mini,work_sensitive,50,164,107.0,114
+gpt-5.5,work_sensitive,70,764,417.0,694
+gpt-6-sol,work_sensitive,50,283,166.5,233
+gpt-6-astra,work_sensitive,164,764,464.0,600
+gpt-6.2-astra,work_sensitive,199,441,320.0,242

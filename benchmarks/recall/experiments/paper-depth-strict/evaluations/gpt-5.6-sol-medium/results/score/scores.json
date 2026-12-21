@@ -1,0 +1,1756 @@
+{
+  "condition": {
+    "evaluation": "gpt-5.6-sol-medium",
+    "model": "gpt-5.6-sol",
+    "requested_effort": "medium",
+    "agent": "codex-recall",
+    "overrides": {
+      "model": "gpt-5.6-sol"
+    },
+    "runtime_sha256": "ab8ed94afce716dc385163ca6e8027def673cb3fa23e31e03dd14849b7ad31ef",
+    "aliases_sha256": "fa1ef035e7eab7d304af2d0603c997078f7649e5d8c9cccd229deb82665d7a9f",
+    "batches_sha256": "ce7bef8bbca2e1bd738ba7b6993410e3d109c65ee8919ee902eb2e6de788bbce"
+  },
+  "requests": [
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/1",
+      "batch": 1,
+      "repeat": 1,
+      "prompt_sha256": "84e6d77673cff81eaeb097184753f2a819ddefb86a099bb7066e5d38f5cea973",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 34.391,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003744",
+        "input_tokens": 91,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 169,
+        "reasoning_tokens": 155,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "AN4",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/2",
+      "batch": 2,
+      "repeat": 1,
+      "prompt_sha256": "58078c724dd1ca586b4f156896d1b7b8c2e11b3d34d710608268a91968ca0c6e",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 34.559,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007036",
+        "input_tokens": 74,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 337,
+        "reasoning_tokens": 322,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "ANX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/3",
+      "batch": 3,
+      "repeat": 1,
+      "prompt_sha256": "4ff999a5ea35e0994d0960c1f1216df212c955209e0fe2ac7aa29d4fa79c8a6f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 27.774,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.009708",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 470,
+        "reasoning_tokens": 455,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/4",
+      "batch": 4,
+      "repeat": 1,
+      "prompt_sha256": "64d7016d64f7f3d920a28202e00d4e32475573c425fd1b39887b4c9e11312256",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 26.878,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007104",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 340,
+        "reasoning_tokens": 323,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX19",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/5",
+      "batch": 5,
+      "repeat": 1,
+      "prompt_sha256": "e2d7c46ace84dd816881f9d2744f491382364d58068c518a9dde6ef9ca7d8e4b",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 20.966,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.006612",
+        "input_tokens": 73,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 316,
+        "reasoning_tokens": 301,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY03",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/6",
+      "batch": 6,
+      "repeat": 1,
+      "prompt_sha256": "98f77ca92320f0724c936ca265b648cf7d415363ec21a420b94d42a13a3e319c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 30.925,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.01036",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 504,
+        "reasoning_tokens": 491,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY04",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/7",
+      "batch": 7,
+      "repeat": 1,
+      "prompt_sha256": "85dc1284944640da715ec75e92f2e365f5be8f3bf5cf7551f40e5a3a60f4663d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 41.391,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.02702",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1337,
+        "reasoning_tokens": 1323,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ07",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/8",
+      "batch": 8,
+      "repeat": 1,
+      "prompt_sha256": "19882c0badb447b3db14aa895d61636eb7b3ae7f992c12df24fcfa6bced0735f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 25.364,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0044",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 206,
+        "reasoning_tokens": 191,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/9",
+      "batch": 9,
+      "repeat": 1,
+      "prompt_sha256": "df46bf8f322567e50eb90b0ca56d46002d6e67193c730098e7200c719465d716",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 29.002,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0047",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 221,
+        "reasoning_tokens": 206,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ15",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/10",
+      "batch": 10,
+      "repeat": 1,
+      "prompt_sha256": "b4db903fb394daa0373b1ecd0fbae3f54b0fcdb20ec10e8c649025e919967457",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 35.367,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.016252",
+        "input_tokens": 68,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 799,
+        "reasoning_tokens": 784,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ16",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/11",
+      "batch": 11,
+      "repeat": 1,
+      "prompt_sha256": "28327058098dc0be8c7d46dcdd9fe51c7d9b42171828af1689c81ff09d6605b2",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 27.551,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.011704",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 571,
+        "reasoning_tokens": 556,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/12",
+      "batch": 12,
+      "repeat": 1,
+      "prompt_sha256": "a5218c22de32fad0e521c10e9e6c33f6f4a520b1c33267d15b3265ce5fa18712",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 26.967,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003364",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 154,
+        "reasoning_tokens": 137,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ21",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/13",
+      "batch": 13,
+      "repeat": 1,
+      "prompt_sha256": "aa688c02818d32145da345f2fdd572eeb3b8789fe7ced82d169962f6983c3806",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 35.266,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.005224",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 246,
+        "reasoning_tokens": 231,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MN3",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/14",
+      "batch": 14,
+      "repeat": 1,
+      "prompt_sha256": "3ad3a8a9d7f1341696e5768dc72e1b5b1e3825041509675689199d8917c2baa7",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 40.859,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003092",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 138,
+        "reasoning_tokens": 117,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/15",
+      "batch": 15,
+      "repeat": 1,
+      "prompt_sha256": "488b5e48794aed8fbb2513ecec35dcc06b2c01957810e3a3de4da1e922cef458",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 27.412,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.004648",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_tokens": 204,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/16",
+      "batch": 16,
+      "repeat": 1,
+      "prompt_sha256": "6d40ffee39f2c104908574e85812721785ccdb49db35a882ac64e41ab9aff0f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 17.189,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.004412",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_tokens": 186,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/17",
+      "batch": 17,
+      "repeat": 1,
+      "prompt_sha256": "ab3a14f011e9a2dc00ce3469cac940c76c4ee3d67cfa84b2f4d247af888c0f1d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 14.604,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00388",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 180,
+        "reasoning_tokens": 165,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "RNY05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/18",
+      "batch": 18,
+      "repeat": 1,
+      "prompt_sha256": "9078704d50b69503fbe68b0e55844a5fbb11359a7d58defb296c70f8261fab5d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 35.049,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.027408",
+        "input_tokens": 67,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1357,
+        "reasoning_tokens": 1342,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "SNX11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/19",
+      "batch": 19,
+      "repeat": 1,
+      "prompt_sha256": "97c2036d024ded67c6af042b2a9957daa013694935dba267489267e4b322e11c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 33.432,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.022628",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1116,
+        "reasoning_tokens": 1102,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q27",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/1/20",
+      "batch": 20,
+      "repeat": 1,
+      "prompt_sha256": "bff605ac76810ee852ab5e37432bc28bb9c45c4ec2f3e7b16f95ca77fa1c51f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 23.183,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.012012",
+        "input_tokens": 78,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 585,
+        "reasoning_tokens": 567,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "VGY17",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/1",
+      "batch": 1,
+      "repeat": 2,
+      "prompt_sha256": "84e6d77673cff81eaeb097184753f2a819ddefb86a099bb7066e5d38f5cea973",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.679,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.005304",
+        "input_tokens": 91,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 247,
+        "reasoning_tokens": 233,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "AN4",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/2",
+      "batch": 2,
+      "repeat": 2,
+      "prompt_sha256": "58078c724dd1ca586b4f156896d1b7b8c2e11b3d34d710608268a91968ca0c6e",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 18.386,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003216",
+        "input_tokens": 74,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 146,
+        "reasoning_tokens": 131,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "ANX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/3",
+      "batch": 3,
+      "repeat": 2,
+      "prompt_sha256": "4ff999a5ea35e0994d0960c1f1216df212c955209e0fe2ac7aa29d4fa79c8a6f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 21.22,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007408",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 355,
+        "reasoning_tokens": 340,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/4",
+      "batch": 4,
+      "repeat": 2,
+      "prompt_sha256": "64d7016d64f7f3d920a28202e00d4e32475573c425fd1b39887b4c9e11312256",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.223,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.002884",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_tokens": 108,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX19",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/5",
+      "batch": 5,
+      "repeat": 2,
+      "prompt_sha256": "e2d7c46ace84dd816881f9d2744f491382364d58068c518a9dde6ef9ca7d8e4b",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 22.825,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007932",
+        "input_tokens": 73,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 382,
+        "reasoning_tokens": 367,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY03",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/6",
+      "batch": 6,
+      "repeat": 2,
+      "prompt_sha256": "98f77ca92320f0724c936ca265b648cf7d415363ec21a420b94d42a13a3e319c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 22.529,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00994",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 483,
+        "reasoning_tokens": 470,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY04",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/7",
+      "batch": 7,
+      "repeat": 2,
+      "prompt_sha256": "85dc1284944640da715ec75e92f2e365f5be8f3bf5cf7551f40e5a3a60f4663d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 20.887,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00506",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_tokens": 225,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ07",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/8",
+      "batch": 8,
+      "repeat": 2,
+      "prompt_sha256": "19882c0badb447b3db14aa895d61636eb7b3ae7f992c12df24fcfa6bced0735f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 25.157,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00952",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 462,
+        "reasoning_tokens": 447,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ14",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/9",
+      "batch": 9,
+      "repeat": 2,
+      "prompt_sha256": "df46bf8f322567e50eb90b0ca56d46002d6e67193c730098e7200c719465d716",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.973,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00542",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 257,
+        "reasoning_tokens": 242,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ15",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/10",
+      "batch": 10,
+      "repeat": 2,
+      "prompt_sha256": "b4db903fb394daa0373b1ecd0fbae3f54b0fcdb20ec10e8c649025e919967457",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 17.732,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.006152",
+        "input_tokens": 68,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 294,
+        "reasoning_tokens": 279,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ16",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/11",
+      "batch": 11,
+      "repeat": 2,
+      "prompt_sha256": "28327058098dc0be8c7d46dcdd9fe51c7d9b42171828af1689c81ff09d6605b2",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 23.786,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.004504",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_tokens": 196,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/12",
+      "batch": 12,
+      "repeat": 2,
+      "prompt_sha256": "a5218c22de32fad0e521c10e9e6c33f6f4a520b1c33267d15b3265ce5fa18712",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 27.729,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007544",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 363,
+        "reasoning_tokens": 348,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ21",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/13",
+      "batch": 13,
+      "repeat": 2,
+      "prompt_sha256": "aa688c02818d32145da345f2fdd572eeb3b8789fe7ced82d169962f6983c3806",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 22.873,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003744",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 172,
+        "reasoning_tokens": 159,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MN3",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/14",
+      "batch": 14,
+      "repeat": 2,
+      "prompt_sha256": "3ad3a8a9d7f1341696e5768dc72e1b5b1e3825041509675689199d8917c2baa7",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 23.738,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003472",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 157,
+        "reasoning_tokens": 137,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/15",
+      "batch": 15,
+      "repeat": 2,
+      "prompt_sha256": "488b5e48794aed8fbb2513ecec35dcc06b2c01957810e3a3de4da1e922cef458",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 22.548,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.006628",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 316,
+        "reasoning_tokens": 303,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/17",
+      "batch": 17,
+      "repeat": 2,
+      "prompt_sha256": "ab3a14f011e9a2dc00ce3469cac940c76c4ee3d67cfa84b2f4d247af888c0f1d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 12.709,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00286",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_tokens": 114,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "RNY05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/16",
+      "batch": 16,
+      "repeat": 2,
+      "prompt_sha256": "6d40ffee39f2c104908574e85812721785ccdb49db35a882ac64e41ab9aff0f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 41.577,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.027512",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1359,
+        "reasoning_tokens": 1341,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/18",
+      "batch": 18,
+      "repeat": 2,
+      "prompt_sha256": "9078704d50b69503fbe68b0e55844a5fbb11359a7d58defb296c70f8261fab5d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 36.786,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.031468",
+        "input_tokens": 67,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1560,
+        "reasoning_tokens": 1545,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "SNX11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/20",
+      "batch": 20,
+      "repeat": 2,
+      "prompt_sha256": "bff605ac76810ee852ab5e37432bc28bb9c45c4ec2f3e7b16f95ca77fa1c51f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 14.178,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.002072",
+        "input_tokens": 78,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 88,
+        "reasoning_tokens": 70,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "VGY17",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/1",
+      "batch": 1,
+      "repeat": 3,
+      "prompt_sha256": "84e6d77673cff81eaeb097184753f2a819ddefb86a099bb7066e5d38f5cea973",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 17.153,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.004844",
+        "input_tokens": 91,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 224,
+        "reasoning_tokens": 210,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "AN4",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/2/19",
+      "batch": 19,
+      "repeat": 2,
+      "prompt_sha256": "97c2036d024ded67c6af042b2a9957daa013694935dba267489267e4b322e11c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 58.831,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.052348",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2602,
+        "reasoning_tokens": 2588,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q27",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/2",
+      "batch": 2,
+      "repeat": 3,
+      "prompt_sha256": "58078c724dd1ca586b4f156896d1b7b8c2e11b3d34d710608268a91968ca0c6e",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 14.136,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.002976",
+        "input_tokens": 74,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 134,
+        "reasoning_tokens": 119,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "ANX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/3",
+      "batch": 3,
+      "repeat": 3,
+      "prompt_sha256": "4ff999a5ea35e0994d0960c1f1216df212c955209e0fe2ac7aa29d4fa79c8a6f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 21.896,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.005968",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 283,
+        "reasoning_tokens": 268,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/4",
+      "batch": 4,
+      "repeat": 3,
+      "prompt_sha256": "64d7016d64f7f3d920a28202e00d4e32475573c425fd1b39887b4c9e11312256",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 27.615,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.016624",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 816,
+        "reasoning_tokens": 795,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNX19",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/5",
+      "batch": 5,
+      "repeat": 3,
+      "prompt_sha256": "e2d7c46ace84dd816881f9d2744f491382364d58068c518a9dde6ef9ca7d8e4b",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 16.711,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.007852",
+        "input_tokens": 73,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 378,
+        "reasoning_tokens": 363,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY03",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/6",
+      "batch": 6,
+      "repeat": 3,
+      "prompt_sha256": "98f77ca92320f0724c936ca265b648cf7d415363ec21a420b94d42a13a3e319c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 21.666,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00616",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 294,
+        "reasoning_tokens": 281,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "CNY04",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/7",
+      "batch": 7,
+      "repeat": 3,
+      "prompt_sha256": "85dc1284944640da715ec75e92f2e365f5be8f3bf5cf7551f40e5a3a60f4663d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 15.661,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00548",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 260,
+        "reasoning_tokens": 246,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ07",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/8",
+      "batch": 8,
+      "repeat": 3,
+      "prompt_sha256": "19882c0badb447b3db14aa895d61636eb7b3ae7f992c12df24fcfa6bced0735f",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.135,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00596",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 284,
+        "reasoning_tokens": 269,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/9",
+      "batch": 9,
+      "repeat": 3,
+      "prompt_sha256": "df46bf8f322567e50eb90b0ca56d46002d6e67193c730098e7200c719465d716",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 13.846,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00382",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 177,
+        "reasoning_tokens": 162,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "DNZ15",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/10",
+      "batch": 10,
+      "repeat": 3,
+      "prompt_sha256": "b4db903fb394daa0373b1ecd0fbae3f54b0fcdb20ec10e8c649025e919967457",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.705,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.006032",
+        "input_tokens": 68,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 288,
+        "reasoning_tokens": 273,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ16",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/11",
+      "batch": 11,
+      "repeat": 3,
+      "prompt_sha256": "28327058098dc0be8c7d46dcdd9fe51c7d9b42171828af1689c81ff09d6605b2",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 22.178,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.009604",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 466,
+        "reasoning_tokens": 451,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/12",
+      "batch": 12,
+      "repeat": 3,
+      "prompt_sha256": "a5218c22de32fad0e521c10e9e6c33f6f4a520b1c33267d15b3265ce5fa18712",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 13.46,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003644",
+        "input_tokens": 71,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_tokens": 153,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "GOZ21",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/13",
+      "batch": 13,
+      "repeat": 3,
+      "prompt_sha256": "aa688c02818d32145da345f2fdd572eeb3b8789fe7ced82d169962f6983c3806",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 15.44,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.003624",
+        "input_tokens": 76,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 166,
+        "reasoning_tokens": 153,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MN3",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/14",
+      "batch": 14,
+      "repeat": 3,
+      "prompt_sha256": "3ad3a8a9d7f1341696e5768dc72e1b5b1e3825041509675689199d8917c2baa7",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 15.402,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.002672",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 117,
+        "reasoning_tokens": 96,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/15",
+      "batch": 15,
+      "repeat": 3,
+      "prompt_sha256": "488b5e48794aed8fbb2513ecec35dcc06b2c01957810e3a3de4da1e922cef458",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 19.726,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.008548",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 412,
+        "reasoning_tokens": 399,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/17",
+      "batch": 17,
+      "repeat": 3,
+      "prompt_sha256": "ab3a14f011e9a2dc00ce3469cac940c76c4ee3d67cfa84b2f4d247af888c0f1d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 11.22,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.00474",
+        "input_tokens": 70,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 223,
+        "reasoning_tokens": 208,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "RNY05",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/16",
+      "batch": 16,
+      "repeat": 3,
+      "prompt_sha256": "6d40ffee39f2c104908574e85812721785ccdb49db35a882ac64e41ab9aff0f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 37.572,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.028312",
+        "input_tokens": 83,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1399,
+        "reasoning_tokens": 1381,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "MNX14",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/19",
+      "batch": 19,
+      "repeat": 3,
+      "prompt_sha256": "97c2036d024ded67c6af042b2a9957daa013694935dba267489267e4b322e11c",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 16.199,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.006548",
+        "input_tokens": 77,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 312,
+        "reasoning_tokens": 298,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q27",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/18",
+      "batch": 18,
+      "repeat": 3,
+      "prompt_sha256": "9078704d50b69503fbe68b0e55844a5fbb11359a7d58defb296c70f8261fab5d",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 47.741,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.041968",
+        "input_tokens": 67,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2085,
+        "reasoning_tokens": 2070,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "SNX11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-sol/3/20",
+      "batch": 20,
+      "repeat": 3,
+      "prompt_sha256": "bff605ac76810ee852ab5e37432bc28bb9c45c4ec2f3e7b16f95ca77fa1c51f4",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 14.198,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.005632",
+        "input_tokens": 78,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 266,
+        "reasoning_tokens": 248,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "VGY17",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    }
+  ]
+}

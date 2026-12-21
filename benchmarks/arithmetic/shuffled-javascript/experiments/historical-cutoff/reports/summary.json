@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.cutoff_report:compare",
+      "options": {
+        "fields": {
+          "model": "Model",
+          "effort": "Requested effort",
+          "observed": "Observed effort",
+          "scheduled": "Selected",
+          "unscheduled": "Outside schedule",
+          "result": "Correct / scored",
+          "unscored": "Unscored",
+          "reasoning": "Reasoning correct / all",
+          "cost": "Estimated cost (coverage)"
+        },
+        "note": "Only measured answers contribute. Each chart panel shows a single model. Green indicates a solved prompt, red a failure and gray an unresolved point. Unscheduled prompts have no mark. Correlations use the untransformed coordinates and their product, grouped by model. The analysis is exploratory.",
+        "tables": [
+          {
+            "title": "Listed calculations",
+            "rows": "listed-work",
+            "note": "Each cell shows correct / scored and mean reasoning tokens over scored answers with usage. A dash indicates no scored answers. Unscored requests are marked separately."
+          },
+          {
+            "title": "Effective calculations",
+            "rows": "effective-work",
+            "note": "The same observations are regrouped by how many traced calculations can affect the final output. Each cell shows correct / scored and mean reasoning tokens on scored answers with usage."
+          }
+        ],
+        "charts": [
+          {
+            "view": "historical-liveness",
+            "title": "Listed work and peak live computed values",
+            "x_scale": "log",
+            "y_scale": "log",
+            "note": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+            "status": "historical"
+          },
+          {
+            "view": "open-formulas",
+            "title": "Effective work and open formulas",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+            "status": "current"
+          },
+          {
+            "view": "retrieval-intensity",
+            "title": "Cache reads per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights total traced cache retrievals by effective over traced work.",
+            "status": "current"
+          },
+          {
+            "view": "action-intensity",
+            "title": "Reference actions per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+            "status": "current"
+          },
+          {
+            "view": "dependency-depth",
+            "title": "Arithmetic dependency depth",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights effective calculations by the longest arithmetic dependency chain.",
+            "status": "current"
+          },
+          {
+            "view": "reasoning-vs-effective",
+            "title": "Reasoning on correct answers",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+            "status": "current"
+          },
+          {
+            "view": "traced-state",
+            "title": "Traced calculations and open formulas",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product recovers the sum of open formulas over all traced steps.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "normative-state",
+            "title": "State per reference action",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product recovers cumulative open formulas over traced steps.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "cache-reuse",
+            "title": "Share of computed reads served by the cache",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product recovers cache retrievals across the traced computation.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "effective-state",
+            "title": "Open formulas per effective calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product recovers the sum of open formulas at effective steps.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "effective-retrieval",
+            "title": "Retrieved results per effective calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product recovers total retrieved results at effective steps.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "reference-density",
+            "title": "Reference density and listed work",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights listed operations by mean per-phase reference density.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "formula-depth",
+            "title": "Formula depth",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights effective calculations by the longest chain of dependent formulas.",
+            "status": "diagnostic"
+          },
+          {
+            "view": "dependency-breadth",
+            "title": "Peak dependency breadth",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights effective calculations by the largest dependency level.",
+            "status": "diagnostic"
+          }
+        ],
+        "efficiency": {
+          "rows": "effective-work",
+          "x_label": "Effective calculations (band midpoint)"
+        },
+        "transition_axes": {
+          "work_listed": "Listed",
+          "work_sensitive": "Effective"
+        }
+      }
+    }
+  }
+}

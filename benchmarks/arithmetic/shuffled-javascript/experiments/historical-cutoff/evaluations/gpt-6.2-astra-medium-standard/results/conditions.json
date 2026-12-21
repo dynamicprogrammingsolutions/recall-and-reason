@@ -1,0 +1,25 @@
+{
+  "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a": {
+    "agent": "api-standard-reason",
+    "crystal": {
+      "commit": "799fd06d8ba933dd3abff7bbe27be5733cd3401c",
+      "path": "examples/reasoning/crystal-api-standard.json"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.2-astra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": "api",
+    "required_service_tier": "standard",
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "scorer_source": {
+      "commit": "799fd06d8ba933dd3abff7bbe27be5733cd3401c",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

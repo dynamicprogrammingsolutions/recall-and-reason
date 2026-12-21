@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "current",
+  "title": "Shuffled JavaScript · Selected measurements",
+  "experiment": "../../experiment.json",
+  "inference": "off"
+}

@@ -1,0 +1,16 @@
+evaluation,model,scheduled,unscheduled,no_attempt,requested_effort,recorded_routes,correct,scored,unscored,accuracy,mean_reasoning,reasoning_n,mean_correct_reasoning,correct_reasoning_n,estimated_cost_usd,cost_n,attempts,cost_attempts
+gpt-6-luna-medium-chatgpt,gpt-6-luna,80,0,18,medium,Recorded routes by observation are chatgpt / default (62).,19,62,0,0.3064516129032258,1027.7096774193549,62,577.3157894736842,19,0.04260919999999999988,62,62,62
+gpt-5.6-luna-medium-chatgpt,gpt-5.6-luna,80,0,36,medium,Recorded routes by observation are chatgpt / default (44).,22,44,0,0.5,1758.9318181818182,44,1049.4545454545455,22,0.10261279999999999795,44,44,44
+gpt-5.6-terra-medium-chatgpt,gpt-5.6-terra,80,0,13,medium,"Recorded routes by observation are chatgpt / default (65), unknown authentication / unknown tier (2).",26,65,2,0.4,2725.923076923077,65,2083.6923076923076,26,2.542778,65,67,67
+gpt-6.1-terra-medium-chatgpt,gpt-6.1-terra,80,0,23,medium,Recorded routes by observation are chatgpt / default (57).,27,57,0,0.47368421052631576,552.1578947368421,57,659.7777777777778,27,0.283376,57,57,57
+gpt-5.6-sol-medium-chatgpt,gpt-5.6-sol,80,0,7,medium,Recorded routes by observation are chatgpt / default (73).,55,73,0,0.7534246575342466,3174.931506849315,73,2407.0363636363636,55,5.420872,73,73,73
+gpt-6.1-sol-medium-chatgpt,gpt-6.1-sol,80,0,7,medium,Recorded routes by observation are chatgpt / default (73).,60,73,0,0.821917808219178,1549.1917808219177,73,1150.55,60,1.523646,73,73,73
+gpt-6.2-sol-medium-chatgpt,gpt-6.2-sol · medium,80,0,7,medium,Recorded routes by observation are chatgpt / default (73).,35,73,0,0.4794520547945205,1099.150684931507,73,399.3142857142857,35,1.195096,73,73,73
+gpt-6.2-sol-xhigh-standard,gpt-6.2-sol · xhigh,80,0,7,xhigh,Recorded routes by observation are api / default (73).,54,73,0,0.7397260273972602,4141.917808219178,73,2406.759259259259,54,3.5045270,73,73,73
+gpt-5.2-medium-flex,gpt-5.2,80,0,40,medium,Recorded routes by observation are api / flex (40).,35,40,0,0.875,8612.65,40,7861.457142857143,35,2.536683625,40,40,40
+gpt-5.4-medium-flex,gpt-5.4,80,0,40,medium,Recorded routes by observation are api / flex (40).,31,40,0,0.775,11298.65,40,8810.677419354839,31,3.56631875,40,40,40
+gpt-5.4-mini-medium-flex,gpt-5.4-mini,80,0,40,medium,Recorded routes by observation are api / flex (40).,17,40,0,0.425,9450.175,40,2924.8823529411766,17,0.903532875,40,40,40
+gpt-5.5-medium-flex,gpt-5.5,80,0,40,medium,Recorded routes by observation are api / flex (40).,26,40,0,0.65,6796.125,40,4468.576923076923,26,4.4311225,40,40,40
+gpt-6-sol-medium-flex,gpt-6-sol,80,0,40,medium,Recorded routes by observation are api / flex (40).,24,40,0,0.6,3738.275,40,1485.2916666666667,24,0.92109800,40,40,40
+gpt-6-astra-medium-flex,gpt-6-astra,80,0,40,medium,Recorded routes by observation are api / flex (40).,35,40,0,0.875,2327.4,40,2241.6,35,3.19469000,40,40,40
+gpt-6.2-astra-medium-standard,gpt-6.2-astra,80,0,40,medium,Recorded routes by observation are api / default (40).,31,40,0,0.775,1163.45,40,661.5806451612904,31,3.248176,40,40,40

@@ -42,3 +42,35 @@ The reporters read the complete saved export, using item rows for grades and req
 | Stage, execute, and score | `gridbench.loop_shape_matrix_stage`, `gridbench.loop_shape_evaluate`, and `gridbench.sweep` contain existing entry points. They use the Crystal Lattice adapter and shared runner in `recallbench`. |
 | Import and backfill | `gridbench.loop_trace_archive` replays frozen samples, checks the prompt and answer, and when local journals are available checks the logged prompt. Join new metrics using verified prompt identity and preserve original scored outcomes. Record analyzer version and backfill coverage. |
 | Report | The pilot uses `gridbench.model_report:render` and `gridbench.comparison_report:render`. `gridbench.workflow_report` supplies shared arithmetic reporting helpers. The paired-grid workload report is local to that experiment. |
+
+### Historical cutoff migration
+
+The [cutoff experiment](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) uses the frozen-prompt adapter. Its [selector](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/stages/selection.py) passes unclassified instance omissions to the existing executor. [Cutoff reporting](../../gridbench/cutoff_report.py) uses the frozen memberships, model-specific populations, shared chart code and a comparison pinned to the archived observations. The [offline tests](../../tests/test_historical_cutoff.py) use the ordinary CLI, checked-in evidence and a simulated provider for schedule and retry checks.
+
+Maintainers with the complete original journals can run the following from the repository root. Choose an empty workspace. The [migration handler](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/stages/migrate.py) reads the original [source workflow](../../benchmarks/arithmetic/shuffled-cutoff/workflow.json) and writes candidate scored stores, execution provenance and a low-level replay workspace. It does not publish or overwrite the experiment.
+
+```bash
+study=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff
+benchmark-workflow import --config "$study/migration.json" --workspace scratch/cutoff-import
+```
+
+Verify the per-evaluation `scores.json` and the selected observation digests in `executions/historical.json` against the existing exports. Equivalent Git references in `conditions.json` can use different commits. The private source archive at `.migration/archive/task-180/` preserves file checksums and original relative paths. Ignored `runs/imported/<evaluation>/<invocation>/requests.jsonl` files within the experiment contain only the selected shuffled journal entries. Never include either tree in a public export.
+
+### Combined plans and shared evaluations
+
+The [extended revision](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/extended.json) and the original cutoff share the evaluation stores. `sample_group` resolves the selected IDs from the frozen membership before scoring, computing remaining work or reporting. The [combined-plan tests](../../tests/test_combined_cutoff.py) use the ordinary runtime scheduler and a local stand-in for hosted responses. They check empty stores, selected models followed by the rest, the API-only variant, out-of-scope observations, retries and isolation of the historical reports.
+
+The extension import takes the original four-model export plus the Sol and corrected panel archives. It requires the complete private journals. With those available, reproduce the candidate in an empty workspace from the repository root.
+
+```bash
+study=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff
+benchmark-workflow import --config "$study/extended/migration.json" --workspace scratch/extension-import
+```
+
+Compare `scratch/extension-import/extended.json` with the [recorded mapping](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/executions/extended.json). This captures original and matched coverage, including the 95 excluded ordered observations in the extension. The [historical coverage export](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/comparisons/historical/report/prompt-coverage.csv) maps selected observations to the original score and prompt identities. Older source snapshots, including the uncorrected attempts, stay in the local archive.
+
+### Complete recall studies
+
+The [recall execution handler](../../recallbench/effort_study.py) prepares `make_jobs` requests from the ordered question manifest. It uses `score_jobs` with the evaluation's reviewed aliases, saves request usage once and records the source run, original request key, repeat, normalized batch, prompt hash and item IDs. The [report handlers](../../recallbench/effort_reports.py) read this export without requiring the journal. [Recovery and accounting tests](../../tests/test_effort_studies.py) include a failure during export followed by reuse of the private journal.
+
+The [mixed source mapping](../../benchmarks/recall/experiments/mixed-efforts/archive.json) treats `final` and `astra` as the original low-effort sources. The [strict source mapping](../../benchmarks/recall/experiments/paper-depth-strict/archive.json) uses the three confirmation runs and the follow-up. For both, the combined low-effort score file is a verification reference. Source-local batch numbers can repeat. Match the complete prompt, model and repeat before joining item grades by question ID. Compare each original per-effort matrix, the PopQA subset and the strict confirmation counts. Keep usage missing if the journal omitted it. Never sum question rows to obtain cost.

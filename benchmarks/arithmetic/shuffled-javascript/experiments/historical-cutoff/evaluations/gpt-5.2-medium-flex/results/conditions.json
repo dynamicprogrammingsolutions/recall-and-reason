@@ -1,0 +1,25 @@
+{
+  "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "commit": "799fd06d8ba933dd3abff7bbe27be5733cd3401c",
+      "path": "benchmarks/arithmetic/experiments/paired-grid/evaluations/javascript-medium/crystal.json"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-5.2",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": "api",
+    "required_service_tier": "flex",
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "scorer_source": {
+      "commit": "799fd06d8ba933dd3abff7bbe27be5733cd3401c",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

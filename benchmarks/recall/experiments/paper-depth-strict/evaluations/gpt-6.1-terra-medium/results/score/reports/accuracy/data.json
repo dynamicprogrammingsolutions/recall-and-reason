@@ -1,0 +1,260 @@
+{
+  "evaluation": "gpt-6.1-terra-medium",
+  "model": "gpt-6.1-terra",
+  "requested_effort": "medium",
+  "agent": "codex-recall",
+  "overrides": {
+    "model": "gpt-6.1-terra"
+  },
+  "runtime_sha256": "ab8ed94afce716dc385163ca6e8027def673cb3fa23e31e03dd14849b7ad31ef",
+  "aliases_sha256": "fa1ef035e7eab7d304af2d0603c997078f7649e5d8c9cccd229deb82665d7a9f",
+  "batches_sha256": "ce7bef8bbca2e1bd738ba7b6993410e3d109c65ee8919ee902eb2e6de788bbce",
+  "correct": 26,
+  "scored": 60,
+  "alias_changes": 1,
+  "expected": 60,
+  "expected_requests": 60,
+  "completed": 60,
+  "attempts": 60,
+  "usage": {
+    "estimated_cost_usd": "0.049806",
+    "estimated_cost_usd_n": 60,
+    "input_tokens": 4476,
+    "input_tokens_n": 60,
+    "output_tokens": 9066,
+    "output_tokens_n": 60,
+    "reasoning_tokens": 8212,
+    "reasoning_tokens_n": 60
+  },
+  "routes": {
+    "chatgpt / default": 60
+  },
+  "per_repeat": [
+    {
+      "correct": 9,
+      "scored": 20,
+      "alias_changes": 1
+    },
+    {
+      "correct": 8,
+      "scored": 20,
+      "alias_changes": 0
+    },
+    {
+      "correct": 9,
+      "scored": 20,
+      "alias_changes": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "AN4",
+      "group": "AlexNet",
+      "depth": 5,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "ANX14",
+      "group": "AlexNet",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "CNX05",
+      "group": "ConvNeXt",
+      "depth": null,
+      "correct": 2,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "CNX19",
+      "group": "ConvNeXt",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "CNY03",
+      "group": "ConvNeXt",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "CNY04",
+      "group": "ConvNeXt",
+      "depth": null,
+      "correct": 2,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "DNZ07",
+      "group": "DenseNet",
+      "depth": null,
+      "correct": 2,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "DNZ14",
+      "group": "DenseNet",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "DNZ15",
+      "group": "DenseNet",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "GOZ16",
+      "group": "GoogLeNet",
+      "depth": null,
+      "correct": 1,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "GOZ18",
+      "group": "GoogLeNet",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "GOZ21",
+      "group": "GoogLeNet",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "MN3",
+      "group": "MobileNetV2",
+      "depth": 3,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 1
+    },
+    {
+      "id": "MNX11",
+      "group": "MobileNetV2",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "MNX13",
+      "group": "MobileNetV2",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "MNX14",
+      "group": "MobileNetV2",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "RNY05",
+      "group": "ResNet",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "SNX11",
+      "group": "ShuffleNetV1",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q27",
+      "group": "VGG",
+      "depth": null,
+      "correct": 1,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "VGY17",
+      "group": "VGG",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    }
+  ],
+  "questions_by_number_correct": {
+    "0": 9,
+    "1": 2,
+    "2": 3,
+    "3": 6
+  },
+  "groups": {
+    "AlexNet": {
+      "correct": 6,
+      "scored": 6,
+      "alias_changes": 0
+    },
+    "ConvNeXt": {
+      "correct": 4,
+      "scored": 12,
+      "alias_changes": 0
+    },
+    "DenseNet": {
+      "correct": 2,
+      "scored": 9,
+      "alias_changes": 0
+    },
+    "GoogLeNet": {
+      "correct": 1,
+      "scored": 9,
+      "alias_changes": 0
+    },
+    "MobileNetV2": {
+      "correct": 9,
+      "scored": 12,
+      "alias_changes": 1
+    },
+    "ResNet": {
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    "ShuffleNetV1": {
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    "VGG": {
+      "correct": 4,
+      "scored": 6,
+      "alias_changes": 0
+    }
+  },
+  "subsets": {}
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "sol-extension",
+  "title": "Sol extension · Medium and xhigh",
+  "experiment": "../../extended.json",
+  "inference": "off",
+  "description": "The three Sol models share 73 prompts. GPT-6.2 Sol also has a corrected xhigh API run. It used a different backend from the medium run."
+}

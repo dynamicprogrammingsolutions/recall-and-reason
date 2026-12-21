@@ -1,0 +1,110 @@
+# gpt-6.2-astra · medium (API · explicit effort · Standard)
+
+**31/40 correct** · 0 unscored · 0 prompts without an attempt. Estimated cost with coverage was $3.248176 (40/40).
+
+The schedule selects 40 of 40 shuffled JavaScript prompts and leaves 0 out. It requests 1 answer per prompt.
+
+Requested effort was medium. Observed effort was unavailable. Recorded routes by observation are api / default (40).
+
+Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.
+
+Width × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.
+
+## Effective calculations
+
+These bands count traced operations whose result can change the answer.
+
+| Setting or band | Listed / traced / effective | Normative work | Cum. open | Cache reads | Depth | Result points/raw | Reasoning correct/all | Est. cost (coverage) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8–23<br>3×3, 2, 1<br>3×3, 1, 1 + 2 rows<br>4×4, 1, 1 + 3 rows<br>6×6, 1, 1<br>4×4, 1, 1 | 22.6/17.2/15.6 | 115.6 | 37.4 | 4.2 | 4.4 | 5/5 · 5/5 | 82 / 82 (n=5/5) | $0.036728 (5/5) |
+| 24–47<br>4×4, 2, 1<br>5×5, 2, 1<br>4×4, 1, 3<br>3×3, 2, 2<br>5×5, 2, 1 + 1 row | 45.2/39.4/33.8 | 212.4 | 103.8 | 15.6 | 8.8 | 5/5 · 5/5 | 141 / 141 (n=5/5) | $0.054568 (5/5) |
+| 48–79<br>7×7, 2, 1 + 2 rows<br>5×5, 2, 3 + 1 row<br>2×2, 1, 12 + 1 row<br>4×4, 2, 1 + 3 rows<br>4×4, 1, 5 + 2 rows | 96/82.6/61.8 | 484.8 | 385.4 | 52.6 | 16.8 | 5/5 · 5/5 | 344 / 344 (n=5/5) | $0.123220 (5/5) |
+| 80–127<br>8×8, 1, 3<br>4×4, 2, 4<br>9×9, 1, 2 + 6 rows<br>6×6, 2, 1 + 4 rows<br>2×2, 1, 23 | 149.6/115.2/105.6 | 765 | 724.4 | 73.6 | 20.8 | 5/5 · 5/5 | 588 / 588 (n=5/5) | $0.216480 (5/5) |
+| 128–199<br>4×4, 1, 22 + 1 row<br>8×8, 1, 5<br>5×5, 1, 7<br>4×4, 1, 14<br>9×9, 1, 3 + 4 rows | 270.8/223.4/172 | 1750.6 | 2140.6 | 186.8 | 32.6 | 4/5 · 4/5 | 833 / 888 (n=4/5) | $0.359290 (5/5) |
+| 200–319<br>6×6, 2, 4 + 3 rows<br>4×4, 2, 7 + 3 rows<br>7×7, 2, 3 + 4 rows<br>5×5, 1, 12 + 4 rows<br>8×8, 2, 3 + 4 rows | 338/314.8/262 | 1831.6 | 2288.2 | 259 | 33.8 | 4/5 · 4/5 | 1,238 / 1,220 (n=4/5) | $0.410460 (5/5) |
+| 320–511<br>6×6, 1, 13 + 5 rows<br>8×8, 1, 8 + 7 rows<br>10×10, 1, 7 + 9 rows<br>6×6, 1, 17 + 2 rows<br>9×9, 1, 7 + 5 rows | 618.4/518.6/405 | 4094.6 | 5969.4 | 464.4 | 36.6 | 3/5 · 3/5 | 2,150 / 2,273 (n=3/5) | $0.852270 (5/5) |
+| 512–799<br>6×6, 2, 10 + 5 rows<br>8×8, 2, 6 + 7 rows<br>6×6, 1, 26 + 5 rows<br>7×7, 1, 18 + 4 rows | 863.2/790/658.8 | 5094.8 | 10949.2 | 731.8 | 71.8 | 0/5 · 0/5 | — / 3,771 (n=0/5) | $1.195160 (5/5) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 31/40 · 31/40 | 662 / 1,163 (n=31/40) | $3.248176 (40/40) |
+
+
+## Puzzle settings
+
+| Setting or band | Listed / traced / effective | Normative work | Cum. open | Cache reads | Depth | Result points/raw | Reasoning correct/all | Est. cost (coverage) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4×4, 1, 1 | 16/11/10 | 79 | 20 | 2 | 3 | 1/1 · 1/1 | 41 / 41 (n=1/1) | $0.005136 (1/1) |
+| 3×3, 1, 1 + 2 rows | 15/13/11 | 95 | 28 | 4 | 4 | 1/1 · 1/1 | 55 / 55 (n=1/1) | $0.005168 (1/1) |
+| 4×4, 1, 1 + 3 rows | 28/22/17 | 163 | 59 | 9 | 5 | 1/1 · 1/1 | 84 / 84 (n=1/1) | $0.008008 (1/1) |
+| 3×3, 2, 1 | 18/18/18 | 84 | 34 | 3 | 6 | 1/1 · 1/1 | 101 / 101 (n=1/1) | $0.006720 (1/1) |
+| 6×6, 1, 1 | 36/22/22 | 157 | 46 | 3 | 4 | 1/1 · 1/1 | 130 / 130 (n=1/1) | $0.011696 (1/1) |
+| 4×4, 1, 3 | 48/39/27 | 297 | 151 | 24 | 9 | 1/1 · 1/1 | 120 / 120 (n=1/1) | $0.011368 (1/1) |
+| 4×4, 2, 1 | 32/28/28 | 134 | 56 | 8 | 6 | 1/1 · 1/1 | 144 / 144 (n=1/1) | $0.009768 (1/1) |
+| 3×3, 2, 2 | 36/36/34 | 183 | 96 | 21 | 11 | 1/1 · 1/1 | 156 / 156 (n=1/1) | $0.010072 (1/1) |
+| 5×5, 2, 1 | 50/46/35 | 217 | 110 | 10 | 8 | 1/1 · 1/1 | 131 / 131 (n=1/1) | $0.010872 (1/1) |
+| 5×5, 2, 1 + 1 row | 60/48/45 | 231 | 106 | 15 | 10 | 1/1 · 1/1 | 155 / 155 (n=1/1) | $0.012488 (1/1) |
+| 4×4, 2, 1 + 3 rows | 56/50/50 | 248 | 130 | 23 | 12 | 1/1 · 1/1 | 329 / 329 (n=1/1) | $0.018688 (1/1) |
+| 2×2, 1, 12 + 1 row | 50/50/50 | 396 | 459 | 46 | 25 | 1/1 · 1/1 | 369 / 369 (n=1/1) | $0.020768 (1/1) |
+| 5×5, 2, 3 + 1 row | 160/150/64 | 783 | 598 | 108 | 20 | 1/1 · 1/1 | 361 / 361 (n=1/1) | $0.030088 (1/1) |
+| 4×4, 1, 5 + 2 rows | 88/71/70 | 552 | 482 | 55 | 16 | 1/1 · 1/1 | 308 / 308 (n=1/1) | $0.025138 (1/1) |
+| 7×7, 2, 1 + 2 rows | 126/92/75 | 445 | 258 | 31 | 11 | 1/1 · 1/1 | 351 / 351 (n=1/1) | $0.028538 (1/1) |
+| 2×2, 1, 23 | 92/92/92 | 732 | 1645 | 88 | 46 | 1/1 · 1/1 | 396 / 396 (n=1/1) | $0.028268 (1/1) |
+| 6×6, 2, 1 + 4 rows | 120/106/94 | 527 | 310 | 50 | 11 | 1/1 · 1/1 | 458 / 458 (n=1/1) | $0.031518 (1/1) |
+| 4×4, 2, 4 | 128/124/107 | 657 | 564 | 99 | 24 | 1/1 · 1/1 | 603 / 603 (n=1/1) | $0.036638 (1/1) |
+| 9×9, 1, 2 + 6 rows | 216/123/115 | 919 | 497 | 58 | 10 | 1/1 · 1/1 | 888 / 888 (n=1/1) | $0.067828 (1/1) |
+| 8×8, 1, 3 | 192/131/120 | 990 | 606 | 73 | 13 | 1/1 · 1/1 | 596 / 596 (n=1/1) | $0.052228 (1/1) |
+| 5×5, 1, 7 | 175/165/138 | 1297 | 1255 | 142 | 22 | 1/1 · 1/1 | 686 / 686 (n=1/1) | $0.051318 (1/1) |
+| 4×4, 1, 14 | 224/204/164 | 1617 | 2032 | 189 | 42 | 1/1 · 1/1 | 691 / 691 (n=1/1) | $0.056798 (1/1) |
+| 9×9, 1, 3 + 4 rows | 279/180/166 | 1370 | 983 | 110 | 11 | 1/1 · 1/1 | 883 / 883 (n=1/1) | $0.075188 (1/1) |
+| 8×8, 1, 5 | 320/238/193 | 1844 | 1557 | 178 | 21 | 1/1 · 1/1 | 1,073 / 1,073 (n=1/1) | $0.086668 (1/1) |
+| 4×4, 1, 22 + 1 row | 356/330/199 | 2625 | 4876 | 315 | 67 | 0/1 · 0/1 | — / 1,108 (n=0/1) | $0.089318 (1/1) |
+| 4×4, 2, 7 + 3 rows | 248/246/227 | 1328 | 1910 | 221 | 48 | 1/1 · 1/1 | 1,082 / 1,082 (n=1/1) | $0.065398 (1/1) |
+| 7×7, 2, 3 + 4 rows | 350/320/242 | 1683 | 1586 | 243 | 29 | 0/1 · 0/1 | — / 1,148 (n=0/1) | $0.078338 (1/1) |
+| 6×6, 2, 4 + 3 rows | 324/296/276 | 1576 | 1578 | 244 | 27 | 1/1 · 1/1 | 1,244 / 1,244 (n=1/1) | $0.079278 (1/1) |
+| 5×5, 1, 12 + 4 rows | 320/312/282 | 2473 | 4445 | 289 | 39 | 1/1 · 1/1 | 1,382 / 1,382 (n=1/1) | $0.096558 (1/1) |
+| 8×8, 2, 3 + 4 rows | 448/400/283 | 2098 | 1922 | 298 | 26 | 1/1 · 1/1 | 1,242 / 1,242 (n=1/1) | $0.090888 (1/1) |
+| 6×6, 1, 13 + 5 rows | 498/442/371 | 3505 | 7645 | 411 | 48 | 1/1 · 1/1 | 1,609 / 1,609 (n=1/1) | $0.127708 (1/1) |
+| 10×10, 1, 7 + 9 rows | 790/598/386 | 4698 | 5517 | 512 | 28 | 0/1 · 0/1 | — / 2,548 (n=0/1) | $0.204268 (1/1) |
+| 6×6, 1, 17 + 2 rows | 624/553/398 | 4392 | 7198 | 521 | 43 | 0/1 · 0/1 | — / 2,368 (n=0/1) | $0.173238 (1/1) |
+| 9×9, 1, 7 + 5 rows | 612/517/429 | 4064 | 5021 | 445 | 28 | 1/1 · 1/1 | 2,578 / 2,578 (n=1/1) | $0.182978 (1/1) |
+| 8×8, 1, 8 + 7 rows | 568/483/441 | 3814 | 4466 | 433 | 36 | 1/1 · 1/1 | 2,263 / 2,263 (n=1/1) | $0.164078 (1/1) |
+| 6×6, 2, 10 + 5 rows | 780/761/579 | 4125.5 | 8194 | 701 | 80.5 | 0/2 · 0/2 | — / 2,794 (n=0/2) | $0.355546 (2/2) |
+| 8×8, 2, 6 + 7 rows | 880/812/652 | 4371 | 6354 | 717 | 50 | 0/1 · 0/1 | — / 3,217 (n=0/1) | $0.204438 (1/1) |
+| 6×6, 1, 26 + 5 rows | 966/816/720 | 6499 | 19156 | 787 | 73 | 0/1 · 0/1 | — / 4,224 (n=0/1) | $0.288478 (1/1) |
+| 7×7, 1, 18 + 4 rows | 910/800/764 | 6353 | 12848 | 753 | 75 | 0/1 · 0/1 | — / 5,827 (n=0/1) | $0.346698 (1/1) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 31/40 · 31/40 | 662 / 1,163 (n=31/40) | $3.248176 (40/40) |
+
+
+## Effective work and open formulas
+
+![Effective work and open formulas](charts/open-formulas.png)
+
+[Chart data](charts/open-formulas.csv)
+
+Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.
+
+## Reasoning on correct answers
+
+![Reasoning on correct answers](charts/reasoning-vs-effective.png)
+
+[Chart data](charts/reasoning-vs-effective.csv)
+
+Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.
+
+## Evidence
+
+- [Evaluation plan](../../../../../plans/api-medium.json)
+- [Frozen prompts and keys](../../../../../extended/samples.lock.json)
+- [Frozen bands](../../../../../extended/groups.json)
+- [Full metrics](../../../../../extended/metrics.json)
+- [Analysis revision](../../../../../extended/provenance.json)
+- [Original execution and archive reconciliation](../../../../../executions/extended.json)
+- [Original cutoff sources](../../../../../executions/historical.json)
+- [Instance and grouping recipe](../../../../../extended/generation.json)
+- [Report profile](../../../../../reports/extended-model.json)
+- [Crystal Lattice configuration](../../../../../crystal-api-standard.json)
+- [Evaluation settings](../../../evaluation.json)
+- [Attempts and recorded usage](../../scores.json)
+- [Runtime and scorer revisions](../../conditions.json)
+- [Profile, selection and source checksums](report-inputs.json)
+- [Detailed tables](tables.csv)
+- [Chart definitions and populations](chart-metadata.json)
+- [Exploratory Spearman correlations and sample counts](correlations.csv)

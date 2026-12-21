@@ -13,7 +13,7 @@ from uuid import uuid4
 from .runner import json_write
 from .workflow import Context, read_json
 from .workflow_evaluation import OrderedPlan
-from .workflow_plan import inspect_plan, resolve_plan
+from .workflow_plan import inspect_plan, resolve_plan, selected_samples
 from .workflow_points import invoke_run, save_points
 from .workflow_results import (
     append_measurements,
@@ -26,7 +26,7 @@ from .workflow_results import (
     read_scores,
     score_digest,
 )
-from .workflow_runtime import frozen_index, score
+from .workflow_runtime import score
 
 
 def relative(owner: Path, target: Path) -> str:
@@ -60,7 +60,7 @@ def run_evaluation(
 ):
     entry = resolved["evaluations"][key]
     samples_path = Path(resolved["experiment"]["samples"])
-    samples = frozen_index(read_json(samples_path))
+    samples = selected_samples(resolved)
     all_slots = measurement_slots(
         samples, entry["execution"]["repeats"], entry["point_results"]
     )
@@ -137,7 +137,15 @@ def run_evaluation(
     replacement = batch["replacement"]
     raw_dir = entry_dir / score_digest(batch)
     raw_dir.mkdir(parents=True, exist_ok=True)
-    retain(raw_dir / "samples.lock.json", samples_path.read_bytes())
+    # The runtime and optional classifier must receive exactly the same population.
+    snapshot = (
+        (
+            json.dumps(list(samples.values()), ensure_ascii=False, indent=2) + "\n"
+        ).encode()
+        if "sample_group" in resolved["experiment"]
+        else samples_path.read_bytes()
+    )
+    retain(raw_dir / "samples.lock.json", snapshot)
     context = Context(Path(entry.get("run_owner", entry["config"])), raw_dir)
     context.output(
         "selection", list(dict.fromkeys(sample_id for sample_id, _ in slots))

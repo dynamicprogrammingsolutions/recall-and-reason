@@ -1,0 +1,16 @@
+model,metric,first_fail,last_pass,midpoint,overlap
+gpt-6-luna,work_sensitive,22,75,48.5,53
+gpt-5.6-luna,work_sensitive,22,94,58.0,72
+gpt-5.6-terra,work_sensitive,50,242,146.0,192
+gpt-6.1-terra,work_sensitive,8,282,145.0,274
+gpt-5.6-sol,work_sensitive,74,441,257.5,367
+gpt-6.1-sol,work_sensitive,158,764,461.0,606
+gpt-6.2-sol · medium,work_sensitive,22,392,207.0,370
+gpt-6.2-sol · xhigh,work_sensitive,22,392,207.0,370
+gpt-5.2,work_sensitive,398,652,525.0,254
+gpt-5.4,work_sensitive,64,764,414.0,700
+gpt-5.4-mini,work_sensitive,50,164,107.0,114
+gpt-5.5,work_sensitive,70,764,417.0,694
+gpt-6-sol,work_sensitive,50,283,166.5,233
+gpt-6-astra,work_sensitive,164,764,464.0,600
+gpt-6.2-astra,work_sensitive,199,441,320.0,242

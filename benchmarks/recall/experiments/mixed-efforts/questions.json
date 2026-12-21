@@ -1,0 +1,208 @@
+[
+  {
+    "id": "Q06",
+    "prompt": "Who is credited as the screenwriter of the Desperate Housewives episode Fear No More?",
+    "answers": [
+      "Adam Barr"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5471141",
+    "kind": "text"
+  },
+  {
+    "id": "Q07",
+    "prompt": "Who directed the Mexican film La Rival, released in 1955?",
+    "answers": [
+      "Chano Urueta",
+      "Santiago Eduardo Urueta Sierra"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 4903474",
+    "kind": "text"
+  },
+  {
+    "id": "Q08",
+    "prompt": "Who directed the 1915 silent film The Resolve?",
+    "answers": [
+      "Henry Otto"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 5951347",
+    "kind": "text"
+  },
+  {
+    "id": "Q11",
+    "prompt": "Who wrote the poetry collection Witt?",
+    "answers": [
+      "Patti Smith",
+      "Patricia Lee Smith"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6207928",
+    "kind": "text"
+  },
+  {
+    "id": "Q13",
+    "prompt": "Who wrote Visionseeker: Shared Wisdom from the Place of Refuge?",
+    "answers": [
+      "Hank Wesselman",
+      "Henry Barnard Wesselman"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6113335",
+    "kind": "text"
+  },
+  {
+    "id": "Q16",
+    "prompt": "Who wrote the science fiction novel Trust Territory?",
+    "answers": [
+      "Janet Morris",
+      "Janet Ellen Morris",
+      "Janet E. Morris"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 6039152",
+    "kind": "text"
+  },
+  {
+    "id": "Q18",
+    "prompt": "Who directed the 1914 silent film A Helpful Sisterhood?",
+    "answers": [
+      "Van Dyke Brooke",
+      "Stewart McKerrow"
+    ],
+    "group": "PopQA film/TV",
+    "source": "PopQA row 2726873",
+    "kind": "text"
+  },
+  {
+    "id": "Q22",
+    "prompt": "Who wrote the children’s novel Gowie Corby Plays Chicken?",
+    "answers": [
+      "Gene Kemp"
+    ],
+    "group": "PopQA books/music",
+    "source": "PopQA row 4270722",
+    "kind": "text"
+  },
+  {
+    "id": "Q27",
+    "prompt": "In the original VGG paper's evaluation-technique comparison, what top-5 validation error percentage did configuration D get when combining dense evaluation and multi-crop evaluation?",
+    "answers": [
+      "7.2%"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "Q29",
+    "prompt": "What CIFAR-10 test error percentage did the original ResNet paper report for the non-ResNet network-in-network (NIN) baseline in Table 6?",
+    "answers": [
+      "8.81%"
+    ],
+    "group": "He et al.",
+    "source": "He et al., arXiv:1512.03385, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q30",
+    "prompt": "In the original BERT paper's Table 3, what exact-match score did the single BERT Large model achieve on the SQuAD v2.0 test split?",
+    "answers": [
+      "80.0%"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q31",
+    "prompt": "In the original BERT paper's depth ablation, what masked language model perplexity is listed for the 3-layer configuration with 768 hidden units and 12 attention heads?",
+    "answers": [
+      "5.84"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q33",
+    "prompt": "In the VGG paper’s multi-scale evaluation, what was the top-5 validation error percentage for configuration C when trained with scale jitter over 256–512 and tested at 256, 384 and 512?",
+    "answers": [
+      "8.2"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 4",
+    "kind": "number"
+  },
+  {
+    "id": "Q34",
+    "prompt": "What top-5 test error percentage did the original VGG paper report for its original seven-network ILSVRC submission, before the later two-model fusion?",
+    "answers": [
+      "7.3"
+    ],
+    "group": "Simonyan & Zisserman",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 6",
+    "kind": "number"
+  },
+  {
+    "id": "Q37",
+    "prompt": "In Table 3 of Attention Is All You Need, what English-to-German development BLEU was reported for the one-head ablation?",
+    "answers": [
+      "24.9"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q38",
+    "prompt": "In Table 3 of Attention Is All You Need, how many million parameters are listed for the d_model = 256 variant of the Transformer?",
+    "answers": [
+      "28"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q39",
+    "prompt": "In the original Transformer paper’s architecture ablations, what development BLEU did the model with learned positional embeddings instead of sinusoids achieve?",
+    "answers": [
+      "25.7"
+    ],
+    "group": "Vaswani et al.",
+    "source": "Vaswani et al., arXiv:1706.03762, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "Q41",
+    "prompt": "In the original BERT paper’s CoNLL-2003 feature extraction results, what development F1 percentage did concatenating the final four hidden layers yield?",
+    "answers": [
+      "96.1"
+    ],
+    "group": "Devlin et al.",
+    "source": "Devlin et al., arXiv:1810.04805, Table 7",
+    "kind": "number"
+  },
+  {
+    "id": "Q42",
+    "prompt": "In Table 5 of the original LoRA paper, what WikiSQL accuracy percentage is reported when applying rank-8 adaptation to the key projections only?",
+    "answers": [
+      "70.0"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "Q44",
+    "prompt": "In Table 7 of the original LoRA paper, what is the Frobenius norm of the rank-4 value weight update, as reported in the last row?",
+    "answers": [
+      "3.57"
+    ],
+    "group": "Hu et al.",
+    "source": "Hu et al., arXiv:2106.09685, Table 7",
+    "kind": "number"
+  }
+]

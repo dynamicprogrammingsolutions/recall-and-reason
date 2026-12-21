@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6.1-terra-medium-chatgpt",
+  "title": "GPT-6.1 Terra · requested medium (ChatGPT)",
+  "conditions": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium"
+  },
+  "runtime": {
+    "crystal": "../../crystal.json",
+    "agent": "codex-reason",
+    "overrides": {
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium"
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 10,
+    "requests_per_minute": 60,
+    "timeout_seconds": 240
+  }
+}

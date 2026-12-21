@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-6.2-sol-xhigh-standard",
+  "title": "gpt-6.2-sol · xhigh (API · explicit effort · Standard)",
+  "conditions": {
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh"
+  },
+  "runtime": {
+    "agent": "api-standard-reason",
+    "crystal": "../../crystal-api-standard.json",
+    "overrides": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh"
+    }
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 10,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900,
+    "expected_auth_mode": "api",
+    "expected_service_tier": "standard"
+  }
+}

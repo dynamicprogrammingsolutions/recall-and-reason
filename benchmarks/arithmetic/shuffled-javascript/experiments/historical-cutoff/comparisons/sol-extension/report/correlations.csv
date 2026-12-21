@@ -1,0 +1,121 @@
+chart,panel,outcome,axis,n,spearman
+historical-liveness,gpt-5.6-sol,accuracy,x,73,-0.6177105588519407
+historical-liveness,gpt-5.6-sol,accuracy,y,73,-0.4229473858128845
+historical-liveness,gpt-5.6-sol,accuracy,xy,73,-0.5694137804123723
+historical-liveness,gpt-5.6-sol,correct_reasoning,x,55,0.9729749391603999
+historical-liveness,gpt-5.6-sol,correct_reasoning,y,55,0.7352550553878141
+historical-liveness,gpt-5.6-sol,correct_reasoning,xy,55,0.9106521187939446
+historical-liveness,gpt-6.1-sol,accuracy,x,73,-0.533618727613397
+historical-liveness,gpt-6.1-sol,accuracy,y,73,-0.4313964562871811
+historical-liveness,gpt-6.1-sol,accuracy,xy,73,-0.5166005889070028
+historical-liveness,gpt-6.1-sol,correct_reasoning,x,60,0.9696674980674675
+historical-liveness,gpt-6.1-sol,correct_reasoning,y,60,0.7289066912383212
+historical-liveness,gpt-6.1-sol,correct_reasoning,xy,60,0.904781093170466
+historical-liveness,gpt-6.2-sol · medium,accuracy,x,73,-0.639655911584433
+historical-liveness,gpt-6.2-sol · medium,accuracy,y,73,-0.49131660324794146
+historical-liveness,gpt-6.2-sol · medium,accuracy,xy,73,-0.6096946573568033
+historical-liveness,gpt-6.2-sol · medium,correct_reasoning,x,35,0.9204904242405374
+historical-liveness,gpt-6.2-sol · medium,correct_reasoning,y,35,0.4824446035269011
+historical-liveness,gpt-6.2-sol · medium,correct_reasoning,xy,35,0.8218237929063941
+historical-liveness,gpt-6.2-sol · xhigh,accuracy,x,73,-0.4756418594426544
+historical-liveness,gpt-6.2-sol · xhigh,accuracy,y,73,-0.20402102668649347
+historical-liveness,gpt-6.2-sol · xhigh,accuracy,xy,73,-0.3837555755429328
+historical-liveness,gpt-6.2-sol · xhigh,correct_reasoning,x,54,0.9504584497770894
+historical-liveness,gpt-6.2-sol · xhigh,correct_reasoning,y,54,0.6748593546740137
+historical-liveness,gpt-6.2-sol · xhigh,correct_reasoning,xy,54,0.8689005851271956
+open-formulas,gpt-5.6-sol,accuracy,x,73,-0.6297635894041749
+open-formulas,gpt-5.6-sol,accuracy,y,73,-0.4132772323732228
+open-formulas,gpt-5.6-sol,accuracy,xy,73,-0.5957828714869453
+open-formulas,gpt-5.6-sol,correct_reasoning,x,55,0.9516885652582349
+open-formulas,gpt-5.6-sol,correct_reasoning,y,55,0.7135642135642135
+open-formulas,gpt-5.6-sol,correct_reasoning,xy,55,0.9051948051948052
+open-formulas,gpt-6.1-sol,accuracy,x,73,-0.5336063780437957
+open-formulas,gpt-6.1-sol,accuracy,y,73,-0.34155234468234025
+open-formulas,gpt-6.1-sol,accuracy,xy,73,-0.49788476115385916
+open-formulas,gpt-6.1-sol,correct_reasoning,x,60,0.9679996698825523
+open-formulas,gpt-6.1-sol,correct_reasoning,y,60,0.7029745619288099
+open-formulas,gpt-6.1-sol,correct_reasoning,xy,60,0.9100129215845894
+open-formulas,gpt-6.2-sol · medium,accuracy,x,73,-0.6474495447101685
+open-formulas,gpt-6.2-sol · medium,accuracy,y,73,-0.5868934144886921
+open-formulas,gpt-6.2-sol · medium,accuracy,xy,73,-0.6571644663343449
+open-formulas,gpt-6.2-sol · medium,correct_reasoning,x,35,0.9756268480642636
+open-formulas,gpt-6.2-sol · medium,correct_reasoning,y,35,0.8008403361344538
+open-formulas,gpt-6.2-sol · medium,correct_reasoning,xy,35,0.9705882352941176
+open-formulas,gpt-6.2-sol · xhigh,accuracy,x,73,-0.4808168578055999
+open-formulas,gpt-6.2-sol · xhigh,accuracy,y,73,-0.5481968789255168
+open-formulas,gpt-6.2-sol · xhigh,accuracy,xy,73,-0.5378255866215206
+open-formulas,gpt-6.2-sol · xhigh,correct_reasoning,x,54,0.9624702226115021
+open-formulas,gpt-6.2-sol · xhigh,correct_reasoning,y,54,0.720297312750143
+open-formulas,gpt-6.2-sol · xhigh,correct_reasoning,xy,54,0.9385553649704593
+retrieval-intensity,gpt-5.6-sol,accuracy,x,73,-0.6297635894041749
+retrieval-intensity,gpt-5.6-sol,accuracy,y,73,-0.3793460853484812
+retrieval-intensity,gpt-5.6-sol,accuracy,xy,73,-0.628221250686451
+retrieval-intensity,gpt-5.6-sol,correct_reasoning,x,55,0.9516885652582349
+retrieval-intensity,gpt-5.6-sol,correct_reasoning,y,55,0.5532928084018489
+retrieval-intensity,gpt-5.6-sol,correct_reasoning,xy,55,0.9251970635896081
+retrieval-intensity,gpt-6.1-sol,accuracy,x,73,-0.5336063780437957
+retrieval-intensity,gpt-6.1-sol,accuracy,y,73,-0.24809657514159256
+retrieval-intensity,gpt-6.1-sol,accuracy,xy,73,-0.5199832328310091
+retrieval-intensity,gpt-6.1-sol,correct_reasoning,x,60,0.9679996698825523
+retrieval-intensity,gpt-6.1-sol,correct_reasoning,y,60,0.565557485292516
+retrieval-intensity,gpt-6.1-sol,correct_reasoning,xy,60,0.9379089962697535
+retrieval-intensity,gpt-6.2-sol · medium,accuracy,x,73,-0.6474495447101685
+retrieval-intensity,gpt-6.2-sol · medium,accuracy,y,73,-0.43269417011919836
+retrieval-intensity,gpt-6.2-sol · medium,accuracy,xy,73,-0.648715921216302
+retrieval-intensity,gpt-6.2-sol · medium,correct_reasoning,x,35,0.9756268480642636
+retrieval-intensity,gpt-6.2-sol · medium,correct_reasoning,y,35,0.7298830468210602
+retrieval-intensity,gpt-6.2-sol · medium,correct_reasoning,xy,35,0.9581903518140228
+retrieval-intensity,gpt-6.2-sol · xhigh,accuracy,x,73,-0.4808168578055999
+retrieval-intensity,gpt-6.2-sol · xhigh,accuracy,y,73,-0.49931134640672714
+retrieval-intensity,gpt-6.2-sol · xhigh,accuracy,xy,73,-0.5082011626632268
+retrieval-intensity,gpt-6.2-sol · xhigh,correct_reasoning,x,54,0.9624702226115021
+retrieval-intensity,gpt-6.2-sol · xhigh,correct_reasoning,y,54,0.5443317835775919
+retrieval-intensity,gpt-6.2-sol · xhigh,correct_reasoning,xy,54,0.941983685978253
+action-intensity,gpt-5.6-sol,accuracy,x,73,-0.6297635894041749
+action-intensity,gpt-5.6-sol,accuracy,y,73,-0.02036251352765207
+action-intensity,gpt-5.6-sol,accuracy,xy,73,-0.5859833693711299
+action-intensity,gpt-5.6-sol,correct_reasoning,x,55,0.9516885652582349
+action-intensity,gpt-5.6-sol,correct_reasoning,y,55,0.2765922906707293
+action-intensity,gpt-5.6-sol,correct_reasoning,xy,55,0.95
+action-intensity,gpt-6.1-sol,accuracy,x,73,-0.5336063780437957
+action-intensity,gpt-6.1-sol,accuracy,y,73,-0.08156599730682496
+action-intensity,gpt-6.1-sol,accuracy,xy,73,-0.53867128555959
+action-intensity,gpt-6.1-sol,correct_reasoning,x,60,0.9679996698825523
+action-intensity,gpt-6.1-sol,correct_reasoning,y,60,0.15752691908432534
+action-intensity,gpt-6.1-sol,correct_reasoning,xy,60,0.9557908195309354
+action-intensity,gpt-6.2-sol · medium,accuracy,x,73,-0.6474495447101685
+action-intensity,gpt-6.2-sol · medium,accuracy,y,73,-0.3650247059201057
+action-intensity,gpt-6.2-sol · medium,accuracy,xy,73,-0.7007639499423378
+action-intensity,gpt-6.2-sol · medium,correct_reasoning,x,35,0.9756268480642636
+action-intensity,gpt-6.2-sol · medium,correct_reasoning,y,35,-0.10462917596916753
+action-intensity,gpt-6.2-sol · medium,correct_reasoning,xy,35,0.9739495798319328
+action-intensity,gpt-6.2-sol · xhigh,accuracy,x,73,-0.4808168578055999
+action-intensity,gpt-6.2-sol · xhigh,accuracy,y,73,-0.48153171389372795
+action-intensity,gpt-6.2-sol · xhigh,accuracy,xy,73,-0.5467194827081876
+action-intensity,gpt-6.2-sol · xhigh,correct_reasoning,x,54,0.9624702226115021
+action-intensity,gpt-6.2-sol · xhigh,correct_reasoning,y,54,0.015552336673645485
+action-intensity,gpt-6.2-sol · xhigh,correct_reasoning,xy,54,0.9707446303388791
+dependency-depth,gpt-5.6-sol,accuracy,x,73,-0.6297635894041749
+dependency-depth,gpt-5.6-sol,accuracy,y,73,-0.5222544219738425
+dependency-depth,gpt-5.6-sol,accuracy,xy,73,-0.6206747914960616
+dependency-depth,gpt-5.6-sol,correct_reasoning,x,55,0.9516885652582349
+dependency-depth,gpt-5.6-sol,correct_reasoning,y,55,0.737597456642232
+dependency-depth,gpt-5.6-sol,correct_reasoning,xy,55,0.8971139971139971
+dependency-depth,gpt-6.1-sol,accuracy,x,73,-0.5336063780437957
+dependency-depth,gpt-6.1-sol,accuracy,y,73,-0.3571047424415382
+dependency-depth,gpt-6.1-sol,accuracy,xy,73,-0.49279076596934096
+dependency-depth,gpt-6.1-sol,correct_reasoning,x,60,0.9679996698825523
+dependency-depth,gpt-6.1-sol,correct_reasoning,y,60,0.7606507705902447
+dependency-depth,gpt-6.1-sol,correct_reasoning,xy,60,0.9152217409335237
+dependency-depth,gpt-6.2-sol · medium,accuracy,x,73,-0.6474495447101685
+dependency-depth,gpt-6.2-sol · medium,accuracy,y,73,-0.48964987596271925
+dependency-depth,gpt-6.2-sol · medium,accuracy,xy,73,-0.603164514017221
+dependency-depth,gpt-6.2-sol · medium,correct_reasoning,x,35,0.9756268480642636
+dependency-depth,gpt-6.2-sol · medium,correct_reasoning,y,35,0.9132651817533378
+dependency-depth,gpt-6.2-sol · medium,correct_reasoning,xy,35,0.9714285714285714
+dependency-depth,gpt-6.2-sol · xhigh,accuracy,x,73,-0.4808168578055999
+dependency-depth,gpt-6.2-sol · xhigh,accuracy,y,73,-0.4685295928514284
+dependency-depth,gpt-6.2-sol · xhigh,accuracy,xy,73,-0.49189937197593026
+dependency-depth,gpt-6.2-sol · xhigh,correct_reasoning,x,54,0.9624702226115021
+dependency-depth,gpt-6.2-sol · xhigh,correct_reasoning,y,54,0.7765401992033929
+dependency-depth,gpt-6.2-sol · xhigh,correct_reasoning,xy,54,0.9385732529482947

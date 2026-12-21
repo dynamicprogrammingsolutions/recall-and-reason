@@ -1,0 +1,38 @@
+{
+  "stages": [
+    {
+      "id": "prepare",
+      "use": "recallbench.effort_study:prepare",
+      "options": {
+        "manifest": "questions.json",
+        "batch_size": 10
+      }
+    }
+  ],
+  "subsets": {
+    "popqa": [
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q11",
+      "Q13",
+      "Q16",
+      "Q18",
+      "Q22"
+    ],
+    "papers": [
+      "Q27",
+      "Q29",
+      "Q30",
+      "Q31",
+      "Q33",
+      "Q34",
+      "Q37",
+      "Q38",
+      "Q39",
+      "Q41",
+      "Q42",
+      "Q44"
+    ]
+  }
+}

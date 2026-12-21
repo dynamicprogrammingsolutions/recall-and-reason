@@ -1,0 +1,10 @@
+{
+  "ANX14": ["40.9% top-5 error", "40.9% top-5 error."],
+  "CNX05": ["81.3% top-1 accuracy", "81.3% top-1 accuracy.", "81.3% ImageNet top-1 accuracy."],
+  "CNX19": ["ConvNeXt-L (Large)"],
+  "GOZ21": ["38.02% mAP."],
+  "MN3": ["15th bottleneck block's expansion layer.", "15th bottleneck layer’s expansion output", "15th layer (the expansion layer)"],
+  "MNX11": ["72.0%; 74.7%"],
+  "MNX13": ["143 ms."],
+  "VGY17": ["352, 384, 416 pixels."]
+}

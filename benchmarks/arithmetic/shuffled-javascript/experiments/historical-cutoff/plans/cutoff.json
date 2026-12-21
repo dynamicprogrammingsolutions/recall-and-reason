@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "cutoff",
+  "experiment": "../experiment.json",
+  "evaluations": {
+    "gpt-6-luna-medium-chatgpt": {
+      "evaluation": "../evaluations/gpt-6-luna-medium-chatgpt/evaluation.json",
+      "run": {
+        "use": "../stages/selection.py:evaluate",
+        "options": {
+          "omit": {
+            "outside-reference": [
+              "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+              "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+              "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+              "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+              "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+              "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+              "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+              "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+              "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+              "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+              "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+              "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+              "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+              "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+              "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-luna-medium-chatgpt": {
+      "evaluation": "../evaluations/gpt-5.6-luna-medium-chatgpt/evaluation.json",
+      "run": {
+        "use": "../stages/selection.py:evaluate",
+        "options": {
+          "omit": {
+            "after-stop": [
+              "s6-k1-n38--shuffled-compact-js",
+              "s4-k1-n89--shuffled-compact-js",
+              "s8-k1-n40--shuffled-compact-js",
+              "s7-k1-n35--shuffled-compact-js",
+              "s5-k1-n45--shuffled-compact-js",
+              "s5-k2-n29--shuffled-compact-js",
+              "s9-k1-n24--shuffled-compact-js",
+              "s9-k2-n22--shuffled-compact-js",
+              "s4-k1-n56--shuffled-compact-js",
+              "s4-k2-n40--shuffled-compact-js",
+              "s9-k1-n31--shuffled-compact-js",
+              "s8-k2-n23--shuffled-compact-js",
+              "s6-k2-n27--shuffled-compact-js",
+              "s4-k2-n31--shuffled-compact-js",
+              "s7-k2-n25--shuffled-compact-js",
+              "s9-k2-n15--shuffled-compact-js",
+              "s5-k1-n64--shuffled-compact-js",
+              "s8-k2-n15--shuffled-compact-js",
+              "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+              "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+              "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+              "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+              "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+              "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+              "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+              "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+              "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+              "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+              "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+              "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+              "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+              "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+              "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-terra-medium-chatgpt": {
+      "evaluation": "../evaluations/gpt-5.6-terra-medium-chatgpt/evaluation.json",
+      "run": {
+        "use": "../stages/selection.py:evaluate",
+        "options": {
+          "omit": {
+            "below-start": [
+              "s3-k2-n3--shuffled-compact-js",
+              "s5-k1-n5--shuffled-compact-js",
+              "s3-k1-n4--shuffled-compact-js",
+              "s3-k1-n8--shuffled-compact-js",
+              "s3-k1-n5--shuffled-compact-js",
+              "s4-k1-n7--shuffled-compact-js",
+              "s4-k1-n4--shuffled-compact-js",
+              "s2-k1-n11--shuffled-compact-js",
+              "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+              "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.1-terra-medium-chatgpt": {
+      "evaluation": "../evaluations/gpt-6.1-terra-medium-chatgpt/evaluation.json",
+      "run": {
+        "use": "../stages/selection.py:evaluate",
+        "options": {
+          "omit": {
+            "below-start": [
+              "s3-k2-n3--shuffled-compact-js",
+              "s5-k1-n5--shuffled-compact-js",
+              "s3-k1-n4--shuffled-compact-js",
+              "s3-k1-n8--shuffled-compact-js",
+              "s3-k1-n5--shuffled-compact-js",
+              "s4-k1-n7--shuffled-compact-js",
+              "s4-k1-n4--shuffled-compact-js",
+              "s2-k1-n11--shuffled-compact-js",
+              "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+              "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+            ],
+            "after-stop": [
+              "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+              "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+              "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+              "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+              "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+              "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+              "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+              "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+              "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+              "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "comparison": "../comparisons/cutoff/comparison.json"
+}

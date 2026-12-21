@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "revision": "shuffled-extended-v1",
+  "samples_sha256": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
+  "analysis": {
+    "metrics_sha256": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
+    "implementation": "gridbench.workflow:analyze",
+    "implementation_sha256": "1d069f6b3ee194c192f72ce414b1a5670a56b93be183f74671ab9e65eecace02"
+  },
+  "dimensions": [
+    {
+      "id": "listed-work",
+      "label": "Historical listed calculations",
+      "metric": "work_listed",
+      "groups": [
+        {
+          "id": "12-18",
+          "label": "12–18",
+          "interval": [
+            12,
+            19
+          ],
+          "sample_ids": [
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "19-28",
+          "label": "19–28",
+          "interval": [
+            19,
+            29
+          ],
+          "sample_ids": [
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "29-43",
+          "label": "29–43",
+          "interval": [
+            29,
+            44
+          ],
+          "sample_ids": [
+            "s4-k2-n4--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s3-k1-n10--shuffled-compact-js",
+            "s2-k1-n17--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "44-66",
+          "label": "44–66",
+          "interval": [
+            44,
+            67
+          ],
+          "sample_ids": [
+            "s2-k1-n25--shuffled-compact-js",
+            "s3-k2-n9--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "67-89",
+          "label": "67–89",
+          "interval": [
+            67,
+            90
+          ],
+          "sample_ids": [
+            "s2-k1-n37--shuffled-compact-js",
+            "s3-k2-n12--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "new-s3-k1-n28-1d937bf3e9681--shuffled-compact-js",
+            "new-s2-k1-n37-86bf64926155e--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "90-107",
+          "label": "90–107",
+          "interval": [
+            90,
+            108
+          ],
+          "sample_ids": [
+            "s2-k1-n48--shuffled-compact-js",
+            "s3-k2-n16--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "new-s3-k1-n34-67d7f59dd106e--shuffled-compact-js",
+            "new-s4-k1-n26-e5ae0fbdd6e4f--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "108-141",
+          "label": "108–141",
+          "interval": [
+            108,
+            142
+          ],
+          "sample_ids": [
+            "s7-k2-n9--shuffled-compact-js",
+            "s4-k1-n28--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s6-k1-n18--shuffled-compact-js",
+            "s5-k2-n13--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "142-199",
+          "label": "142–199",
+          "interval": [
+            142,
+            200
+          ],
+          "sample_ids": [
+            "s8-k1-n24--shuffled-compact-js",
+            "s6-k2-n15--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s4-k1-n44--shuffled-compact-js",
+            "s4-k2-n20--shuffled-compact-js",
+            "s7-k2-n12--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "s7-k1-n21--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "200-282",
+          "label": "200–282",
+          "interval": [
+            200,
+            283
+          ],
+          "sample_ids": [
+            "s6-k1-n38--shuffled-compact-js",
+            "s7-k1-n35--shuffled-compact-js",
+            "s5-k1-n45--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s9-k2-n15--shuffled-compact-js",
+            "s8-k2-n15--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "283-400",
+          "label": "283–400",
+          "interval": [
+            283,
+            401
+          ],
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s5-k2-n29--shuffled-compact-js",
+            "s9-k2-n22--shuffled-compact-js",
+            "s4-k2-n40--shuffled-compact-js",
+            "s8-k2-n23--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "401-565",
+          "label": "401–565",
+          "interval": [
+            401,
+            566
+          ],
+          "sample_ids": [
+            "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+            "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s7-k2-n29-8da562db862d5--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "566-800",
+          "label": "566–800",
+          "interval": [
+            566,
+            801
+          ],
+          "sample_ids": [
+            "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+            "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "801-1131",
+          "label": "801–1131",
+          "interval": [
+            801,
+            1132
+          ],
+          "sample_ids": [
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effective-work",
+      "label": "Balanced effective calculations",
+      "metric": "work_sensitive",
+      "groups": [
+        {
+          "id": "8-23",
+          "label": "8–23",
+          "interval": [
+            8,
+            24
+          ],
+          "sample_ids": [
+            "s6-k1-n38--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s3-k1-n10--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "24-47",
+          "label": "24–47",
+          "interval": [
+            24,
+            48
+          ],
+          "sample_ids": [
+            "s5-k2-n29--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s2-k1-n17--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "new-s4-k1-n26-e5ae0fbdd6e4f--shuffled-compact-js",
+            "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "48-79",
+          "label": "48–79",
+          "interval": [
+            48,
+            80
+          ],
+          "sample_ids": [
+            "s7-k2-n9--shuffled-compact-js",
+            "s4-k1-n28--shuffled-compact-js",
+            "s6-k1-n18--shuffled-compact-js",
+            "s5-k2-n13--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "s2-k1-n37--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s3-k2-n9--shuffled-compact-js",
+            "s3-k2-n12--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "new-s3-k1-n28-1d937bf3e9681--shuffled-compact-js",
+            "new-s2-k1-n37-86bf64926155e--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "80-127",
+          "label": "80–127",
+          "interval": [
+            80,
+            128
+          ],
+          "sample_ids": [
+            "s8-k1-n24--shuffled-compact-js",
+            "s6-k2-n15--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s7-k2-n12--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s7-k1-n21--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s2-k1-n48--shuffled-compact-js",
+            "s3-k2-n16--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "new-s3-k1-n34-67d7f59dd106e--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "128-199",
+          "label": "128–199",
+          "interval": [
+            128,
+            200
+          ],
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s7-k1-n35--shuffled-compact-js",
+            "s5-k1-n45--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s4-k1-n44--shuffled-compact-js",
+            "s4-k2-n20--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s8-k2-n23--shuffled-compact-js",
+            "s9-k2-n15--shuffled-compact-js",
+            "s8-k2-n15--shuffled-compact-js",
+            "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "200-319",
+          "label": "200–319",
+          "interval": [
+            200,
+            320
+          ],
+          "sample_ids": [
+            "s9-k2-n22--shuffled-compact-js",
+            "s4-k2-n40--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+            "high-s10-k1-n98-94a76024eca00--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "320-511",
+          "label": "320–511",
+          "interval": [
+            320,
+            512
+          ],
+          "sample_ids": [
+            "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "512-799",
+          "label": "512–799",
+          "interval": [
+            512,
+            800
+          ],
+          "sample_ids": [
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+            "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohort",
+      "label": "Frozen selections",
+      "groups": [
+        {
+          "id": "all",
+          "label": "All archived prompts",
+          "sample_ids": [
+            "s6-k1-n38--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "s6-k2-n15--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s4-k1-n28--shuffled-compact-js",
+            "s7-k1-n35--shuffled-compact-js",
+            "s5-k1-n45--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s5-k2-n29--shuffled-compact-js",
+            "s6-k1-n18--shuffled-compact-js",
+            "s4-k1-n44--shuffled-compact-js",
+            "s4-k2-n20--shuffled-compact-js",
+            "s7-k2-n12--shuffled-compact-js",
+            "s5-k2-n13--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s9-k2-n22--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "s4-k2-n40--shuffled-compact-js",
+            "s7-k1-n21--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s8-k2-n23--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s9-k2-n15--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s8-k2-n15--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s2-k1-n37--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s3-k2-n9--shuffled-compact-js",
+            "s3-k1-n10--shuffled-compact-js",
+            "s2-k1-n48--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s3-k2-n12--shuffled-compact-js",
+            "s2-k1-n17--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "s3-k2-n16--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "new-s3-k1-n28-1d937bf3e9681--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "new-s3-k1-n34-67d7f59dd106e--shuffled-compact-js",
+            "new-s2-k1-n37-86bf64926155e--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js",
+            "new-s4-k1-n26-e5ae0fbdd6e4f--shuffled-compact-js",
+            "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+            "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+            "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+            "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+            "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+            "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "cutoff",
+          "label": "Original cutoff",
+          "sample_ids": [
+            "s6-k1-n38--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "s6-k2-n15--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s4-k1-n28--shuffled-compact-js",
+            "s7-k1-n35--shuffled-compact-js",
+            "s5-k1-n45--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s5-k2-n29--shuffled-compact-js",
+            "s6-k1-n18--shuffled-compact-js",
+            "s4-k1-n44--shuffled-compact-js",
+            "s4-k2-n20--shuffled-compact-js",
+            "s7-k2-n12--shuffled-compact-js",
+            "s5-k2-n13--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s9-k2-n22--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "s4-k2-n40--shuffled-compact-js",
+            "s7-k1-n21--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s8-k2-n23--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s9-k2-n15--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s8-k2-n15--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s2-k1-n37--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s3-k2-n9--shuffled-compact-js",
+            "s3-k1-n10--shuffled-compact-js",
+            "s2-k1-n48--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s3-k2-n12--shuffled-compact-js",
+            "s2-k1-n17--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "s3-k2-n16--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "new-s3-k1-n28-1d937bf3e9681--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "new-s3-k1-n34-67d7f59dd106e--shuffled-compact-js",
+            "new-s2-k1-n37-86bf64926155e--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js",
+            "new-s4-k1-n26-e5ae0fbdd6e4f--shuffled-compact-js",
+            "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+            "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+            "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "sol",
+          "label": "Sol extension",
+          "sample_ids": [
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s4-k2-n52-b14800ac15eff--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+            "high-s7-k2-n29-8da562db862d5--shuffled-compact-js",
+            "high-s8-k1-n52-2f6a59d170ca9--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "new-s2-k1-n37-86bf64926155e--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js",
+            "new-s3-k1-n28-1d937bf3e9681--shuffled-compact-js",
+            "new-s3-k1-n34-67d7f59dd106e--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "new-s4-k1-n26-e5ae0fbdd6e4f--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "s2-k1-n17--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s2-k1-n37--shuffled-compact-js",
+            "s2-k1-n48--shuffled-compact-js",
+            "s3-k1-n10--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k2-n12--shuffled-compact-js",
+            "s3-k2-n16--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "s3-k2-n9--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s4-k1-n28--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s4-k1-n44--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s4-k1-n89--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s4-k2-n20--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s4-k2-n40--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s5-k1-n45--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "s5-k2-n13--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "s6-k1-n18--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s6-k2-n15--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s7-k1-n21--shuffled-compact-js",
+            "s7-k1-n35--shuffled-compact-js",
+            "s7-k2-n12--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s8-k2-n15--shuffled-compact-js",
+            "s8-k2-n23--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s9-k2-n15--shuffled-compact-js",
+            "s9-k2-n22--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "balanced",
+          "label": "Balanced panel",
+          "sample_ids": [
+            "s4-k1-n4--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s4-k1-n89--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "matched",
+          "label": "Shared source prompts",
+          "sample_ids": [
+            "s4-k1-n4--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s6-k1-n6--shuffled-compact-js",
+            "s4-k1-n12--shuffled-compact-js",
+            "s4-k2-n4--shuffled-compact-js",
+            "s3-k2-n6--shuffled-compact-js",
+            "s5-k2-n5--shuffled-compact-js",
+            "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+            "s2-k1-n25--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "s6-k2-n10--shuffled-compact-js",
+            "s4-k2-n16--shuffled-compact-js",
+            "s9-k1-n24--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "s5-k1-n35--shuffled-compact-js",
+            "s4-k1-n56--shuffled-compact-js",
+            "s9-k1-n31--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s4-k1-n89--shuffled-compact-js",
+            "s4-k2-n31--shuffled-compact-js",
+            "s7-k2-n25--shuffled-compact-js",
+            "s6-k2-n27--shuffled-compact-js",
+            "s5-k1-n64--shuffled-compact-js",
+            "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+          ]
+        }
+      ]
+    }
+  ]
+}

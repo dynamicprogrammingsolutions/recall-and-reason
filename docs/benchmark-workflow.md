@@ -24,6 +24,9 @@ Open `preview/comparisons/table-and-javascript/reports/summary/report.md`. Both 
 | [Batched recall](../benchmarks/recall/experiments/batched-recall/README.md) | Replays private archived responses locally. The shipped grades suffice for the reports. | `benchmarks/recall/experiments/batched-recall/plans/replay.json` |
 | [Ordered pair](../examples/ordered-pair/README.md) | Makes two local calls per trial and records input bytes and prefix reuse. | `examples/ordered-pair/plan.json` |
 | [Frozen JavaScript pilot](../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) | Measures four frozen prompts per selected model. Its report profiles require `python -m pip install -e '.[plots]'`. | `benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/plans/luna-terra.json` |
+| [Historical cutoff](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) | The included results leave two cancelled requests eligible for `--remaining`. Use `report --with-summary` to rebuild without calls. | `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/cutoff.json` |
+| [Balanced JavaScript plans](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md) | Selects the same 40 prompts for all 15 historical conditions, or one explicit-medium API condition per model. The two plans reuse compatible evidence. | `benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json` or `plans/api-medium.json` in that study |
+| [Mixed recall](../benchmarks/recall/experiments/mixed-efforts/README.md) and [strict paper-depth recall](../benchmarks/recall/experiments/paper-depth-strict/README.md) | `--remaining` fills ungraded requests. `report --report summary` uses only saved grades. | `plans/efforts.json` in either study |
 
 ## Select an input, evaluation or report
 

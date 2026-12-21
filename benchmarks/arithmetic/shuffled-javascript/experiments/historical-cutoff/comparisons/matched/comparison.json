@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "matched",
+  "title": "Historical shuffled JavaScript · Shared prompts",
+  "experiment": "../../extended.json",
+  "archive_group": "matched",
+  "inference": "off",
+  "runs": {
+    "gpt-6-luna-medium-chatgpt": [
+      "loop-js-luna-medium",
+      "loop-js-luna-medium-low",
+      "lower"
+    ],
+    "gpt-5.6-luna-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2"
+    ],
+    "gpt-5.6-terra-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5",
+      "upper-6",
+      "upper-7"
+    ],
+    "gpt-6.1-terra-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5"
+    ],
+    "gpt-5.6-sol-medium-chatgpt": [
+      "sol-chatgpt"
+    ],
+    "gpt-6.1-sol-medium-chatgpt": [
+      "sol-chatgpt"
+    ],
+    "gpt-6.2-sol-medium-chatgpt": [
+      "sol-chatgpt"
+    ],
+    "gpt-6.2-sol-xhigh-standard": [
+      "sol-xhigh"
+    ],
+    "gpt-5.2-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-5.4-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-5.4-mini-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-5.5-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-6-sol-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-6-astra-medium-flex": [
+      "explicit-medium"
+    ],
+    "gpt-6.2-astra-medium-standard": [
+      "explicit-medium"
+    ]
+  },
+  "description": "This fixed comparison preserves the original measurements across three source studies. The ChatGPT studies record requested effort. The API studies set effort explicitly. No omitted prompt receives an assumed grade.",
+  "findings": "The three source studies share 37 exact prompts. Across 555 model–prompt combinations there are 513 recorded requests, including one cancellation. The four original Luna and Terra evaluations have incomplete coverage. Charts show only the 11 conditions with all 37 requests recorded. The coverage table includes all 15 conditions.",
+  "sample_ids": [
+    "s4-k1-n4--shuffled-compact-js",
+    "s3-k1-n5--shuffled-compact-js",
+    "s4-k1-n7--shuffled-compact-js",
+    "s3-k2-n3--shuffled-compact-js",
+    "s6-k1-n6--shuffled-compact-js",
+    "s4-k1-n12--shuffled-compact-js",
+    "s4-k2-n4--shuffled-compact-js",
+    "s3-k2-n6--shuffled-compact-js",
+    "s5-k2-n5--shuffled-compact-js",
+    "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "s2-k1-n25--shuffled-compact-js",
+    "s5-k2-n16--shuffled-compact-js",
+    "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "s7-k2-n9--shuffled-compact-js",
+    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "s6-k2-n10--shuffled-compact-js",
+    "s4-k2-n16--shuffled-compact-js",
+    "s9-k1-n24--shuffled-compact-js",
+    "s8-k1-n24--shuffled-compact-js",
+    "s5-k1-n35--shuffled-compact-js",
+    "s4-k1-n56--shuffled-compact-js",
+    "s9-k1-n31--shuffled-compact-js",
+    "s8-k1-n40--shuffled-compact-js",
+    "s4-k1-n89--shuffled-compact-js",
+    "s4-k2-n31--shuffled-compact-js",
+    "s7-k2-n25--shuffled-compact-js",
+    "s6-k2-n27--shuffled-compact-js",
+    "s5-k1-n64--shuffled-compact-js",
+    "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+  ],
+  "complete_panels_only": true
+}

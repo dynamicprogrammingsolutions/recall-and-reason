@@ -499,7 +499,11 @@ def point_summary(rows, majority):
 def display_parameters(spec):
     width = spec["width"] or spec["size"]
     height = spec["height"] or spec["size"]
-    tail = f" + {spec['tail']} rows" if spec["tail"] else ""
+    tail = (
+        f" + {spec['tail']} {'row' if spec['tail'] == 1 else 'rows'}"
+        if spec["tail"]
+        else ""
+    )
     return f"{width}×{height}, {spec['calculations']}, {spec['repeat']}{tail}"
 
 

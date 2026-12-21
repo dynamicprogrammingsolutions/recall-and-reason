@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "balanced-medium",
+  "experiment": "../extended.json",
+  "sample_group": {
+    "dimension": "cohort",
+    "group": "balanced"
+  },
+  "evaluations": {
+    "gpt-5.2-medium-flex": "../evaluations/gpt-5.2-medium-flex/evaluation.json",
+    "gpt-5.4-medium-flex": "../evaluations/gpt-5.4-medium-flex/evaluation.json",
+    "gpt-5.4-mini-medium-flex": "../evaluations/gpt-5.4-mini-medium-flex/evaluation.json",
+    "gpt-5.5-medium-flex": "../evaluations/gpt-5.5-medium-flex/evaluation.json",
+    "gpt-6-sol-medium-flex": "../evaluations/gpt-6-sol-medium-flex/evaluation.json",
+    "gpt-6-astra-medium-flex": "../evaluations/gpt-6-astra-medium-flex/evaluation.json",
+    "gpt-6.2-astra-medium-standard": "../evaluations/gpt-6.2-astra-medium-standard/evaluation.json"
+  },
+  "comparison": "../comparisons/balanced-medium/comparison.json"
+}

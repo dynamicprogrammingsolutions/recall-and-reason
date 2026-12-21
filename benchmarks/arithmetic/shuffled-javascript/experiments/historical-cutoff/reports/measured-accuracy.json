@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.cutoff_report:model",
+      "options": {
+        "fields": {
+          "setting": "Effective band and settings",
+          "accuracy": "Measured accuracy"
+        },
+        "tables": [
+          {
+            "title": "Effective calculations",
+            "rows": "effective-work"
+          }
+        ],
+        "charts": []
+      }
+    }
+  }
+}

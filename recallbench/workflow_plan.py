@@ -26,6 +26,15 @@ from .workflow_results import (
 )
 
 
+def selected_samples(resolved: dict) -> dict:
+    """Use the same ordered frozen selection for submission and offline reports."""
+    experiment = resolved["experiment"]
+    samples = frozen_index(read_json(Path(experiment["samples"])))
+    if "sample_ids" not in experiment:
+        return samples
+    return {key: samples[key] for key in experiment["sample_ids"]}
+
+
 def inspect_plan(plan_path: Path, **options) -> dict:
     resolved = resolve_plan(plan_path, **options)
     if not isinstance(resolved, OrderedPlan):
@@ -59,6 +68,8 @@ def resolve_plan(
         documents, plan, experiment_path, experiment
     )
     if generation is not None:
+        if "sample_group" in plan:
+            raise ValueError("sample_group requires a frozen-prompt plan")
         if require_frozen_samples or execution_path or include_comparison_rows:
             raise ValueError(
                 "This operation requires a frozen-prompt plan. Use --report ID for named reports."
@@ -68,6 +79,7 @@ def resolve_plan(
         )
     sample_path = documents.file(experiment_path, experiment["inputs"]["samples"])
     samples = frozen_index(read_json(sample_path))
+    manifest_samples = samples
     groups = None
     group_path = None
     if "groups" in experiment["inputs"]:
@@ -75,6 +87,33 @@ def resolve_plan(
         groups = validate_groups(
             read_json(group_path), samples, documents.files[str(sample_path)]
         )
+    selection = {}
+    if "sample_group" in plan:
+        selector = plan["sample_group"]
+        if (
+            not isinstance(selector, dict)
+            or set(selector) != {"dimension", "group"}
+            or not groups
+        ):
+            raise ValueError("sample_group requires a frozen dimension and group")
+        ids = next(
+            (
+                g["sample_ids"]
+                for d in groups["dimensions"]
+                if d["id"] == selector["dimension"]
+                for g in d["groups"]
+                if g["id"] == selector["group"]
+            ),
+            None,
+        )
+        if not ids:
+            raise ValueError(f"Unknown or empty frozen sample group: {selector}")
+        selection = {
+            "sample_group": selector,
+            "sample_ids": ids,
+            "manifest_instances": len(samples),
+        }
+        samples = {key: samples[key] for key in ids}
     workflows = documents.workflows(experiment_path, experiment.get("workflows", {}))
     entries = plan["evaluations"]
     if not isinstance(entries, dict) or not entries:
@@ -114,7 +153,10 @@ def resolve_plan(
         if manifest["evaluation_sha256"] != documents.files[str(evaluation_path)]:
             raise ValueError(f"Run evaluation changed: {path}")
         scores_path = documents.file(path, manifest["scores"])
-        scores = checked_scores(manifest_scores(scores_path, manifest), samples)
+        scores = checked_scores(
+            manifest_scores(scores_path, manifest),
+            manifest_samples,
+        )
         conditions = evaluation["conditions"]
         if any(
             (row["model"], row["effort"]) != (conditions["model"], conditions["effort"])
@@ -140,7 +182,7 @@ def resolve_plan(
                 if groups
                 else {}
             ),
-        }, scores
+        }, [r for r in scores if r["sample_id"] in samples]
 
     scoring = experiment.get("scoring")
     grader_path = None
@@ -303,6 +345,11 @@ def resolve_plan(
                 run_stage=stage,
                 run_owner=str(plan_path),
                 run_sha256=documents.files[str(source)],
+                **(
+                    {"selection_sha256": score_digest(selection["sample_ids"])}
+                    if selection
+                    else {}
+                ),
             )
             # Merging reads snapshots from its sources and never prepares new
             # decisions. Reports need only the selected evaluations' snapshots.
@@ -383,6 +430,7 @@ def resolve_plan(
             "config": str(experiment_path),
             "samples": str(sample_path),
             "instances": len(samples),
+            **selection,
             **({"groups": {"file": str(group_path), **groups}} if groups else {}),
             "workflows": workflows,
         },

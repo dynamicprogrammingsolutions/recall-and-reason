@@ -1,0 +1,40 @@
+{
+  "manifest_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+  "batch_size": 10,
+  "batches": [
+    {
+      "batch": 1,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nQ06: Who is credited as the screenwriter of the Desperate Housewives episode Fear No More?\nQ07: Who directed the Mexican film La Rival, released in 1955?\nQ08: Who directed the 1915 silent film The Resolve?\nQ11: Who wrote the poetry collection Witt?\nQ13: Who wrote Visionseeker: Shared Wisdom from the Place of Refuge?\nQ16: Who wrote the science fiction novel Trust Territory?\nQ18: Who directed the 1914 silent film A Helpful Sisterhood?\nQ22: Who wrote the children’s novel Gowie Corby Plays Chicken?\nQ27: In the original VGG paper's evaluation-technique comparison, what top-5 validation error percentage did configuration D get when combining dense evaluation and multi-crop evaluation?\nQ29: What CIFAR-10 test error percentage did the original ResNet paper report for the non-ResNet network-in-network (NIN) baseline in Table 6?",
+      "question_ids": [
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q11",
+        "Q13",
+        "Q16",
+        "Q18",
+        "Q22",
+        "Q27",
+        "Q29"
+      ],
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a"
+    },
+    {
+      "batch": 2,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nQ30: In the original BERT paper's Table 3, what exact-match score did the single BERT Large model achieve on the SQuAD v2.0 test split?\nQ31: In the original BERT paper's depth ablation, what masked language model perplexity is listed for the 3-layer configuration with 768 hidden units and 12 attention heads?\nQ33: In the VGG paper’s multi-scale evaluation, what was the top-5 validation error percentage for configuration C when trained with scale jitter over 256–512 and tested at 256, 384 and 512?\nQ34: What top-5 test error percentage did the original VGG paper report for its original seven-network ILSVRC submission, before the later two-model fusion?\nQ37: In Table 3 of Attention Is All You Need, what English-to-German development BLEU was reported for the one-head ablation?\nQ38: In Table 3 of Attention Is All You Need, how many million parameters are listed for the d_model = 256 variant of the Transformer?\nQ39: In the original Transformer paper’s architecture ablations, what development BLEU did the model with learned positional embeddings instead of sinusoids achieve?\nQ41: In the original BERT paper’s CoNLL-2003 feature extraction results, what development F1 percentage did concatenating the final four hidden layers yield?\nQ42: In Table 5 of the original LoRA paper, what WikiSQL accuracy percentage is reported when applying rank-8 adaptation to the key projections only?\nQ44: In Table 7 of the original LoRA paper, what is the Frobenius norm of the rank-4 value weight update, as reported in the last row?",
+      "question_ids": [
+        "Q30",
+        "Q31",
+        "Q33",
+        "Q34",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q41",
+        "Q42",
+        "Q44"
+      ],
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0"
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "condition": {
+    "evaluation": "gpt-6.1-sol-xhigh",
+    "model": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "agent": "codex-recall",
+    "overrides": {
+      "model": "gpt-6.1-sol"
+    },
+    "runtime_sha256": "4e05db3249faea265608058d06704ea5af9777da63aba3287715a4fc0fd3ca4b",
+    "aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773",
+    "batches_sha256": "625d03bcfa7d724dc0fc8835960c6f1adf268ee5b684707424f8a88a7d106ea4"
+  },
+  "requests": [
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/1/1",
+      "batch": 1,
+      "repeat": 1,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 47.828,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.011572",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1110,
+        "reasoning_tokens": 1034,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/1/2",
+      "batch": 2,
+      "repeat": 1,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 38.04,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.014358",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1356,
+        "reasoning_tokens": 1275,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/2/1",
+      "batch": 1,
+      "repeat": 2,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 42.448,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.012612",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1214,
+        "reasoning_tokens": 1136,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/2/2",
+      "batch": 2,
+      "repeat": 2,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 42.785,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.016048",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1525,
+        "reasoning_tokens": 1444,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/3/1",
+      "batch": 1,
+      "repeat": 3,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 34.503,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.009462",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 899,
+        "reasoning_tokens": 822,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "xhigh",
+      "source_key": "gpt-6.1-sol/3/2",
+      "batch": 2,
+      "repeat": 3,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 37.165,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.011778",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1098,
+        "reasoning_tokens": 1020,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    }
+  ]
+}

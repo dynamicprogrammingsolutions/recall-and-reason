@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "stages": {
+    "import": {
+      "use": "../stages/extend.py:reconcile",
+      "options": {
+        "plan": "../plans/full-coverage.json",
+        "cutoff": "../executions/historical.json",
+        "sol": "../../../../balanced-panel/sol-archive.json",
+        "panel": "../../../../balanced-panel/workflow.json"
+      }
+    }
+  }
+}

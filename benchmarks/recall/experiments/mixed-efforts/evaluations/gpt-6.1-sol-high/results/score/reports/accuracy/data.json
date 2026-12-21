@@ -1,0 +1,266 @@
+{
+  "evaluation": "gpt-6.1-sol-high",
+  "model": "gpt-6.1-sol",
+  "requested_effort": "high",
+  "agent": "codex-recall",
+  "overrides": {
+    "model": "gpt-6.1-sol"
+  },
+  "runtime_sha256": "03a5d0c6a3022edf96552971f56da6a45040951496d4627df9ef8aa89f88661e",
+  "aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773",
+  "batches_sha256": "625d03bcfa7d724dc0fc8835960c6f1adf268ee5b684707424f8a88a7d106ea4",
+  "correct": 48,
+  "scored": 60,
+  "alias_changes": 0,
+  "expected": 60,
+  "expected_requests": 6,
+  "completed": 6,
+  "attempts": 6,
+  "usage": {
+    "estimated_cost_usd": "0.076600",
+    "estimated_cost_usd_n": 6,
+    "input_tokens": 1905,
+    "input_tokens_n": 6,
+    "output_tokens": 7279,
+    "output_tokens_n": 6,
+    "reasoning_tokens": 6807,
+    "reasoning_tokens_n": 6
+  },
+  "routes": {
+    "chatgpt / default": 6
+  },
+  "per_repeat": [
+    {
+      "correct": 17,
+      "scored": 20,
+      "alias_changes": 0
+    },
+    {
+      "correct": 17,
+      "scored": 20,
+      "alias_changes": 0
+    },
+    {
+      "correct": 14,
+      "scored": 20,
+      "alias_changes": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q06",
+      "group": "PopQA film/TV",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q07",
+      "group": "PopQA film/TV",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q08",
+      "group": "PopQA film/TV",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q11",
+      "group": "PopQA books/music",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q13",
+      "group": "PopQA books/music",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q16",
+      "group": "PopQA books/music",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q18",
+      "group": "PopQA film/TV",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q22",
+      "group": "PopQA books/music",
+      "depth": null,
+      "correct": 2,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q27",
+      "group": "Simonyan & Zisserman",
+      "depth": null,
+      "correct": 1,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q29",
+      "group": "He et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q30",
+      "group": "Devlin et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q31",
+      "group": "Devlin et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q33",
+      "group": "Simonyan & Zisserman",
+      "depth": null,
+      "correct": 1,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q34",
+      "group": "Simonyan & Zisserman",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q37",
+      "group": "Vaswani et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q38",
+      "group": "Vaswani et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q39",
+      "group": "Vaswani et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q41",
+      "group": "Devlin et al.",
+      "depth": null,
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q42",
+      "group": "Hu et al.",
+      "depth": null,
+      "correct": 2,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    {
+      "id": "Q44",
+      "group": "Hu et al.",
+      "depth": null,
+      "correct": 0,
+      "scored": 3,
+      "alias_changes": 0
+    }
+  ],
+  "questions_by_number_correct": {
+    "0": 2,
+    "1": 2,
+    "2": 2,
+    "3": 14
+  },
+  "groups": {
+    "PopQA film/TV": {
+      "correct": 12,
+      "scored": 12,
+      "alias_changes": 0
+    },
+    "PopQA books/music": {
+      "correct": 8,
+      "scored": 12,
+      "alias_changes": 0
+    },
+    "Simonyan & Zisserman": {
+      "correct": 5,
+      "scored": 9,
+      "alias_changes": 0
+    },
+    "He et al.": {
+      "correct": 3,
+      "scored": 3,
+      "alias_changes": 0
+    },
+    "Devlin et al.": {
+      "correct": 9,
+      "scored": 9,
+      "alias_changes": 0
+    },
+    "Vaswani et al.": {
+      "correct": 9,
+      "scored": 9,
+      "alias_changes": 0
+    },
+    "Hu et al.": {
+      "correct": 2,
+      "scored": 6,
+      "alias_changes": 0
+    }
+  },
+  "subsets": {
+    "popqa": {
+      "correct": 20,
+      "scored": 24,
+      "alias_changes": 0
+    },
+    "papers": {
+      "correct": 28,
+      "scored": 36,
+      "alias_changes": 0
+    }
+  }
+}

@@ -9,6 +9,7 @@ from .workflow_report import (
     ModelReportContext,
     publish_report,
     report_inputs,
+    model_destination,
 )
 from .workflow_plan import inspect_plan
 from .workflow_runtime import SCORE_FIELDS
@@ -89,16 +90,20 @@ def build_comparison(plan, comparison, *, profile=None, output=None, results_dir
                 local[name] = path
             else:
                 missing.append(path)
-        standalone = directory / "report" / "report.md"
-        if any(
-            other["id"] != key and other["results_dir"] == str(directory)
-            for other in resolved["evaluations"].values()
-        ):
-            standalone = directory / "report" / key / "report.md"
+        standalone = model_destination(resolved, key) / "report.md"
         if output and (Path(output) / key / "report.md").is_file():
             standalone = (Path(output) / key / "report.md").resolve()
-        if standalone.is_file():
+        if standalone.is_file() and "sample_group" not in resolved["experiment"]:
             local["standalone"] = standalone
+        elif standalone.is_file() and "runs" not in definition:
+            metadata = standalone.with_name("report-inputs.json")
+            saved = read_json(metadata) if metadata.is_file() else {}
+            if (
+                saved.get("sample_ids") == list(samples)
+                and saved.get("evaluation") == key
+                and saved.get("attempt_ids") == [r["id"] for r in attempts]
+            ):
+                local["standalone"] = standalone
         for index, run in enumerate(runs):
             for name in ("scores", "manifest", "provenance"):
                 if name in run:

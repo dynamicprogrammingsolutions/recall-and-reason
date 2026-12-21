@@ -211,6 +211,8 @@ def _frozen(plan: dict, key: str, sources: list[Path], output: Path) -> set[Path
         )
     if "run_stage" not in entry:
         return consumed
+    if "sample_ids" in plan["experiment"]:
+        samples = {k: samples[k] for k in plan["experiment"]["sample_ids"]}
     provenance = point_provenance(
         entry, path, Path(plan["plan"]["config"]), plan["files"]
     )

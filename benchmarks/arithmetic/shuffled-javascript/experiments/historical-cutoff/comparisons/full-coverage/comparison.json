@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "full-coverage",
+  "title": "All shuffled JavaScript prompts · Historical conditions",
+  "experiment": "../../extended.json",
+  "inference": "off",
+  "description": "Each condition targets the complete union of 80 prompts. Missing measurements are open work. Use the pinned archive comparison to reproduce the original selections."
+}

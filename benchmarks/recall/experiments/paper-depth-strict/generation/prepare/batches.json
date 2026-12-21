@@ -1,0 +1,166 @@
+{
+  "manifest_sha256": "e18b6034ef0489045b90e53e4f27b2a6adaa37c25b621b4da4e1a3aee818d291",
+  "batch_size": 1,
+  "batches": [
+    {
+      "batch": 1,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nAN4: In the original AlexNet paper, what ILSVRC-2012 top-5 validation error percentage is reported for the single CNN pretrained on the full Fall 2011 ImageNet release and then fine-tuned for the contest?",
+      "question_ids": [
+        "AN4"
+      ],
+      "prompt_sha256": "84e6d77673cff81eaeb097184753f2a819ddefb86a099bb7066e5d38f5cea973"
+    },
+    {
+      "batch": 2,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nANX14: What top-5 error did the original AlexNet paper report on its separate Fall 2009 ImageNet task with 10,184 categories?",
+      "question_ids": [
+        "ANX14"
+      ],
+      "prompt_sha256": "58078c724dd1ca586b4f156896d1b7b8c2e11b3d34d710608268a91968ca0c6e"
+    },
+    {
+      "batch": 3,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nCNX05: What ImageNet top-1 accuracy did the ConvNeXt modernization report immediately after reducing to a single GELU in each block, before removing extra normalization layers?",
+      "question_ids": [
+        "CNX05"
+      ],
+      "prompt_sha256": "4ff999a5ea35e0994d0960c1f1216df212c955209e0fe2ac7aa29d4fa79c8a6f"
+    },
+    {
+      "batch": 4,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nCNX19: Which ConvNeXt variant pretrained on ImageNet-1K was the stated exception to using non-EMA weights as the starting point for fine-tuning?",
+      "question_ids": [
+        "CNX19"
+      ],
+      "prompt_sha256": "64d7016d64f7f3d920a28202e00d4e32475573c425fd1b39887b4c9e11312256"
+    },
+    {
+      "batch": 5,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nCNY03: What ImageNet top-1 accuracy percentage did isotropic ConvNeXt-L reach in the original paper's matched comparison against ViT-L?",
+      "question_ids": [
+        "CNY03"
+      ],
+      "prompt_sha256": "e2d7c46ace84dd816881f9d2744f491382364d58068c518a9dde6ef9ca7d8e4b"
+    },
+    {
+      "batch": 6,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nCNY04: Which isotropic ConvNeXt variants had layer scale disabled for ImageNet training in the original paper? Give both variant letters.",
+      "question_ids": [
+        "CNY04"
+      ],
+      "prompt_sha256": "98f77ca92320f0724c936ca265b648cf7d415363ec21a420b94d42a13a3e319c"
+    },
+    {
+      "batch": 7,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nDNZ07: At what additional epoch was the learning rate reduced for DenseNet-161 compared with the original paper's ordinary ImageNet schedule?",
+      "question_ids": [
+        "DNZ07"
+      ],
+      "prompt_sha256": "85dc1284944640da715ec75e92f2e365f5be8f3bf5cf7551f40e5a3a60f4663d"
+    },
+    {
+      "batch": 8,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nDNZ14: What ten-crop ImageNet top-5 validation error percentage does the original DenseNet paper report for DenseNet-121?",
+      "question_ids": [
+        "DNZ14"
+      ],
+      "prompt_sha256": "19882c0badb447b3db14aa895d61636eb7b3ae7f992c12df24fcfa6bced0735f"
+    },
+    {
+      "batch": 9,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nDNZ15: What ten-crop ImageNet top-5 validation error percentage does the original DenseNet paper report for DenseNet-169?",
+      "question_ids": [
+        "DNZ15"
+      ],
+      "prompt_sha256": "df46bf8f322567e50eb90b0ca56d46002d6e67193c730098e7200c719465d716"
+    },
+    {
+      "batch": 10,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nGOZ16: What top-5 validation error percentage did the original GoogLeNet paper report for one model evaluated on ten crops?",
+      "question_ids": [
+        "GOZ16"
+      ],
+      "prompt_sha256": "b4db903fb394daa0373b1ecd0fbae3f54b0fcdb20ec10e8c649025e919967457"
+    },
+    {
+      "batch": 11,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nGOZ18: What top-5 validation error percentage did the original GoogLeNet paper report for seven models evaluated on just one crop per model?",
+      "question_ids": [
+        "GOZ18"
+      ],
+      "prompt_sha256": "28327058098dc0be8c7d46dcdd9fe51c7d9b42171828af1689c81ff09d6605b2"
+    },
+    {
+      "batch": 12,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nGOZ21: What mAP percentage did the original GoogLeNet paper report for its single-model ILSVRC-2014 object detector?",
+      "question_ids": [
+        "GOZ21"
+      ],
+      "prompt_sha256": "a5218c22de32fad0e521c10e9e6c33f6f4a520b1c33267d15b3265ce5fa18712"
+    },
+    {
+      "batch": 13,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nMN3: In the original MobileNetV2 paper's SSDLite detector, the first detection layer attaches to the expansion of which numbered MobileNetV2 backbone layer?",
+      "question_ids": [
+        "MN3"
+      ],
+      "prompt_sha256": "aa688c02818d32145da345f2fdd572eeb3b8789fe7ced82d169962f6983c3806"
+    },
+    {
+      "batch": 14,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nMNX11: In the MobileNetV2 paper's ImageNet comparison, what top-1 percentages are reported for baseline MobileNetV2 and the width-1.4 variant, in that order?",
+      "question_ids": [
+        "MNX11"
+      ],
+      "prompt_sha256": "3ad3a8a9d7f1341696e5768dc72e1b5b1e3825041509675689199d8917c2baa7"
+    },
+    {
+      "batch": 15,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nMNX13: What inference runtime in milliseconds does the original MobileNetV2 paper report for width-1.4 MobileNetV2 on one large Pixel 1 core?",
+      "question_ids": [
+        "MNX13"
+      ],
+      "prompt_sha256": "488b5e48794aed8fbb2513ecec35dcc06b2c01957810e3a3de4da1e922cef458"
+    },
+    {
+      "batch": 16,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nMNX14: How many billions of multiply-adds does the SSDLite prediction head alone require for 80 classes in Table 5 of the original MobileNetV2 paper? Exclude the backbone.",
+      "question_ids": [
+        "MNX14"
+      ],
+      "prompt_sha256": "6d40ffee39f2c104908574e85812721785ccdb49db35a882ac64e41ab9aff0f4"
+    },
+    {
+      "batch": 17,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nRNY05: What 10-crop top-five ImageNet validation error percentage did ResNet-101 achieve in the original ResNet paper?",
+      "question_ids": [
+        "RNY05"
+      ],
+      "prompt_sha256": "ab3a14f011e9a2dc00ce3469cac940c76c4ee3d67cfa84b2f4d247af888c0f1d"
+    },
+    {
+      "batch": 18,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nSNX11: What exact classification error percentage did the original ShuffleNet paper report for the half-width ShuffleNet with four groups?",
+      "question_ids": [
+        "SNX11"
+      ],
+      "prompt_sha256": "9078704d50b69503fbe68b0e55844a5fbb11359a7d58defb296c70f8261fab5d"
+    },
+    {
+      "batch": 19,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nQ27: In the original VGG paper's evaluation-technique comparison, what top-5 validation error percentage did configuration D get when combining dense evaluation and multi-crop evaluation?",
+      "question_ids": [
+        "Q27"
+      ],
+      "prompt_sha256": "97c2036d024ded67c6af042b2a9957daa013694935dba267489267e4b322e11c"
+    },
+    {
+      "batch": 20,
+      "prompt": "Give one line per question in the form ID: short answer; write UNKNOWN if you cannot answer.\nVGY17: For multi-scale testing of the VGG networks trained at the fixed scale 384, which three image scales did the authors use? Give the scales in increasing order.",
+      "question_ids": [
+        "VGY17"
+      ],
+      "prompt_sha256": "bff605ac76810ee852ab5e37432bc28bb9c45c4ec2f3e7b16f95ca77fa1c51f4"
+    }
+  ]
+}

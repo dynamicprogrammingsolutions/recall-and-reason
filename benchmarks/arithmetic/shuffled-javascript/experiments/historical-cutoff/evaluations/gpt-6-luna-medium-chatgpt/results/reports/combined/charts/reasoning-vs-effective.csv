@@ -1,0 +1,11 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+All prompts,s4-k1-n4--shuffled-compact-js,10.0,177.0,1770.0,Pass,1,1,1.0,177.0,1
+All prompts,s3-k1-n5--shuffled-compact-js,11.0,281.0,3091.0,Pass,1,1,1.0,281.0,1
+All prompts,s4-k1-n7--shuffled-compact-js,17.0,387.0,6579.0,Pass,1,1,1.0,387.0,1
+All prompts,s3-k2-n3--shuffled-compact-js,18.0,291.0,5238.0,Pass,1,1,1.0,291.0,1
+All prompts,s6-k1-n6--shuffled-compact-js,22.0,388.0,8536.0,Pass,1,1,1.0,388.0,1
+All prompts,s4-k1-n12--shuffled-compact-js,27.0,465.0,12555.0,Pass,1,1,1.0,465.0,1
+All prompts,s4-k2-n4--shuffled-compact-js,28.0,367.0,10276.0,Pass,1,1,1.0,367.0,1
+All prompts,s3-k2-n6--shuffled-compact-js,34.0,455.0,15470.0,Pass,1,1,1.0,455.0,1
+All prompts,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,690.0,34500.0,Pass,1,1,1.0,690.0,1
+All prompts,s7-k2-n9--shuffled-compact-js,75.0,1333.0,99975.0,Pass,1,1,1.0,1333.0,1

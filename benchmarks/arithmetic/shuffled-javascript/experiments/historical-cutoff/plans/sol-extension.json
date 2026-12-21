@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "sol-extension",
+  "experiment": "../extended.json",
+  "sample_group": {
+    "dimension": "cohort",
+    "group": "sol"
+  },
+  "evaluations": {
+    "gpt-5.6-sol-medium-chatgpt": "../evaluations/gpt-5.6-sol-medium-chatgpt/evaluation.json",
+    "gpt-6.1-sol-medium-chatgpt": "../evaluations/gpt-6.1-sol-medium-chatgpt/evaluation.json",
+    "gpt-6.2-sol-medium-chatgpt": "../evaluations/gpt-6.2-sol-medium-chatgpt/evaluation.json",
+    "gpt-6.2-sol-xhigh-standard": "../evaluations/gpt-6.2-sol-xhigh-standard/evaluation.json"
+  },
+  "comparison": "../comparisons/sol-extension/comparison.json"
+}

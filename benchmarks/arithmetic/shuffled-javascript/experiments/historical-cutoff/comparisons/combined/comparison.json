@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "combined",
+  "title": "Balanced panel · Historical model and effort settings",
+  "experiment": "../../extended.json",
+  "inference": "off",
+  "description": "All 15 historical conditions target the same 40 prompts. Seven ChatGPT conditions requested medium effort. The API conditions explicitly request medium or xhigh. A missing measurement has no grade. Compare coverage and routes before interpreting differences."
+}

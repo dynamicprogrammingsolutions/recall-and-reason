@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "efforts",
+  "title": "Strict paper-depth recall · Four requested efforts",
+  "experiment": "../../experiment.json",
+  "reports": [
+    {
+      "id": "summary",
+      "use": "recallbench.effort_reports:compare",
+      "options": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "note": "Twenty isolated questions from eight papers, three passes per model and effort. The two GPT-5.6 selection models reuse their low-effort confirmation answers. This sample was selected using those answers. Medium and high use a different reviewed alias list from xhigh. Depth is shown only where the source supplied it.",
+        "subsets": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,3082 @@
+[
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.2-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-medium-flex/gpt-5.4/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.4-mini-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.4-mini-medium-flex/gpt-5.4-mini/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-5.5-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-5.5-medium-flex/gpt-5.5/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-sol-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6-astra-medium-flex",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6-astra-medium-flex/gpt-6-astra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k1-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s3-k1-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k1-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k1-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k1-n7--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n7--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n7--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s3-k2-n3--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k2-n3--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k2-n3--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s6-k1-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k1-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k1-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k1-n12--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n12--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n12--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k2-n4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s3-k2-n6--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k2-n6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s3-k2-n6--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s5-k2-n5--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k2-n5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k2-n5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "new-s4-k2-n7-804825184d505--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s2-k1-n25--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s2-k1-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s2-k1-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s5-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s7-k2-n9--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s7-k2-n9--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s7-k2-n9--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s6-k2-n10--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k2-n10--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k2-n10--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k2-n16--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n16--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n16--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s9-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s9-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s9-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s8-k1-n24--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s8-k1-n24--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s8-k1-n24--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s5-k1-n35--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k1-n35--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k1-n35--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k1-n56--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n56--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n56--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s9-k1-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s9-k1-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s9-k1-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s8-k1-n40--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s8-k1-n40--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s8-k1-n40--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k1-n89--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n89--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k1-n89--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s4-k2-n31--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n31--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s4-k2-n31--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s7-k2-n25--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s7-k2-n25--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s7-k2-n25--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s6-k2-n27--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k2-n27--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s6-k2-n27--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "s5-k1-n64--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k1-n64--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s5-k1-n64--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+    "outcome": "Pass",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+    ]
+  },
+  {
+    "evaluation": "gpt-6.2-astra-medium-standard",
+    "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "outcome": "Fail",
+    "active_score_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ],
+    "attempt_ids": [
+      "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    ]
+  }
+]

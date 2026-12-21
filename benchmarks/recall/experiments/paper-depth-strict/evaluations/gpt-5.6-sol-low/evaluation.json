@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "id": "gpt-5.6-sol-low",
+  "title": "Strict paper-depth recall · gpt-5.6-sol · requested low (ChatGPT)",
+  "conditions": {
+    "model": "gpt-5.6-sol",
+    "effort": "low"
+  },
+  "runtime": {
+    "crystal": "../../runtime/low.json",
+    "agent": "codex-recall",
+    "overrides": {
+      "model": "gpt-5.6-sol"
+    }
+  },
+  "execution": {
+    "repeats": 3,
+    "concurrency": 10,
+    "attempts": 3,
+    "timeout_seconds": 110
+  },
+  "scoring": {
+    "aliases": "../../aliases/followup-reviewed-aliases.json"
+  },
+  "stages": [
+    {
+      "id": "score",
+      "use": "recallbench.effort_study:measure",
+      "reports": [
+        {
+          "id": "accuracy",
+          "use": "recallbench.effort_reports:accuracy",
+          "options": {
+            "show_groups": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 A workflow connects an experiment’s inputs, its evaluations and the reports that readers can reproduce. An author may supply every handler or reuse a facility for a particular operation. A handler that reads a grid and produces a workload table needs only the stage contract. A handler that also uses the frozen-prompt scorer adopts that scorer’s input and evidence conventions.
 
-The [requirements](requirements.md) track delivery and verification.
+The [requirements](requirements.md) track delivery and verification. [Invocation parameters](#evaluation-parameters) and [grid-specific matching](../../../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse) are proposed changes awaiting implementation. [BWF-024](requirements.md#bwf-024)
 
 ## Concepts and ownership
 
@@ -109,6 +109,12 @@ An evaluation stage also receives the following members. Its `use` and paths pas
 | `ctx.remaining` | Boolean set by `execute --remaining`. The handler decides which work remains and what earlier evidence can be reused. |
 
 An evaluation can read a saved generation artifact through `ctx.stage_dir("generate")`, an earlier evaluation stage through `ctx.stage_dir("render", evaluation=ctx.evaluation_config["id"])`, or custom parameters through `ctx.generation_config` even with zero generation stages. `ctx.stage_dir` honors configured roots and overrides. The caller owns the meaning and existence of files it reads. A successful stage call does not imply a completed model trial. Structural inspection does not run handlers or infer trial completion. Optional evaluator-specific coverage inspection remains open.
+
+### Evaluation parameters
+
+`benchmark-workflow execute --plan PLAN --param NAME=JSON` supplies an invocation parameter. The option is repeatable for multiple names and works with `--evaluation` and `--remaining`. Each selected evaluation handler receives the mapping as `ctx.parameters`, empty when no parameters are supplied. A value retains its JSON type. For example, `--param 'device="cpu"' --param 'threads=8'` supplies a string and a number to a handler that accepts those names.
+
+Parameters are separate from the stage’s `options` and the stored configuration. The handler defines accepted names, precedence, validation, measurement equivalence and completion. A report interprets saved evidence under its own contract. No parameter name has a workflow-wide meaning. The [arithmetic selection contract](../../../../benchmarks/arithmetic/specification/product-spec.md#agent-selection-and-measurement-reuse) is one application. [BWF-024](requirements.md#bwf-024)
 
 ### Named report context
 
@@ -375,6 +381,10 @@ The [batched recall example](../../../../benchmarks/recall/experiments/batched-r
 
 Each named report writes `report.md` and `data.json` in its owner’s report directory. Its `show_groups` option controls the source-group table. Grouping and item views never multiply a request’s usage. The reports preserve missing costs separately from reported zeroes and distinguish configured effort from observed routing. Neither report needs original replies. The replay example supports a single successful attempt per selected repeat and rejects an ambiguous or incomplete source. This limitation belongs to the example handler. [BWF-016](requirements.md#bwf-016) · [BWF-022](requirements.md#bwf-022)
 
+### Example — full recall effort comparisons
+
+The [mixed](../../../../benchmarks/recall/experiments/mixed-efforts/README.md) and [isolated](../../../../benchmarks/recall/experiments/paper-depth-strict/README.md) studies prepare ordered request batches with `manifest` and `batch_size`. Each condition selects a runtime, requested effort, repeat count, retry settings and alias file. The handler treats the entire ordered batch within one repeat as the unit of completion. A failed submission produces no item grades. An answer with a missing or invalid ID is a measured miss for that question. `execute --remaining` submits missing batches and can reuse private replies after interrupted scoring. `report --report summary` reads the saved request and item evidence. Each `score` stage also has an `accuracy` report. The request identity includes the original source for historical evidence, even where independent source runs reuse a local batch ordinal. [BWF-022](requirements.md#bwf-022)
+
 <a id="rebuild-a-published-experiment"></a>
 <a id="run-a-plan-and-find-its-results"></a>
 <a id="inspect-extend-and-combine-measurements"></a>
@@ -390,9 +400,11 @@ A **trial** is the evaluator’s unit of completion. A **repeat** requests anoth
 | Facility | Configuration and interpretation |
 | --- | --- |
 | Frozen prompts | Experiment `inputs.samples` identifies the prepared sample manifest. `inputs.groups` optionally references group memberships. `analysis.metrics`, `analysis.analysis_provenance` and `scoring.grader` identify supporting analysis and the grader as applicable. |
-| Crystal Lattice | Evaluation `conditions.model` and `conditions.effort` specify the requested condition. `runtime.crystal`, `runtime.agent` and `runtime.overrides` select the provider configuration, agent and supported overrides. The title is a label. A run retains resolved settings and available provider observations separately. |
+| Frozen-prompt Crystal Lattice adapter | Evaluation `conditions.model` and `conditions.effort` specify the requested condition for this adapter. `runtime.crystal`, `runtime.agent` and `runtime.overrides` select the provider configuration, agent and supported overrides. The title is a label. A run retains resolved settings and available provider observations separately. |
 | Shared scheduling | `execution.repeats`, `concurrency`, `requests_per_minute` and `timeout_seconds` control the number of measurements, concurrent requests, pacing and timeout. `expected_auth_mode` and `expected_service_tier` check observed routing. Failed checks are operationally unscored. |
 | Comparison selection | `runs` maps evaluation IDs to invocation IDs. Omission selects compatible plan evidence. An empty list selects no measured runs for that entry. `sample_ids` restricts the cohort without deleting scores. Independent overlapping observations require an explicit selection or aggregation such as `overlap: "pool-attempts"`. |
+
+A frozen-prompt plan can set `sample_group` to an object containing `dimension` and `group`, the IDs of a frozen dimension and one of its nonempty groups. The group supplies the ordered prompt population for every evaluation. An absent selector means the whole manifest. Invalid selectors fail before submission. A comparison's `sample_ids` may narrow this population. Selection determines the targets, independent of which prompts have historical answers. It does not change measurement identity or delete evidence outside the selected population. `inspect` exposes `sample_ids`, `manifest_instances` and the selected `instances` count for a grouped plan. [BWF-010](requirements.md#bwf-010) · [BWF-013](requirements.md#bwf-013)
 
 A frozen-prompt plan entry accepts either an evaluation file reference or an object containing `evaluation` and `run`. `run.use` selects the evaluator. `run.options` passes its custom keyword arguments. In this adapter, a handler such as `evaluate(ctx, *, skip=None, **execution)` reads the frozen cohort through `ctx.input("samples.lock")`. The `skip` key in this example belongs to the [pilot evaluator](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py).
 
@@ -427,7 +439,7 @@ The operation preserves original observations and their invocation IDs. Identica
 
 | Evidence format | Compatibility and coverage |
 | --- | --- |
-| Frozen-prompt scores | The selected model, effort, runtime and scoring condition, prompt and answer hashes must match the plan. Attempt and replacement identities survive. The current saved point classifications are merged separately when the selected evaluation uses them. |
+| Frozen-prompt scores | The evaluator determines compatible measured conditions. The default matcher requires the full runtime and scoring revision, model, effort and exact prompt and answer hashes. A benchmark can use its own equivalence rule while retaining each observation’s execution provenance. Attempt and replacement identities survive. The current saved point classifications are merged separately when the selected evaluation uses them. |
 | Paired-grid example | The grid handler verifies the shared puzzle, rendered bytes and version, presentation, request observations and matching scores. Each evaluation needs its own destination for the fixed artifact names. |
 | Batched-recall example | The recall handler reconciles request keys, ordered item grades, usage, batch and evaluation identity. Complementary sources must together cover all repeats of the original batch. |
 
@@ -470,6 +482,8 @@ With separate default evaluation result directories, `report --plan PLAN --with-
     report.md                         cross-evaluation summary
     report-inputs.json                source revisions and comparison selection
 ```
+
+With `sample_group`, standalone reports use `evaluations/<evaluation-id>/results/reports/<plan-id>/` to preserve other plans' views over the same scores. A shared results directory adds the evaluation ID after the plan ID. The comparison still owns `comparisons/<comparison-id>/report/`. An explicit `--output` retains the ordinary preview layout.
 
 When several evaluations resolve to one results directory, their standalone reports occupy `report/<evaluation-id>/` within it. A profile may add tables, charts and supporting data. A successful report rebuild replaces the selected bundle. Execution leaves earlier reports at their last build. With `--output DIR`, standalone entry files resolve to `DIR/<evaluation-id>/report.md` and the summary to `DIR/comparisons/<comparison-id>/report.md`. A copied profile can produce a preview from the same scores. [Report profiles](requirements.md#bwf-009)
 

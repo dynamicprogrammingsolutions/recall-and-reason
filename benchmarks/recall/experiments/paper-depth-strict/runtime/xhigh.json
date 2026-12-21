@@ -1,0 +1,39 @@
+{
+  "plugins": [
+    "path:${env:BUILTIN_PLUGINS}/openai_responses",
+    "path:${env:BUILTIN_PLUGINS}/chatgpt-auth-app",
+    "path:${env:BUILTIN_PLUGINS}/feature-system-message",
+    "plugins.tool_gating_feature.ToolGatingFeature"
+  ],
+  "plugin_policy": {
+    "allow_bash_tools": false
+  },
+  "application": {
+    "chatgpt_auth": {
+      "credentials_path": "${env:RECALL_CHATGPT_CREDENTIALS}"
+    }
+  },
+  "providers": {
+    "codex": {
+      "provider": "openai_responses",
+      "auth_mode": "chatgpt",
+      "chatgpt_originator": "crystal_lattice_control",
+      "system_message_as_instructions": true,
+      "strip_leading_system_or_developer_message": true,
+      "enable_web_search": false,
+      "disable_all_tools": true,
+      "enable_openai_automatic_compaction": false,
+      "track_chatgpt_usage_journal": false,
+      "reasoning_effort": "xhigh",
+      "chatgpt_credentials_path": "${env:RECALL_CHATGPT_CREDENTIALS}",
+      "show_usage": true
+    }
+  },
+  "agents": {
+    "codex-recall": {
+      "provider": "codex",
+      "model": "gpt-5.6-luna",
+      "system_message": "Answer closed-book factual questions concisely from memory."
+    }
+  }
+}

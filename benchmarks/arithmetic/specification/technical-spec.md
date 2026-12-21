@@ -70,6 +70,20 @@ independent Node.js execution checks the executable JavaScript presentations.
 
 The shared grid grader is `gridbench.sweep:grade`. Persist its correctness and status separately, so a response that parses successfully but has the wrong values retains its answered status. Handle transport and routing failures before tuple parsing. Keep tests for equal and unequal tuples, arity, abstention and malformed responses at the grading boundary. The public [answer grammar and examples](product-spec.md#score-an-answer) define accepted input.
 
+## Grid measurement identity and execution provenance
+
+The [grid evaluator](product-spec.md#agent-selection-and-measurement-reuse) resolves the selected Crystal Lattice file and agent before deciding which repeats to submit. It delegates agent and plugin resolution to Crystal Lattice. Reusable scheduling, journaling and scoring code receives the evaluator’s selected work. Model, effort, instruction and route semantics stay in the grid implementation. No shared preset registry, identity schema or new handler type is required.
+
+| Identity | Use in the grid evaluator |
+| --- | --- |
+| Measurement | Compare the model and effort, presentation and prompt identity, answer digest, scorer revision, applicable instructions and answer-affecting settings, and repeat. Route-only changes leave this key stable. |
+| Execution revision | Bind each attempt to its original configuration revision, agent, overrides and applicable route checks. Record actual authentication, endpoint, tier and effort when available. Preserve missing values. |
+| Observation | Preserve invocation, attempt and replacement references. Importing the same observation twice is idempotent. Independent observations of one measurement remain distinct. |
+
+Apply eligibility to observations before counting covered repeats. Validate route checks against the execution that produced the attempt. Recovery retains the original request binding, even when a new invocation could obtain an equivalent answer using another agent. A different agent must never relabel pending or stored work. Published evidence may contain only credential-free settings and safe identifiers. An offline reader needs no local credential file.
+
+The grid implementation shares its interpretation across inspection, scheduling, merge and reporting. Route-specific historical IDs and full condition revisions remain valid provenance. An explicit mapping can associate equivalent legacy evaluations with one logical measurement without rewriting the original records. Pinned views still resolve their recorded IDs and checksums. Reporters use the selected attempts to calculate route coverage and count usage once per request. [AGB-008](requirements.md#agb-008) · [AGB-009](requirements.md#agb-009)
+
 ## Reference trace and calculation counts
 
 For the unrolled trace, request outputs in their specified order. Resolve each
@@ -199,6 +213,12 @@ view. Preserve the historical statistics with their original method. The
 legacy archive's within-band separation counts a correct/wrong pair as full
 credit when the correct instance has the smaller metric, half credit for a
 tie, and zero otherwise. The pilot implementation establishes the computation for that profile only.
+
+The historical cutoff uses `gridbench.cutoff_report` with the frozen-prompt report contexts. For each model it removes unscheduled instances from the structural population unless there is actual evidence. Coverage spans all model–prompt combinations. Model tables and plotted points use the scheduled population. Each summary band is a half-open interval with persisted membership. An empty band has no measured accuracy. The combined accuracy and reasoning view uses geometric midpoints of inclusive band endpoints. Transition bounds use the lowest failed and highest passed workload. Without both observations the midpoint and overlap are undefined.
+
+The pinned comparison checks plan, sample, membership and evaluation revisions and the digest of each evaluation’s selected observations sorted by ID. This allows a store to gain independent invocations without changing the historical population. Unpinned comparisons use the existing active-score and overlap rules. The recorded execution retains a mapping from each evaluation and phase to the original source directory, checksums and selection counts. The historical requested effort and provider-observed route remain separate.
+
+The original cutoff and extended revision resolve separate frozen manifests and metrics while sharing compatible scored stores. The extended plans use `sample_group` to select populations. `archive_group` identifies the fixed digest set for a historical comparison. The report verifies the original cohort, conditions and sorted attempt identities before displaying archive-specific findings. `complete_panels_only` limits plotted series to evaluations with a request for every selected prompt, while the prompt coverage export preserves every evaluation and missing combination. Live comparisons select compatible current rows and do not carry the archived run filter.
 
 The four-prompt model report uses `gridbench.model_report:render`. Its profile
 selects field IDs and display labels, frozen grouping roles, and named chart

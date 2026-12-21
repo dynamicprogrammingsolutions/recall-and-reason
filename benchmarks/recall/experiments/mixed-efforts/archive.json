@@ -1,0 +1,342 @@
+{
+  "sources": {
+    "final": {
+      "path": "results/final",
+      "sha256": {
+        "requests.jsonl": "5a9b99b7ba48b51e6de7f35af0daf1c663e08c0ffd84f16f7b90e025d634f873",
+        "scores.json": "e90cdeec8350ce1c26b698c0886bd29a92cabaccb31a59c0d1333a7df2f46688",
+        "provenance.json": "47f672ec02664686e4b71d0b70745f0e03c54468ec025316cdee9a98dce2eb75",
+        "scoring.json": "45418bb531a3acf7e68981cdfa6f415a5c9216edae4ecae7198c49c7ed7b29c4"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+        "plan_sha256": "acdbe10b6cd6d8ff2cc991b9e331217e65ebd1d6c871d8cd51273975b4531261",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773"
+    },
+    "astra": {
+      "path": "results/astra",
+      "sha256": {
+        "requests.jsonl": "fb6dff4ac2f30416ddd630b1b3319279c25414988f1b38e54b689de8a76827b0",
+        "scores.json": "ac422eb1cf4b9e48cf01db6fbf9aa84e8ba7d0e80f29d855a3265c67020ffada",
+        "provenance.json": "5e61791f15102d0369701328043e91e717ee33efaf61346615efccce9870d11b",
+        "scoring.json": "45418bb531a3acf7e68981cdfa6f415a5c9216edae4ecae7198c49c7ed7b29c4"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+        "plan_sha256": "bab620d996752a958a89aa34a80ab5860e17dcf6a594050dc6282884578a4d92",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773"
+    },
+    "medium": {
+      "path": "results/popqa-mixed/medium",
+      "sha256": {
+        "requests.jsonl": "ca9b437530fa2f3e5240d853f8741e8a1d4e65700507bfbb90b23605a2d2de03",
+        "scores.json": "19a0233b3c5446c642098c3520f62e22a8388483057fee357d78c0e8d7ed2228",
+        "provenance.json": "0509b741e684c003e611acb07c2e969aaac4cf09543b07200e2d43014d6c4a9c",
+        "scoring.json": "45418bb531a3acf7e68981cdfa6f415a5c9216edae4ecae7198c49c7ed7b29c4"
+      },
+      "original": {
+        "config_sha256": "ab8ed94afce716dc385163ca6e8027def673cb3fa23e31e03dd14849b7ad31ef",
+        "questions_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+        "plan_sha256": "410fdd6ee2f5fcf76676036454906789d9b1a7ca26b0c3c38b2bf57d7515c633",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773"
+    },
+    "high": {
+      "path": "results/popqa-mixed/high",
+      "sha256": {
+        "requests.jsonl": "8a9a6575123d614c292e421c587b886d40a9b96a12bf61eb6103261a56a5da50",
+        "scores.json": "dbc2f6981da068f302ef59736b8c94d7e95ba18058c7751bb195293474c59884",
+        "provenance.json": "47dbd54b5a778f88275c44461d13fddfb10b99427f7720a1e43556a2aef65cd6",
+        "scoring.json": "45418bb531a3acf7e68981cdfa6f415a5c9216edae4ecae7198c49c7ed7b29c4"
+      },
+      "original": {
+        "config_sha256": "03a5d0c6a3022edf96552971f56da6a45040951496d4627df9ef8aa89f88661e",
+        "questions_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+        "plan_sha256": "410fdd6ee2f5fcf76676036454906789d9b1a7ca26b0c3c38b2bf57d7515c633",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773"
+    },
+    "xhigh": {
+      "path": "results/popqa-mixed/xhigh",
+      "sha256": {
+        "requests.jsonl": "7a07ac831ad23f1c9b863157f8a4b7909f949d6959d3d5547fa2a2b15d684f6b",
+        "scores.json": "3199b5154fbc9d5ed0fb3f13fe5853b343d6c826b14b0f55c0e6f5dcf60f77fa",
+        "provenance.json": "f277c98f292f29d3c111369b942a1f658a5b3c3814a5df3c0291cbd784add71a",
+        "scoring.json": "45418bb531a3acf7e68981cdfa6f415a5c9216edae4ecae7198c49c7ed7b29c4"
+      },
+      "original": {
+        "config_sha256": "4e05db3249faea265608058d06704ea5af9777da63aba3287715a4fc0fd3ca4b",
+        "questions_sha256": "eb02d87741af7c2e72eed01c049a3d05a989335d127461d751d5afe6acb3c32b",
+        "plan_sha256": "410fdd6ee2f5fcf76676036454906789d9b1a7ca26b0c3c38b2bf57d7515c633",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773"
+    }
+  },
+  "evaluations": {
+    "gpt-5.6-luna-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "f8c4c21e521d0debae11f12efab6bc0e176553f20693d2068d9526203377ac32",
+      "config_sha256": "fd090a06ccb53edf830bfb0f41d9f7df335e45f6b47025a9329ebd87450f3074"
+    },
+    "gpt-5.6-terra-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "b6632a4676d4822d981f78af2d6071d94a0f99f6ac1a70db020c9fd95f9e6199",
+      "config_sha256": "755fb1c11fab99d652b25f17941989decee8e28ec8936780818bf6f1f9fae922"
+    },
+    "gpt-5.6-sol-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "99447c7c6a2d3659cee0a8b2966e8b415f2904a17211262e27c388e2e45af78e",
+      "config_sha256": "d4367e6640b52aa1a6e050c295a2af9b3ab2924c504c24e578ae639a7ad41ad6"
+    },
+    "gpt-6-luna-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "5ab4243fa7b7d39871d8f146923f2661ffccfd8aaa4571527465cf3c412fe7f2",
+      "config_sha256": "e2a34a0e4b84c6efef477a652a44253376b49318effaae73679ba85a69056cf0"
+    },
+    "gpt-6.1-terra-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "d75ca8347471e76551ece480202f997a5a22dd5abbfb878e1f0ed940a9a841e4",
+      "config_sha256": "487c709aebd2915547ce753c26b373de4c47ed7f44ce4a112a92408db6c422db"
+    },
+    "gpt-6.1-sol-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "58ccc712408a1e9646217038e8c193f66582c93a5a4387b5f7f65d266024e7f7",
+      "config_sha256": "ebedf900d432c2464590d490345124dd4d56d498aedca92abf7fbd605e6fa91a"
+    },
+    "gpt-6.2-sol-low": {
+      "sources": [
+        "final"
+      ],
+      "scores_sha256": "21ce352daf847ee28fcef948da4043bb89c7a23a85dc6be4fc6d3bbcb8077413",
+      "config_sha256": "ebc89039f83672fdfa8f4faecc569700687f41fa566b3b3a1c39a91e495a677d"
+    },
+    "gpt-6-astra-low": {
+      "sources": [
+        "astra"
+      ],
+      "scores_sha256": "0d7429c1fe4a9cf54d76614473b09c607bfd7c8499470d9e47e519752deab35e",
+      "config_sha256": "7ceeaf578f49b2b1e12e2ed4ec05303a126d8a4d2545e368cc1b42e48f0697b5"
+    },
+    "gpt-6.2-astra-low": {
+      "sources": [
+        "astra"
+      ],
+      "scores_sha256": "45a3ca086c04b7ea38b4c39955018c0e0b4474b5fd9072c0125937b621a349c4",
+      "config_sha256": "95a0319bb3bc08a4b20ff87874e67f68a3319a474f1df73798cb486839d7dc72"
+    },
+    "gpt-5.6-luna-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "e75f13ffd83776c37901ee80e1e57ef3c89d50ef6370ba5971718fb5ee31e57a",
+      "config_sha256": "16c2493bf6056f7d3c146f1d38559ff777a7b68f919a4d29304ab56c1783596b"
+    },
+    "gpt-5.6-terra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "583d82eb4869df1d2326aced244387e036bd04f7e9b94f108311aa797cbe0fd0",
+      "config_sha256": "a53b48a49195bfc05bc008529bcfa46c61e7cad15d7c05f46c0779f12402ea44"
+    },
+    "gpt-5.6-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "a96a9c11f94c4a05749d07c7d0e6cc5a52a1fc41384f7c589e904b6155099928",
+      "config_sha256": "05a91677369e316a32fa4c36935f180602c0f39e2d03b759d569301e0cd6ee4e"
+    },
+    "gpt-6-luna-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "641172230dd83f3f28056d6e691e04bc86129a9609052b935e310bda782e6804",
+      "config_sha256": "99f983ba50d76da0544dc0a8b77258ff36f7cdd845018fa504f43d9864d31f42"
+    },
+    "gpt-6.1-terra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "ead7df4ac577cf76248783e0fb3429023ac15c24dc3c490f2ca45b05fa29fb13",
+      "config_sha256": "10144792283421a9ec0c38bce9bab4154c699b18b0ac669bdaf40278c7adaf7e"
+    },
+    "gpt-6.1-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "e89675ebe5d898782b9c5bd55171cc64124b9ca048de779bf25845be5d569d40",
+      "config_sha256": "a1f7803073e2e4c250bc4153f1063660a33064abb4ac2ae47122c0c9f8b7f89a"
+    },
+    "gpt-6.2-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "2383489f459566e1ba4ad1fcb407231d24689569f80a50018a625e2aa39cf57a",
+      "config_sha256": "5a49cd4c63205668f2edf2b4d05ba4932b56b120059caaa9b830042c229f7bd4"
+    },
+    "gpt-6-astra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "775d747bf915f68af34cf89830da4e62d7026e4aa5888a5c8287730c324e2eb4",
+      "config_sha256": "fd38f3fa26e9086b42f7926a48aa5325c37e9e1f41cc4c0ed3ce5d6aa5ec7b36"
+    },
+    "gpt-6.2-astra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "98484b07ee96d0b7f97df9c0081d169a689052a460ac26b690bfa3a07aaf8795",
+      "config_sha256": "b856825ff4f97a1de24a2f409584591dde21beafd44767bff66af84fc0f35a91"
+    },
+    "gpt-5.6-luna-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "62a8886c7fb45221649d089809d5465c11f0ee4b7a8db9d4679fc0f610d3eed5",
+      "config_sha256": "54666661f60948d39081adf94222ea2abacb1a96780db9a0078efea67a8bf93b"
+    },
+    "gpt-5.6-terra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "8d54ed640457580511affbc3d0a372d9310c56f85f9c621c6961679102b4cf3f",
+      "config_sha256": "3f8a77e0e8afff140b586954f94f4e2ccc59775e30726955f4d7483dba6ba571"
+    },
+    "gpt-5.6-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "72810b9285d8a334f0d5465d2db95ef6862a93ab5a1389ebe6139e1d9750efa3",
+      "config_sha256": "77273d9cc4996e3131c8073e82281b5ac0102d5c73f6f21553d0e9d382bec81e"
+    },
+    "gpt-6-luna-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "fe4c686580d931a3645d39ce9c6fff7ad8707610a2bbed639ac48c45fb0ebeab",
+      "config_sha256": "d135c8bb355c0b2fd0b1e4914962a839a28fed093766c8cf75a354093ecba245"
+    },
+    "gpt-6.1-terra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "dfe424786890b55394a0265f596af3537e4d14f0f779839c5f77b8def7661120",
+      "config_sha256": "1c3688f68768e71e495b9f35073aef3b2173f137c5b57f69135cd154528f0551"
+    },
+    "gpt-6.1-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "c5d7a9f456928b86c20970f64f2e06bda3af5f10edbaa5ca31d8b5f14f0717b6",
+      "config_sha256": "cdbf4bd9f4d0901c018724ed57bcd90f133094ab3fa23d37569ac45855217210"
+    },
+    "gpt-6.2-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "0fb18610c04730141642e79dc74c59e0871ccbbb3d69f7313ebf6f4a2b18e6e7",
+      "config_sha256": "366e7ecf6c93c49dc8c36714d2692fcaf79608a7b97aa9b6901749eedce2eebb"
+    },
+    "gpt-6-astra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "7bb85e27bf41602a21ccc4046cfb17c305bb725b7f8ea82686e1b59531810ad9",
+      "config_sha256": "f1a6907c4e7ca565d212fadb64650a47cf33c2ce9e0235c3c7202476b4bcdefd"
+    },
+    "gpt-6.2-astra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "72cefcfe318fd0e0c8e41ac56265b337038546589db666a5aa62aee6c65f3a56",
+      "config_sha256": "7e2e681c6c94c45968b3f8cc66c15ca4c7193bbc7b68211da826d5dabb8f312f"
+    },
+    "gpt-5.6-luna-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "47262eb241bcd974103ae759a07cc638ec1929ca05d62bb1fb379f1dc1ff7b24",
+      "config_sha256": "fa66ee37741cfd6bafc288d108ba88d74769a7ca2c48185991ad9c58a9c2ab71"
+    },
+    "gpt-5.6-terra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "000e168e515bdb2afdeab3d5751f9ca48195e2c474c5a518e963617c27f2ce2b",
+      "config_sha256": "5c8f999bc28aa870c51a93848b0f511ebad11c90dbf90e530c8690c7097678ed"
+    },
+    "gpt-5.6-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "59e58ec6f40dcf3f6094b61241ecd9064fdc4c520ac5d9272ea1919d90f25cdd",
+      "config_sha256": "c98c7049fa3b9ce2dbd0e08c9174307ccbdc5b50473113b89c48de45491e74b4"
+    },
+    "gpt-6-luna-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "2cdf647a800272940276dd3eede15d8822d88cacc0571249539e95bbc9461865",
+      "config_sha256": "6c3bc785fb6f3d2b680ddd3e1fb028682827e9f665bd4e0e4e0eb61a910599f7"
+    },
+    "gpt-6.1-terra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "1cb08c5c4448c5a2a1fd343c53374fc1cca7741fba92ebd58f757ac4e186be78",
+      "config_sha256": "c560d59290e8ad1a37ffc2d0bc7b09e2e46648961ceca0aa7668afa8cdd58f1e"
+    },
+    "gpt-6.1-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "82aa222eaf5d5d54796ce72e972bec29fd023c4a288bc0ddabdcf6973e4e0e10",
+      "config_sha256": "47f8c0523361eef0ea0f13ed3d0c150c8b23cc03a4f56a238790a11ff459394a"
+    },
+    "gpt-6.2-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "a5f17ff971b5fd129ead2c9fe02e32954d6ce904dc84e4aa1b5882b5a3ff6bd4",
+      "config_sha256": "ce91013052fe6fb96b58e7cf99e7c72767cc4bd37b7e04f1dac7101578135fd4"
+    },
+    "gpt-6-astra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "2d1876688b0bf4d77f456c1acedb5beebcca95be1066e628a6cebb7710f4a537",
+      "config_sha256": "84e5778dd6dc21c67511fba9d01f5a745ea7f4c1b85e3302dc6fc64a62a1eb2e"
+    },
+    "gpt-6.2-astra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "baa3ba0482c87b934d63ec90bd2a7c1a258cbedf83584c54554e9e1f4a232197",
+      "config_sha256": "a01e9b925ec6e244ba91fad5ed91c03d1489d9fca56d7351bc219158e8fbf5d9"
+    }
+  },
+  "matrices": {
+    "popqa-only-effort-matrix.csv": "26f66d8bd36c446035d55d94d89318d9a25435f4f1e81c4a30cdc1852c72fb09",
+    "effort-matrix.csv": "41037f7d1a1c6ab49e6ee7e8155f2decb77d9f5847b9ee3d884cf294a72174ba"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "cutoff",
+  "title": "Shuffled JavaScript · Historical cutoff",
+  "experiment": "../../experiment.json",
+  "inference": "off",
+  "runs": {
+    "gpt-6-luna-medium-chatgpt": [
+      "loop-js-luna-medium",
+      "loop-js-luna-medium-low",
+      "lower"
+    ],
+    "gpt-5.6-luna-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2"
+    ],
+    "gpt-5.6-terra-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5",
+      "upper-6",
+      "upper-7"
+    ],
+    "gpt-6.1-terra-medium-chatgpt": [
+      "lower",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5"
+    ]
+  },
+  "historical": true,
+  "findings": "## What changed when we counted effective work?\n\nIn the 108–141 band GPT-5.6 Luna scored **4/6** by listed calculations and **0/6** by effective calculations. The same observations are grouped twice. Listed work includes every operation. Effective work excludes any operation whose result can change without ever affecting the final tuple.\n\nThe original sweep stopped GPT-5.6 Luna at 142–199 (0/8), GPT-6.1 Terra at 401–565 (0/5) and GPT-5.6 Terra at 801–1,131 (0/5). Two cancellations left the latter model with only three scored misses in 401–565. Its single success in 566–800 had an all-zero answer. GPT-6 Luna was the earlier reference and had a different sampling schedule.\n\nThe archive records medium as the requested effort. Provider-confirmed effort was unavailable. The two cancellations have no route or usage record. The original model selections were made in stages, so a dash can reflect an early stop or a band outside the schedule."
+}

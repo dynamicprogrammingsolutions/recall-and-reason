@@ -1,0 +1,245 @@
+[
+  {
+    "id": "AN4",
+    "group": "AlexNet",
+    "depth": 5,
+    "kind": "number",
+    "prompt": "In the original AlexNet paper, what ILSVRC-2012 top-5 validation error percentage is reported for the single CNN pretrained on the full Fall 2011 ImageNet release and then fine-tuned for the contest?",
+    "answers": [
+      "16.6"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, Table 2, row 1 CNN*"
+  },
+  {
+    "id": "ANX14",
+    "group": "AlexNet",
+    "kind": "number",
+    "prompt": "What top-5 error did the original AlexNet paper report on its separate Fall 2009 ImageNet task with 10,184 categories?",
+    "answers": [
+      "40.9",
+      "40.9 percent",
+      "40.9% top-5 error"
+    ],
+    "source": "Krizhevsky et al., NeurIPS 2012, 6, Fall 2009 experiment"
+  },
+  {
+    "id": "CNX05",
+    "group": "ConvNeXt",
+    "kind": "number",
+    "prompt": "What ImageNet top-1 accuracy did the ConvNeXt modernization report immediately after reducing to a single GELU in each block, before removing extra normalization layers?",
+    "answers": [
+      "81.3",
+      "81.3 percent"
+    ],
+    "source": "Liu et al., CVPR 2022, 2.6"
+  },
+  {
+    "id": "CNX19",
+    "group": "ConvNeXt",
+    "kind": "text",
+    "prompt": "Which ConvNeXt variant pretrained on ImageNet-1K was the stated exception to using non-EMA weights as the starting point for fine-tuning?",
+    "answers": [
+      "ConvNeXt-L",
+      "ConvNeXt-Large",
+      "ConvNeXt Large",
+      "ConvNeXt-L pretrained on ImageNet-1K"
+    ],
+    "source": "Liu et al., CVPR 2022, Appendix A.2 (arXiv)"
+  },
+  {
+    "id": "CNY03",
+    "prompt": "What ImageNet top-1 accuracy percentage did isotropic ConvNeXt-L reach in the original paper's matched comparison against ViT-L?",
+    "answers": [
+      "82.6"
+    ],
+    "group": "ConvNeXt",
+    "source": "Liu et al., CVPR 2022, 3, Table 2, ConvNeXt-L isotropic row",
+    "kind": "number"
+  },
+  {
+    "id": "CNY04",
+    "prompt": "Which isotropic ConvNeXt variants had layer scale disabled for ImageNet training in the original paper? Give both variant letters.",
+    "answers": [
+      "S, B",
+      "S and B",
+      "Small and Base",
+      "ConvNeXt-S and ConvNeXt-B",
+      "ConvNeXt-S/B",
+      "S/B",
+      "ConvNeXt-S and -B"
+    ],
+    "group": "ConvNeXt",
+    "source": "Liu et al., CVPR 2022, Appendix A.1 (arXiv)",
+    "kind": "text"
+  },
+  {
+    "id": "DNZ07",
+    "prompt": "At what additional epoch was the learning rate reduced for DenseNet-161 compared with the original paper's ordinary ImageNet schedule?",
+    "answers": [
+      "90",
+      "epoch 90",
+      "90 epochs",
+      "epoch 90."
+    ],
+    "group": "DenseNet",
+    "source": "Huang et al., CVPR 2017, 4.1, training",
+    "kind": "number"
+  },
+  {
+    "id": "DNZ14",
+    "prompt": "What ten-crop ImageNet top-5 validation error percentage does the original DenseNet paper report for DenseNet-121?",
+    "answers": [
+      "6.66",
+      "6.66% error"
+    ],
+    "group": "DenseNet",
+    "source": "Huang et al., CVPR 2017, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "DNZ15",
+    "prompt": "What ten-crop ImageNet top-5 validation error percentage does the original DenseNet paper report for DenseNet-169?",
+    "answers": [
+      "5.92",
+      "5.92% error"
+    ],
+    "group": "DenseNet",
+    "source": "Huang et al., CVPR 2017, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "GOZ16",
+    "prompt": "What top-5 validation error percentage did the original GoogLeNet paper report for one model evaluated on ten crops?",
+    "answers": [
+      "9.15",
+      "9.15% error"
+    ],
+    "group": "GoogLeNet",
+    "source": "Szegedy et al., CVPR 2015, 7, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "GOZ18",
+    "prompt": "What top-5 validation error percentage did the original GoogLeNet paper report for seven models evaluated on just one crop per model?",
+    "answers": [
+      "8.09",
+      "8.09% error"
+    ],
+    "group": "GoogLeNet",
+    "source": "Szegedy et al., CVPR 2015, 7, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "GOZ21",
+    "prompt": "What mAP percentage did the original GoogLeNet paper report for its single-model ILSVRC-2014 object detector?",
+    "answers": [
+      "38.02",
+      "38.02 mAP",
+      "38.02% mAP"
+    ],
+    "group": "GoogLeNet",
+    "source": "Szegedy et al., CVPR 2015, 8, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "MN3",
+    "group": "MobileNetV2",
+    "depth": 3,
+    "kind": "number",
+    "prompt": "In the original MobileNetV2 paper's SSDLite detector, the first detection layer attaches to the expansion of which numbered MobileNetV2 backbone layer?",
+    "answers": [
+      "15",
+      "layer 15",
+      "15th",
+      "15th layer",
+      "the 15th layer",
+      "expansion of layer 15",
+      "layer 15 (output stride 16)",
+      "layer 15 (stride 16)",
+      "15 (output stride 16)",
+      "the expansion of the 15th bottleneck layer",
+      "15th bottleneck layer",
+      "the expansion of the 15th MobileNetV2 bottleneck layer",
+      "layer 15."
+    ],
+    "source": "Sandler et al., CVPR 2018, Section 6.2"
+  },
+  {
+    "id": "MNX11",
+    "group": "MobileNetV2",
+    "kind": "sequence",
+    "prompt": "In the MobileNetV2 paper's ImageNet comparison, what top-1 percentages are reported for baseline MobileNetV2 and the width-1.4 variant, in that order?",
+    "answers": [
+      "72.0, 74.7",
+      "72.0%, 74.7%",
+      "72.0% and 74.7%"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 4"
+  },
+  {
+    "id": "MNX13",
+    "group": "MobileNetV2",
+    "kind": "number",
+    "prompt": "What inference runtime in milliseconds does the original MobileNetV2 paper report for width-1.4 MobileNetV2 on one large Pixel 1 core?",
+    "answers": [
+      "143",
+      "143 ms",
+      "143 milliseconds"
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 4"
+  },
+  {
+    "id": "MNX14",
+    "group": "MobileNetV2",
+    "kind": "number",
+    "prompt": "How many billions of multiply-adds does the SSDLite prediction head alone require for 80 classes in Table 5 of the original MobileNetV2 paper? Exclude the backbone.",
+    "answers": [
+      "0.35",
+      "0.35B",
+      "0.35 billion multiply-adds",
+      "0.35 billion multiply-adds."
+    ],
+    "source": "Sandler et al., CVPR 2018, Table 5"
+  },
+  {
+    "id": "RNY05",
+    "prompt": "What 10-crop top-five ImageNet validation error percentage did ResNet-101 achieve in the original ResNet paper?",
+    "answers": [
+      "6.05"
+    ],
+    "group": "ResNet",
+    "source": "He et al., arXiv:1512.03385, 4.1, Table 3",
+    "kind": "number"
+  },
+  {
+    "id": "SNX11",
+    "group": "ShuffleNetV1",
+    "kind": "number",
+    "prompt": "What exact classification error percentage did the original ShuffleNet paper report for the half-width ShuffleNet with four groups?",
+    "answers": [
+      "41.6"
+    ],
+    "source": "Zhang et al., CVPR 2018, Table 2, ShuffleNet 0.5× row"
+  },
+  {
+    "id": "Q27",
+    "prompt": "In the original VGG paper's evaluation-technique comparison, what top-5 validation error percentage did configuration D get when combining dense evaluation and multi-crop evaluation?",
+    "answers": [
+      "7.2%"
+    ],
+    "group": "VGG",
+    "source": "Simonyan & Zisserman, arXiv:1409.1556, Table 5",
+    "kind": "number"
+  },
+  {
+    "id": "VGY17",
+    "prompt": "For multi-scale testing of the VGG networks trained at the fixed scale 384, which three image scales did the authors use? Give the scales in increasing order.",
+    "answers": [
+      "352, 384, 416",
+      "352, 384, and 416"
+    ],
+    "group": "VGG",
+    "source": "Simonyan and Zisserman, arXiv:1409.1556, 4.2 and Table 4",
+    "kind": "sequence"
+  }
+]

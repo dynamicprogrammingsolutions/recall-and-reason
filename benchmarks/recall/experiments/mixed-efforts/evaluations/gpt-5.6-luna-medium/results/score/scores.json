@@ -1,0 +1,514 @@
+{
+  "condition": {
+    "evaluation": "gpt-5.6-luna-medium",
+    "model": "gpt-5.6-luna",
+    "requested_effort": "medium",
+    "agent": "codex-recall",
+    "overrides": {
+      "model": "gpt-5.6-luna"
+    },
+    "runtime_sha256": "ab8ed94afce716dc385163ca6e8027def673cb3fa23e31e03dd14849b7ad31ef",
+    "aliases_sha256": "da24e0b62dbd51af83153751e322d8f0ad971652fda665e6022a37d709304773",
+    "batches_sha256": "625d03bcfa7d724dc0fc8835960c6f1adf268ee5b684707424f8a88a7d106ea4"
+  },
+  "requests": [
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/1/1",
+      "batch": 1,
+      "repeat": 1,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 64.89,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0038139999999999997",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 3139,
+        "reasoning_tokens": 3075,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/1/2",
+      "batch": 2,
+      "repeat": 1,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 72.625,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0043494",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 3558,
+        "reasoning_tokens": 3466,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/2/1",
+      "batch": 1,
+      "repeat": 2,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 61.551,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0038523999999999997",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 3171,
+        "reasoning_tokens": 3106,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/2/2",
+      "batch": 2,
+      "repeat": 2,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 68.738,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0044226000000000005",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 3619,
+        "reasoning_tokens": 3525,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/3/1",
+      "batch": 1,
+      "repeat": 3,
+      "prompt_sha256": "77ef50ab61372810c272940d39f18998e2ef763e7f318407eb97a288923c5b9a",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 89.846,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0057951999999999995",
+        "input_tokens": 236,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 4790,
+        "reasoning_tokens": 4722,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q06",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q07",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q08",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q11",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q13",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q16",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q18",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q22",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q27",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q29",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    },
+    {
+      "source_run": "medium",
+      "source_key": "gpt-5.6-luna/3/2",
+      "batch": 2,
+      "repeat": 3,
+      "prompt_sha256": "52d907506a5e86b03e440e01fd376863e94ef5dd4d9743e6a78cb4a96e3e9ab0",
+      "attempt": 1,
+      "status": "succeeded",
+      "seconds": 77.53,
+      "started_at_unix": null,
+      "usage": {
+        "estimated_cost_usd": "0.0049962",
+        "input_tokens": 399,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 4097,
+        "reasoning_tokens": 4005,
+        "auth_mode": "chatgpt",
+        "service_tier": "default"
+      },
+      "items": [
+        {
+          "question_id": "Q30",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q31",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q33",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q34",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q37",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q38",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q39",
+          "correct": true,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q41",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q42",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        },
+        {
+          "question_id": "Q44",
+          "correct": false,
+          "status": "answered",
+          "alias_changed_grade": false
+        }
+      ]
+    }
+  ]
+}

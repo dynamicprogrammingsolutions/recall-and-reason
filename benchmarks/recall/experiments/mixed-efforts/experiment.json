@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "mixed-efforts",
+  "title": "Mixed factual recall",
+  "workflows": {
+    "generation": "generation.json"
+  }
+}

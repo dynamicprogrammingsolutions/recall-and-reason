@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "historical-cutoff",
+  "title": "Where did Luna and Terra stop solving shuffled JavaScript puzzles?",
+  "inputs": {
+    "samples": "samples.lock.json",
+    "groups": "groups.json"
+  },
+  "workflows": {
+    "generation": "generation.json"
+  },
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  },
+  "paths": {
+    "run_dir": "runs/{plan}",
+    "results_dir": "evaluations/{evaluation}/results"
+  },
+  "analysis": {
+    "metrics": "analysis/metrics.json",
+    "analysis_provenance": "analysis/provenance.json",
+    "archive": "executions/historical.json",
+    "generation": "generation.json"
+  },
+  "reports": {
+    "per_model": "reports/per-model.json",
+    "summary": "reports/summary.json"
+  }
+}

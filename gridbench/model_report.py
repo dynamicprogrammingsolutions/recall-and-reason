@@ -141,6 +141,8 @@ def table_row(label, ids, points, active, attempts):
     assumed_pass = sum(points[key]["outcome"] == "Assumed pass" for key in ids)
     assumed_fail = sum(points[key]["outcome"] == "Assumed fail" for key in ids)
     result = f"{passed}/{len(ids)} · {scored_stats['correct']}/{scored_stats['scored']}"
+    if not scored_stats["scored"]:
+        result = "—"
     if assumed_pass or assumed_fail:
         result = f"{passed + assumed_pass}/{len(ids)} combined · {scored_stats['correct']}/{scored_stats['scored']} measured ({assumed_pass} assumed pass, {assumed_fail} assumed fail)"
     if unresolved:
@@ -160,8 +162,8 @@ def table_row(label, ids, points, active, attempts):
         "cache": show(CACHE),
         "depth": show(DEPTH),
         "result": result,
-        "reasoning": reasoning,
-        "cost": cost_label(cost_stats, precision=6),
+        "reasoning": reasoning if scored_stats["reasoning_n"] else "—",
+        "cost": cost_label(cost_stats, precision=6) if cost_stats["attempts"] else "—",
         "accuracy": f"{scored_stats['correct']}/{scored_stats['scored']} ({accuracy:.0%})"
         if accuracy is not None
         else "—",
@@ -213,7 +215,7 @@ def write_tables(ctx, lines, tables, fields, points, active, attempts):
                 ("Overall", members),
             ]:
                 if spec["rows"] != "setting" and label != "Overall":
-                    label += "<br>" + "; ".join(
+                    label += "<br>" + spec.get("setting_separator", "; ").join(
                         dict.fromkeys(
                             display_parameters(ctx.samples[k]["spec"]) for k in subset
                         )
@@ -243,7 +245,7 @@ def write_charts(ctx, lines, charts, point_sets, *, revisions):
                 label = group if model_label is None else model_label
                 if model_label and spec.get("panels"):
                     label = f"{model_label} · {group}"
-                panels.append((label, [points[k] for k in members]))
+                panels.append((label, [points[k] for k in members if k in points]))
         if not panels:
             raise ValueError(f"No frozen groups for chart: {name}")
         chart_dir = ctx.workspace / "charts"
@@ -264,6 +266,7 @@ def write_charts(ctx, lines, charts, point_sets, *, revisions):
             title=spec["title"],
             panel_dimension=spec.get("panels"),
             interpretation=spec.get("note"),
+            **({"status": spec["status"]} if "status" in spec else {}),
             **revisions,
         )
         lines.extend(

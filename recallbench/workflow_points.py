@@ -41,6 +41,11 @@ def point_provenance(entry, sample_path, plan_path, hashes):
         "condition_revision": entry["condition_revision"],
         "evaluation_sha256": hashes[entry["config"]],
         "run_stage": entry["run_stage"],
+        **(
+            {"selection_sha256": entry["selection_sha256"]}
+            if "selection_sha256" in entry
+            else {}
+        ),
         "implementation_sha256": entry["run_sha256"],
     }
 

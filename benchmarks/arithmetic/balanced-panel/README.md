@@ -5,6 +5,8 @@ archive including the corrected xhigh run, and the final seven-model panel.
 It gives each model and run condition its own band table and comparison plots.
 The matched view covers 37 exact shuffled prompts shared by the three sources.
 
+For the [runnable combined plan](../shuffled-javascript/experiments/historical-cutoff/plans/combined.json), [API-only plan](../shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json) and offline reports, see the [extended study](../shuffled-javascript/experiments/historical-cutoff/README.md). The `combined.json` in this directory belongs to the original archive import and reporting workflow.
+
 ## Restore the scored runs
 
 Run from the repository root with the historical inputs restored. Each source

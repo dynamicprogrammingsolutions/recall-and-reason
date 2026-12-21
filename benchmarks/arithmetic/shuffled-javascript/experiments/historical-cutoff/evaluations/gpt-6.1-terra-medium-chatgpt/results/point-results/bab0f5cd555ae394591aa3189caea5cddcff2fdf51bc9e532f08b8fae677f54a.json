@@ -1,0 +1,143 @@
+{
+  "provenance": {
+    "evaluation": "gpt-6.1-terra-medium-chatgpt",
+    "plan_sha256": "6bc7f3eb99cd970ec957add952d7c508b94422cd1da55941bb643cd9de046ce6",
+    "samples_sha256": "7c0e1d331aa8c85e9f07e07d2cbf6275e2cf0259596be79fbbce1ab28a60a402",
+    "condition_revision": "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+    "evaluation_sha256": "e048a2612d2f1d69fa07bfa5e2fba6481d9eaed3bdf864698682982b0e27f3dc",
+    "run_stage": {
+      "use": "../stages/selection.py:evaluate",
+      "options": {
+        "omit": {
+          "below-start": [
+            "s3-k2-n3--shuffled-compact-js",
+            "s5-k1-n5--shuffled-compact-js",
+            "s3-k1-n4--shuffled-compact-js",
+            "s3-k1-n8--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s4-k1-n7--shuffled-compact-js",
+            "s4-k1-n4--shuffled-compact-js",
+            "s2-k1-n11--shuffled-compact-js",
+            "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+            "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js"
+          ],
+          "after-stop": [
+            "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+            "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+            "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+            "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+            "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+            "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+            "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+            "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+            "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+          ]
+        }
+      }
+    },
+    "implementation_sha256": "a88ca86f1869fdf0f8c184606d5463a606e388dc8ee4a6d1e8c8cae51b232240"
+  },
+  "points": [
+    {
+      "sample_id": "s3-k2-n3--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s5-k1-n5--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n4--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n8--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s3-k1-n5--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s4-k1-n7--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s4-k1-n4--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "s2-k1-n11--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "new-s5-k1-n5-be502df0f286c--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "new-s2-k1-n9-20d9b12ee642f--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s4-k2-n72-ebcf268952e40--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s4-k2-n125-da9c92cd6ec43--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s10-k1-n98-94a76024eca00--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    }
+  ]
+}

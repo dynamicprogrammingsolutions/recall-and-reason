@@ -4,6 +4,8 @@ An arithmetic evaluation gives a model a grid of numbers and formulas and asks f
 
 The grid benchmark adopts the [shared workflow](../../../docs/development/specifications/benchmark-workflow/product-spec.md) for dispatch and the scored facilities for model-backed comparisons. Its generators, keys, workload metrics, repeat rules and charts are arithmetic contracts. A generation-only workload report requires neither model observations nor a score file.
 
+The [agent selection and reuse contract](#agent-selection-and-measurement-reuse) is proposed in [AGB-008](requirements.md#agb-008) and [AGB-009](requirements.md#agb-009) and is not implemented.
+
 ## Task families and comparisons
 
 An arithmetic grid consists of given values, formulas, and an ordered list of
@@ -100,6 +102,24 @@ The four-prompt experiment uses the current frozen-prompt workflow. The followin
 | Grouping and reporting | `groups.json` freezes membership. `reports/per-model.json` and `reports/summary.json` each set `stages.report.use` and handler options for fields, tables and charts. In the model profile, `sections` separates groups into tables, `rows` assigns row groups, and `panels` assigns chart groups. |
 
 For the shipped `plans/luna-terra.json`, `benchmark-workflow execute --plan PLAN --evaluation gpt-6-luna-medium-flex --remaining` fills missing measurements for that evaluation. `--new-run` collects independent observations. Durable attempts accumulate in `evaluations/<id>/results/scores.json`, with corresponding revisions in `conditions.json`. Raw journals belong to `runs/<plan-id>/`. `benchmark-workflow report --plan PLAN --with-summary` reads saved evidence offline and writes `evaluations/<id>/results/report/report.md` and `comparisons/luna-terra/report/report.md`. Prerequisites for this example are Python 3.10+ and the `plots` extra, with the configured provider and credentials additionally required for hosted submissions. [Generation configuration](../shuffled-javascript/experiments/structure-pilot/generation.json) · [Pilot instructions and reports](../shuffled-javascript/experiments/structure-pilot/README.md) · [Shared post-run layout](../../../docs/development/specifications/benchmark-workflow/product-spec.md#files-after-execution)
+
+## Agent selection and measurement reuse
+
+For frozen grid evaluations the configured defaults are `runtime.crystal`, `runtime.agent` and `runtime.overrides`. An edited Crystal Lattice file can define several agents. The grid evaluator interprets two [invocation parameters](../../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-parameters) independently. `crystal` selects a configuration file and `agent` selects an agent in the resulting file. Each supplied value replaces only its corresponding default for this invocation. Evaluation overrides and the tool-free constraints still apply. Crystal Lattice resolves the agent and its plugins. The selected file must declare the chosen agent. Changing the agent alone is sufficient when that file already declares both agents.
+
+| Example invocation | Selection |
+| --- | --- |
+| `benchmark-workflow execute --plan PLAN --remaining` | Evaluation defaults, including edits to the referenced file |
+| `benchmark-workflow execute --plan PLAN --remaining --param 'agent="codex-reason"'` | A different agent declared in the configured file |
+| `benchmark-workflow execute --plan PLAN --remaining --param 'crystal="./local.json"' --param 'agent="my-agent"'` | A file relative to the caller’s working directory and an agent declared there |
+
+**Default equivalence.** A measurement is one repeat of the same model and reasoning effort on the same presentation, prompt, answer key and grading revision under equivalent instructions and other answer-affecting settings. Changing an agent name, file path, endpoint, API versus ChatGPT authentication, or Flex versus Standard alone preserves equivalence. A changed system instruction can change the measurement even if the agent ID is unchanged. The configured route determines how new work is submitted. The recorded route describes how an existing answer was obtained.
+
+**Coverage and reruns.** An eligible scored answer, correct or incorrect, fills its repeat once. `--remaining` requests missing eligible measurements. `--new-run` can deliberately repeat the same measurement through another agent. Both observations survive. The existing invocation selection, replacement and explicit pooling rules apply. Two observations of repeat 1 do not complete repeat 2. Unscored attempts and invalidated results cannot supply a measured answer.
+
+**Study restrictions.** A study may explicitly restrict eligible evidence. `expected_auth_mode` and `expected_service_tier` check newly submitted requests. Changing agents in a general evaluation must not impose the previous agent’s route checks on the new agent. A deliberately restricted study retains its stated constraints on submissions and eligible evidence.
+
+**Reports.** Standalone and comparison reports disclose differing endpoints, authentication methods and service tiers among selected observations and distinguish requested settings, recorded settings and unknown values. A saved ChatGPT result retains its original provenance even when it satisfies an API caller’s request. A requested effort does not establish provider-confirmed effort. Pinned comparisons retain their original selection. [AGB-008](requirements.md#agb-008) · [AGB-009](requirements.md#agb-009)
 
 ## Metrics and interpretation
 
@@ -203,6 +223,18 @@ or their breakdown with explicit labels; full data retains them all.
 
 The shuffled cutoff control preserves the original scores, replay coverage and the original listed-work bands alongside effective-work bands. The selected historical publications include Luna, Terra, Sol and the final seven-model cohort. Corrected xhigh runs and post-direction follow-ups remain with their experiment, identified by original presentation, run condition and coverage. Superseded or invalidated observations remain available as marked historical evidence. See [cutoff control](requirements.md#agb-004), [historical coverage](requirements.md#agb-006), and the [original cutoff study](../shuffled-cutoff/experiment.md).
 
+### Historical cutoff selection and reports
+
+The [historical cutoff](../shuffled-javascript/experiments/historical-cutoff/README.md) preserves the actual per-model sample selections. Each plan entry supplies lists of omitted instance IDs grouped by reason under `run.options.omit`. The handler assigns no assumed outcome. Report populations distinguish unscheduled instances from selected instances with no evidence, attempts without a decision, measured passes and measured failures. Unscheduled prompts stay in the coverage export and outside measured chart panels. Unscored attempts retain their cost coverage and appear as unresolved in the outcome panels.
+
+The `cutoff` comparison selects the original invocation IDs and verifies the recorded cohort before displaying historical findings. The `current` comparison reads compatible active observations and omits the historical findings. A separate model or comparison profile can change fields, grouping and charts. Summary `transition_axes` selects reported workload bounds. The optional `efficiency` view selects a frozen band dimension for accuracy and correct-answer reasoning. [Historical coverage](requirements.md#agb-004)
+
+### Balanced comparison and historical conditions
+
+The [combined selection](../shuffled-javascript/experiments/historical-cutoff/plans/combined.json) gives every included model and effort condition the same ordered set of balanced prompts. The [API-only selection](../shuffled-javascript/experiments/historical-cutoff/plans/api-medium.json) uses a single explicit medium effort per model. Eligibility for this explicitly API-only study is narrower than [default grid equivalence](#agent-selection-and-measurement-reuse). A missing measurement remains open regardless of historical stopping decisions. Each plan supports full or selected execution followed by `report --with-summary`. The API selection labels its requested service tiers separately.
+
+The extended revision preserves the original 77-prompt control and adds a union, a balanced panel, a Sol population and a shared-source intersection. The pinned historical views preserve their original observations across later runs. The shared-prompt view reports all coverage cells and limits its charts to complete request series. `columns` in a summary band table limits the number of evaluation columns displayed together. [Historical coverage](requirements.md#agb-006)
+
 ## Reporting charts
 
 ### Primary charts
@@ -247,4 +279,4 @@ conditions. The Task 180 comparison labels the different execution routes.
 Each chart retains its original file, source table, and axis definitions. Its metadata identifies units, ratio and product, scale, aggregation, model, route, outcome treatment, and current, diagnostic, historical or invalidated status. The archive retains the raw normative work × cumulative open formulas view, legacy views superseded by effort or denominator corrections or separated presentations, and efficiency views that used failed-answer tokens.
 
 Task 180's exact cohort, original bands, and reconciliation evidence belong
-with the experiment. [Shuffled cutoff experiment](../shuffled-cutoff/experiment.md)
+with the experiment. [Shuffled cutoff experiment](../shuffled-javascript/experiments/historical-cutoff/README.md)

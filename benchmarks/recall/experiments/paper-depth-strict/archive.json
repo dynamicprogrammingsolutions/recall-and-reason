@@ -1,0 +1,377 @@
+{
+  "sources": {
+    "confirm-a": {
+      "path": "results/paper-depth-strict/confirm-a",
+      "sha256": {
+        "requests.jsonl": "e452d7957e36a468e53a9088f2fcb531c94158e34af2abf6de1b157783fbe6c5",
+        "scores.json": "cc62665867fa671e3ebc8d9fdc573a3f496c02d8675c88ec66742bb445d388e0",
+        "provenance.json": "cbf40866706607dd63a684c150f6c58c698a0d6051b991d85506545a2eb86900",
+        "scoring.json": "c085943e71d7de75407e760f7690276132f09acf173c65fb9d60eed2123ea815"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "9972bb388438b5cf491d24a2134a3087f0c4c1b160a87f7ed65abd46e13fd6e0",
+        "plan_sha256": "79ba4fe817222af074d46fb2b7fbd0df0f5200a3c5f374ef56852382a0037627",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "3723a8e6d8f370e05b9fb3e09fa5a7f269f6aacc036127671fa4839418bbc012"
+    },
+    "confirm-b": {
+      "path": "results/paper-depth-strict/confirm-b",
+      "sha256": {
+        "requests.jsonl": "969dba5667eb28edae3cc8639444143e8ffddb6c50222e3d644a304ba634e1c3",
+        "scores.json": "b4b428ea2e611117682489a6a6419faf34029c968cf732c930b3522afd1792bd",
+        "provenance.json": "b21498d4f8689a4a0f40a08b87978b728aa612310449d3593ece2f1ed34c7d0c",
+        "scoring.json": "d978c96dd147df5c667e80f7e79d6e0f8de8b5bbd07f17a7fce742b86fd0daf3"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "1d34d6582d38dcf91f0b02c163aaf78c7c4a1ae845a7e828be0cd63d86c2a07b",
+        "plan_sha256": "79ba4fe817222af074d46fb2b7fbd0df0f5200a3c5f374ef56852382a0037627",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "2fa7541efb71d0756b579bc48ab6e91cb4c604fcbe8f8c93bcfd043c20087165"
+    },
+    "confirm-c": {
+      "path": "results/paper-depth-strict/confirm-c",
+      "sha256": {
+        "requests.jsonl": "7fefadfc8f511d38c68c7dc51264305ddc8ded0b1eebe3627e320bd0360d804e",
+        "scores.json": "0bc2bcf74b471ed781b1a85c61878ba158e83916e9c53f7932c5694acc82ba5f",
+        "provenance.json": "1c7fa648dd9d601778431278f6c0e631ecdf9ea7ad8fa262ee16f530c1bf9b22",
+        "scoring.json": "f66620988954e21acc503e7cd9de5fc5fff2688d2fe5920ab536e47dff274da6"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "3b6097b4efc1e77553dae300c0842042bc331187a76c06a6f354352c4876bdfe",
+        "plan_sha256": "79ba4fe817222af074d46fb2b7fbd0df0f5200a3c5f374ef56852382a0037627",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "05a3f0627ba5d7935425b3137f811a4534986f510e58ef75ec3942ab20eb7232"
+    },
+    "followup": {
+      "path": "results/paper-depth-strict/followup",
+      "sha256": {
+        "requests.jsonl": "f36e7f7ca44626ad0b485f43e4a54b24b7f8594f20cb35d4b8ef9e4c44179d12",
+        "scores.json": "b184cdc9eb35cfadfac4d4b05be83efe64dc1b572e61e196fae2fa01a9ffe1f0",
+        "provenance.json": "8fe3f4070be61a8e11270136b1f0444f2bc3ef504070dc35c1bd32e3156f5426",
+        "scoring.json": "df4ee3622651bab578f564a2a4838ebbd5ed93ad4d6c93c3e485397e7abb8e95"
+      },
+      "original": {
+        "config_sha256": "9e51a0d125fbd4a1ada55c218b306b4050a17c631a35a24e0f1576540f4f49e2",
+        "questions_sha256": "e18b6034ef0489045b90e53e4f27b2a6adaa37c25b621b4da4e1a3aee818d291",
+        "plan_sha256": "d6a362ced85d18d9a824d1f833f4d4d84817c5d9bd6d952415f75861a5ad5ebf",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "8e91d758da855c54b2fa3dd9f3e3f2f1e10e606b92825d1baab34f07a908a490"
+    },
+    "medium": {
+      "path": "results/paper-depth-strict/medium",
+      "sha256": {
+        "requests.jsonl": "c8c665bb31f98ef20b9abe7d97ea1c4cf54473b617aff0592b51b68ccb0c6304",
+        "scores.json": "b419cedbcfb815429d7af0d5dd108aa622a6392d6031493073ee08f82c6d949a",
+        "provenance.json": "38be47b3850ae595d5c1c84769cb651423455ca68afca5f9b1e92de2bc856e0a",
+        "scoring.json": "0c3ab6b24aadf9fce0033d5f65682945b60f963eecf71f3cf083c022deeef538"
+      },
+      "original": {
+        "config_sha256": "ab8ed94afce716dc385163ca6e8027def673cb3fa23e31e03dd14849b7ad31ef",
+        "questions_sha256": "e18b6034ef0489045b90e53e4f27b2a6adaa37c25b621b4da4e1a3aee818d291",
+        "plan_sha256": "c4378a97d6a9ec6048384f142d3528b560e217b3c33dc7d9b22cca1c3b38f30d",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "fa1ef035e7eab7d304af2d0603c997078f7649e5d8c9cccd229deb82665d7a9f"
+    },
+    "high": {
+      "path": "results/paper-depth-strict/high",
+      "sha256": {
+        "requests.jsonl": "4f00292f130553b0b30992bbe6bdad8a5a35032891b554886e6b37559faff492",
+        "scores.json": "73b85f25a8a7e50949262e5d4b597660a1fca9428258e9bb9ca349873b29fe44",
+        "provenance.json": "62a4890959faf9e957afb7bb00072c35b1dbe4a46746a0f8dc07127e94cc83c3",
+        "scoring.json": "0c3ab6b24aadf9fce0033d5f65682945b60f963eecf71f3cf083c022deeef538"
+      },
+      "original": {
+        "config_sha256": "03a5d0c6a3022edf96552971f56da6a45040951496d4627df9ef8aa89f88661e",
+        "questions_sha256": "e18b6034ef0489045b90e53e4f27b2a6adaa37c25b621b4da4e1a3aee818d291",
+        "plan_sha256": "c4378a97d6a9ec6048384f142d3528b560e217b3c33dc7d9b22cca1c3b38f30d",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "fa1ef035e7eab7d304af2d0603c997078f7649e5d8c9cccd229deb82665d7a9f"
+    },
+    "xhigh": {
+      "path": "results/paper-depth-strict/xhigh",
+      "sha256": {
+        "requests.jsonl": "4df9c96e629c2844bf371c55656340b95c196010d4411485eb6c0be79998316a",
+        "scores.json": "8a4fabce2a2a4a9b328076d9872386af674a0d49d68c95124c89b86876aaf21c",
+        "provenance.json": "56b41d01901fe6d2dfb89a0b4e95b92c89fe5e8f1fc769d599d6c27e8d843dcc",
+        "scoring.json": "2ad7e40d603dfbd0b8128e45e3151abd80ba8645a6e1f7a96bec060589da2de3"
+      },
+      "original": {
+        "config_sha256": "4e05db3249faea265608058d06704ea5af9777da63aba3287715a4fc0fd3ca4b",
+        "questions_sha256": "e18b6034ef0489045b90e53e4f27b2a6adaa37c25b621b4da4e1a3aee818d291",
+        "plan_sha256": "c4378a97d6a9ec6048384f142d3528b560e217b3c33dc7d9b22cca1c3b38f30d",
+        "agent": "codex-recall"
+      },
+      "source_aliases_sha256": "f2940f0c039c3616f20e414a315add9c7171094b3699f92985389830c34efe6e"
+    }
+  },
+  "evaluations": {
+    "gpt-5.6-luna-low": {
+      "sources": [
+        "confirm-a",
+        "confirm-b",
+        "confirm-c"
+      ],
+      "scores_sha256": "c136924dbba70791e99075d13a735a12d1791a89609219dd8078beb19b8d7452",
+      "config_sha256": "92778cbf50e00db7329a90819c9ed324a901b0af02598cedf47cf91c0a29cb0a"
+    },
+    "gpt-5.6-terra-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "6d868d6bf761a044939b3280bf29a0718a095e2b65009e8d41d8f8eae51c78da",
+      "config_sha256": "3f233d06acaaf400a3cfa92a301f9cc15c792b8b1655d46b53b9bc6d65967cdc"
+    },
+    "gpt-5.6-sol-low": {
+      "sources": [
+        "confirm-a",
+        "confirm-b",
+        "confirm-c"
+      ],
+      "scores_sha256": "47cbc193705e9b9f012f1523518bca828fb78282be2613c26e26dd3d343420f5",
+      "config_sha256": "cd5ce1b7ae02b44072d9c1d5dfdfa0c846a4481b593c4b43b41ca956ecf7979b"
+    },
+    "gpt-6-luna-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "ec3cc81c506e4bd9a4d5b9e4df6f6d98ef44c1b07c12f7b66bcc2a9584884c62",
+      "config_sha256": "0fd9c57660aab06f1b5bd13a040fa22d4a7f1277252be74a9f48d2ae75da7688"
+    },
+    "gpt-6-astra-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "e414e8f0eaf84386f28ce8e876eecad769b3429ef155580bd57aa0ec537e7683",
+      "config_sha256": "54c776c05cff539e30f9c362fbbe957a735f8732a021c549d81fd20be6837b6d"
+    },
+    "gpt-6.1-terra-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "f4881b67c315d1f3a4ad890f4c30b6f0f47a54b37ba3b53f8bc1e37153d2b242",
+      "config_sha256": "f406b1bce60c38aaec50733ccc2fa922e215e9d17ed559b44d029831473780d4"
+    },
+    "gpt-6.1-sol-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "ba5ee30f9e13e4c73d4554ac6067087dd7d5c13bef0e9d23fe039543ff96d87a",
+      "config_sha256": "47e962db0f182aba9e9931a79261993213ca1cab1322fb04f871771aaf163d25"
+    },
+    "gpt-6.2-sol-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "91176764df96ac2e3b40fb9cc17ca1987c740ba56f875414fa862507077205ed",
+      "config_sha256": "00d327c7eb5f461eaab34ba7007d325733d63207278c80189a8cdde2cc50b359"
+    },
+    "gpt-6.2-astra-low": {
+      "sources": [
+        "followup"
+      ],
+      "scores_sha256": "72d1f794f0f75584b48f109075eaa902d13d52996f2a46dac55fa395a6cdd864",
+      "config_sha256": "eac75875a679ef7c1dc474639e34c013d6599e003463200c5fb5b75565333a63"
+    },
+    "gpt-5.6-luna-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "55c1c04d53703b1b3c8176cdd10126285e13d73c5dcd9700b83b01f8ce77f9ca",
+      "config_sha256": "9e87d40cd67c69447ee746c58560d0355f35d8c3b1d665069da212bf759d3ecf"
+    },
+    "gpt-5.6-terra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "a87c25ab4f8334bb7319c9d3325498c39e5547c5aa4dab50c604b9009098e01a",
+      "config_sha256": "d2fa6661d140e0c5276f07145afb25e257260af5dcdc169c2a32b845ff6042a5"
+    },
+    "gpt-5.6-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "68ec927d0af584452249256b65544df63349fd0ec60e3e10578630d838adbb10",
+      "config_sha256": "65170c4f800df38582b07b6a251458ccf0898ec4b842c605ea7d1f0dbe90c9bb"
+    },
+    "gpt-6-luna-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "f71af71019e445ebec65c5543eb0a9de5fe7af164ab47c8a286ac3048c0c99a7",
+      "config_sha256": "2291035e73446732814878c7a3d716bc67e16dc4a8756195ff3ed37b9a054119"
+    },
+    "gpt-6-astra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "31b2939827f8bd35efd026e69176f3a29f5fef3b5f8937b510e888009d43a96c",
+      "config_sha256": "fc04eb4fd48a63a152c24b657a7e4ea083e9ac2035e28667574d4d5c6b31a74e"
+    },
+    "gpt-6.1-terra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "792700e98053bb199d4e41cad1d02bbf7d7c7f8effbb2fab7ef1eba867a5fb72",
+      "config_sha256": "671b57e92d8a641e052cfe443932efe0adc3dfd8492504f8f3fca9a53ad36d7c"
+    },
+    "gpt-6.1-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "cb79e0e63417be236965b65bd7a1db6bfd5a48670eaf457cdf5e8c93dcdcaa9b",
+      "config_sha256": "97c0efb221d4666f3fa431cb2452c58aef9eba4242a4aeaff76d04765c173bd0"
+    },
+    "gpt-6.2-sol-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "d2357aa564c3954fe0f8101f3fa61a1205e4841d14e41659b9371d8aaa2ac9a9",
+      "config_sha256": "d49f69fa1043e6c1f40a05107c071712587d7ce84bccbbb47af270423c87931a"
+    },
+    "gpt-6.2-astra-medium": {
+      "sources": [
+        "medium"
+      ],
+      "scores_sha256": "ca4ea925763db0f4c2d76dae112ee9b54569185281d4908e5a4512a66cdc0a42",
+      "config_sha256": "b0a4f07315252d5369b64161e33bba699c31c66c4241b57e371a7e0ef79f44ae"
+    },
+    "gpt-5.6-luna-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "634c168932e4b058b572c6da60ddbaef00c81c597dcfb873fa8422c714ff759d",
+      "config_sha256": "40565d499dc2831fb02ffc702b603691918710166d5d546db2c5c3438daa1678"
+    },
+    "gpt-5.6-terra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "fc5ce26f85c7a82d91e145ac950e1d391f2f012ffe8717bfe3211ae3ef3de4c1",
+      "config_sha256": "bd796d5de9a4ec0814208cff1d8b92ab2ecda142f4a3c37e49906a914456c715"
+    },
+    "gpt-5.6-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "b7b2f76ef3338dbd0dba2d69f6b43a9980dc6fa959356558f17f12e63e7f7f39",
+      "config_sha256": "5de283dd35468df751f846a7e4b50e983418b191cf802fe74eb3b3f684a649d9"
+    },
+    "gpt-6-luna-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "3a0d5e805ffcf298cfa83c65e3d36ca3d38d8763aa523c5e16cac4454e77d40a",
+      "config_sha256": "191c0f851443e279d6edc364670e23587e40056b2ad976df65da07fc36161d7c"
+    },
+    "gpt-6-astra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "ee224784e52d1db125d2b40936d6c999f0a2efbeb2bbed31a3fa94b494a661d9",
+      "config_sha256": "7f7b7307c200b6d1b1cbf85258f662fcc36b4a518710e2df55ddc47902f34e40"
+    },
+    "gpt-6.1-terra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "41080151f3bdaf6ff8536b5d88de25c6a790681378ed3de276465ed6ca9702e8",
+      "config_sha256": "b6c14a9f8b8deb9ff318b5ca07c4cd607e2cf17da975d3e99009db91ccb28b95"
+    },
+    "gpt-6.1-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "97809676d9514f8225a9b37234c13d58d0f4f05ea2afbf859c04a1f03adf2a18",
+      "config_sha256": "1e49243e1894f7b48a8c959fc7a571f71e432dba88b97cf3ca6f8c742e230164"
+    },
+    "gpt-6.2-sol-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "255aef0a9eae155024d6ab4a6ac3a9d432f584e02dc325647592868fd628645b",
+      "config_sha256": "ce581cd061f16d8b1ebc37591cacafd86a31673999bba32e12e9001ad2dca649"
+    },
+    "gpt-6.2-astra-high": {
+      "sources": [
+        "high"
+      ],
+      "scores_sha256": "9a315db912df765890411e19e231c361afb38ea5b3b166cea2ac326b16ef767b",
+      "config_sha256": "5c0cc65f836c6f5be64fbfbfdd4eb1f7c45869d948c4e38ba9e9fecd5fe45663"
+    },
+    "gpt-5.6-luna-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "c88e083ed53f9655ca6a67e9eb4949cfd30df57f7f1cae01235b6a68ebebe294",
+      "config_sha256": "ef2f492dc0d022beac892fbf16dece0df8355937eb1d4f8a8203094fefc6091b"
+    },
+    "gpt-5.6-terra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "760421ebc924b74f4d8db0003d64b3d54e7292ca8fb83aba174d91ef3a2d4492",
+      "config_sha256": "b31c795408bb336f6d7539d72164ca45dd14c7b5ff85617931c70bb1fe3b9549"
+    },
+    "gpt-5.6-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "a10f1689a24bfba5d47af1a1699d62b89516cb12d9fb1cd2b2563fb9d62310b1",
+      "config_sha256": "2a96cbda7547e9a1c4dc763ee30fdc5ac93b6ad1d39e60930b0aaf8757f4e64f"
+    },
+    "gpt-6-luna-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "5a051261e6ffcfcbbcca3f029d09edbe43dea4774173cf7d068ee2d034eb60a2",
+      "config_sha256": "0e736f640c691b4e4814e26d7fba779e009204d90f823f7558f1733e0339eb16"
+    },
+    "gpt-6-astra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "fb68320d2475b18ab32a2d818610e1ae32757760c3aecf256d4ddc2a6657ed20",
+      "config_sha256": "fa378ceda0ad42e71ba6f71aa49a4bb8a1567240bb91605819e80df28840f759"
+    },
+    "gpt-6.1-terra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "f90d35767604544e7d1d24da83ecaff639ae81ff7a1517c80ca549d456394a66",
+      "config_sha256": "2e1515ddeaab18583d7a2b5dbe0bd55407cddaccc365f4b5cbf18162746c6c4e"
+    },
+    "gpt-6.1-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "00f35f8d458a7f6dc932faef10f70be506f6115554d9ad704b1df0d4b74b24d0",
+      "config_sha256": "1f5da39285a4368a113e8f0e655c8ed7086fbc7370052947824e8dee91c180c8"
+    },
+    "gpt-6.2-sol-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "18a578dc12829b6b2820e8f1bf556d2e7c7000c53cdc3a3ada0edeb2568a1b3b",
+      "config_sha256": "3136e42a492ac23ac31aa023f7f5f06d9c091ea906baee3c8f658a0e994f5aa6"
+    },
+    "gpt-6.2-astra-xhigh": {
+      "sources": [
+        "xhigh"
+      ],
+      "scores_sha256": "1e58a958d53b8f433b8beec15ebd65d6e66a1c8f6bfdd885eca91b87839c3c63",
+      "config_sha256": "6989044189c28ed6eed595b00e91741d385c2333460cdccc21d7581492abdd08"
+    }
+  },
+  "matrices": {
+    "effort-matrix.csv": "9d1357307f8aadea0dc4416fb5c3823d0888cdea2e3821172a0f7bf67d235ebe"
+  }
+}
