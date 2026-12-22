@@ -22,7 +22,8 @@
     "gpt-5.5-medium": "../evaluations/gpt-5.5-medium/evaluation.json",
     "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json",
     "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
-    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json"
+    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json",
+    "glm-5.4-high": "../evaluations/glm-5.4-high/evaluation.json"
   },
   "comparison": "../comparisons/combined/comparison.json"
 }

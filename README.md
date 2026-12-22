@@ -29,7 +29,7 @@ measured metrics. Both commands run locally.
 - [Rebuild paired-grid reports offline or collect new measurements](benchmarks/arithmetic/experiments/paired-grid/README.md)
 - [Rebuild the batched recall comparison offline](benchmarks/recall/experiments/batched-recall/README.md)
 - [Run a deterministic two-call trial with local recovery](examples/ordered-pair/README.md)
-- [Run all 14 models on the balanced JavaScript panel](benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
+- [Run or extend the balanced JavaScript panel](benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
 - [Rebuild the four-model shuffled JavaScript cutoff](benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md)
 - [Inspect the evaluation-plan structure pilot](benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md)
 - [Download and verify the historical results](docs/results.md)

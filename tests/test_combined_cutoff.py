@@ -66,6 +66,8 @@ class CombinedCutoffTests(unittest.TestCase):
                     digest(prompt.encode()),
                 )
             )
+            if agent_id == "glm-zai":
+                self.assertEqual(overrides["request_options__reasoning_effort"], "high")
             self.assertTrue(overrides["disable_all_tools"])
             self.assertFalse(overrides["enable_web_search"])
             result = reply(
@@ -150,7 +152,7 @@ class CombinedCutoffTests(unittest.TestCase):
     def test_scope_and_conditions_are_shared_by_inspection_execution_and_reports(self):
         self.without_plots()
         for name, group, conditions, scored, unscored in [
-            ("combined", "balanced", 15, 533, 1),
+            ("combined", "balanced", 16, 533, 1),
             ("medium", "balanced", 14, 496, 1),
             ("full-coverage", "all", 15, 800, 2),
             ("balanced-medium", "balanced", 7, 280, 0),
@@ -165,7 +167,7 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertEqual(len(info["evaluations"]), conditions)
             self.assertEqual(
                 len({e["conditions"]["model"] for e in info["evaluations"].values()}),
-                {"combined": 14, "full-coverage": 14, "sol-extension": 3}.get(
+                {"combined": 15, "full-coverage": 14, "sol-extension": 3}.get(
                     name, conditions
                 ),
             )
@@ -213,7 +215,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self,
     ):
         self.without_plots()
-        for plan, count in [(self.plan, 600), (self.medium, 560)]:
+        for plan, count in [(self.plan, 640), (self.medium, 560)]:
             fresh = self.base / plan.stem / "{evaluation}"
             info = inspect_plan(plan, results_dir=fresh)
             expected = Counter(
@@ -256,9 +258,52 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertTrue(all(int(r["scored"]) == 40 for r in totals))
             self.invocations.clear()
 
+    def test_add_and_finish_one_evaluation_then_refresh_the_whole_panel(self):
+        self.without_plots()
+        key = "glm-5.4-high"
+        info = inspect_plan(self.plan)
+        entry = info["evaluations"][key]
+        self.assertEqual(entry["conditions"], {"model": "glm-5.4", "effort": "high"})
+        self.assertEqual(entry["runtime"]["agent"], "glm-zai")
+        self.assertEqual(
+            Path(entry["runtime"]["crystal"]), self.root / "crystal-zai.json"
+        )
+        self.assertEqual(len(entry["missing_measurements"]), 40)
+        self.assertNotIn(key, inspect_plan(self.medium)["evaluations"])
+        self.assertNotIn(key, inspect_plan(self.full)["evaluations"])
+        case = self.root / "evaluations" / key
+        self.assertFalse((case / "results/scores.json").exists())
+        execute_plan(self.plan, remaining=True, evaluation_ids=[key])
+        self.assertEqual(
+            Counter(self.invocations),
+            Counter(
+                ("glm-5.4", "high", "glm-zai", self.samples[i]["prompt_sha256"])
+                for i in self.groups["balanced"]
+            ),
+        )
+        self.assertEqual(len(read_json(case / "results/scores.json")), 40)
+        self.invocations.clear()
+        execute_plan(self.plan, remaining=True, evaluation_ids=[key])
+        self.assertFalse(self.invocations)
+        entries = inspect_plan(self.plan)["evaluations"]
+        self.assertFalse(entries[key]["missing_measurements"])
+        self.assertEqual(
+            sum(len(e["missing_measurements"]) for e in entries.values()), 67
+        )
+        out = self.base / "preview"
+        reports = self.cli(self.plan, "--with-summary", "--output", out)
+        self.assertEqual(Path(reports["evaluations"][key]), out / key / "report.md")
+        summary = out / "comparisons/combined/report.md"
+        self.assertEqual(Path(reports["summary"]), summary)
+        self.assertIn("GLM 5.4 · high", summary.read_text())
+        totals = {r["evaluation"]: r for r in read_csv(summary.parent / "tables.csv")}
+        self.assertEqual(len(totals), 16)
+        self.assertEqual(totals[key]["scored"], "40")
+        self.assertEqual(totals[key]["requested_effort"], "high")
+
     def test_only_gaps_run_and_new_attempts_preserve_pinned_archive(self):
         self.without_plots()
-        for plan, n in [(self.medium, 64), (self.plan, 3)]:
+        for plan, n in [(self.medium, 64), (self.plan, 43)]:
             before = inspect_plan(plan)
             expected = Counter(
                 (

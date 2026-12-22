@@ -2,8 +2,8 @@
   "version": 1,
   "kind": "comparison",
   "id": "combined",
-  "title": "Balanced panel · Medium and xhigh",
+  "title": "Balanced panel · All selected evaluations",
   "experiment": "../../extended.json",
   "inference": "off",
-  "description": "All 15 model and effort combinations target the same 40 prompts. The historical ChatGPT requests specified medium effort without confirmation of effective effort. Missing measurements have no grade."
+  "description": "Each evaluation uses the same 40 prompts. Effort labels describe the request. The historical ChatGPT results lack confirmation of effective effort. Missing measurements have no grade."
 }

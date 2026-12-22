@@ -1,12 +1,12 @@
 # Shuffled JavaScript cutoff
 
-[Balanced comparison](comparisons/combined/report/report.md) · [Medium comparison](comparisons/medium/report/report.md) · [Original historical observations](comparisons/historical/report/report.md) · [Shared prompts](comparisons/matched/report/report.md)
+How far can a model follow a shuffled arithmetic program as the amount of work grows? Each puzzle asks for the comma-separated integers printed by JavaScript. The balanced panel gives every evaluation the same 40 programs, five in each of eight difficulty bands. An **evaluation** pairs a model with a requested reasoning effort. A **plan** chooses the evaluations and prompts to run together.
+
+[Read the comparison](comparisons/combined/report/report.md) · [Choose a plan](#choose-a-plan) · [Run selected evaluations](#run-selected-evaluations) · [Add a model or effort](#add-a-model-or-effort) · [Find reports](#find-the-results-and-reports) · [Historical studies](#how-the-panels-relate)
 
 ## Run the final selection across all models
 
-The [combined plan](plans/combined.json) gives all 14 models the same 40 shuffled programs, five in each of eight effective-work bands. GPT-6.2 Sol appears at medium and xhigh. The [medium plan](plans/medium.json) selects just the 14 medium evaluations. The plans share those scores. Completing the medium plan first leaves only the open xhigh measurements in the combined plan.
-
-From the repository root with Python 3.10+ and an activated virtual environment, install the plotting extra. **The following report command runs offline.** It uses the included scored evidence. Each summary links to the standalone reports, raw counts and coverage. Missing answers are never inferred from other models.
+Run the examples from the repository root in an activated Python 3.10+ environment. Keep `study` and `plan` set for the examples below. First, rebuild the reports offline from the supplied scores. This requires no credentials, Node.js or private journals.
 
 ```bash
 python -m pip install -e '.[plots]'
@@ -15,9 +15,17 @@ plan="$study/plans/combined.json"
 benchmark-workflow report --plan "$plan" --with-summary --output scratch/combined
 ```
 
-Open `scratch/combined/comparisons/combined/report.md`. Omit `--output` to write the default reports under `evaluations/<id>/results/reports/combined/` and `comparisons/combined/report/`.
+Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The included snapshot has 533 graded answers out of 640 requested repeats. Missing answers have no grade.
 
-**Hosted execution can cost money.** Complete [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) and check account access. The [Crystal Lattice configuration](crystal.json) defines `codex-reason` for a ChatGPT login at `~/.crystal/auth/chatgpt-auth.json` and `api-standard-reason` and `api-flex-reason` for an `OPENAI_API_KEY`. The defaults follow the original routes. Only new requests need credentials.
+**Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md) and check account access to the models and efforts you intend to run. The selected evaluation files specify their own agents. Only open work needs credentials.
+
+| Configuration | Agent | Credential for new requests |
+| --- | --- | --- |
+| [OpenAI](crystal.json) | `codex-reason` | Existing ChatGPT login in `~/.crystal/auth/chatgpt-auth.json` |
+| [OpenAI](crystal.json) | `api-standard-reason`, `api-flex-reason` | `OPENAI_API_KEY` |
+| [Z.ai](crystal-zai.json) | `glm-zai` | `ZAI_API_KEY` for the general API |
+
+To finish the panel, inspect the open work, fill the gaps and refresh the default reports. With the included scores this schedules 107 measurements. The original GPT evaluations have 67 open repeats and the new high-effort evaluation has 40.
 
 ```bash
 benchmark-workflow inspect --plan "$plan"
@@ -25,42 +33,171 @@ benchmark-workflow execute --plan "$plan" --remaining
 benchmark-workflow report --plan "$plan" --with-summary
 ```
 
-### Change agents or collect an independent sample
+`execute` appends evidence. `report` reads it offline, even if some evaluations are incomplete. [Check completion](#check-completion) and open the updated [combined report](comparisons/combined/report/report.md). The earlier preview in `scratch/combined` stays unchanged until you repeat the command with `--output`.
 
-To fill gaps using a single API agent, add `--param 'agent="api-standard-reason"'` to `execute`. The same option works on `inspect` for this study. `--param 'crystal="./my-config.json"'` selects a different file relative to your working directory. Supply either parameter or both. The chosen agent must exist in the selected file. The evaluation still sets the model and reasoning effort and disables tools.
+## Choose a plan
 
-Changing the route alone reuses completed repeats, including incorrect answers. To collect an API-only sample, start with an empty result directory and use the same path for subsequent commands. This example can submit **560 requests**. The first execution selects Luna. The second completes the panel.
+The table describes the included snapshot at one repeat. **Open** counts repeats without a scored answer, including cancellations. An empty results directory needs the full target. Plans share evaluation files and measured answers, so their totals overlap.
 
-```bash
-plan="$study/plans/medium.json"
-fresh='scratch/api-reproduction/{evaluation}'
-benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" --param 'agent="api-standard-reason"' --evaluation gpt-6-luna-medium
-benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" --param 'agent="api-standard-reason"'
-benchmark-workflow report --plan "$plan" --results-dir "$fresh" --with-summary --output scratch/api-reports
-```
-
-For an intentional independent repeat in the **same** store use `--param new_run=true` in place of `--remaining`. Both attempts survive. Select the desired invocations with `report --run ID` or the comparison’s `runs`, or explicitly pool them. A second observation of repeat 1 does not fill repeat 2. A new system instruction, prompt, reference answer or grading revision can require new measurements. Reports use the saved execution evidence. A local configuration containing credentials must stay private. The offline matcher reads declared settings. If a custom plugin generates instructions dynamically or reads them from other files, use a separate results directory when those inputs change. To reproduce a different set of instructions in a standalone report, set the corresponding agent and file in a copy of the evaluation configuration.
-
-### Which plan to choose
-
-Counts describe the included evidence at one repeat. `Open` counts both unmeasured prompts and operationally unscored attempts. An empty results directory needs the full target. The totals below overlap because several plans use the same evaluations.
-
-| Plan | Frozen prompts | Conditions | Target | Scored | Open | Comparison |
+| Plan | Prompts | Evaluations | Target | Scored | Open | Comparison |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Combined](plans/combined.json) | 40 | 15 | 600 | 533 | 67 | [Balanced panel, original conditions](comparisons/combined/report/report.md) |
-| [Medium](plans/medium.json) | 40 | 14 | 560 | 496 | 64 | [One effort per model](comparisons/medium/report/report.md) |
+| [Combined](plans/combined.json) | 40 | 16 | 640 | 533 | 107 | [All selected models and efforts](comparisons/combined/report/report.md) |
+| [Medium](plans/medium.json) | 40 | 14 | 560 | 496 | 64 | [One medium effort per GPT model](comparisons/medium/report/report.md) |
 | [Balanced medium](plans/balanced-medium.json) | 40 | 7 | 280 | 280 | 0 | [Corrected seven-model panel](comparisons/balanced-medium/report/report.md) |
 | [Sol extension](plans/sol-extension.json) | 73 | 4 | 292 | 292 | 0 | [Three Sol models](comparisons/sol-extension/report/report.md) |
-| [Full coverage](plans/full-coverage.json) | 80 | 15 | 1,200 | 800 | 400 | [Complete prompt union](comparisons/full-coverage/report/report.md) |
+| [Full coverage](plans/full-coverage.json) | 80 | 15 | 1,200 | 800 | 400 | [Historical evaluations on the complete prompt union](comparisons/full-coverage/report/report.md) |
 | [Original cutoff](plans/cutoff.json) | 77 | 4 | 230 | 228 | 2 | [Original selection](comparisons/cutoff/report/report.md) |
 
-The combined plan has 66 missing requests and one unscored GPT-5.6 Terra attempt. The medium subset has 280 API and 216 ChatGPT scores, 63 missing requests and the same cancellation. These are comparisons of **requested** effort. The historical records lack confirmation of effective effort. The seven-model view uses the corrected explicit-medium API runs. The structure pilot remains a separate experiment.
+The combined plan contains 14 GPT models at medium, one additional xhigh evaluation and one GLM model at high. The medium scores include 280 API and 216 ChatGPT answers. Those historical ChatGPT requests specified medium effort without provider confirmation of the effective effort. The seven-model view uses corrected explicit-medium API runs.
+
+## Run selected evaluations
+
+Use the keys in the plan's `evaluations` mapping as IDs. Repeat `--evaluation` to select several. Omitting it selects the whole plan. The first example runs one entry. The second finishes all outstanding entries, skipping completed repeats including incorrect answers.
+
+```bash
+benchmark-workflow execute --plan "$plan" --evaluation glm-5.4-high --remaining
+benchmark-workflow execute --plan "$plan" --remaining
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+You can also run the [medium subset](plans/medium.json) first, then select the extra effort in the combined plan. These two commands cover the original GPT entries without submitting work to another provider.
+
+```bash
+benchmark-workflow execute --plan "$study/plans/medium.json" --remaining
+benchmark-workflow execute --plan "$plan" --evaluation gpt-6.2-sol-xhigh --remaining
+```
+
+### Check completion
+
+Run `inspect` again with the same plan and results directory. Each entry's `missing_measurements` lists the exact prompt IDs and repeat numbers still needed. This optional summary prints the target, open count and agent per evaluation. It exits unsuccessfully if any work remains.
+
+```bash
+benchmark-workflow inspect --plan "$plan" --output scratch/coverage.json > /dev/null
+python - <<'PY'
+import json
+from pathlib import Path
+
+status = json.loads(Path('scratch/coverage.json').read_text())
+remaining = 0
+for key in status['selected_evaluations']:
+    entry = status['evaluations'][key]
+    count = len(entry['missing_measurements'])
+    remaining += count
+    print(key, entry['target_measurements'], count, entry['runtime']['agent'])
+print('Open repeats', remaining)
+raise SystemExit(remaining != 0)
+PY
+```
+
+A complete combined plan has zero open repeats. Confirm that the summary lists every intended evaluation. With the supplied plan each needs 40 scored answers. Old cancelled attempts can still appear in the report after successful retries. If execution ends with `unscored-attempts`, check credentials, model access and service limits, then repeat `execute --remaining`. For an interrupted export, resume with the original settings and workspace before changing the plan.
+
+## Add a model or effort
+
+Give each model and effort pair a separate evaluation ID. For an extra effort on only some models, check the plan for existing pairs and add just the missing ones. Keep earlier IDs so their measurements stay available. The [medium](evaluations/gpt-6.2-sol-medium/evaluation.json) and [xhigh](evaluations/gpt-6.2-sol-xhigh/evaluation.json) evaluations of the same model illustrate two independent entries.
+
+1. Choose a template for the desired provider. Copy **only** `evaluation.json` so the new entry starts without measurements. In this Standard API example replace `my-model` and `high` with supported values. If the provider model name contains slashes, set `id` separately to a directory-safe name.
+
+   ```bash
+   model=my-model
+   effort=high
+   id="$model-$effort"
+   mkdir "$study/evaluations/$id" && cp "$study/evaluations/gpt-6.2-sol-xhigh/evaluation.json" "$study/evaluations/$id/evaluation.json"
+   ```
+
+2. Edit these fields in the copy, keeping the other fields intact. The directory name, evaluation `id` and plan key should match. For an effort change alone, keep the same model in both places.
+
+   ```json
+   {
+     "id": "my-model-high",
+     "title": "My model · high",
+     "conditions": {"model": "my-model", "effort": "high"},
+     "runtime": {
+       "agent": "api-standard-reason",
+       "crystal": "../../crystal.json",
+       "overrides": {"model": "my-model", "reasoning_effort": "high"}
+     }
+   }
+   ```
+
+   - Match `conditions.model` to `runtime.overrides.model` and `conditions.effort` to `runtime.overrides.reasoning_effort`.
+   - For a different provider, reference its Crystal Lattice file relative to `evaluation.json` and choose an agent from that file. Keep the system instruction and tool restrictions consistent.
+   - Check the provider’s request options. The [Z.ai example](evaluations/glm-5.4-high/evaluation.json) also sets `runtime.overrides.request_options__reasoning_effort`. Keep this value in sync with the requested effort. The request-options plugin sends it to the provider.
+   - Adjust `concurrency`, `requests_per_minute` and `timeout_seconds` under `execution` for your account.
+
+3. Add a member to the `evaluations` object in [the plan](plans/combined.json). Paths are relative to the plan file. For example, insert `"my-model-high": "../evaluations/my-model-high/evaluation.json"` with the appropriate comma. Repeat for each new entry. Only plans you edit gain these evaluations. The [combined comparison](comparisons/combined/comparison.json) includes every plan entry automatically because it omits `runs`. Leave the pinned historical comparisons unchanged.
+4. Check the ID, agent and open work. A new pair at one repeat should show 40 open measurements. Run the new entry, then rebuild the full panel.
+
+   ```bash
+   benchmark-workflow inspect --plan "$plan" --evaluation "$id"
+   benchmark-workflow execute --plan "$plan" --evaluation "$id" --remaining
+   benchmark-workflow report --plan "$plan" --with-summary
+   ```
+
+### Increase repeats
+
+Change `execution.repeats` in each affected evaluation and run `inspect`, `execute --remaining` and `report --with-summary` again. Raising a fully measured 40-prompt evaluation from one to three repeats adds 80 calls. An open first repeat also needs filling. A shared file changes the target in every plan that references it. A new model, effort, prompt, answer key, system instruction or grading revision can require new measurements.
+
+## Find the results and reports
+
+The `report` command prints the paths it wrote. For the balanced plans, paths below start in this directory. `<id>` is an evaluation ID. The combined plan and its comparison both use `combined` as their ID.
+
+```text
+evaluations/<id>/
+  evaluation.json
+  results/
+    scores.json                      saved attempts and grades after execution
+    conditions.json                  agent, request and scoring revisions
+    reports/<plan-id>/
+      report.md                      individual report
+      tables.csv
+      charts/
+comparisons/<comparison-id>/report/
+  report.md                          cross-model summary
+  tables.csv                         coverage and totals per evaluation
+  points.json                        outcomes and associated observation IDs
+  workload-bands.csv
+  charts/
+runs/<plan-id>/                      private journals and recovery files
+```
+
+- `--output DIR` on `report` writes `DIR/<id>/report.md` and `DIR/comparisons/<comparison-id>/report.md`. The saved scores stay in place.
+- `--results-dir 'scratch/trial/{evaluation}'` selects a different store per evaluation. Use the same template on `inspect`, `execute` and `report`. Command-line paths start in your working directory. Without `--output`, individual reports follow the selected store and the comparison keeps its configured destination.
+- `--run-dir DIR` moves only execution workspaces. Keep them private and retain them until pending work has been exported. The scores and conditions support later execution and reporting after `runs/` is discarded.
+
+To customize tables or charts, copy the [model profile](reports/extended-model.json) or [summary profile](reports/extended-summary.json). Pass `--profile FILE` on `report` for individual reports or alongside `--comparison "$study/comparisons/combined/comparison.json"` for the summary. `--with-summary` uses both configured profiles.
+
+## Change agents or collect an independent sample
+
+`--param 'agent="api-standard-reason"'` selects another agent in the evaluation's configured file. `--param 'crystal="./my-config.json"'` selects a file relative to your working directory. Supply either or both to `inspect` and `execute`. The evaluation still sets the model, effort and tool restrictions. **An override applies to every selected evaluation.** Use `--evaluation` or a compatible subplan when agents differ across providers.
+
+Changing only the agent name, authentication, endpoint or service tier reuses completed repeats. To collect an independent sample, select an empty results directory. This example can submit **560 requests** across the medium panel. Keep external files with credentials private. If custom plugins generate instructions or read them from other files, isolate changed inputs in a new store. For offline reports on changed instructions, reference the corresponding agent and file in a copy of the evaluation.
+
+```bash
+medium="$study/plans/medium.json"
+fresh='scratch/api-reproduction/{evaluation}'
+benchmark-workflow execute --plan "$medium" --remaining --results-dir "$fresh" --param 'agent="api-standard-reason"'
+benchmark-workflow report --plan "$medium" --results-dir "$fresh" --with-summary --output scratch/api-reports
+```
+
+### Merge independent results
+
+For two contributors who measured different evaluations or prompts, give `merge` their result directories and a separate destination. Here each contributor supplied a tree of `<evaluation-id>/scores.json` and `conditions.json`. Use `--from-results '.../evaluations/{evaluation}/results'` for a copy of a default tree. The merge and report steps run offline.
+
+```bash
+joined='scratch/joined/{evaluation}'
+benchmark-workflow merge --plan "$plan" --from-results 'scratch/a/{evaluation}' \
+  --from-results 'scratch/b/{evaluation}' --results-dir "$joined"
+benchmark-workflow inspect --plan "$plan" --results-dir "$joined"
+benchmark-workflow report --plan "$plan" --results-dir "$joined" --with-summary --output scratch/joined-reports
+```
+
+To repeat the same measurements in one store, pass `--param new_run=true` to `execute` in place of `--remaining`. Two observations of repeat 1 still cover only repeat 1. When independent runs overlap, select invocation IDs with `report --evaluation ID --run INVOCATION` for one model and `runs` in a separate comparison file for the summary. Use `"overlap": "pool-attempts"` only for intentional pooling in a comparison. The [workflow guide](../../../../../docs/benchmark-workflow.md#merge-independent-results-offline) covers merge behavior.
 
 ## How the panels relate
 
 [The extended revision](extended.json) preserves the same experiment and evaluation stores. Its [80-prompt recipe](extended/generation.json) adds three prompts to the original 77. The Sol study used 73 of the original prompts. The balanced panel reused 37 of those and added the three new ones. The [frozen groups](generation/extended/groups.json) identify each population and the 8–23 through 512–799 effective bands. Every extended plan uses `sample_group` to select a population. The original 77-prompt revision, its original bands and its per-model omissions remain in [experiment.json](experiment.json) and [cutoff.json](plans/cutoff.json).
 
-The [combined comparison](comparisons/combined/comparison.json) uses compatible current measurements. The [model](reports/extended-model.json) and [summary](reports/extended-summary.json) profiles control the tables and charts. New plans can reference additional evaluation files or choose another frozen group. Keep a distinct plan ID and comparison path for each report set. The shared `scores.json` stores are independent of plan and group membership.
+New plans can reference additional evaluation files or choose another frozen group. Keep a distinct plan ID and comparison path for each report set. The shared `scores.json` stores are independent of plan and group membership.
 
 The [original execution](executions/extended.json) records the source files and selection checksums. The two fixed comparisons use `full-coverage.json` and the original run IDs. Subsequent invocations cannot change their selected observations. These commands rebuild both offline.
 
@@ -97,8 +234,8 @@ Run these commands from the repository root with Python 3.10 or later in an acti
 ```bash
 python -m pip install -e '.[plots]'
 study=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff
-plan="$study/plans/cutoff.json"
-benchmark-workflow report --plan "$plan" --with-summary --output scratch/cutoff
+cutoff="$study/plans/cutoff.json"
+benchmark-workflow report --plan "$cutoff" --with-summary --output scratch/cutoff
 ```
 
 Open `scratch/cutoff/comparisons/cutoff/report.md` and `scratch/cutoff/<evaluation-id>/report.md`. The check totals are 94 correct, 134 incorrect and two cancelled requests. Omit `--output` to replace the generated reports here. The comparison uses the [original invocation selection](comparisons/cutoff/comparison.json). Its checks reject a partial or changed historical sample.
@@ -106,8 +243,8 @@ Open `scratch/cutoff/comparisons/cutoff/report.md` and `scratch/cutoff/<evaluati
 To inspect the request selection and preview a shorter, table-only report for one model, run
 
 ```bash
-benchmark-workflow inspect --plan "$plan" --execution "$study/executions/historical.json"
-benchmark-workflow report --plan "$plan" --evaluation gpt-5.6-terra-medium \
+benchmark-workflow inspect --plan "$cutoff" --execution "$study/executions/historical.json"
+benchmark-workflow report --plan "$cutoff" --evaluation gpt-5.6-terra-medium \
   --profile "$study/reports/measured-accuracy.json" --output scratch/accuracy
 ```
 
@@ -131,11 +268,11 @@ The [plan](plans/cutoff.json) preserves the exact historical schedule. Run one e
 
 ```bash
 fresh='scratch/fresh-cutoff/{evaluation}'
-benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh" \
+benchmark-workflow execute --plan "$cutoff" --remaining --results-dir "$fresh" \
   --evaluation gpt-6-luna-medium
-benchmark-workflow execute --plan "$plan" --remaining --results-dir "$fresh"
-benchmark-workflow report --plan "$plan" --results-dir "$fresh" --output scratch/fresh-reports
-benchmark-workflow report --plan "$plan" --results-dir "$fresh" \
+benchmark-workflow execute --plan "$cutoff" --remaining --results-dir "$fresh"
+benchmark-workflow report --plan "$cutoff" --results-dir "$fresh" --output scratch/fresh-reports
+benchmark-workflow report --plan "$cutoff" --results-dir "$fresh" \
   --comparison "$study/comparisons/current/comparison.json" --output scratch/fresh-reports
 ```
 
@@ -145,10 +282,10 @@ To change conditions, copy the experiment, edit the evaluation definition and it
 
 ## Historical scope and verification
 
-The original study combined earlier GPT-6 Luna observations with a staged sweep. Terra started at 29 listed calculations. Later stages could stop after a whole upper band had at least five measured failures, no successes and no unresolved requests. The current schedule preserves the resulting choices directly. The original randomized submission order and adaptive decisions are historical context. The new plan does not recalculate those decisions from fresh answers.
+The original study combined earlier GPT-6 Luna observations with a staged sweep. Terra started at 29 listed calculations. Later stages could stop after a whole upper band had at least five measured failures, no successes and no unresolved requests. The plan preserves the resulting assignments regardless of the order or outcomes of fresh requests.
 
 The [execution record](executions/historical.json) maps every evaluation and phase to its source and checksums. The import checked the exact prompt and expected answer, regraded each available reply, and reconciled usage, elapsed time and all 52 original model-band rows. The earlier paired study supplied 32 additional ordered prompts. Those are outside the shuffled study. The scored exports retain original request IDs and timestamps. Raw replies and sessions stay local.
 
-Each `evaluations/<id>/results/` contains `scores.json`, `conditions.json`, saved unclassified omissions and `report/`. The two cancellations have no usage or route data. Invalid answer formats count as wrong. Unscheduled prompts carry no assumed pass or fail. The [comparison data](comparisons/cutoff/report/points.json) distinguishes those omissions from attempted but unresolved prompts.
+For the original cutoff plan, each `evaluations/<id>/results/` contains `scores.json`, `conditions.json`, saved unclassified omissions and `report/`. The two cancellations have no usage or route data. Invalid answer formats count as wrong. Unscheduled prompts carry no assumed pass or fail. The [comparison data](comparisons/cutoff/report/points.json) distinguishes those omissions from attempted but unresolved prompts.
 
 The [original study and archived plots](../../../shuffled-cutoff/experiment.md) and [historical release guide](../../../../../docs/results.md) describe earlier evidence. The [migration workflow](migration.json) is for maintainers with access to the private journals. It is separate from all public reproduction commands above.

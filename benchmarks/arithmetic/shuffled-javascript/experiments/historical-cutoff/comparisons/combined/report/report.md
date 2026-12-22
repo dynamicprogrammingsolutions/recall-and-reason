@@ -1,10 +1,10 @@
-# Balanced panel · Medium and xhigh
+# Balanced panel · All selected evaluations
 
-**338/533 correct** across 15 evaluations · 1 unscored · 40 frozen shuffled JavaScript prompts.
+**338/533 correct** across 16 evaluations · 1 unscored · 40 frozen shuffled JavaScript prompts.
 
-66 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
+106 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
 
-All 15 model and effort combinations target the same 40 prompts. The historical ChatGPT requests specified medium effort without confirmation of effective effort. Missing measurements have no grade.
+Each evaluation uses the same 40 prompts. Effort labels describe the request. The historical ChatGPT results lack confirmation of effective effort. Missing measurements have no grade.
 
 ## Coverage and measured results
 
@@ -25,6 +25,7 @@ All 15 model and effort combinations target the same 40 prompts. The historical 
 | GPT-6 Sol · medium | 40 | 0 | 24/40 | 0 | 1,485 / 3,738 (n=24/40) | $0.9211 (40/40) |
 | GPT-6 Astra · medium | 40 | 0 | 35/40 | 0 | 2,242 / 2,327 (n=35/40) | $3.1947 (40/40) |
 | GPT-6.2 Astra · medium | 40 | 0 | 31/40 | 0 | 662 / 1,163 (n=31/40) | $3.2482 (40/40) |
+| GLM 5.4 · high | 0 | 40 | — | 0 | — | — |
 
 Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.
 
@@ -54,6 +55,7 @@ Each panel describes one evaluation. Only attempted prompts appear in the charts
 | GPT-6 Sol · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
 | GPT-6 Astra · medium | api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts. |
 | GPT-6.2 Astra · medium | api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts. |
+| GLM 5.4 · high | No recorded attempts. |
 
 
 ## Effective calculations
@@ -102,18 +104,18 @@ Each cell gives correct / scored and mean reasoning tokens over scored answers w
 | Estimated cost | $2.5367 (40/40) | $3.5663 (40/40) | $0.9035 (40/40) | $4.4311 (40/40) |
 
 
-| Calculations | gpt-6-sol | gpt-6-astra | gpt-6.2-astra |
-| --- | --- | --- | --- |
-| 8–23 | 5/5 · 189 | 5/5 · 110 | 5/5 · 82 |
-| 24–47 | 5/5 · 409 | 5/5 · 222 | 5/5 · 141 |
-| 48–79 | 3/5 · 971 | 5/5 · 551 | 5/5 · 344 |
-| 80–127 | 5/5 · 1,637 | 5/5 · 1,009 | 5/5 · 588 |
-| 128–199 | 4/5 · 3,641 | 3/5 · 1,757 | 4/5 · 888 |
-| 200–319 | 2/5 · 4,081 | 3/5 · 2,292 | 4/5 · 1,220 |
-| 320–511 | 0/5 · 9,316 | 5/5 · 5,566 | 3/5 · 2,273 |
-| 512–799 | 0/5 · 9,662 | 4/5 · 7,112 | 0/5 · 3,771 |
-| Overall | 24/40 · 3,738 | 35/40 · 2,327 | 31/40 · 1,163 |
-| Estimated cost | $0.9211 (40/40) | $3.1947 (40/40) | $3.2482 (40/40) |
+| Calculations | gpt-6-sol | gpt-6-astra | gpt-6.2-astra | glm-5.4 |
+| --- | --- | --- | --- | --- |
+| 8–23 | 5/5 · 189 | 5/5 · 110 | 5/5 · 82 | — |
+| 24–47 | 5/5 · 409 | 5/5 · 222 | 5/5 · 141 | — |
+| 48–79 | 3/5 · 971 | 5/5 · 551 | 5/5 · 344 | — |
+| 80–127 | 5/5 · 1,637 | 5/5 · 1,009 | 5/5 · 588 | — |
+| 128–199 | 4/5 · 3,641 | 3/5 · 1,757 | 4/5 · 888 | — |
+| 200–319 | 2/5 · 4,081 | 3/5 · 2,292 | 4/5 · 1,220 | — |
+| 320–511 | 0/5 · 9,316 | 5/5 · 5,566 | 3/5 · 2,273 | — |
+| 512–799 | 0/5 · 9,662 | 4/5 · 7,112 | 0/5 · 3,771 | — |
+| Overall | 24/40 · 3,738 | 35/40 · 2,327 | 31/40 · 1,163 | — |
+| Estimated cost | $0.9211 (40/40) | $3.1947 (40/40) | $3.2482 (40/40) | — |
 
 
 ## Where passes and failures overlap
@@ -137,6 +139,7 @@ First failure is the smallest workload with a missed answer. Last pass is the la
 | gpt-6-sol | Effective | 50 | 283 | 166.5 | 233 |
 | gpt-6-astra | Effective | 164 | 764 | 464.0 | 600 |
 | gpt-6.2-astra | Effective | 199 | 441 | 320.0 | 242 |
+| glm-5.4 | Effective | — | — | — | — |
 
 
 ## Listed work and peak live computed values
@@ -260,6 +263,9 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 - [gpt-6.2-astra · attempts and usage](../../../evaluations/gpt-6.2-astra-medium/results/scores.json)
 - [gpt-6.2-astra · settings](../../../evaluations/gpt-6.2-astra-medium/evaluation.json)
 - [gpt-6.2-astra · conditions](../../../evaluations/gpt-6.2-astra-medium/results/conditions.json)
+- [Crystal Lattice configuration](../../../crystal-zai.json)
+- [glm-5.4 · report](../../../evaluations/glm-5.4-high/results/reports/combined/report.md)
+- [glm-5.4 · settings](../../../evaluations/glm-5.4-high/evaluation.json)
 - [Profile, selection and source checksums](report-inputs.json)
 - [Detailed tables](tables.csv)
 - [Point outcomes and associated observations](points.json)

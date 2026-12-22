@@ -14,3 +14,4 @@ gpt-5.5-medium,gpt-5.5,40,0,0,medium,api / flex (40). Agent api-flex-reason. Eff
 gpt-6-sol-medium,gpt-6-sol,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,24,40,0,0.6,3738.275,40,1485.2916666666667,24,0.92109800,40,40,40
 gpt-6-astra-medium,gpt-6-astra,40,0,0,medium,api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.,35,40,0,0.875,2327.4,40,2241.6,35,3.19469000,40,40,40
 gpt-6.2-astra-medium,gpt-6.2-astra,40,0,0,medium,api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.,31,40,0,0.775,1163.45,40,661.5806451612904,31,3.248176,40,40,40
+glm-5.4-high,glm-5.4,40,0,40,high,,0,0,0,,,0,,0,,0,0,0

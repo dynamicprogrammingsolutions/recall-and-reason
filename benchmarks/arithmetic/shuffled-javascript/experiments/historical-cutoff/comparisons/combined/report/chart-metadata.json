@@ -25,7 +25,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -228,6 +229,17 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
@@ -257,7 +269,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -460,6 +473,17 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
@@ -489,7 +513,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -692,6 +717,17 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
@@ -721,7 +757,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -924,6 +961,17 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
@@ -953,7 +1001,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -1156,6 +1205,17 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
@@ -1185,7 +1245,8 @@
       "gpt-5.5",
       "gpt-6-sol",
       "gpt-6-astra",
-      "gpt-6.2-astra"
+      "gpt-6.2-astra",
+      "glm-5.4"
     ],
     "marker": "circle",
     "missing_points": 196,
@@ -1385,6 +1446,17 @@
         "requested_effort": "medium",
         "observed_efforts": [],
         "routes": "api / default (40). Agent api-standard-reason. Effective effort unavailable for 40/40 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "glm-5.4": {
+        "evaluation": "glm-5.4-high",
+        "condition_revisions": [],
+        "model": "glm-5.4",
+        "requested_effort": "high",
+        "observed_efforts": [],
+        "routes": null,
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1

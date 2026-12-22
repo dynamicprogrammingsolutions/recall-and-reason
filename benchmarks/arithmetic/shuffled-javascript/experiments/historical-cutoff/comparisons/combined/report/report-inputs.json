@@ -1321,6 +1321,13 @@
         "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/s9-k1-n31--shuffled-compact-js",
         "explicit-medium/gpt-6.2-astra-medium-standard/gpt-6.2-astra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js"
       ]
+    },
+    "glm-5.4-high": {
+      "measurement_revision": "031693ade8328a75743df13d79bbe317207b650b4f25232bb351f9213b115ccb",
+      "condition_revisions": [],
+      "runs": [],
+      "active_score_ids": [],
+      "attempt_ids": []
     }
   },
   "inference": "off",
@@ -1405,7 +1412,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../plans/combined.json": "3086bcc31025ed61e2cc7f45913ac510525f2f84c118f392661ff09712214c06",
+    "../../../plans/combined.json": "f1df5985bf2acc66b146fad671aef9b0dc6c5256a083467dd401801916c147ff",
     "../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../reports/extended-summary.json": "f07b02d8c96a673120c4502cc002e5d78565bbbaf33c4f0cf0334344094f3d39",
@@ -1415,7 +1422,7 @@
     "../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../comparison.json": "48570e8e306f5305532ff9a52969c35d84bb479a05dab3020bd0592ca48b0068",
+    "../comparison.json": "2c8f65ae45f8187dd95ba80e139cdc6552556687df14afe78aa2defe18649cdb",
     "../../../evaluations/gpt-6-luna-medium/evaluation.json": "502ed5c79bd3236f19b3bd062f1cb60b79ccec4459a5ac2687825d4cd8909f12",
     "../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
     "../../../evaluations/gpt-6-luna-medium/results/scores.json": "e10cb0d75e25647875f71bcad639f48ba94d02dabedede28757db5725ebafb82",
@@ -1476,6 +1483,9 @@
     "../../../evaluations/gpt-6.2-astra-medium/evaluation.json": "f105d5d9de03e7df63bca469df4fce669cf82c16a99e854a01dfc650dfa3c2be",
     "../../../evaluations/gpt-6.2-astra-medium/results/scores.json": "ee28d4a5cc5dc338024b4fdbc176492c959d347647ad0cbb18f098c87b51254a",
     "../../../evaluations/gpt-6.2-astra-medium/results/conditions.json": "508c2c9ea9f820719acb7bbea43d138b0927ee782bbdfa1eff5a6672d9c49f58",
-    "../../../evaluations/gpt-6.2-astra-medium/results/reports/combined/report.md": "a49c4bfac1c38cea996e83b6c3aa6551df76d0accbd403134b87ee6157ae3075"
+    "../../../evaluations/gpt-6.2-astra-medium/results/reports/combined/report.md": "a49c4bfac1c38cea996e83b6c3aa6551df76d0accbd403134b87ee6157ae3075",
+    "../../../evaluations/glm-5.4-high/evaluation.json": "28f03991c42ac34be3e674c8eda13c27488e2a4a7680c28435d26f91f13cd52b",
+    "../../../crystal-zai.json": "2eee73f79884d2d1be51a9af9d853ed9bb4b9a63acc3e5d50158d97de1b6eef6",
+    "../../../evaluations/glm-5.4-high/results/reports/combined/report.md": "5291002b08a7e3cf4dc004e7b20e5b52d563637211cc2dbba3cd9d368823b5d1"
   }
 }

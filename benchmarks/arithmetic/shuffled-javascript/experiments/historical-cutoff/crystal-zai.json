@@ -1,0 +1,26 @@
+{
+  "plugins": [
+    "path:${env:BUILTIN_PLUGINS}/reference-openai-compatible-provider",
+    "path:${env:BUILTIN_PLUGINS}/feature-request-options",
+    "path:${env:BUILTIN_PLUGINS}/feature-system-message",
+    "plugins.tool_gating_feature.ToolGatingFeature"
+  ],
+  "plugin_policy": {
+    "allow_bash_tools": false
+  },
+  "providers": {
+    "zai": {
+      "provider": "reference_openai_compatible",
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "api_key": "${env:ZAI_API_KEY}",
+      "timeout": 900
+    }
+  },
+  "agents": {
+    "glm-zai": {
+      "provider": "zai",
+      "model": "glm-5.4",
+      "system_message": "Solve the problem using only the supplied data and follow its answer format."
+    }
+  }
+}
