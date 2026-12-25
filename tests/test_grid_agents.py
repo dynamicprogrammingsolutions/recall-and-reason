@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from test_historical_cutoff import copy_cutoff_snapshot
 from test_workflow_measurements import reply
 
 from recallbench.runner import json_write
@@ -105,7 +106,8 @@ class GridAgentTests(unittest.TestCase):
             self.run_grid({"new_run": True}, remaining=True)
 
     def test_select_agent_file_and_both_in_cli_without_credentials(self):
-        h = ROOT / "historical-cutoff"
+        h = self.base / "historical-cutoff"
+        copy_cutoff_snapshot(h)
         for args in [
             [],
             ['agent="api-standard-reason"'],
@@ -255,11 +257,17 @@ class GridAgentTests(unittest.TestCase):
         joined = self.base / "merged"
         self.run_grid(self.params, results_dir=other, remaining=True)
         self.assertEqual(len(self.requests), 4)
-        args = dict(
-            evaluation_ids=[KEY], from_results=[self.store, other], results_dir=joined
-        )
-        merge_plan(self.plan, **args)
-        self.assertEqual(merge_plan(self.plan, **args)["files_written"], 0)
+
+        def merge_stores():
+            return merge_plan(
+                self.plan,
+                evaluation_ids=[KEY],
+                from_results=[self.store, other],
+                results_dir=joined,
+            )
+
+        merge_stores()
+        self.assertEqual(merge_stores()["files_written"], 0)
         self.assertEqual(len(read_json(joined / "scores.json")), 9)
         self.assertEqual(len(read_json(joined / "conditions.json")), 2)
         self.run_grid({}, results_dir=joined, remaining=True)

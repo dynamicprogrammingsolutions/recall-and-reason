@@ -93,14 +93,7 @@ class OrderedPlan:
         evaluations = {}
         for key in selected:
             identifier(key, "evaluation ID")
-            entry = entries[key]
-            reference = entry["evaluation"] if isinstance(entry, dict) else entry
-            path = documents.file(plan_path, reference)
-            config = documents.document(path, "evaluation")
-            if config["id"] != key:
-                raise ValueError(f"Evaluation entry and document IDs differ: {key}")
-            if not isinstance(config.get("title"), str) or not config["title"].strip():
-                raise ValueError(f"Missing evaluation title: {key}")
+            path, config = documents.evaluation(plan_path, key, entries[key])
             stages = declarations(
                 config.get("stages"), path, documents, allow_reports=True
             )

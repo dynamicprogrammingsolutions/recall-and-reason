@@ -14,7 +14,7 @@ benchmark-workflow report --plan "$plan" --report summary --output preview
 
 Open `preview/comparisons/table-and-javascript/reports/summary/report.md`. Both presentations should have one correct answer and one covered repeat. The report links its table data and the original evidence. The two measurements use the same puzzle. They do not establish which presentation performs better.
 
-`inspect` lists evaluation IDs, stages and report directories. A configured inspector can run benchmark code to calculate coverage. Only use trusted configurations and Python code, including for offline reports.
+`inspect` returns JSON by default. `--format json` makes that choice explicit. `--format text` gives a readable preview, and `--output FILE` also saves the selected format. For example, `benchmark-workflow inspect --plan "$plan" --format text` lists IDs, stages and paths in the paired grid. The [combined panel](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models) shows agent settings and remaining repeats instead. A configured inspector can run benchmark code to calculate coverage. Only use trusted configurations and Python code, including for offline reports.
 
 ## Choose what to run
 
@@ -98,6 +98,6 @@ The [frozen pilot](../benchmarks/arithmetic/shuffled-javascript/experiments/stru
 | `comparisons/<id>/reports/<name>/` | A comparison report, including one selected by the plan default. |
 | `runs/<plan>/` | Disposable workspace when needed. `--run-dir` overrides it. Keep pending journals until export succeeds. |
 
-Configuration paths are relative to the file declaring the reference. CLI overrides are relative to the current working directory. `--output` on a report redirects report files while keeping the evidence in place. Without it, a summary still writes to the comparison directory even if you supply `--results-dir`.
+A plan entry names its evaluation file relative to the plan. Each evaluation resolves its paths from that file, including settings overridden in the entry. CLI overrides are relative to the current working directory. `--output` on a report redirects report files while keeping the evidence in place. Without it, a summary still writes to the comparison directory even if you supply `--results-dir`.
 
 The [frozen pilot](../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#rebuild-or-extend-the-cross-model-comparison) has its own profile commands and `report/` paths. Use `report --plan "$plan" --with-summary` with that pilot's plan to rebuild the model reports and the pinned summary together. For a different set of handlers or a new experiment, see [Create or change a benchmark](development/creating-benchmarks.md).

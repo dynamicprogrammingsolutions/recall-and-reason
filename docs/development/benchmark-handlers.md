@@ -10,9 +10,13 @@ For a runnable walkthrough, see [Create or change a benchmark](creating-benchmar
 - [`workflow_named_reports.py`](../../recallbench/workflow_named_reports.py) resolves one named report and its input paths. Generation and evaluation selectors refer to their owning stages. Comparison reports resolve from the selected comparison file. [The example comparison](../../benchmarks/arithmetic/experiments/paired-grid/comparisons/table-and-javascript/comparison.json) chooses the participating evaluations through its own handler options.
 - [`workflow_report.py`](../../recallbench/workflow_report.py) and [`workflow_comparison.py`](../../recallbench/workflow_comparison.py) resolve standalone and comparison evidence for the frozen-prompt profiles.
 
+[`Documents.evaluation`](../../recallbench/workflow_documents.py) applies entry settings to the referenced file before stage validation. All evaluation-relative paths use that file as their base. The [author guide](creating-benchmarks.md#share-an-evaluation-definition) covers reuse and [custom text inspection](creating-benchmarks.md#provide-a-text-inspection).
+
 ## Inspect grid coverage
 
 Every plan uses the ordered loader. Structural inspection needs no domain logic. The grid experiment’s optional `inspection.use` calls `gridbench.panel:inspect` with the resolved plan and selection. It reads the same frozen inputs and measurement revision as the `evaluate` and `merge` handlers. An agent switch changes the execution revision. Only a change to relevant settings changes the measurement revision. The grid matcher also checks evaluation, presentation, exact prompt and answer, and repeat. Recovery binds a pending batch to its original execution, even when completed scores could be reused on another route.
+
+`--format text` uses [the grid formatter](../../gridbench/inspection.py). Set `inspection.options.columns` to a list of supported keys in display order. Available keys are `id`, `title`, `model`, `effort`, `agent`, `auth_mode`, `service_tier`, `concurrency`, `requests_per_minute`, `timeout_seconds`, `repeats`, `scored` and `remaining`. `scored` counts covered target repeats. Provider settings describe new requests. The experiment’s `inspection` configuration has no effect on JSON column selection or report profiles.
 
 The grid inspector reads declared provider and agent settings and request overrides offline. Include any additional plugin settings that change the answer in `gridbench.identity` before reusing scores. For dynamic instructions or externally expanded configuration, use a distinct evaluation or results root when their equality cannot be established. The [agent tests](../../tests/test_grid_agents.py) exercise coverage, remeasurement, recovery and merged evidence.
 

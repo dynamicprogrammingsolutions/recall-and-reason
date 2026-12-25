@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from test_historical_cutoff import STUDY
+from test_historical_cutoff import STUDY, copy_cutoff_snapshot
 from test_workflow_measurements import reply
 
 from gridbench.workflow import read_csv
@@ -33,13 +33,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.base = Path(temp.name).resolve()
         self.root = self.base / "study"
 
-        def exclude(directory, names):
-            skipped = {"runs", "report", "__pycache__"}
-            if Path(directory).name == "results":
-                skipped.add("reports")
-            return skipped.intersection(names)
-
-        shutil.copytree(STUDY, self.root, ignore=exclude)
+        copy_cutoff_snapshot(self.root)
         self.plan = self.root / "plans/combined.json"
         self.medium = self.root / "plans/medium.json"
         self.full = self.root / "plans/full-coverage.json"
@@ -152,7 +146,7 @@ class CombinedCutoffTests(unittest.TestCase):
     def test_scope_and_conditions_are_shared_by_inspection_execution_and_reports(self):
         self.without_plots()
         for name, group, conditions, scored, unscored in [
-            ("combined", "balanced", 16, 533, 1),
+            ("combined", "balanced", 17, 533, 1),
             ("medium", "balanced", 14, 496, 1),
             ("full-coverage", "all", 15, 800, 2),
             ("balanced-medium", "balanced", 7, 280, 0),
@@ -167,7 +161,7 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertEqual(len(info["evaluations"]), conditions)
             self.assertEqual(
                 len({e["conditions"]["model"] for e in info["evaluations"].values()}),
-                {"combined": 15, "full-coverage": 14, "sol-extension": 3}.get(
+                {"combined": 16, "full-coverage": 14, "sol-extension": 3}.get(
                     name, conditions
                 ),
             )
@@ -215,7 +209,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self,
     ):
         self.without_plots()
-        for plan, count in [(self.plan, 640), (self.medium, 560)]:
+        for plan, count in [(self.plan, 680), (self.medium, 560)]:
             fresh = self.base / plan.stem / "{evaluation}"
             info = inspect_plan(plan, results_dir=fresh)
             expected = Counter(
@@ -258,6 +252,183 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertTrue(all(int(r["scored"]) == 40 for r in totals))
             self.invocations.clear()
 
+    def test_combined_defaults_route_only_the_gaps_and_preserve_earlier_evidence(self):
+        info = inspect_plan(self.plan)
+        baseline = {
+            key: Path(e["results_dir"]) / "scores.json"
+            for key, e in info["evaluations"].items()
+        }
+        saved = {
+            key: read_json(path) for key, path in baseline.items() if path.exists()
+        }
+        self.assertEqual(
+            len({entry["config"] for entry in info["evaluations"].values()}), 2
+        )
+        standard = {
+            "gpt-6.2-sol-medium",
+            "gpt-6.2-sol-xhigh",
+            "gpt-6.2-astra-medium",
+            "gpt-6.3-astra-medium",
+        }
+        entries = info["evaluations"]
+        self.assertEqual(
+            {
+                key
+                for key, entry in entries.items()
+                if entry["configured_service_tier"] == "standard"
+            },
+            standard,
+        )
+        for key, entry in entries.items():
+            if key == "glm-5.4-high":
+                self.assertEqual(entry["runtime"]["agent"], "glm-zai")
+                continue
+            tier = "standard" if key in standard else "flex"
+            self.assertEqual(entry["runtime"]["agent"], f"api-{tier}-reason")
+            self.assertEqual(
+                (entry["configured_auth_mode"], entry["configured_service_tier"]),
+                ("api", tier),
+            )
+        execute_plan(self.plan, remaining=True)
+        self.assertEqual(
+            Counter((a, e) for _, e, a, _ in self.invocations),
+            {
+                ("api-flex-reason", "medium"): 61,
+                ("api-standard-reason", "medium"): 43,
+                ("api-standard-reason", "xhigh"): 3,
+                ("glm-zai", "high"): 40,
+            },
+        )
+        execute_plan(self.plan, remaining=True)
+        self.assertEqual(len(self.invocations), 147)
+        for key, old in saved.items():
+            self.assertEqual(old, read_json(baseline[key])[: len(old)])
+        self.assertIn(
+            "680 scored · 0 remaining", inspect_plan(self.plan, format="text")
+        )
+
+    def test_inline_extension_scopes_settings_and_enters_unpinned_report(self):
+        self.without_plots()
+        plan = read_json(self.plan)
+        new = "gpt-6.2-astra-xhigh"
+        plan["evaluations"][new] = {
+            "evaluation": "../evaluations/gpt.json",
+            "title": "GPT-6.2 Astra · xhigh",
+            "conditions": {"model": "gpt-6.2-astra", "effort": "xhigh"},
+            "runtime": {"agent": "api-standard-reason", "crystal": "../crystal.json"},
+            "execution": {"concurrency": 2},
+        }
+        json_write(self.plan, plan)
+        info = inspect_plan(self.plan)["evaluations"]
+        medium = info["gpt-6.2-astra-medium"]
+        self.assertEqual(medium["execution"]["concurrency"], 10)
+        self.assertEqual(medium["missing_measurements"], [])
+        self.assertEqual(info[new]["execution"]["concurrency"], 2)
+        self.assertEqual(info[new]["configured_service_tier"], "standard")
+        self.assertEqual(len(info[new]["missing_measurements"]), 40)
+        execute_plan(self.plan, remaining=True, evaluation_ids=[new])
+        self.assertEqual(len(self.invocations), 40)
+        self.assertEqual(
+            {call[:3] for call in self.invocations},
+            {("gpt-6.2-astra", "xhigh", "api-standard-reason")},
+        )
+        summary = Path(self.cli(self.plan, "--with-summary")["summary"])
+        self.assertIn("GPT-6.2 Astra · xhigh", summary.read_text())
+        self.assertIn("GPT-6.2 Astra · medium", summary.read_text())
+        self.assertEqual(len(read_csv(summary.parent / "tables.csv")), 18)
+
+    def test_grid_inspection_columns_selection_and_route_override(self):
+        config = self.root / "extended.json"
+        data = read_json(config)
+        data["inspection"]["options"] = {
+            "columns": ["id", "service_tier", "agent", "repeats", "scored", "remaining"]
+        }
+        json_write(config, data)
+        before = read_json(self.plan)
+        key = "gpt-6.1-sol-medium"
+        before["evaluations"][key]["execution"] = {"repeats": 2}
+        json_write(self.plan, before)
+        dest = self.base / "summary.txt"
+        cmd = [
+            sys.executable,
+            "-m",
+            "recallbench.workflow",
+            "inspect",
+            "--plan",
+            self.plan,
+            "--evaluation",
+            key,
+            "--param",
+            'agent="api-standard-reason"',
+        ]
+
+        def run(*extra):
+            return subprocess.run(
+                [*cmd, *extra], cwd=self.base, capture_output=True, check=True
+            ).stdout
+
+        result = run("--format", "text", "--output", dest)
+        self.assertEqual(result, dest.read_bytes())
+        lines = result.decode().splitlines()
+        self.assertEqual(
+            lines[1].split(),
+            ["Evaluation", "Tier", "Agent", "Repeats", "Scored", "Remaining"],
+        )
+        self.assertEqual(
+            lines[2].split(), [key, "standard", "api-standard-reason", "2", "37", "43"]
+        )
+        self.assertNotIn(b"glm-5.4", result)
+        raw = run()
+        self.assertEqual(raw, run("--format", "json"))
+        self.assertEqual(
+            len(json.loads(raw)["evaluations"][key]["missing_measurements"]), 43
+        )
+        self.assertFalse(self.invocations)
+        self.assertFalse((self.root / "runs").exists())
+        with self.assertRaises(subprocess.CalledProcessError) as problem:
+            run(
+                "--format",
+                "text",
+                "--output",
+                self.root / "evaluations" / key / "results/scores.json",
+            )
+        self.assertIn(b"must not overwrite", problem.exception.stderr)
+
+        data["inspection"]["options"] = {"discover_results": False}
+        json_write(config, data)
+        with self.assertRaisesRegex(ValueError, "only the columns option"):
+            inspect_plan(self.plan)
+
+    def test_derived_and_explicit_provider_effort_and_safe_override_inspection(self):
+        key = "glm-5.4-high"
+        original = inspect_plan(self.plan)["evaluations"][key]
+        plan = read_json(self.plan)
+        settings: dict[str, object] = {
+            "model": "glm-5.4",
+            "reasoning_effort": "high",
+            "request_options__reasoning_effort": "high",
+        }
+        plan["evaluations"][key]["runtime"] = {"overrides": settings}
+        json_write(self.plan, plan)
+        explicit = inspect_plan(self.plan)["evaluations"][key]
+        self.assertEqual(
+            original["measurement_revision"], explicit["measurement_revision"]
+        )
+        self.assertEqual(original["condition_revision"], explicit["condition_revision"])
+        self.assertEqual(original["runtime"]["overrides"], settings)
+        settings["api_key"] = "private-marker"
+        settings["temperature"] = 0.3
+        json_write(self.plan, plan)
+        for kind in ("json", "text"):
+            self.assertNotIn(
+                "private-marker", str(inspect_plan(self.plan, format=kind))
+            )
+        settings["request_options__reasoning_effort"] = "low"
+        json_write(self.plan, plan)
+        with self.assertRaisesRegex(ValueError, "override conflicts"):
+            execute_plan(self.plan, evaluation_ids=[key], remaining=True)
+        self.assertFalse(self.invocations)
+
     def test_add_and_finish_one_evaluation_then_refresh_the_whole_panel(self):
         self.without_plots()
         key = "glm-5.4-high"
@@ -288,7 +459,7 @@ class CombinedCutoffTests(unittest.TestCase):
         entries = inspect_plan(self.plan)["evaluations"]
         self.assertFalse(entries[key]["missing_measurements"])
         self.assertEqual(
-            sum(len(e["missing_measurements"]) for e in entries.values()), 67
+            sum(len(e["missing_measurements"]) for e in entries.values()), 107
         )
         out = self.base / "preview"
         reports = self.cli(self.plan, "--with-summary", "--output", out)
@@ -297,13 +468,13 @@ class CombinedCutoffTests(unittest.TestCase):
         self.assertEqual(Path(reports["summary"]), summary)
         self.assertIn("GLM 5.4 · high", summary.read_text())
         totals = {r["evaluation"]: r for r in read_csv(summary.parent / "tables.csv")}
-        self.assertEqual(len(totals), 16)
+        self.assertEqual(len(totals), 17)
         self.assertEqual(totals[key]["scored"], "40")
         self.assertEqual(totals[key]["requested_effort"], "high")
 
     def test_only_gaps_run_and_new_attempts_preserve_pinned_archive(self):
         self.without_plots()
-        for plan, n in [(self.medium, 64), (self.plan, 43)]:
+        for plan, n in [(self.medium, 64), (self.plan, 83)]:
             before = inspect_plan(plan)
             expected = Counter(
                 (

@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "gpt-6.1-terra-medium",
       "condition_revisions": [
+        "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+        "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
         "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
       ],
       "model": "gpt-6.1-terra",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 13,
+    "missing_points": 22,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "gpt-6.1-terra-medium",
       "condition_revisions": [
+        "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+        "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
         "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
       ],
       "model": "gpt-6.1-terra",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

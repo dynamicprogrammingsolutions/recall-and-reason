@@ -12,8 +12,21 @@ git -C .deps/crystal-lattice checkout --detach 88d1ce24b200650e868214e63a8e4d483
 python -m pip install -e .deps/crystal-lattice/core/python -e .deps/crystal-lattice/application/python
 ```
 
-For OpenAI API runs, set `OPENAI_API_KEY` in your environment. To inspect the
-models exposed by the runtime, use the Standard API example:
+The [combined arithmetic panel](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
+reads `OPENAI_API_KEY` for Standard and Flex, and `ZAI_API_KEY` for the
+Z.ai coding endpoint. Define these in `~/.crystal/.env` or export them in
+your shell. Keep actual keys out of benchmark files.
+
+Crystal Lattice resolves `${env:NAME}` placeholders in the selected JSON
+configuration. It checks exported variables first, then `.env` beside the
+configuration, `./.crystal/.env`, `~/.crystal/.env` and the nearest `.env`
+from the working directory upward. Reading a dotenv file leaves the shell
+environment unchanged. For example, an OpenAI API provider can use
+`"api_key": "${env:OPENAI_API_KEY}"` to use this lookup. A provider that
+only checks its process environment needs an exported key.
+
+To inspect the models exposed by the standalone Standard API example,
+export `OPENAI_API_KEY` and run the following command.
 
 ```bash
 crystal-lattice --config examples/reasoning/crystal-api-standard.json \

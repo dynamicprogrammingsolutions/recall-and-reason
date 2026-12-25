@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "gpt-6-luna-medium",
       "condition_revisions": [
-        "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+        "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
       ],
       "model": "gpt-6-luna",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+      "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 18,
+    "missing_points": 29,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "gpt-6-luna-medium",
       "condition_revisions": [
-        "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+        "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+        "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
       ],
       "model": "gpt-6-luna",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+      "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

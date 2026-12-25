@@ -8,22 +8,244 @@
     "group": "balanced"
   },
   "evaluations": {
-    "gpt-6-luna-medium": "../evaluations/gpt-6-luna-medium/evaluation.json",
-    "gpt-5.6-luna-medium": "../evaluations/gpt-5.6-luna-medium/evaluation.json",
-    "gpt-5.6-terra-medium": "../evaluations/gpt-5.6-terra-medium/evaluation.json",
-    "gpt-6.1-terra-medium": "../evaluations/gpt-6.1-terra-medium/evaluation.json",
-    "gpt-5.6-sol-medium": "../evaluations/gpt-5.6-sol-medium/evaluation.json",
-    "gpt-6.1-sol-medium": "../evaluations/gpt-6.1-sol-medium/evaluation.json",
-    "gpt-6.2-sol-medium": "../evaluations/gpt-6.2-sol-medium/evaluation.json",
-    "gpt-6.2-sol-xhigh": "../evaluations/gpt-6.2-sol-xhigh/evaluation.json",
-    "gpt-5.2-medium": "../evaluations/gpt-5.2-medium/evaluation.json",
-    "gpt-5.4-medium": "../evaluations/gpt-5.4-medium/evaluation.json",
-    "gpt-5.4-mini-medium": "../evaluations/gpt-5.4-mini-medium/evaluation.json",
-    "gpt-5.5-medium": "../evaluations/gpt-5.5-medium/evaluation.json",
-    "gpt-6-sol-medium": "../evaluations/gpt-6-sol-medium/evaluation.json",
-    "gpt-6-astra-medium": "../evaluations/gpt-6-astra-medium/evaluation.json",
-    "gpt-6.2-astra-medium": "../evaluations/gpt-6.2-astra-medium/evaluation.json",
-    "glm-5.4-high": "../evaluations/glm-5.4-high/evaluation.json"
+    "gpt-6-luna-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Luna · medium",
+      "conditions": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "gpt-5.6-luna-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Luna · medium",
+      "conditions": {
+        "model": "gpt-5.6-luna"
+      }
+    },
+    "gpt-5.6-terra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Terra · medium",
+      "conditions": {
+        "model": "gpt-5.6-terra"
+      }
+    },
+    "gpt-6.1-terra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Terra · medium",
+      "conditions": {
+        "model": "gpt-6.1-terra"
+      }
+    },
+    "gpt-5.6-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · medium",
+      "conditions": {
+        "model": "gpt-5.6-sol"
+      }
+    },
+    "gpt-5.6-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · high",
+      "conditions": {
+        "model": "gpt-5.6-sol",
+        "effort": "high"
+      }
+    },
+    "gpt-5.6-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · xhigh",
+      "conditions": {
+        "model": "gpt-5.6-sol",
+        "effort": "xhigh"
+      }
+    },
+    "gpt-6.1-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · medium",
+      "conditions": {
+        "model": "gpt-6.1-sol"
+      }
+    },
+    "gpt-6.1-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · high",
+      "conditions": {
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      }
+    },
+    "gpt-6.1-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · xhigh",
+      "conditions": {
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh"
+      }
+    },
+    "gpt-6.2-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · medium",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.2-sol"
+      }
+    },
+    "gpt-6.2-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · high",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.2-sol",
+        "effort": "high"
+      }
+    },
+    "gpt-6.2-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · xhigh",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      }
+    },
+    "gpt-5.2-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.2 · medium",
+      "conditions": {
+        "model": "gpt-5.2"
+      }
+    },
+    "gpt-5.4-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 · medium",
+      "conditions": {
+        "model": "gpt-5.4"
+      }
+    },
+    "gpt-5.4-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 · high",
+      "conditions": {
+        "model": "gpt-5.4",
+        "effort": "high"
+      }
+    },
+    "gpt-5.4-mini-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 mini · medium",
+      "conditions": {
+        "model": "gpt-5.4-mini"
+      }
+    },
+    "gpt-5.5-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.5 · medium",
+      "conditions": {
+        "model": "gpt-5.5"
+      }
+    },
+    "gpt-5.5-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.5 · high",
+      "conditions": {
+        "model": "gpt-5.5",
+        "effort": "high"
+      }
+    },
+    "gpt-6-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Sol · medium",
+      "conditions": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "gpt-6-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Astra · medium",
+      "conditions": {
+        "model": "gpt-6-astra"
+      }
+    },
+    "gpt-6.2-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Astra · medium",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.2-astra"
+      }
+    },
+    "gpt-6.3-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · medium",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.3-astra"
+      }
+    },
+    "gpt-6.3-astra-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · high",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      }
+    },
+    "gpt-6.3-astra-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · xhigh",
+      "runtime": {
+        "agent": "api-standard-reason"
+      },
+      "conditions": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh"
+      }
+    },
+    "glm-5.2-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.2 · max",
+      "conditions": {
+        "model": "glm-5.2",
+        "effort": "max"
+      }
+    },
+    "glm-5.3-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.3 · max",
+      "conditions": {
+        "model": "glm-5.3",
+        "effort": "max"
+      }
+    },
+    "glm-5.4-high": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.4 · high",
+      "conditions": {
+        "model": "glm-5.4",
+        "effort": "high"
+      }
+    },
+    "glm-5.4-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.4 · max",
+      "conditions": {
+        "model": "glm-5.4",
+        "effort": "max"
+      }
+    }
   },
   "comparison": "../comparisons/combined/comparison.json"
 }

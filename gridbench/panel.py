@@ -26,7 +26,14 @@ from recallbench.workflow_results import (
 )
 from recallbench.workflow_runtime import frozen_index
 
-from .identity import measurement_revision, provenance, select_runtime
+from .identity import (
+    configured_route,
+    measurement_revision,
+    provenance,
+    public_overrides,
+    select_runtime,
+)
+from .inspection import format_panel
 
 
 def selected_samples(resolved: dict) -> dict:
@@ -38,7 +45,34 @@ def selected_samples(resolved: dict) -> dict:
     return {key: samples[key] for key in experiment["sample_ids"]}
 
 
+def _source_path(owner: Path, module: str) -> Path:
+    if module.endswith(".py"):
+        return (owner.parent / module).resolve()
+    spec = find_spec(module)
+    if spec is None or spec.origin is None:
+        raise ValueError(f"Missing source for {module}")
+    return Path(spec.origin).resolve()
+
+
 def inspect(
+    ordered: OrderedPlan, *, format="json", columns=None, **options
+) -> dict | str:
+    """Render text only at the inspection boundary, never for stage consumers."""
+    # Report and execution callers can request internal data. A display option
+    # must never enable those modes or expose the private runtime configuration.
+    declared = ordered.generation.experiment.get("inspection", {}).get("options", {})
+    if declared.keys() - {"columns"}:
+        raise ValueError("Grid inspection accepts only the columns option")
+    result = _resolve_panel(ordered, **options)
+    if format == "text":
+        selected = [
+            result["evaluations"][key] for key in result["selected_evaluations"]
+        ]
+        return format_panel(result["plan"]["id"], selected, columns)
+    return result
+
+
+def _resolve_panel(
     ordered: OrderedPlan,
     *,
     evaluation_ids=(),
@@ -120,11 +154,7 @@ def inspect(
     scoring = experiment.get("scoring")
     if scoring:
         module, _, _ = scoring["grader"].rpartition(":")
-        grader_path = (
-            (experiment_path.parent / module).resolve()
-            if module.endswith(".py")
-            else Path(find_spec(module).origin)
-        )
+        grader_path = _source_path(experiment_path, module)
     else:
         raise ValueError("A grid panel requires a scorer")
 
@@ -179,6 +209,7 @@ def inspect(
             )
         return reports, rows, attempts
 
+    documents.protect(grader_path)
     source_rows = {}
     evaluations = {}
     for key, reference in entries.items():
@@ -196,12 +227,6 @@ def inspect(
             path, evaluation, parameters if key in selected else {}
         )
         documents.file(path, str(crystal))
-        conditions = evaluation["conditions"]
-        if not isinstance(conditions, dict) or any(
-            not isinstance(conditions.get(field), str) or not conditions[field]
-            for field in ("model", "effort")
-        ):
-            raise ValueError(f"Declare model and effort conditions: {key}")
         destination = declared.results_dir
         condition = condition_record(
             {**evaluation, "runtime": runtime}, crystal_config, scoring, grader_path
@@ -209,6 +234,8 @@ def inspect(
         revision = score_digest(condition)
         measurement = measurement_revision(condition)
         scores_file = destination / "scores.json"
+        documents.protect(scores_file)
+        documents.protect(destination / "conditions.json")
         source_rows[key] = []
         if scores_file.exists() and discover_results:
             documents.file(plan_path, str(scores_file))
@@ -218,8 +245,8 @@ def inspect(
         evaluations[key] = {
             **declared.description(),
             "measurement_revision": measurement,
-            "conditions": conditions,
-            "runtime": {**runtime, "crystal": str(crystal)},
+            "conditions": evaluation["conditions"],
+            "runtime": runtime,
             "execution": evaluation["execution"],
             "selected": key in selected,
             "point_results": {},
@@ -239,12 +266,7 @@ def inspect(
             module, separator, function = stage["use"].rpartition(":")
             if not separator or not function.isidentifier():
                 raise ValueError(f"Invalid run implementation for {key}")
-            source = documents.file(
-                plan_path,
-                module
-                if module.endswith(".py")
-                else str(Path(find_spec(module).origin).resolve()),
-            )
+            source = documents.file(plan_path, str(_source_path(plan_path, module)))
             entry = evaluations[key]
             entry.update(
                 run_stage=stage,
@@ -271,6 +293,7 @@ def inspect(
                         saved_only=saved_points_only,
                     )
                 )
+                documents.protect(Path(entry["point_results_path"]))
         if discover_results:
             refs = execution["runs"].get(key, []) if execution else None
             runs, relevant, _ = runs_from_scores(key, refs, samples)
@@ -325,7 +348,15 @@ def inspect(
         }
     if discover_results:
         for entry in evaluations.values():
-            entry.pop("condition")
+            mode, tier = configured_route(entry.pop("condition"))
+            entry["configured_auth_mode"] = mode
+            entry["configured_service_tier"] = tier
+            runtime = entry["runtime"]
+            entry["runtime"] = {
+                "agent": runtime["agent"],
+                "crystal": runtime["crystal"],
+                "overrides": public_overrides(runtime["overrides"]),
+            }
     return {
         "version": 1,
         "generation": generation.description(),
@@ -382,7 +413,7 @@ def evaluate(ctx):
     ):
         raise ValueError("Choose one grid execution mode")
     key = ctx.evaluation_config["id"]
-    resolved = inspect(
+    resolved = _resolve_panel(
         ctx.plan,
         evaluation_ids=[key],
         parameters=params,
@@ -472,7 +503,7 @@ def merge(ctx, *, sources):
     from recallbench.workflow_merge import merge_panel
 
     key = ctx.evaluation_config["id"]
-    resolved = inspect(
+    resolved = _resolve_panel(
         ctx.plan,
         evaluation_ids=[key],
         discover_results=False,

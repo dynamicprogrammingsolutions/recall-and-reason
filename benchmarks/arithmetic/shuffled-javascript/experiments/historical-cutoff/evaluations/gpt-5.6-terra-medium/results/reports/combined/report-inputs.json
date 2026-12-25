@@ -75,13 +75,33 @@
     "upper-6/gpt-5.6-terra-medium-chatgpt/gpt-5.6-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
     "upper-7/gpt-5.6-terra-medium-chatgpt/gpt-5.6-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js",
     "upper-7/gpt-5.6-terra-medium-chatgpt/gpt-5.6-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
-    "upper-7/gpt-5.6-terra-medium-chatgpt/gpt-5.6-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+    "upper-7/gpt-5.6-terra-medium-chatgpt/gpt-5.6-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s4-k1-n4--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s4-k1-n7--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "fe6e2971b2614af19689c5691a6318f6/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s4-k1-n4--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s4-k1-n7--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "6baaefca5f13463ea2fc1d3807187b0d/gpt-5.6-terra-medium/gpt-5.6-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
   ],
   "measurement_revision": "ef8d71cc6abc234387e36ee8b7171ee77372dd6cf273dbbbc0b3645ff195c7fc",
   "condition_revisions": [
-    "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+    "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+    "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+    "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
   ],
   "invocations": [
+    "6baaefca5f13463ea2fc1d3807187b0d",
+    "fe6e2971b2614af19689c5691a6318f6",
     "lower",
     "upper-1",
     "upper-2",
@@ -142,7 +162,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../../../plans/combined.json": "f1df5985bf2acc66b146fad671aef9b0dc6c5256a083467dd401801916c147ff",
+    "../../../../../plans/combined.json": "fee277714a957cd4e713dfe107636f9ca2f19d4975cc3b933d28c05bb9f04fc3",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
@@ -152,9 +172,9 @@
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../evaluation.json": "db8fbb0ba247c86cb519812e0230d25110d7f8588734be26d81676565371690d",
-    "../../../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
-    "../../scores.json": "97da7129c7692be22c59404ac550ad14e4809e1e34e68fc837c8e7a3ef0ff575",
-    "../../conditions.json": "52d3492e31f65c29c0ab68847b9048d790f349ec552a0245898e929c29a855f5"
+    "../../../../gpt.json": "13d19351ba55fd27b3520dcb0a47b0e861c0197a80a42fac4ed43e24d6222fd1",
+    "../../../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../scores.json": "a7ab4ddee109e094636e74c615189a3f49f924b4710dd04e811db23e10b92c35",
+    "../../conditions.json": "587a6827715eebe805bd2d0b6ff828622b6663c06853e6fb702206070715bb88"
   }
 }

@@ -4,7 +4,7 @@ The [product specification](product-spec.md) defines the public interface. The t
 
 ## Ownership and target file layout
 
-The resolver follows references relative to their declaring document. A CLI override starts at the working directory. Copied profile code resolves from that profile, while experiment data retains the original experiment root. Workspace and result roots are calculated independently before dispatch. [BWF-004](requirements.md#bwf-004) · [BWF-019](requirements.md#bwf-019)
+The resolver follows references from their declaring document under the [product path rules](product-spec.md#experiment-configuration-and-plan-membership). A CLI override starts at the working directory. Copied profile code resolves from that profile, while experiment data retains the original experiment root. Workspace and result roots are calculated independently before dispatch. [BWF-004](requirements.md#bwf-004) · [BWF-019](requirements.md#bwf-019)
 
 The default evaluation root includes the evaluation ID. For an explicitly shared root, `ctx.stage_dir(stage_id, evaluation=...)` can return the same path for different evaluations. The resolver preserves the requested location. No extra `stages/` layer, global reservation of artifact names or per-file schema is needed. A shared producer must coordinate writes and choose names compatible with its other consumers. The scored adapter coordinates its own writes by retaining evaluation identity on each row and locking its destination. Other handlers may partition their own data or share an aggregate by convention.
 
@@ -18,6 +18,20 @@ A selected handler is resolved from its installed module or its declaring docume
 
 The stage sequence never requires prompt indexing, model access, scoring or a file inventory. Zero-stage generation leaves the input document available as data. The general evaluation path must reach the configured handler before any facility-specific expansion into measurement slots. Report dispatch reads saved artifacts independently of upstream execution. This permits analysis-only reports and evaluators whose request sequence depends on earlier calls. [BWF-002](requirements.md#bwf-002) · [BWF-016](requirements.md#bwf-016) · [BWF-021](requirements.md#bwf-021)
 
+### Evaluation resolution and identity
+
+`Documents` validates the referenced file's version and kind and records its source digest. Scope the optional file ID to shared evaluation definitions. Retain the existing ID validation for other documents, standalone references and any declared evaluation ID. `OrderedPlan.resolve` resolves the definition from the plan entry before validating the composed title, stage and report declarations. [BWF-025](requirements.md#bwf-025)
+
+Keep the original plan entry available for its `run` declaration. Separate the `evaluation` locator from the settings. Compose settings without mutating the plan or definition. Merge only branches where both values are objects. Preserve unaffected settings and replace other values as units. Bind the resulting evaluation to the plan key. Key resolved contexts by evaluation ID within this plan. A shared file path alone cannot identify a context, stage sequence or destination.
+
+The evaluation context carries both the source path and the composed configuration. Inspection, execution, recovery checks, merge and both report paths consume the same resolved entry. Reading a file again in place of `ctx.evaluation_config` would discard per-entry settings. Track both the plan and definition revisions in source provenance. A source change may affect reproducibility without invalidating a compatible measurement. The evaluator's existing compatibility check decides reuse. Preserve the original invocation binding during recovery.
+
+### Inspection dispatch
+
+Use the existing `inspection.use` dispatch in `workflow_plan` for both formats. Keep structured inspection as the default path for `inspect_plan` and its programmatic consumers. Decode CLI parameter values once and resolve the same plan, evaluation selection and path overrides before choosing the presentation. Request text from the selected inspector only for text output. Preserve the existing call shape for JSON without configured options. Keep the optional inspector's settings separate from invocation parameters and stage options. [BWF-026](requirements.md#bwf-026)
+
+Without a configured inspector, render structural text from the resolved declarations without importing producer code. With a configured inspector, pass its text through without JSON encoding or interpreting any columns. Formatting may reuse a helper. Neither the helper nor the CLI needs a benchmark-specific schema. Guard the destination against the resolved inputs for both formats, independently of the rendered content. Write the same text to the file and standard output. Rendering text must not replace the structured data used by reporting or change submission eligibility.
+
 ### Invocation parameter forwarding
 
 The `execute` parser decodes named JSON values once and passes them separately from declaration options to the selected evaluation contexts. The grid stage resolves the two optional agent and file parameters before calculating coverage. Generic dispatch neither resolves agents nor derives a compatibility key from the parameter mapping. The handler chooses what needs to be recorded for recovery and reproducibility. A parameter mapping or an external configuration file can contain private information. Neither is automatically copied into publishable evidence. [BWF-024](requirements.md#bwf-024)
@@ -28,7 +42,7 @@ Loading a Python file executes its module body. Function invocation and imports 
 
 ### Evaluation integration decisions
 
-All execution plans use `OrderedPlan`. Ordered plans resolve selected evaluation documents and validate stage declarations before dispatch. Each evaluation resolves its runtime workspace and durable root with the same path resolver used by inspection. The stage invocation binds the declaring evaluation file as the origin of local callable and relative file references. `stage_dir` resolves evaluation paths using the original result override so that a template can expand with a different evaluation ID. The dispatcher has no dependency on a Crystal runtime configuration, prepared prompt manifest or score table.
+All execution plans use `OrderedPlan`. Each evaluation resolves its runtime workspace and durable root with the same path resolver used by inspection. The evaluation file anchors all relative paths and local callables in the resolved configuration, including inline overrides. The plan anchors the evaluation locator and any plan-owned `run` handler. `stage_dir` resolves evaluation paths using the original result override so that a template can expand with a different evaluation ID. The dispatcher has no dependency on a Crystal runtime configuration, prepared prompt manifest or score table.
 
 The ordered dispatcher validates `--through` against all selected stage IDs before invoking any handler. It stops after the matching declaration and reports the executed prefix. It passes `remaining` unchanged on the evaluation context, so rendering can run every time while the submitting handler checks its own coverage. The dispatcher has no mandatory recovery or scoring protocol. Unrecognized measurement modes fail before execution. Structural inspection does not imply a coverage claim. The optional inspector receives the resolved ordered plan. The grid implementation supplies a separate coverage view to the scored reporters.
 

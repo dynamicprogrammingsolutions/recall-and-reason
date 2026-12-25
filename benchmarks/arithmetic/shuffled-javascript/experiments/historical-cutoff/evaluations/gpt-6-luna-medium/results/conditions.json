@@ -23,5 +23,55 @@
     },
     "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
     "endpoint_sha256": null
+  },
+  "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "653ab5839faa55d97e448916673b61a6aad237799483e208f0b25e096b7e8324"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6-luna",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "aab8667867203c43caafea49a1177cba0841349f1b2cc49d2cc471414f8abf21",
+    "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
+  },
+  "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "bf86240d21e1453b67b8d95907f63789de33dca6c4b62b371cdcb779b6b428aa"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6-luna",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "aab8667867203c43caafea49a1177cba0841349f1b2cc49d2cc471414f8abf21",
+    "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
   }
 }

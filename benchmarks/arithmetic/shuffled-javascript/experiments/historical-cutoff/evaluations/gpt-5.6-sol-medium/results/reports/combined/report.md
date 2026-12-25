@@ -1,10 +1,10 @@
 # GPT-5.6 Sol · medium
 
-**25/37 correct** · 0 unscored · 3 prompts without an attempt. Estimated cost with coverage was $3.171820 (37/37).
+**26/40 correct** · 3 unscored · 0 prompts without an attempt. Estimated cost with coverage was $3.345846 (40/43).
 
 The schedule selects 40 of 40 shuffled JavaScript prompts and leaves 0 out. It requests 1 answer per prompt.
 
-Requested effort was medium. chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.
+Requested effort was medium. chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.
 
 Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.
 
@@ -17,14 +17,14 @@ These bands count traced operations whose result can change the answer.
 | Setting or band | Listed / traced / effective | Normative work | Cum. open | Cache reads | Depth | Result points/raw | Reasoning correct/all | Est. cost (coverage) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 8–23<br>3×3, 2, 1<br>3×3, 1, 1 + 2 rows<br>4×4, 1, 1 + 3 rows<br>6×6, 1, 1<br>4×4, 1, 1 | 22.6/17.2/15.6 | 115.6 | 37.4 | 4.2 | 4.4 | 5/5 · 5/5 | 273 / 273 (n=5/5) | $0.037424 (5/5) |
-| 24–47<br>4×4, 2, 1<br>5×5, 2, 1<br>4×4, 1, 3<br>3×3, 2, 2<br>5×5, 2, 1 + 1 row | 45.2/39.4/33.8 | 212.4 | 103.8 | 15.6 | 8.8 | 4/5 · 4/4 (1 unresolved) | 471 / 471 (n=4/4) | $0.047720 (4/4) |
+| 24–47<br>4×4, 2, 1<br>5×5, 2, 1<br>4×4, 1, 3<br>3×3, 2, 2<br>5×5, 2, 1 + 1 row | 45.2/39.4/33.8 | 212.4 | 103.8 | 15.6 | 8.8 | 5/5 · 5/5 + 1 unscored | 499 / 499 (n=5/5) | $0.055392 (5/6) |
 | 48–79<br>7×7, 2, 1 + 2 rows<br>5×5, 2, 3 + 1 row<br>2×2, 1, 12 + 1 row<br>4×4, 2, 1 + 3 rows<br>4×4, 1, 5 + 2 rows | 96/82.6/61.8 | 484.8 | 385.4 | 52.6 | 16.8 | 5/5 · 5/5 | 1,314 / 1,314 (n=5/5) | $0.154612 (5/5) |
 | 80–127<br>8×8, 1, 3<br>4×4, 2, 4<br>9×9, 1, 2 + 6 rows<br>6×6, 2, 1 + 4 rows<br>2×2, 1, 23 | 149.6/115.2/105.6 | 765 | 724.4 | 73.6 | 20.8 | 4/5 · 4/5 | 2,475 / 2,346 (n=4/5) | $0.274572 (5/5) |
 | 128–199<br>4×4, 1, 22 + 1 row<br>8×8, 1, 5<br>5×5, 1, 7<br>4×4, 1, 14<br>9×9, 1, 3 + 4 rows | 270.8/223.4/172 | 1750.6 | 2140.6 | 186.8 | 32.6 | 5/5 · 5/5 | 5,461 / 5,461 (n=5/5) | $0.619224 (5/5) |
 | 200–319<br>6×6, 2, 4 + 3 rows<br>4×4, 2, 7 + 3 rows<br>7×7, 2, 3 + 4 rows<br>5×5, 1, 12 + 4 rows<br>8×8, 2, 3 + 4 rows | 338/314.8/262 | 1831.6 | 2288.2 | 259 | 33.8 | 1/5 · 1/5 | 9,634 / 5,539 (n=1/5) | $0.620900 (5/5) |
-| 320–511<br>6×6, 1, 13 + 5 rows<br>8×8, 1, 8 + 7 rows<br>10×10, 1, 7 + 9 rows<br>6×6, 1, 17 + 2 rows<br>9×9, 1, 7 + 5 rows | 618.4/518.6/405 | 4094.6 | 5969.4 | 464.4 | 36.6 | 1/5 · 1/4 (1 unresolved) | 11,912 / 8,325 (n=1/4) | $0.793476 (4/4) |
-| 512–799<br>6×6, 2, 10 + 5 rows<br>8×8, 2, 6 + 7 rows<br>6×6, 1, 26 + 5 rows<br>7×7, 1, 18 + 4 rows | 863.2/790/658.8 | 5094.8 | 10949.2 | 731.8 | 71.8 | 0/5 · 0/4 (1 unresolved) | — / 5,920 (n=0/4) | $0.623892 (4/4) |
-| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 25/40 · 25/37 (3 unresolved) | 2,743 / 3,609 (n=25/37) | $3.171820 (37/37) |
+| 320–511<br>6×6, 1, 13 + 5 rows<br>8×8, 1, 8 + 7 rows<br>10×10, 1, 7 + 9 rows<br>6×6, 1, 17 + 2 rows<br>9×9, 1, 7 + 5 rows | 618.4/518.6/405 | 4094.6 | 5969.4 | 464.4 | 36.6 | 1/5 · 1/5 + 1 unscored | 11,912 / 8,118 (n=1/5) | $0.886360 (5/6) |
+| 512–799<br>6×6, 2, 10 + 5 rows<br>8×8, 2, 6 + 7 rows<br>6×6, 1, 26 + 5 rows<br>7×7, 1, 18 + 4 rows | 863.2/790/658.8 | 5094.8 | 10949.2 | 731.8 | 71.8 | 0/5 · 0/5 + 1 unscored | — / 5,875 (n=0/5) | $0.697363 (5/6) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 26/40 · 26/40 + 3 unscored | 2,661 / 3,678 (n=26/40) | $3.345846 (40/43) |
 
 
 ## Puzzle settings
@@ -40,7 +40,7 @@ These bands count traced operations whose result can change the answer.
 | 4×4, 2, 1 | 32/28/28 | 134 | 56 | 8 | 6 | 1/1 · 1/1 | 385 / 385 (n=1/1) | $0.009704 (1/1) |
 | 3×3, 2, 2 | 36/36/34 | 183 | 96 | 21 | 11 | 1/1 · 1/1 | 551 / 551 (n=1/1) | $0.012936 (1/1) |
 | 5×5, 2, 1 | 50/46/35 | 217 | 110 | 10 | 8 | 1/1 · 1/1 | 433 / 433 (n=1/1) | $0.011476 (1/1) |
-| 5×5, 2, 1 + 1 row | 60/48/45 | 231 | 106 | 15 | 10 | — (1 unresolved) | — | — |
+| 5×5, 2, 1 + 1 row | 60/48/45 | 231 | 106 | 15 | 10 | 1/1 · 1/1 + 1 unscored | 610 / 610 (n=1/1) | $0.007672 (1/2) |
 | 4×4, 2, 1 + 3 rows | 56/50/50 | 248 | 130 | 23 | 12 | 1/1 · 1/1 | 653 / 653 (n=1/1) | $0.015824 (1/1) |
 | 2×2, 1, 12 + 1 row | 50/50/50 | 396 | 459 | 46 | 25 | 1/1 · 1/1 | 876 / 876 (n=1/1) | $0.020524 (1/1) |
 | 5×5, 2, 3 + 1 row | 160/150/64 | 783 | 598 | 108 | 20 | 1/1 · 1/1 | 2,343 / 2,343 (n=1/1) | $0.053196 (1/1) |
@@ -64,13 +64,13 @@ These bands count traced operations whose result can change the answer.
 | 6×6, 1, 13 + 5 rows | 498/442/371 | 3505 | 7645 | 411 | 48 | 0/1 · 0/1 | — / 8,777 (n=0/1) | $0.200964 (1/1) |
 | 10×10, 1, 7 + 9 rows | 790/598/386 | 4698 | 5517 | 512 | 28 | 0/1 · 0/1 | — / 7,674 (n=0/1) | $0.194536 (1/1) |
 | 6×6, 1, 17 + 2 rows | 624/553/398 | 4392 | 7198 | 521 | 43 | 0/1 · 0/1 | — / 4,936 (n=0/1) | $0.130212 (1/1) |
-| 9×9, 1, 7 + 5 rows | 612/517/429 | 4064 | 5021 | 445 | 28 | — (1 unresolved) | — | — |
+| 9×9, 1, 7 + 5 rows | 612/517/429 | 4064 | 5021 | 445 | 28 | 0/1 · 0/1 + 1 unscored | — / 7,291 (n=0/1) | $0.092884 (1/2) |
 | 8×8, 1, 8 + 7 rows | 568/483/441 | 3814 | 4466 | 433 | 36 | 1/1 · 1/1 | 11,912 / 11,912 (n=1/1) | $0.267764 (1/1) |
-| 6×6, 2, 10 + 5 rows | 780/761/579 | 4125.5 | 8194 | 701 | 80.5 | 0/2 · 0/1 (1 unresolved) | — / 4,660 (n=0/1) | $0.119676 (1/1) |
+| 6×6, 2, 10 + 5 rows | 780/761/579 | 4125.5 | 8194 | 701 | 80.5 | 0/2 · 0/2 + 1 unscored | — / 5,178 (n=0/2) | $0.193147 (2/3) |
 | 8×8, 2, 6 + 7 rows | 880/812/652 | 4371 | 6354 | 717 | 50 | 0/1 · 0/1 | — / 10,735 (n=0/1) | $0.245104 (1/1) |
 | 6×6, 1, 26 + 5 rows | 966/816/720 | 6499 | 19156 | 787 | 73 | 0/1 · 0/1 | — / 4,142 (n=0/1) | $0.130732 (1/1) |
 | 7×7, 1, 18 + 4 rows | 910/800/764 | 6353 | 12848 | 753 | 75 | 0/1 · 0/1 | — / 4,142 (n=0/1) | $0.128380 (1/1) |
-| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 25/40 · 25/37 (3 unresolved) | 2,743 / 3,609 (n=25/37) | $3.171820 (37/37) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 26/40 · 26/40 + 3 unscored | 2,661 / 3,678 (n=26/40) | $3.345846 (40/43) |
 
 
 ## Effective work and open formulas
@@ -101,7 +101,7 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 - [Instance and grouping recipe](../../../../../extended/generation.json)
 - [Report profile](../../../../../reports/extended-model.json)
 - [Crystal Lattice configuration](../../../../../crystal.json)
-- [Evaluation settings](../../../evaluation.json)
+- [Evaluation settings](../../../../gpt.json)
 - [Attempts and recorded usage](../../scores.json)
 - [Runtime and scorer revisions](../../conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)

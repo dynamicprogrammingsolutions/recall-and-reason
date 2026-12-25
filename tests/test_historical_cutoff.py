@@ -39,22 +39,53 @@ EXPECTED = {
 }
 
 
+def copy_cutoff_snapshot(destination: Path) -> None:
+    """Use the published run IDs even after a contributor appends new attempts."""
+    shutil.copytree(
+        STUDY,
+        destination,
+        ignore=shutil.ignore_patterns(
+            "runs",
+            "report",
+            "*.env",
+            "scores.json",
+            "conditions.json",
+            ".plugin_cache",
+            "__pycache__",
+        ),
+    )
+    archive = read_json(STUDY / "executions/extended.json")
+    for key, runs in archive["runs"].items():
+        relative = Path("evaluations") / key / "results"
+        source = STUDY / relative
+        scores = [
+            row
+            for row in read_json(source / "scores.json")
+            if row["invocation"] in runs
+        ]
+        # Preserve the original records and check the archive checksum before
+        # running any simulation against the isolated copy.
+        expected = archive["views"]["all"][key]["observations_sha256"]
+        if score_digest(sorted(scores, key=lambda row: row["id"])) != expected:
+            raise AssertionError(f"Changed archive observations for {key}")
+        json_write(destination / relative / "scores.json", scores)
+        shutil.copyfile(
+            source / "conditions.json", destination / relative / "conditions.json"
+        )
+
+
 class HistoricalCutoffTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()
         self.root = self.base / "study"
-        shutil.copytree(
-            STUDY,
-            self.root,
-            ignore=shutil.ignore_patterns("runs", "report", "__pycache__"),
-        )
+        copy_cutoff_snapshot(self.root)
         self.plan = self.root / "plans/cutoff.json"
         self.execution = self.root / "executions/historical.json"
         self.comparison = self.root / "comparisons/cutoff/comparison.json"
 
-    def cli(self, op, *args, error=None):
+    def cli(self, op, *args, error=None) -> dict:
         run = subprocess.run(
             [
                 sys.executable,
@@ -72,9 +103,9 @@ class HistoricalCutoffTests(unittest.TestCase):
         if error:
             self.assertNotEqual(run.returncode, 0)
             self.assertIn(error, run.stderr)
-        else:
-            self.assertEqual(run.returncode, 0, run.stderr)
-            return json.loads(run.stdout)
+            return {}
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)
 
     def results(self, key):
         return self.root / "evaluations" / key / "results"

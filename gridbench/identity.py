@@ -22,21 +22,76 @@ def select_runtime(owner: Path, evaluation: dict, parameters: dict):
     agent = parameters.get("agent", runtime["agent"])
     if agent not in config.get("agents", {}):
         raise ValueError(f"Agent {agent} is not declared in {path}")
-    if not isinstance(runtime["overrides"], dict):
+    overrides = runtime.get("overrides", {})
+    if not isinstance(overrides, dict):
         raise ValueError("Expected a Crystal Lattice override object")
-    return {**runtime, "agent": agent, "crystal": str(path)}, path, config
+    conditions = evaluation.get("conditions")
+    if not isinstance(conditions, dict) or any(
+        not isinstance(conditions.get(key), str) or not conditions[key]
+        for key in ("model", "effort")
+    ):
+        raise ValueError(f"Declare model and effort conditions: {evaluation['id']}")
+    # The reference chat-completions provider consumes effort through the
+    # request-options plugin. The Responses provider consumes it directly.
+    effort = conditions["effort"]
+    settings = _agent_settings(config, agent)
+    derived = {"model": conditions["model"], "reasoning_effort": effort}
+    option = "request_options__reasoning_effort"
+    if settings.get("provider") == "reference_openai_compatible" or option in overrides:
+        if overrides.get(option, effort) != effort:
+            raise ValueError(f"Evaluation override conflicts with {option}")
+        derived[option] = effort
+    resolved = {
+        **runtime,
+        "agent": agent,
+        "crystal": str(path),
+        "overrides": {**derived, **overrides},
+    }
+    return resolved, path, config
 
 
-def request_settings(condition: dict) -> dict:
-    crystal = condition["crystal"]
-    agent = crystal["agents"][condition["agent"]]
+def _agent_settings(crystal: dict, agent_id: str) -> dict:
+    agent = crystal["agents"][agent_id]
     provider = agent.get("provider")
     defaults = (
         provider
         if isinstance(provider, dict)
         else crystal.get("providers", {}).get(provider, {})
     )
-    return {**defaults, **agent, **condition["overrides"]}
+    return {**defaults, **agent, "provider": defaults.get("provider", provider)}
+
+
+def request_settings(condition: dict) -> dict:
+    return {
+        **_agent_settings(condition["crystal"], condition["agent"]),
+        **condition["overrides"],
+    }
+
+
+def configured_route(condition: dict) -> tuple[str | None, str | None]:
+    """Describe declared settings for the next request, without resolving secrets."""
+    settings = request_settings(condition)
+    mode = settings.get("auth_mode")
+    if settings.get("provider") == "reference_openai_compatible" and settings.get(
+        "api_key"
+    ):
+        mode = mode or "api"
+    tier = settings.get(
+        "request_options__service_tier",
+        settings.get("request_options", {}).get("service_tier"),
+    )
+    if settings.get("provider") == "openai_responses":
+        if mode == "api" and settings.get("enable_flex_processing") is True:
+            tier = "flex"
+        elif settings.get("enable_fast_mode") is True:
+            tier = "fast"
+        elif (
+            tier is None
+            and mode == "api"
+            and settings.get("enable_flex_processing") is False
+        ):
+            tier = "standard"
+    return mode, tier
 
 
 def measurement_revision(condition: dict) -> str:
@@ -84,6 +139,29 @@ def measurement_revision(condition: dict) -> str:
     )
 
 
+def public_overrides(overrides: dict) -> dict:
+    # Only public request settings can be exported. A plugin may carry credentials
+    # in an arbitrary override, so keep a fingerprint of all other overrides.
+    return {
+        key: value
+        for key, value in overrides.items()
+        if key
+        in (
+            "model",
+            "reasoning_effort",
+            "request_options__reasoning_effort",
+            "disable_all_tools",
+            "enable_web_search",
+            "enable_flex_processing",
+            "temperature",
+            "top_p",
+            "seed",
+            "max_tokens",
+            "max_output_tokens",
+        )
+    }
+
+
 def provenance(condition: dict, grader_path: Path) -> dict:
     """Keep a configuration fingerprint, never copy a contributor's credential file."""
     settings = request_settings(condition)
@@ -103,28 +181,9 @@ def provenance(condition: dict, grader_path: Path) -> dict:
         ),
         None,
     )
-    # Only public request settings can be exported. A plugin may carry credentials
-    # in an arbitrary override, so keep a fingerprint of all other overrides.
-    public = {
-        key: value
-        for key, value in condition["overrides"].items()
-        if key
-        in (
-            "model",
-            "reasoning_effort",
-            "disable_all_tools",
-            "enable_web_search",
-            "enable_flex_processing",
-            "temperature",
-            "top_p",
-            "seed",
-            "max_tokens",
-            "max_output_tokens",
-        )
-    }
     return {
         **condition,
-        "overrides": public,
+        "overrides": public_overrides(condition["overrides"]),
         "overrides_sha256": score_digest(condition["overrides"]),
         "crystal": {"sha256": score_digest(condition["crystal"])},
         "measurement_revision": measurement_revision(condition),

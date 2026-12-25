@@ -14,7 +14,7 @@ The [requirements](requirements.md) track delivery and verification.
 
 A **benchmark** defines a family of tasks. An **experiment** is one versioned study within a benchmark. An **instance** is an input identified by that study. It may be a prompt, a structured puzzle or a set of parameters. A **presentation** is the form shown to a model when one is used.
 
-An **evaluation** names a procedure. A **plan** selects evaluations for one experiment. A **run** identifies an invocation and its evidence. A **comparison** selects evidence across evaluations. A run can contribute to multiple comparisons.
+An **evaluation definition** describes a procedure and its defaults. A **plan** selects evaluations for one experiment. An **evaluation** is the named, configured use of a definition under one plan key. A **run** identifies an invocation and its evidence. A **comparison** selects evidence across evaluations. A run can contribute to multiple comparisons.
 
 A **stage** performs work whose output may be required downstream. A **report** is independently selectable and reads saved evidence. Omitting every report leaves the stage sequence usable. Required analysis belongs to a stage even if it emits a human-readable table.
 
@@ -22,15 +22,60 @@ A **stage** performs work whose output may be required downstream. A **report** 
 
 ## Experiment configuration and plan membership
 
-Version 1 plan, experiment, evaluation and comparison documents have an `id` and `kind`. A plan uses `kind: "evaluation-plan"`. Document references resolve from the declaring file. Relative CLI paths resolve from the working directory. Experiments may live outside Git. [BWF-023](requirements.md#bwf-023)
+Version 1 plan, experiment and comparison documents have an `id` and `kind`. A plan uses `kind: "evaluation-plan"`. Evaluation definitions use `version: 1` and `kind: "evaluation"`. Their identity rules depend on the reference form below. Paths in definitions resolve from their declaring files. The [evaluation reference rules](#evaluation-references-and-overrides) also govern paths in inline overrides. Relative CLI paths resolve from the working directory. Experiments may live outside Git. [BWF-023](requirements.md#bwf-023)
 
 | Document | Fields interpreted by the workflow |
 | --- | --- |
-| Plan | `experiment` references the study. `evaluations` maps explicit IDs to evaluation files. A file joins a plan only through this mapping. An empty mapping permits preparation alone. `comparison` can reference a default comparison. |
-| Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. A benchmark can provide `inspection.use` for coverage inspection. |
+| Plan | `experiment` references the study. `evaluations` maps IDs to explicit references, optionally with overrides. Only these entries belong to the plan. An empty mapping permits preparation alone. `comparison` can reference a default comparison. |
+| Experiment | `id` and `title` identify the study. `workflows.generation` points to the required `generation.json`. `paths` is optional. Optional `inspection.use` and `inspection.options` select and configure a benchmark inspector. |
 | Generation | `stages` is an ordered list. Other input keys and their structure belong to the author. With `stages: []`, preparation performs no transformation and evaluation consumes the original configuration. |
-| Evaluation | The `id` matches the plan key. `title` supplies the display name. Its ordered `stages` define the procedure. An optional `merge` declaration selects the handler for combining independently stored results. Model, agent, scoring and execution settings depend on the handlers selected. |
+| Evaluation | The resolved `id` is the plan key. The resolved `title` is a nonempty display name. The ordered `stages` list defines the procedure. An optional `merge` declaration selects the handler for combining independently stored results. Model, agent, scoring and execution settings depend on the handlers selected. |
 | Comparison | `experiment` identifies the study. Its optional `reports` list declares independent readers of the saved evidence. Selection of specific scored runs and samples is part of the scored comparison facility. |
+
+### Evaluation references and overrides
+
+Every entry in `evaluations` explicitly names a definition file. Multiple entries may name the same file. Both reference forms can coexist in one plan. [BWF-025](requirements.md#bwf-025)
+
+| Value at `evaluations[ID]` | Resolution |
+| --- | --- |
+| A path string | Selects a standalone evaluation file. Its declared `id` must match `ID`. |
+| An object with an `evaluation` path | Selects a definition and supplies overrides. A shared definition can omit `id`. A standalone definition that declares an `id` retains the matching-ID check. |
+
+Both reference forms resolve relative to the plan. Within the composed evaluation, all relative paths resolve from the referenced definition’s directory, including local `use` references and paths supplied by inline overrides. A plan-owned `run` declaration retains the plan as its base. The key `ID` identifies the evaluation for selection, `{evaluation}` in result paths and comparisons. Renaming a file or changing a display title preserves that identity. Each entry can select a different definition with its own handlers.
+
+The `evaluation` reference and optional plan-owned `run` declaration stay outside the override fields. The entry supplies settings such as `title`, `stages` and handler options. The definition supplies the document kind and version. If an entry repeats `id`, `kind` or `version`, those values must agree with the plan key and definition. Objects merge recursively, omitted fields retain their defaults, and an array or scalar replaces the earlier value in full. Overriding `stages` therefore supplies the entire ordered list. The resulting configuration must contain a nonempty `title` and an ordered `stages` list. The file and other entries remain unchanged. Invocation parameters stay separate from this composition.
+
+**Example of two evaluations sharing a definition.** The following `evaluations/local.json` uses a benchmark-defined `settings` object.
+
+```json
+{
+  "version": 1,
+  "kind": "evaluation",
+  "settings": {"threads": 2, "sizes": [8, 16]},
+  "stages": [{"id": "measure", "use": "local_bench:measure"}]
+}
+```
+
+The corresponding `plans/sample.json` selects two configurations of that stage.
+
+```json
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "sample",
+  "experiment": "../experiment.json",
+  "evaluations": {
+    "small": {"evaluation": "../evaluations/local.json", "title": "Small"},
+    "large": {
+      "evaluation": "../evaluations/local.json",
+      "title": "Large",
+      "settings": {"sizes": [32]}
+    }
+  }
+}
+```
+
+`small` sees sizes `[8, 16]` and `large` sees `[32]`. Both see `threads: 2`. The default measurement directories are `evaluations/small/results/measure/` and `evaluations/large/results/measure/`. An additional configuration of this procedure needs only another plan entry. No copy of the definition or existing results is required.
 
 ### Trust and external effects
 
@@ -99,11 +144,11 @@ The stage invocation is `handler(ctx, **options)`. An artifact-producing handler
 
 `inputs`, `outputs`, and `entry` are optional naming conventions. An implementation may accept them in its options. The dispatcher does not require an inventory of files or an entry document.
 
-An evaluation stage also receives the following members. Its `use` and paths passed to `ctx.path(...)` resolve relative to the evaluation file, even when the generation and plan files live elsewhere.
+An evaluation stage also receives the following members. A `use` reference declared in the evaluation file and paths from that file passed to `ctx.path(...)` resolve relative to the evaluation file, even when the generation and plan files live elsewhere.
 
 | Evaluation context member | Meaning |
 | --- | --- |
-| `ctx.evaluation_config` | The selected evaluation document, including its `id`, `title`, ordered declarations and any handler-owned settings. |
+| `ctx.evaluation_config` | The resolved evaluation after composition, including the plan key as `id`, the effective `title`, ordered declarations and handler-owned settings. |
 | `ctx.results_dir` | The resolved results root for this evaluation. `ctx.output_dir` is the stage’s directory beneath it. |
 | `ctx.run_dir` | The resolved disposable plan workspace. A stage can create it if required. Resolving the path alone creates no run journal. |
 | `ctx.plan` | The resolved ordered plan with the selected evaluation declarations, plan path and shared generation workflow. |
@@ -139,7 +184,7 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 
 | Operation | Effect |
 | --- | --- |
-| `inspect --plan PLAN` | Lists selected evaluations, resolved run and result paths, stages and named report directories without invoking producers. A configured inspector can supply evaluation-specific coverage. Structural inspection includes the default comparison when configured. `--comparison FILE` selects a different comparison for inspection. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
+| `inspect --plan PLAN [--format json\|text]` | Resolves the plan without invoking producers. Structural inspection includes IDs, run and result paths, stages, named report directories and any default comparison. A configured inspector controls its own text presentation and may supply evaluation-specific coverage. `--comparison FILE` selects a different comparison for inspection. `--evaluation`, `--results-dir` and `--run-dir` resolve the same selection and paths as execution. |
 | `prepare --plan PLAN` | Runs generation in order. With an empty list it creates no stage artifacts. |
 | `execute --plan PLAN --evaluation ID` | Runs only the selected evaluation’s declared stages. The selector may be repeated. With no selector, all plan entries run. Preparation and reports are separate operations. The returned `evaluations` map identifies the dispatched stages and output paths. |
 | `execute --plan PLAN --through STAGE` | Runs the declared stages from the start through the named stage, inclusive. The ID must exist in every selected evaluation before dispatch begins. The result describes only the dispatched prefix. A prefix can include paid work if any included handler submits requests. |
@@ -149,13 +194,28 @@ The CLI form is `benchmark-workflow COMMAND --plan PLAN`. `PLAN` denotes a plan 
 | `report --plan PLAN --comparison FILE --report REPORT` | Selects a report declared by the comparison. Its `experiment` reference must resolve to the plan’s experiment file. |
 | `report --plan PLAN --report REPORT` | Selects a named report on the default comparison referenced by `plan.comparison`. |
 
-`execute` invokes each selected evaluation’s sequence. `--through` stops at the requested stage. Progress goes to standard error. The CLI result is JSON on standard output.
-
-An experiment may declare an `inspection` object with a `use` reference relative to the experiment. `inspect` passes the ordered plan, `evaluation_ids`, `execution_path`, `comparison_path` and `parameters` to that callable. The plan exposes resolved evaluation paths, generation configuration and document hashes. The inspector returns a JSON object with `files` and `evaluations`. Inspection makes no model requests. `--param` on `inspect` applies to plans with a configured inspector. Other plans use structural inspection.
+`execute` invokes each selected evaluation’s sequence. `--through` stops at the requested stage. Progress goes to standard error. `execute` writes its JSON result to standard output.
 
 `--stage` and `--comparison` are mutually exclusive. The named report selector resolves within one owner. A missing owner or report fails without invoking a producer. `--profile`, `--run`, `--evaluation` and `--with-summary` belong to the separate scored profile commands and cannot accompany `--report`. Successful named reporting returns the selected `report` ID and its resolved `output_dir`.
 
 Named reports are optional and independently runnable from saved data. They make no provider requests. The reporter chooses the layout and any supporting files. A named report such as `accuracy` has no implicit link to a per-model profile. A handler may interpret a `profile` option or accept its own fields directly. [BWF-021](requirements.md#bwf-021)
+
+### Inspection formats and handler contract
+
+`benchmark-workflow inspect --plan PLAN` resolves the selected entries without submitting requests or modifying their evidence. Both formats use the same selection, path overrides and applicable invocation parameters. An inspector must keep credentials out of either output. [BWF-026](requirements.md#bwf-026)
+
+| Format | Without `inspection.use` | With `inspection.use` |
+| --- | --- | --- |
+| `--format json` or omitted | Structured plan description with IDs, stages, resolved paths and available file hashes. | The inspector's JSON object including `files` and `evaluations`. Existing JSON callers retain the same interface. |
+| `--format text` | A readable description of selected IDs, stages and paths. Structural inspection makes no coverage claim. | The string returned by the inspector, written verbatim to standard output. The inspector can choose prose, a table or another text layout. |
+
+The optional `inspection.use` reference selects a callable relative to the experiment. The first argument is the resolved ordered plan, including evaluation settings and paths, generation configuration and document hashes. The keyword arguments `evaluation_ids`, `execution_path`, `comparison_path` and `parameters` carry the requested selection and invocation parameters. `--param` on `inspect` applies to plans with a configured inspector.
+
+A text-capable inspector receives `format="text"` for text output. The optional `inspection.options` object supplies handler-defined keyword options separately from the invocation parameters. The `format` keyword belongs to the CLI. The workflow defines no column names or common table shape. An example callable signature is `inspect(plan, *, evaluation_ids, execution_path, comparison_path, parameters, format="json", **options)`. The [arithmetic example](../../../../benchmarks/arithmetic/specification/product-spec.md#grid-inspection) illustrates one handler's options.
+
+Default and explicit JSON inspection without configured options use the original arguments. Existing JSON-only inspectors need no signature change for those calls. Structured consumers such as report handlers continue to receive data independently of the text presentation.
+
+`--output FILE` also saves the resolved JSON object in JSON mode or exactly the text written to standard output in text mode. Neither format may overwrite inspected inputs or point evidence. Inspectors register additional inputs with `plan.documents.file(owner, reference)` and can reserve optional evidence paths with `plan.documents.protect(path)`.
 
 <a id="example--one-grid-two-presentations"></a>
 
@@ -409,7 +469,7 @@ A **trial** is the evaluator’s unit of completion. A **repeat** requests anoth
 
 A frozen-prompt plan can set `sample_group` to an object containing `dimension` and `group`, the IDs of a frozen dimension and one of its nonempty groups. The group supplies the ordered prompt population for every evaluation. An absent selector means the whole manifest. Invalid selectors fail before submission. A comparison's `sample_ids` may narrow this population. Selection determines the targets, independent of which prompts have historical answers. It does not change measurement identity or delete evidence outside the selected population. `inspect` exposes `sample_ids`, `manifest_instances` and the selected `instances` count for a grouped plan. [BWF-010](requirements.md#bwf-010) · [BWF-013](requirements.md#bwf-013)
 
-A frozen-prompt plan entry accepts either an evaluation file reference or an object containing `evaluation` and `run`. `run.use` selects the evaluator. `run.options` passes its custom keyword arguments. In this adapter, a handler such as `evaluate(ctx, *, skip=None, **execution)` reads the frozen cohort through `ctx.input("samples.lock")`. The `skip` key in this example belongs to the [pilot evaluator](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py).
+In addition to the [evaluation overrides](#evaluation-references-and-overrides), a frozen-prompt object entry may carry a `run` declaration. `run.use` selects the evaluator for that entry. `run.options` passes its custom keyword arguments. In this adapter, a handler such as `evaluate(ctx, *, skip=None, **execution)` reads the frozen cohort through `ctx.input("samples.lock")`. The `skip` key in this example belongs to the [pilot evaluator](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py).
 
 The adapter supplies `crystal`, `agent`, `model`, `effort`, `overrides`, `repeats`, `concurrency`, `requests_per_minute`, `timeout`, `auth_mode`, `service_tier` and applicable preparation or job-selection controls. A handler can delegate to `recallbench.workflow_runtime.execute(ctx, point_results=points, **execution)`. Shared execution applies scheduling, submits the model requests and journals their evidence. The configured grader and scored export supply the rows consumed by incremental coverage. A handler consuming a different instance format can own these operations itself. [BWF-007](requirements.md#bwf-007) · [BWF-008](requirements.md#bwf-008)
 
@@ -421,7 +481,7 @@ The optional `PromptMeasurement` facility connects a rendered sample to the shar
 
 ### Command interface and measurement lifecycle
 
-For the shuffled grid panel, `inspect --plan PLAN` returns resolved conditions, targets and missing measurements. `--evaluation ID`, `--execution FILE` or `--comparison FILE` narrows inspection. Hosted submissions require access to the configured agent. The following parameters belong to that evaluator. Independent, replacement, retry, preparation and remaining modes are mutually exclusive.
+For the shuffled grid panel, `inspect --plan PLAN` returns resolved conditions, targets and missing measurements. The [grid inspector](../../../../benchmarks/arithmetic/specification/product-spec.md#grid-inspection) defines their text presentation. `--evaluation ID`, `--execution FILE` or `--comparison FILE` narrows inspection. Hosted submissions require access to the configured agent. The following parameters belong to that evaluator. Independent, replacement, retry, preparation and remaining modes are mutually exclusive.
 
 | Operation after `benchmark-workflow` | Selection and observable effect |
 | --- | --- |

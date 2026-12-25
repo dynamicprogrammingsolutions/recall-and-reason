@@ -1,20 +1,9 @@
 {
   "version": 1,
   "kind": "evaluation",
-  "id": "glm-5.4-high",
-  "title": "GLM 5.4 · high",
-  "conditions": {
-    "model": "glm-5.4",
-    "effort": "high"
-  },
   "runtime": {
-    "agent": "glm-zai",
-    "crystal": "../../crystal-zai.json",
-    "overrides": {
-      "model": "glm-5.4",
-      "reasoning_effort": "high",
-      "request_options__reasoning_effort": "high"
-    }
+    "crystal": "../crystal-zai.json",
+    "agent": "glm-zai"
   },
   "execution": {
     "repeats": 1,

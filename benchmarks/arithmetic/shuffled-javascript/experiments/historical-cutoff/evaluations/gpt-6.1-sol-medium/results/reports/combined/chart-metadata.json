@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "gpt-6.1-sol-medium",
       "condition_revisions": [
+        "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+        "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
         "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
       ],
       "model": "gpt-6.1-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 7,
+    "missing_points": 8,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "gpt-6.1-sol-medium",
       "condition_revisions": [
+        "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+        "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
         "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
       ],
       "model": "gpt-6.1-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

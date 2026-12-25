@@ -23,5 +23,55 @@
     },
     "measurement_revision": "57a67f18a6e5dbcc3b937a9dfb1cd92658fae0f3dd958ed40911cd5d892ec190",
     "endpoint_sha256": null
+  },
+  "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "653ab5839faa55d97e448916673b61a6aad237799483e208f0b25e096b7e8324"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.1-sol",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "afdbda226618b8df4eca5994312eb50d37942759382d350a53de377f3b349c84",
+    "measurement_revision": "57a67f18a6e5dbcc3b937a9dfb1cd92658fae0f3dd958ed40911cd5d892ec190",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
+  },
+  "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "bf86240d21e1453b67b8d95907f63789de33dca6c4b62b371cdcb779b6b428aa"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.1-sol",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "afdbda226618b8df4eca5994312eb50d37942759382d350a53de377f3b349c84",
+    "measurement_revision": "57a67f18a6e5dbcc3b937a9dfb1cd92658fae0f3dd958ed40911cd5d892ec190",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
   }
 }

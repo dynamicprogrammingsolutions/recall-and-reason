@@ -23,5 +23,55 @@
     },
     "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
     "endpoint_sha256": null
+  },
+  "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "653ab5839faa55d97e448916673b61a6aad237799483e208f0b25e096b7e8324"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.1-terra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "b2fa3249a66c26f10b0813b2a9c1be91419997344b70e39e3e8720b204f42253",
+    "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
+  },
+  "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "bf86240d21e1453b67b8d95907f63789de33dca6c4b62b371cdcb779b6b428aa"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.1-terra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "b2fa3249a66c26f10b0813b2a9c1be91419997344b70e39e3e8720b204f42253",
+    "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
   }
 }

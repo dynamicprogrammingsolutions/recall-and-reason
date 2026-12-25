@@ -1,10 +1,10 @@
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
@@ -32,7 +32,11 @@ class OrderedWorkflowCase(unittest.TestCase):
         self.recipe = self.root / "generation.json"
         self.outputs = self.root / "generation"
 
-    def cli(self, operation, *args, error=None):
+    def cli(self, operation, *args, error=None) -> dict:
+        stdout = self.cli_output(operation, *args, error=error)
+        return json.loads(stdout) if error is None else {}
+
+    def cli_output(self, operation, *args, error=None) -> str:
         run = subprocess.run(
             [
                 sys.executable,
@@ -50,9 +54,9 @@ class OrderedWorkflowCase(unittest.TestCase):
         if error is not None:
             self.assertNotEqual(run.returncode, 0)
             self.assertIn(error, run.stderr)
-            return
-        self.assertEqual(run.returncode, 0, run.stderr)
-        return json.loads(run.stdout)
+        else:
+            self.assertEqual(run.returncode, 0, run.stderr)
+        return run.stdout
 
 
 class GenerationWorkflowTests(OrderedWorkflowCase):

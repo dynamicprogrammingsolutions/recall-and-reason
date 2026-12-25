@@ -22,12 +22,15 @@
     "population": {
       "evaluation": "gpt-6.2-sol-xhigh",
       "condition_revisions": [
-        "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+        "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+        "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
       ],
       "model": "gpt-6.2-sol",
       "requested_effort": "xhigh",
       "observed_efforts": [],
-      "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +51,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 12,
+    "missing_points": 13,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +59,15 @@
     "population": {
       "evaluation": "gpt-6.2-sol-xhigh",
       "condition_revisions": [
-        "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+        "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+        "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+        "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
       ],
       "model": "gpt-6.2-sol",
       "requested_effort": "xhigh",
       "observed_efforts": [],
-      "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

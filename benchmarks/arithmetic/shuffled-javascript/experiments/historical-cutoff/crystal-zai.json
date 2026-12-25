@@ -11,7 +11,7 @@
   "providers": {
     "zai": {
       "provider": "reference_openai_compatible",
-      "base_url": "https://api.z.ai/api/paas/v4",
+      "base_url": "https://api.z.ai/api/coding/paas/v4",
       "api_key": "${env:ZAI_API_KEY}",
       "timeout": 900
     }

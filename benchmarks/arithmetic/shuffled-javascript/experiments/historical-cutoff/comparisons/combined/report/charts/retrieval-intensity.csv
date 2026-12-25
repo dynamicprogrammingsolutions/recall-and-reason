@@ -8,6 +8,7 @@ gpt-6-luna,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.61538461538
 gpt-6-luna,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,367.0,1
 gpt-6-luna,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,455.0,1
 gpt-6-luna,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Fail,0,1,0.0,,0
+gpt-6-luna,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,851.0,1
 gpt-6-luna,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,690.0,1
 gpt-6-luna,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Fail,0,1,0.0,,0
 gpt-6-luna,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Fail,0,1,0.0,,0
@@ -27,6 +28,17 @@ gpt-6-luna,s4-k2-n31--shuffled-compact-js,227.0,0.8983739837398373,203.930894308
 gpt-6-luna,s7-k2-n25--shuffled-compact-js,242.0,0.759375,183.76875,Fail,0,1,0.0,,0
 gpt-6-luna,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.51351351351352,Fail,0,1,0.0,,0
 gpt-6-luna,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Fail,0,1,0.0,,0
+gpt-6-luna,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Fail,0,1,0.0,,0
+gpt-6-luna,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
+gpt-6-luna,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
+gpt-6-luna,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-6-luna,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
+gpt-6-luna,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
+gpt-6-luna,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-6-luna,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
+gpt-6-luna,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
+gpt-6-luna,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
+gpt-6-luna,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
 gpt-5.6-luna,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,277.0,1
 gpt-5.6-luna,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,336.0,1
 gpt-5.6-luna,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,516.0,1
@@ -36,6 +48,7 @@ gpt-5.6-luna,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.615384615
 gpt-5.6-luna,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,516.0,1
 gpt-5.6-luna,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,728.0,1
 gpt-5.6-luna,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Fail,0,1,0.0,,0
+gpt-5.6-luna,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Fail,0,1,0.0,,0
 gpt-5.6-luna,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,1034.0,1
 gpt-5.6-luna,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Fail,0,1,0.0,,0
 gpt-5.6-luna,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Fail,0,1,0.0,,0
@@ -44,13 +57,38 @@ gpt-5.6-luna,s7-k2-n9--shuffled-compact-js,75.0,0.33695652173913043,25.271739130
 gpt-5.6-luna,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,0.9565217391304348,88.0,Fail,0,1,0.0,,0
 gpt-5.6-luna,s6-k2-n10--shuffled-compact-js,94.0,0.4716981132075472,44.339622641509436,Pass,1,1,1.0,2493.0,1
 gpt-5.6-luna,s4-k2-n16--shuffled-compact-js,107.0,0.7983870967741935,85.4274193548387,Fail,0,1,0.0,,0
+gpt-5.6-luna,s9-k1-n24--shuffled-compact-js,115.0,0.4715447154471545,54.22764227642276,Pass,1,1,1.0,3623.0,1
 gpt-5.6-luna,s8-k1-n24--shuffled-compact-js,120.0,0.5572519083969466,66.8702290076336,Fail,0,1,0.0,,0
 gpt-5.6-luna,s5-k1-n35--shuffled-compact-js,138.0,0.8606060606060606,118.76363636363637,Fail,0,1,0.0,,0
+gpt-5.6-luna,s4-k1-n56--shuffled-compact-js,164.0,0.9264705882352942,151.94117647058823,Fail,0,1,0.0,,0
+gpt-5.6-luna,s9-k1-n31--shuffled-compact-js,166.0,0.6111111111111112,101.44444444444446,Fail,0,1,0.0,,0
+gpt-5.6-luna,s8-k1-n40--shuffled-compact-js,193.0,0.7478991596638656,144.34453781512605,Fail,0,1,0.0,,0
+gpt-5.6-luna,s4-k1-n89--shuffled-compact-js,199.0,0.9545454545454546,189.95454545454547,Fail,0,1,0.0,,0
+gpt-5.6-luna,s4-k2-n31--shuffled-compact-js,227.0,0.8983739837398373,203.93089430894307,Fail,0,1,0.0,,0
+gpt-5.6-luna,s7-k2-n25--shuffled-compact-js,242.0,0.759375,183.76875,Fail,0,1,0.0,,0
+gpt-5.6-luna,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.51351351351352,Fail,0,1,0.0,,0
+gpt-5.6-luna,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-5.6-luna,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-5.6-luna,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
+gpt-5.6-luna,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
+gpt-5.6-terra,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,193.0,1
+gpt-5.6-terra,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,275.0,1
+gpt-5.6-terra,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,277.0,1
+gpt-5.6-terra,s3-k2-n3--shuffled-compact-js,18.0,0.16666666666666666,3.0,Pass,1,1,1.0,283.0,1
 gpt-5.6-terra,s6-k1-n6--shuffled-compact-js,22.0,0.13636363636363635,3.0,Pass,1,1,1.0,423.0,1
 gpt-5.6-terra,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.615384615384617,Pass,1,1,1.0,661.0,1
 gpt-5.6-terra,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,363.0,1
 gpt-5.6-terra,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,512.0,1
 gpt-5.6-terra,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,541.0,1
+gpt-5.6-terra,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,610.0,1
 gpt-5.6-terra,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Fail,0,1,0.0,,0
 gpt-5.6-terra,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Fail,0,1,0.0,,0
 gpt-5.6-terra,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Fail,0,1,0.0,,0
@@ -70,20 +108,27 @@ gpt-5.6-terra,s4-k2-n31--shuffled-compact-js,227.0,0.8983739837398373,203.930894
 gpt-5.6-terra,s7-k2-n25--shuffled-compact-js,242.0,0.759375,183.76875,Pass,1,1,1.0,5688.0,1
 gpt-5.6-terra,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.51351351351352,Fail,0,1,0.0,,0
 gpt-5.6-terra,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Fail,0,1,0.0,,0
-gpt-5.6-terra,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Unresolved,0,0,,,0
+gpt-5.6-terra,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-5.6-terra,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-5.6-terra,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-5.6-terra,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
+gpt-6.1-terra,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,80.0,1
+gpt-6.1-terra,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,97.0,1
+gpt-6.1-terra,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,142.0,1
+gpt-6.1-terra,s3-k2-n3--shuffled-compact-js,18.0,0.16666666666666666,3.0,Pass,1,1,1.0,149.0,1
 gpt-6.1-terra,s6-k1-n6--shuffled-compact-js,22.0,0.13636363636363635,3.0,Pass,1,1,1.0,90.0,1
 gpt-6.1-terra,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.615384615384617,Pass,1,1,1.0,152.0,1
 gpt-6.1-terra,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,169.0,1
 gpt-6.1-terra,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,192.0,1
 gpt-6.1-terra,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,190.0,1
+gpt-6.1-terra,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,327.0,1
 gpt-6.1-terra,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,347.0,1
 gpt-6.1-terra,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Fail,0,1,0.0,,0
 gpt-6.1-terra,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,750.0,1
@@ -105,6 +150,15 @@ gpt-6.1-terra,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.513513
 gpt-6.1-terra,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Pass,1,1,1.0,2875.0,1
 gpt-6.1-terra,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Fail,0,1,0.0,,0
 gpt-6.1-terra,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-6.1-terra,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-6.1-terra,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
+gpt-6.1-terra,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
 gpt-5.6-sol,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,156.0,1
 gpt-5.6-sol,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,265.0,1
 gpt-5.6-sol,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,368.0,1
@@ -114,6 +168,7 @@ gpt-5.6-sol,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.6153846153
 gpt-5.6-sol,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,385.0,1
 gpt-5.6-sol,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,551.0,1
 gpt-5.6-sol,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,433.0,1
+gpt-5.6-sol,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,610.0,1
 gpt-5.6-sol,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,653.0,1
 gpt-5.6-sol,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Pass,1,1,1.0,876.0,1
 gpt-5.6-sol,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,2343.0,1
@@ -137,8 +192,10 @@ gpt-5.6-sol,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.83
 gpt-5.6-sol,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-5.6-sol,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Pass,1,1,1.0,11912.0,1
 gpt-5.6-sol,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-5.6-sol,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-5.6-sol,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
@@ -151,6 +208,7 @@ gpt-6.1-sol,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.6153846153
 gpt-6.1-sol,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,205.0,1
 gpt-6.1-sol,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,223.0,1
 gpt-6.1-sol,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,200.0,1
+gpt-6.1-sol,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,314.0,1
 gpt-6.1-sol,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,336.0,1
 gpt-6.1-sol,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Pass,1,1,1.0,465.0,1
 gpt-6.1-sol,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,1026.0,1
@@ -174,8 +232,10 @@ gpt-6.1-sol,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.83
 gpt-6.1-sol,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Pass,1,1,1.0,4866.0,1
+gpt-6.1-sol,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Pass,1,1,1.0,11779.0,1
 gpt-6.1-sol,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Pass,1,1,1.0,5178.0,1
+gpt-6.1-sol,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-6.1-sol,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Pass,1,1,1.0,8257.0,1
@@ -188,6 +248,7 @@ gpt-6.2-sol · medium,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.
 gpt-6.2-sol · medium,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,104.0,1
 gpt-6.2-sol · medium,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,141.0,1
 gpt-6.2-sol · medium,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,121.0,1
+gpt-6.2-sol · medium,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,160.0,1
 gpt-6.2-sol · medium,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,317.0,1
 gpt-6.2-sol · medium,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,352.0,1
@@ -211,8 +272,10 @@ gpt-6.2-sol · medium,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.
 gpt-6.2-sol · medium,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-6.2-sol · medium,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-6.2-sol · medium,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-6.2-sol · medium,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
@@ -225,6 +288,7 @@ gpt-6.2-sol · xhigh,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.6
 gpt-6.2-sol · xhigh,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,366.0,1
 gpt-6.2-sol · xhigh,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,248.0,1
 gpt-6.2-sol · xhigh,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,333.0,1
+gpt-6.2-sol · xhigh,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,462.0,1
 gpt-6.2-sol · xhigh,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,644.0,1
 gpt-6.2-sol · xhigh,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Pass,1,1,1.0,970.0,1
 gpt-6.2-sol · xhigh,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,1511.0,1
@@ -248,8 +312,10 @@ gpt-6.2-sol · xhigh,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.7
 gpt-6.2-sol · xhigh,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-6.2-sol · xhigh,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-6.2-sol · xhigh,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Pass,1,1,1.0,24580.0,1
 gpt-6.2-sol · xhigh,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-6.2-sol · xhigh,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
@@ -533,3 +599,83 @@ gpt-6.2-astra,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212
 gpt-6.2-astra,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
 gpt-6.2-astra,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
 gpt-6.2-astra,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
+gpt-6.3-astra,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,48.0,1
+gpt-6.3-astra,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,42.0,1
+gpt-6.3-astra,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,68.0,1
+gpt-6.3-astra,s3-k2-n3--shuffled-compact-js,18.0,0.16666666666666666,3.0,Pass,1,1,1.0,69.0,1
+gpt-6.3-astra,s6-k1-n6--shuffled-compact-js,22.0,0.13636363636363635,3.0,Pass,1,1,1.0,89.0,1
+gpt-6.3-astra,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.615384615384617,Pass,1,1,1.0,124.0,1
+gpt-6.3-astra,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,82.0,1
+gpt-6.3-astra,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,97.0,1
+gpt-6.3-astra,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,94.0,1
+gpt-6.3-astra,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,128.0,1
+gpt-6.3-astra,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,190.0,1
+gpt-6.3-astra,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Pass,1,1,1.0,204.0,1
+gpt-6.3-astra,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,256.0,1
+gpt-6.3-astra,new-s4-k1-n22-69f631d7af551--shuffled-compact-js,70.0,0.7746478873239436,54.225352112676056,Fail,0,1,0.0,,0
+gpt-6.3-astra,s7-k2-n9--shuffled-compact-js,75.0,0.33695652173913043,25.27173913043478,Pass,1,1,1.0,249.0,1
+gpt-6.3-astra,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,0.9565217391304348,88.0,Pass,1,1,1.0,373.0,1
+gpt-6.3-astra,s6-k2-n10--shuffled-compact-js,94.0,0.4716981132075472,44.339622641509436,Pass,1,1,1.0,264.0,1
+gpt-6.3-astra,s4-k2-n16--shuffled-compact-js,107.0,0.7983870967741935,85.4274193548387,Pass,1,1,1.0,291.0,1
+gpt-6.3-astra,s9-k1-n24--shuffled-compact-js,115.0,0.4715447154471545,54.22764227642276,Pass,1,1,1.0,575.0,1
+gpt-6.3-astra,s8-k1-n24--shuffled-compact-js,120.0,0.5572519083969466,66.8702290076336,Pass,1,1,1.0,456.0,1
+gpt-6.3-astra,s5-k1-n35--shuffled-compact-js,138.0,0.8606060606060606,118.76363636363637,Pass,1,1,1.0,581.0,1
+gpt-6.3-astra,s4-k1-n56--shuffled-compact-js,164.0,0.9264705882352942,151.94117647058823,Pass,1,1,1.0,504.0,1
+gpt-6.3-astra,s9-k1-n31--shuffled-compact-js,166.0,0.6111111111111112,101.44444444444446,Pass,1,1,1.0,631.0,1
+gpt-6.3-astra,s8-k1-n40--shuffled-compact-js,193.0,0.7478991596638656,144.34453781512605,Fail,0,1,0.0,,0
+gpt-6.3-astra,s4-k1-n89--shuffled-compact-js,199.0,0.9545454545454546,189.95454545454547,Fail,0,1,0.0,,0
+gpt-6.3-astra,s4-k2-n31--shuffled-compact-js,227.0,0.8983739837398373,203.93089430894307,Fail,0,1,0.0,,0
+gpt-6.3-astra,s7-k2-n25--shuffled-compact-js,242.0,0.759375,183.76875,Fail,0,1,0.0,,0
+gpt-6.3-astra,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.51351351351352,Fail,0,1,0.0,,0
+gpt-6.3-astra,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Pass,1,1,1.0,776.0,1
+gpt-6.3-astra,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Fail,0,1,0.0,,0
+gpt-6.3-astra,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+gpt-6.3-astra,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Fail,0,1,0.0,,0
+gpt-6.3-astra,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0
+glm-5.4,s4-k1-n4--shuffled-compact-js,10.0,0.18181818181818182,1.8181818181818183,Pass,1,1,1.0,605.0,1
+glm-5.4,s3-k1-n5--shuffled-compact-js,11.0,0.3076923076923077,3.384615384615385,Pass,1,1,1.0,590.0,1
+glm-5.4,s4-k1-n7--shuffled-compact-js,17.0,0.4090909090909091,6.954545454545455,Pass,1,1,1.0,1166.0,1
+glm-5.4,s3-k2-n3--shuffled-compact-js,18.0,0.16666666666666666,3.0,Pass,1,1,1.0,559.0,1
+glm-5.4,s6-k1-n6--shuffled-compact-js,22.0,0.13636363636363635,3.0,Pass,1,1,1.0,1184.0,1
+glm-5.4,s4-k1-n12--shuffled-compact-js,27.0,0.6153846153846154,16.615384615384617,Pass,1,1,1.0,2168.0,1
+glm-5.4,s4-k2-n4--shuffled-compact-js,28.0,0.2857142857142857,8.0,Pass,1,1,1.0,876.0,1
+glm-5.4,s3-k2-n6--shuffled-compact-js,34.0,0.5833333333333334,19.833333333333336,Pass,1,1,1.0,1174.0,1
+glm-5.4,s5-k2-n5--shuffled-compact-js,35.0,0.21739130434782608,7.608695652173913,Pass,1,1,1.0,2112.0,1
+glm-5.4,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,0.3125,14.0625,Pass,1,1,1.0,2257.0,1
+glm-5.4,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,0.46,23.0,Pass,1,1,1.0,2539.0,1
+glm-5.4,s2-k1-n25--shuffled-compact-js,50.0,0.92,46.0,Pass,1,1,1.0,3429.0,1
+glm-5.4,s5-k2-n16--shuffled-compact-js,64.0,0.72,46.08,Pass,1,1,1.0,6669.0,1
+glm-5.4,new-s4-k1-n22-69f631d7af551--shuffled-compact-js,70.0,0.7746478873239436,54.225352112676056,Pass,1,1,1.0,3669.0,1
+glm-5.4,s7-k2-n9--shuffled-compact-js,75.0,0.33695652173913043,25.27173913043478,Pass,1,1,1.0,4300.0,1
+glm-5.4,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,0.9565217391304348,88.0,Pass,1,1,1.0,4098.0,1
+glm-5.4,s6-k2-n10--shuffled-compact-js,94.0,0.4716981132075472,44.339622641509436,Pass,1,1,1.0,4833.0,1
+glm-5.4,s4-k2-n16--shuffled-compact-js,107.0,0.7983870967741935,85.4274193548387,Pass,1,1,1.0,6363.0,1
+glm-5.4,s9-k1-n24--shuffled-compact-js,115.0,0.4715447154471545,54.22764227642276,Pass,1,1,1.0,6212.0,1
+glm-5.4,s8-k1-n24--shuffled-compact-js,120.0,0.5572519083969466,66.8702290076336,Pass,1,1,1.0,7226.0,1
+glm-5.4,s5-k1-n35--shuffled-compact-js,138.0,0.8606060606060606,118.76363636363637,Fail,0,1,0.0,,0
+glm-5.4,s4-k1-n56--shuffled-compact-js,164.0,0.9264705882352942,151.94117647058823,Pass,1,1,1.0,14895.0,1
+glm-5.4,s9-k1-n31--shuffled-compact-js,166.0,0.6111111111111112,101.44444444444446,Fail,0,1,0.0,,0
+glm-5.4,s8-k1-n40--shuffled-compact-js,193.0,0.7478991596638656,144.34453781512605,Fail,0,1,0.0,,0
+glm-5.4,s4-k1-n89--shuffled-compact-js,199.0,0.9545454545454546,189.95454545454547,Pass,1,1,1.0,34081.0,1
+glm-5.4,s4-k2-n31--shuffled-compact-js,227.0,0.8983739837398373,203.93089430894307,Pass,1,1,1.0,15100.0,1
+glm-5.4,s7-k2-n25--shuffled-compact-js,242.0,0.759375,183.76875,Fail,0,1,0.0,,0
+glm-5.4,s6-k2-n27--shuffled-compact-js,276.0,0.8243243243243243,227.51351351351352,Fail,0,1,0.0,,0
+glm-5.4,s5-k1-n64--shuffled-compact-js,282.0,0.9262820512820513,261.21153846153845,Pass,1,1,1.0,39720.0,1
+glm-5.4,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,0.745,210.835,Pass,1,1,1.0,41995.0,1
+glm-5.4,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,0.9298642533936652,344.9796380090498,Pass,1,1,1.0,23165.0,1
+glm-5.4,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,0.8561872909698997,330.4882943143813,Fail,0,1,0.0,,0
+glm-5.4,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,0.9421338155515371,374.96925858951175,Pass,1,1,1.0,40799.0,1
+glm-5.4,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,0.8607350096711799,369.25531914893617,Fail,0,1,0.0,,0
+glm-5.4,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,0.8964803312629399,395.3478260869565,Fail,0,1,0.0,,0
+glm-5.4,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,0.9210526315789473,472.5,Fail,0,1,0.0,,0
+glm-5.4,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,0.9212598425196851,594.2125984251969,Fail,0,1,0.0,,0
+glm-5.4,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,0.8830049261083743,575.7192118226601,Fail,0,1,0.0,,0
+glm-5.4,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,0.9644607843137255,694.4117647058823,Unresolved,0,0,,,0
+glm-5.4,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,0.94125,719.115,Fail,0,1,0.0,,0

@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "gpt-5.6-sol-medium",
       "condition_revisions": [
+        "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+        "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
         "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
       ],
       "model": "gpt-5.6-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 12,
+    "missing_points": 14,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "gpt-5.6-sol-medium",
       "condition_revisions": [
+        "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+        "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
         "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
       ],
       "model": "gpt-5.6-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

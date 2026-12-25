@@ -1,0 +1,72 @@
+[
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/open-formulas.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective work and open formulas",
+    "panel_dimension": null,
+    "interpretation": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-6.3-astra-medium",
+      "condition_revisions": [
+        "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+        "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+      ],
+      "model": "gpt-6.3-astra",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 40,
+      "repeats": 1
+    }
+  },
+  {
+    "chart": "reasoning-vs-effective",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "mean_correct_reasoning",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "charts/reasoning-vs-effective.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 17,
+    "title": "Reasoning on correct answers",
+    "panel_dimension": null,
+    "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+    "status": "current",
+    "population": {
+      "evaluation": "gpt-6.3-astra-medium",
+      "condition_revisions": [
+        "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+        "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+      ],
+      "model": "gpt-6.3-astra",
+      "requested_effort": "medium",
+      "observed_efforts": [],
+      "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+      "presentation": "shuffled-compact-js",
+      "scheduled": 40,
+      "repeats": 1
+    }
+  }
+]

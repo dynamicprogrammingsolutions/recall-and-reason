@@ -79,13 +79,28 @@
     "sol-chatgpt/gpt-6.2-sol-medium-chatgpt/gpt-6.2-sol/medium/s8-k1-n24--shuffled-compact-js",
     "sol-chatgpt/gpt-6.2-sol-medium-chatgpt/gpt-6.2-sol/medium/s8-k1-n40--shuffled-compact-js",
     "sol-chatgpt/gpt-6.2-sol-medium-chatgpt/gpt-6.2-sol/medium/s9-k1-n24--shuffled-compact-js",
-    "sol-chatgpt/gpt-6.2-sol-medium-chatgpt/gpt-6.2-sol/medium/s9-k1-n31--shuffled-compact-js"
+    "sol-chatgpt/gpt-6.2-sol-medium-chatgpt/gpt-6.2-sol/medium/s9-k1-n31--shuffled-compact-js",
+    "e3c103cdcc824494800f87749d441bed/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "e3c103cdcc824494800f87749d441bed/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "e3c103cdcc824494800f87749d441bed/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "6fb31a239aa34b4da50f3433147bbd4c/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "6fb31a239aa34b4da50f3433147bbd4c/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "6fb31a239aa34b4da50f3433147bbd4c/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "ae55e51c9e6f4bb08a5961af400e49af/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "ae55e51c9e6f4bb08a5961af400e49af/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "ae55e51c9e6f4bb08a5961af400e49af/gpt-6.2-sol-medium/gpt-6.2-sol/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
   ],
   "measurement_revision": "407f4e6ccd8a122abd27e1e0572e382b69b12757e46b57318f700e4ce0c70e66",
   "condition_revisions": [
-    "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+    "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+    "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+    "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+    "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
   ],
   "invocations": [
+    "6fb31a239aa34b4da50f3433147bbd4c",
+    "ae55e51c9e6f4bb08a5961af400e49af",
+    "e3c103cdcc824494800f87749d441bed",
     "sol-chatgpt"
   ],
   "report_stage": {
@@ -139,7 +154,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../../../plans/combined.json": "f1df5985bf2acc66b146fad671aef9b0dc6c5256a083467dd401801916c147ff",
+    "../../../../../plans/combined.json": "fee277714a957cd4e713dfe107636f9ca2f19d4975cc3b933d28c05bb9f04fc3",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
@@ -149,9 +164,9 @@
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../evaluation.json": "136426d90e1078452faec89ffd8b8ecad21ef3469d2c5efc1c7bacc81a452337",
-    "../../../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
-    "../../scores.json": "3bea84f0ac878c2e134e23a10982ed1a8f490ef95ea81bece344fdd4caab8792",
-    "../../conditions.json": "45a9e9016fc4d0f029dd6dfca85689802ff5199883d980baecbe55a06119f5ab"
+    "../../../../gpt.json": "13d19351ba55fd27b3520dcb0a47b0e861c0197a80a42fac4ed43e24d6222fd1",
+    "../../../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../scores.json": "914197127d7e87a9d4afe5a8c2f0e35abc2e2f5e9e8a2a7bbdb32ed6c4d7e856",
+    "../../conditions.json": "48b818b2719b9c044f2d29e3785cb9c97747edfdd03a35e1de0ead13ff617478"
   }
 }

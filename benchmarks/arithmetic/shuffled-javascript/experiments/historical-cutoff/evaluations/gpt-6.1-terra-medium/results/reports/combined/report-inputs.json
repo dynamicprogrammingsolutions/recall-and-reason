@@ -68,13 +68,45 @@
     "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s5-k1-n64--shuffled-compact-js",
     "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js",
     "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
-    "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+    "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n4--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n7--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+    "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n4--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n7--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
   ],
   "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
   "condition_revisions": [
+    "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+    "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
     "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
   ],
   "invocations": [
+    "54d57d9e17b24a49aacb1a535b5fe3bb",
+    "8821548e0d3f4d11be9b62d5871acb4e",
     "lower",
     "upper-1",
     "upper-2",
@@ -133,7 +165,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../../../plans/combined.json": "f1df5985bf2acc66b146fad671aef9b0dc6c5256a083467dd401801916c147ff",
+    "../../../../../plans/combined.json": "fee277714a957cd4e713dfe107636f9ca2f19d4975cc3b933d28c05bb9f04fc3",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
@@ -143,9 +175,9 @@
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../evaluation.json": "ceda5402b77580264659f585e684239a23a127d7f8290161d6db998bd9d560da",
-    "../../../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
-    "../../scores.json": "9509398d382b86dce6bf33438ae89e95c905380ab1369ffcb10a516bd60992f6",
-    "../../conditions.json": "6a543dd1527a2633a94f3cf1e2c1d4c057d5759e490e2192396fda8b13c3d731"
+    "../../../../gpt.json": "13d19351ba55fd27b3520dcb0a47b0e861c0197a80a42fac4ed43e24d6222fd1",
+    "../../../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../scores.json": "546cd5dad5a2ea941ee2ced08b8b295e464a5ab452b8d748208a7b0907bca605",
+    "../../conditions.json": "1d2f706ba65f6d64eb6fd56762d1bed531e05071baa1fe6d0319754ad2532a8e"
   }
 }

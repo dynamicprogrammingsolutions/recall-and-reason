@@ -79,13 +79,28 @@
     "sol-xhigh/gpt-6.2-sol-xhigh-standard/gpt-6.2-sol/xhigh/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
     "sol-xhigh/gpt-6.2-sol-xhigh-standard/gpt-6.2-sol/xhigh/new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "sol-xhigh/gpt-6.2-sol-xhigh-standard/gpt-6.2-sol/xhigh/s3-k2-n3--shuffled-compact-js",
-    "sol-xhigh/gpt-6.2-sol-xhigh-standard/gpt-6.2-sol/xhigh/s4-k2-n4--shuffled-compact-js"
+    "sol-xhigh/gpt-6.2-sol-xhigh-standard/gpt-6.2-sol/xhigh/s4-k2-n4--shuffled-compact-js",
+    "637b6560d48c444a988bf1d353cd8816/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "637b6560d48c444a988bf1d353cd8816/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "637b6560d48c444a988bf1d353cd8816/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "843aa6d61b1b4e85b2c6f2748cc87718/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "843aa6d61b1b4e85b2c6f2748cc87718/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "843aa6d61b1b4e85b2c6f2748cc87718/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "777b622b3f1b419b97b481eb5b840642/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "777b622b3f1b419b97b481eb5b840642/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "777b622b3f1b419b97b481eb5b840642/gpt-6.2-sol-xhigh/gpt-6.2-sol/xhigh/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
   ],
   "measurement_revision": "9876bec5b6a710545684f43971b15eb9ee2e194d740e40efa7ebbb3011a38ccd",
   "condition_revisions": [
-    "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+    "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+    "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+    "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+    "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
   ],
   "invocations": [
+    "637b6560d48c444a988bf1d353cd8816",
+    "777b622b3f1b419b97b481eb5b840642",
+    "843aa6d61b1b4e85b2c6f2748cc87718",
     "sol-xhigh"
   ],
   "report_stage": {
@@ -139,7 +154,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../../../plans/combined.json": "f1df5985bf2acc66b146fad671aef9b0dc6c5256a083467dd401801916c147ff",
+    "../../../../../plans/combined.json": "fee277714a957cd4e713dfe107636f9ca2f19d4975cc3b933d28c05bb9f04fc3",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
@@ -149,9 +164,9 @@
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../evaluation.json": "be3de391e17b87ded489b485ba4106daefabec08f5f534b89754af380b12f49a",
-    "../../../../../crystal.json": "5e146cf842ced7016f4451dc78b11daf9aba12094892d3caa270413062f191bd",
-    "../../scores.json": "417000999ef8eb73151b6c86466a3cd44d6ecc1fa794b41ee5c18786da5e10bd",
-    "../../conditions.json": "4efbe64de4234647720ed0523cfd6741a01056ec0f629dcaca27e3d58d1430b1"
+    "../../../../gpt.json": "13d19351ba55fd27b3520dcb0a47b0e861c0197a80a42fac4ed43e24d6222fd1",
+    "../../../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../scores.json": "285db2bde2ccbccdad94bb2cad107ddb2d67aa3f3cd78b4b8a769167f29db2b3",
+    "../../conditions.json": "9b6b4915107bfeb8d7974637b2de25b3538a305dd8afac455bc302e30072a0d6"
   }
 }

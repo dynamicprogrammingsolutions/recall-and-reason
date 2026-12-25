@@ -101,7 +101,7 @@ Each dot uses one prompt with a correct answer and recorded reasoning usage. The
 - [Instance and grouping recipe](../../../../../extended/generation.json)
 - [Report profile](../../../../../reports/extended-model.json)
 - [Crystal Lattice configuration](../../../../../crystal.json)
-- [Evaluation settings](../../../evaluation.json)
+- [Evaluation settings](../../../../gpt.json)
 - [Attempts and recorded usage](../../scores.json)
 - [Runtime and scorer revisions](../../conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)

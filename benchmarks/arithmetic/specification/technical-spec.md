@@ -70,9 +70,19 @@ independent Node.js execution checks the executable JavaScript presentations.
 
 The shared grid grader is `gridbench.sweep:grade`. Persist its correctness and status separately, so a response that parses successfully but has the wrong values retains its answered status. Handle transport and routing failures before tuple parsing. Keep tests for equal and unequal tuples, arity, abstention and malformed responses at the grading boundary. The public [answer grammar and examples](product-spec.md#score-an-answer) define accepted input.
 
+## Grid request settings and inspection
+
+The [shared resolver](../../../docs/development/specifications/benchmark-workflow/technical-spec.md#evaluation-resolution-and-identity) supplies a configuration for each plan key. `gridbench.panel` consumes it through the same grid resolution path for inspection, scheduling, recovery, merge and scored reporting. Resolve `runtime.crystal`, including an inline override, from the referenced definition’s directory. Resolve a command-line file from the working directory. Apply the invocation's file and agent selections independently to each selected entry. Preserve the resolved execution controls separately from agent settings. [AGB-010](requirements.md#agb-010)
+
+Build the request overrides from `conditions.model`, `conditions.effort`, the selected agent's provider configuration and explicit `runtime.overrides`. Use the grid's existing consistency checks for explicit model, effort and tool settings. For the reference OpenAI-compatible provider used by the Z.ai configuration, include the flat `request_options__reasoning_effort` override so the request-options plugin places `reasoning_effort` in the provider payload. Bind this translation to the relevant provider settings in the grid implementation. Shared composition and CLI parsing never infer a provider from a plan key, model name or agent label.
+
+Compute the grid measurement revision and execution provenance from the effective settings used for submission. Equivalent explicit and derived overrides yield the same requested measurement. Preserve original stored revisions, IDs and observed route evidence. Binding an evaluation to a different definition file can change its source provenance without requiring a second answer. An interrupted submission still requires its original request binding.
+
+`gridbench.panel:inspect` resolves the selected evaluation and its requested slots once. The structured result supplies the data for the [text view](product-spec.md#grid-inspection). Count remaining slots after eligibility and supersession, then subtract that count from the requested slot count for `scored`. Do not sum attempt counts or use the number of unique prompts when repeats exceed one. The renderer restricts rows to the selected IDs and projects the requested columns in order. Derive prospective authentication and service tier only from available declared settings. Exclude credentials, arbitrary override values and raw provider configuration. Rendering requires no SDK session or model request. [AGB-011](requirements.md#agb-011)
+
 ## Grid measurement identity and execution provenance
 
-The [grid evaluator](product-spec.md#agent-selection-and-measurement-reuse) resolves the selected Crystal Lattice file and agent before deciding which repeats to submit. It delegates agent and plugin resolution to Crystal Lattice. Reusable scheduling, journaling and scoring code receives the evaluator’s selected work. Model, effort, instruction and route semantics stay in the grid implementation. No shared preset registry, identity schema or new handler type is required.
+The [grid evaluator](product-spec.md#agent-selection-and-measurement-reuse) delegates runtime agent and plugin resolution to Crystal Lattice for submission. Reusable scheduling, journaling and scoring code receives the evaluator’s selected work. Model, effort, instruction and route semantics stay in the grid implementation. No shared preset registry, identity schema or new handler type is required.
 
 | Identity | Use in the grid evaluator |
 | --- | --- |

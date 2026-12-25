@@ -101,9 +101,74 @@ The four-prompt experiment uses ordered generation and evaluation stages. The fo
 
 For the shipped `plans/luna-terra.json`, `benchmark-workflow execute --plan PLAN --evaluation gpt-6-luna-medium --remaining` fills missing measurements for that evaluation. `--param new_run=true` collects independent observations. Durable attempts accumulate in `evaluations/<id>/results/scores.json`, with corresponding revisions in `conditions.json`. Raw journals belong to `runs/<plan-id>/`. `benchmark-workflow report --plan PLAN --with-summary` reads saved evidence offline and writes `evaluations/<id>/results/report/report.md` and `comparisons/luna-terra/report/report.md`. Prerequisites for this example are Python 3.10+ and the `plots` extra, with the configured provider and credentials additionally required for hosted submissions. [Generation configuration](../shuffled-javascript/experiments/structure-pilot/generation.json) · [Pilot instructions and reports](../shuffled-javascript/experiments/structure-pilot/README.md) · [Shared post-run layout](../../../docs/development/specifications/benchmark-workflow/product-spec.md#files-after-execution)
 
+## Shared grid evaluations
+
+The shuffled panel uses the [workflow's evaluation reference rules](../../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-references-and-overrides). The plan key identifies one model and effort pairing in this study. `title` labels the report. The grid handler reads `conditions.model` and `conditions.effort` from the resolved configuration. Both can come from the file or the entry. A contributor can add another supported pairing by adding one entry to the plan. [AGB-010](requirements.md#agb-010)
+
+### Example of a mixed-provider plan
+
+These three entries illustrate the `evaluations` mapping in `plans/combined.json`. The full plan also contains the other selected models. The two Sol entries share a definition and keep separate results.
+
+```json
+{
+  "gpt-6.2-sol-medium": {
+    "evaluation": "../evaluations/gpt.json",
+    "title": "GPT-6.2 Sol · medium",
+    "runtime": {"agent": "api-standard-reason"},
+    "conditions": {"model": "gpt-6.2-sol"}
+  },
+  "gpt-6.2-sol-xhigh": {
+    "evaluation": "../evaluations/gpt.json",
+    "title": "GPT-6.2 Sol · xhigh",
+    "runtime": {"agent": "api-standard-reason"},
+    "conditions": {"model": "gpt-6.2-sol", "effort": "xhigh"}
+  },
+  "glm-5.4-high": {
+    "evaluation": "../evaluations/glm.json",
+    "title": "GLM 5.4 · high",
+    "conditions": {"model": "glm-5.4", "effort": "high"}
+  }
+}
+```
+
+The [shared GPT definition](../shuffled-javascript/experiments/historical-cutoff/evaluations/gpt.json) supplies the default effort, [OpenAI agent](../shuffled-javascript/experiments/historical-cutoff/crystal.json), scheduling and handlers.
+
+```json
+{
+  "version": 1,
+  "kind": "evaluation",
+  "conditions": {"effort": "medium"},
+  "runtime": {"crystal": "../crystal.json", "agent": "api-flex-reason"},
+  "execution": {
+    "repeats": 1, "concurrency": 10, "requests_per_minute": 60, "timeout_seconds": 900
+  },
+  "stages": [{"id": "evaluate", "use": "gridbench.panel:evaluate"}],
+  "merge": {"use": "gridbench.panel:merge"}
+}
+```
+
+The [shared GLM definition](../shuffled-javascript/experiments/historical-cutoff/evaluations/glm.json) selects the [Z.ai agent](../shuffled-javascript/experiments/historical-cutoff/crystal-zai.json) and independent scheduling. Its effort comes from the entry.
+
+```json
+{
+  "version": 1,
+  "kind": "evaluation",
+  "runtime": {"crystal": "../crystal-zai.json", "agent": "glm-zai"},
+  "execution": {
+    "repeats": 1, "concurrency": 3, "requests_per_minute": 30, "timeout_seconds": 900
+  },
+  "stages": [{"id": "evaluate", "use": "gridbench.panel:evaluate"}],
+  "merge": {"use": "gridbench.panel:merge"}
+}
+```
+
+The grid handler supplies the requested model and effort to Crystal Lattice. For the OpenAI agents these become `model` and `reasoning_effort`. The Z.ai request-options plugin also receives `request_options__reasoning_effort` with the same effort. An author need not repeat these values in `runtime.overrides`. Existing matching declarations and additional supported overrides remain effective. Tool and web access stay disabled.
+
+An entry can override just `runtime.agent` or `execution.concurrency` and inherit the file, repeat target, pacing and timeout. The configured limits apply within each evaluation. The panel processes selected evaluations in order. A different agent alone leaves the execution limits unchanged.
+
 ## Agent selection and measurement reuse
 
-For grid evaluations the configured defaults are `runtime.crystal`, `runtime.agent` and `runtime.overrides`. An edited Crystal Lattice file can define several agents. The grid evaluator interprets two [invocation parameters](../../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-parameters) independently. `crystal` selects a configuration file and `agent` selects an agent in the resulting file. Each supplied value replaces only its corresponding default for this invocation. Evaluation overrides and the tool-free constraints still apply. Crystal Lattice resolves the agent and its plugins. The selected file must declare the chosen agent. An invocation override applies to every selected evaluation. Different evaluations may use different agents, files and provider plugins within a single plan. Provider-specific options must request the effort identified by the evaluation.
+Grid evaluations use the resolved `runtime.crystal`, `runtime.agent` and optional `runtime.overrides`. An edited Crystal Lattice file can define several agents. The grid evaluator interprets two [invocation parameters](../../../docs/development/specifications/benchmark-workflow/product-spec.md#evaluation-parameters) independently. `crystal` selects a configuration file and `agent` selects an agent in the resulting file. Each supplied value replaces only its corresponding default for this invocation. Evaluation overrides and the tool-free constraints still apply. Crystal Lattice resolves the agent and its plugins. The selected file must declare the chosen agent. An invocation override applies to every selected evaluation. Different evaluations may use different agents, files and provider plugins within a single plan. Provider-specific options must request the effort identified by the evaluation.
 
 | Example invocation | Selection |
 | --- | --- |
@@ -118,6 +183,33 @@ For grid evaluations the configured defaults are `runtime.crystal`, `runtime.age
 **Controlled runs.** A separate empty results directory isolates measurements collected with a selected agent. The optional `expected_auth_mode` and `expected_service_tier` check newly submitted requests when explicitly configured. The supplied evaluations leave these unset. The choice of agent or tier imposes no filter on earlier answers.
 
 **Reports.** Standalone and comparison reports disclose differing endpoints, authentication methods and service tiers among selected observations and distinguish requested settings, recorded settings and unknown values. A saved ChatGPT result retains its original provenance even when it satisfies an API caller’s request. A requested effort does not establish provider-confirmed effort. Pinned comparisons retain their original selection. [AGB-008](requirements.md#agb-008) · [AGB-009](requirements.md#agb-009)
+
+## Grid inspection
+
+The experiment can select `gridbench.panel:inspect` through the [inspection contract](../../../docs/development/specifications/benchmark-workflow/product-spec.md#inspection-formats-and-handler-contract). The grid handler owns the table and its column names. This example fragment of the experiment configuration selects the columns in display order. [AGB-011](requirements.md#agb-011)
+
+```json
+{
+  "inspection": {
+    "use": "gridbench.panel:inspect",
+    "options": {
+      "columns": [
+        "title", "model", "effort", "agent", "auth_mode", "service_tier",
+        "concurrency", "requests_per_minute", "repeats", "scored", "remaining"
+      ]
+    }
+  }
+}
+```
+
+`benchmark-workflow inspect --plan PLAN --format text` shows one row per selected evaluation. The grid table describes the settings for new requests after entry overrides and applicable invocation parameters. Its coverage uses the same eligibility rules as `execute --remaining`. The default JSON view and explicit `--format json` retain the structured detail, including `target_measurements` and the `missing_measurements` list of prompt IDs and repeat numbers. The JSON fields `configured_auth_mode` and `configured_service_tier` describe prospective routing. Column selection affects only text. The default table starts with the evaluation ID and omits the title and timeout.
+
+| Grid columns | Meaning |
+| --- | --- |
+| `id`, `title`, `model`, `effort` | Evaluation ID, display title, provider model ID and requested effort. |
+| `agent`, `auth_mode`, `service_tier` | Selected agent and the authentication method and tier identifiable from configuration, including Standard or Flex where specified. An unavailable value remains unknown. These fields describe intended execution. Recorded observations retain the actual route and any gaps in provider evidence. |
+| `concurrency`, `requests_per_minute`, `timeout_seconds`, `repeats` | Maximum simultaneous requests, request-start rate, timeout and target repeats per selected prompt. |
+| `scored`, `remaining` | Distinct requested repeats covered by an eligible graded answer and those still open. A wrong answer covers its repeat. Duplicate observations cover it once. A failed submission alone leaves it open. Omitted prompts have no requested repeats. |
 
 ## Metrics and interpretation
 
@@ -229,7 +321,9 @@ The `cutoff` comparison selects the original invocation IDs and verifies the rec
 
 ### Balanced comparison and historical conditions
 
-The [combined selection](../shuffled-javascript/experiments/historical-cutoff/plans/combined.json) gives all included model and effort combinations the same ordered set of balanced prompts. The [medium selection](../shuffled-javascript/experiments/historical-cutoff/plans/medium.json) selects one medium evaluation per included GPT model. Shared evaluations reference the same files and stores. The combined plan can include additional models and efforts. Its unpinned comparison follows the evaluation mapping, including entries without scores. Each supports selected execution followed by `report --with-summary`. The [seven-model selection](../shuffled-javascript/experiments/historical-cutoff/plans/balanced-medium.json) retains the original corrected panel. Route-specific reruns use a separate results root.
+The [combined selection](../shuffled-javascript/experiments/historical-cutoff/plans/combined.json) gives all included model and effort combinations the same ordered set of balanced prompts. For this plan, `benchmark-workflow execute --plan PLAN --remaining` uses the shared Flex agent for eligible GPT entries and the Z.ai agent for GLM. The plan selects the Standard API agent for both GPT-6.2 Sol efforts, GPT-6.2 Astra and GPT-6.3 Astra through `runtime.agent` on each entry. No global agent override is needed. A completed compatible ChatGPT or Flex answer still covers its repeat. `benchmark-workflow report --plan PLAN --with-summary` includes new entries in the unpinned comparison and preserves the earlier observations. [AGB-010](requirements.md#agb-010)
+
+The [medium selection](../shuffled-javascript/experiments/historical-cutoff/plans/medium.json) selects one medium evaluation per included GPT model. Shared evaluation IDs reuse compatible grades from the same stores even when their plans use different definitions. An entry without scores appears with open coverage in the combined report. Each supports selected execution followed by `report --with-summary`. The [seven-model selection](../shuffled-javascript/experiments/historical-cutoff/plans/balanced-medium.json) retains the original corrected panel. Route-specific reruns use a separate results root.
 
 The extended revision preserves the original 77-prompt control and adds a union, a balanced panel, a Sol population and a shared-source intersection. The pinned historical views preserve their original observations across later runs. The shared-prompt view reports all coverage cells and limits its charts to complete request series. `columns` in a summary band table limits the number of evaluation columns displayed together. [Historical coverage](requirements.md#agb-006)
 

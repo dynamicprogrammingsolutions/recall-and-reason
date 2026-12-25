@@ -1,0 +1,52 @@
+{
+  "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "bf86240d21e1453b67b8d95907f63789de33dca6c4b62b371cdcb779b6b428aa"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.3-astra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "1c8dc1c5e76ce29465f14073c33f24a01f156ca5aac93a8059d6d78824772335",
+    "measurement_revision": "ca4682408d635572559ce4051a1c40fcb1ebdd7b25aca65205611ee8eade8549",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
+  },
+  "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba": {
+    "agent": "api-standard-reason",
+    "crystal": {
+      "sha256": "d19632dbfa8af694b18aa20fa75fd7f99cd7481c01fd2e0c9a4190867293fc1d"
+    },
+    "overrides": {
+      "reasoning_effort": "medium",
+      "model": "gpt-6.3-astra",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "1c8dc1c5e76ce29465f14073c33f24a01f156ca5aac93a8059d6d78824772335",
+    "measurement_revision": "ca4682408d635572559ce4051a1c40fcb1ebdd7b25aca65205611ee8eade8549",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

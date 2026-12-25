@@ -26,6 +26,7 @@
     "openai-flex": {
       "provider": "openai_responses",
       "auth_mode": "api",
+      "api_key": "${env:OPENAI_API_KEY}",
       "system_message_as_instructions": true,
       "strip_leading_system_or_developer_message": true,
       "enable_web_search": false,
@@ -40,6 +41,7 @@
     "openai-standard": {
       "provider": "openai_responses",
       "auth_mode": "api",
+      "api_key": "${env:OPENAI_API_KEY}",
       "system_message_as_instructions": true,
       "strip_leading_system_or_developer_message": true,
       "enable_web_search": false,

@@ -17,6 +17,17 @@ grid and recall examples to qualify the workflow for later historical migration.
   reports independent of later stages, without mandatory per-file declarations.
 - [x] A caller can pass invocation parameters to evaluation handlers. The
   generic workflow assigns no plugin-specific meaning to their keys.
+- [x] Each plan entry explicitly references an evaluation definition. Entries
+  can share a definition or use different ones and override settings independently.
+  Adding a model or effort using an existing definition requires only a plan
+  entry. Evaluation IDs, results and report selections remain independent.
+- [x] Contributors can inspect resolved settings as JSON or readable text before
+  submitting work. A benchmark can choose its own text presentation without
+  exposing model, provider or table concepts to the generic CLI.
+- [x] One `execute --remaining` on the combined arithmetic plan can fill the
+  GPT gaps through Standard API and the GLM gaps through Z.ai using the configured
+  agents. The grid inspection shows the effective settings and remaining work
+  per evaluation. Earlier compatible answers retain their original provenance.
 - [x] Grid contributors can edit or select a Crystal Lattice configuration
   and change agents while retaining evaluation overrides. Equivalent scores
   count across endpoints, authentication methods and tiers by default.
@@ -124,6 +135,12 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Scope and open design questions
 
+The user agreed to [explicit shared definitions and handler-owned inspection](#shared-evaluation-definitions-and-text-inspection)
+including Option A for text. This revision records the next implementation
+checkpoint. The earlier checkpoints retain their approvals and evidence.
+The user approved implementation of this checkpoint, including the relative
+path and text output decisions.
+
 The user approved the simplified [agent selection and reuse decisions](#agent-selection-and-reuse-decisions).
 Commit `6d38a90` preserves the intermediate layout, the historical scores and
 the prior proposal. Reconcile against this baseline before later migrations.
@@ -199,7 +216,7 @@ The original records remain in place. The first migrated experiment is
 alongside the small `structure-pilot/`. Keep the original mixed trees in place
 until copied private evidence and public exports reconcile. For each experiment
 retain `experiment.json`, `generation.json`, prepared inputs, frozen memberships,
-`plans/`, `evaluations/<id>/evaluation.json`, credential-free runtime definitions,
+`plans/`, explicitly referenced evaluation files, credential-free runtime definitions,
 `evaluations/<id>/results/`, `comparisons/` and standalone instructions. Store
 raw copies under ignored `runs/` by source identity. Preserve the originals in
 an ignored archive, with checksums and a mapping back to their relative paths.
@@ -311,15 +328,30 @@ At `6d38a90` the frozen adapter compared complete execution revisions before
 the selected evaluator ran. Seven pairs of evaluation IDs differed by route.
 The extra API definitions held no independent measurements.
 
-For the 40-prompt panel, the [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
-contains 496 distinct scored medium repeats across 14 models, comprising
+Before GLM was added, the 40-prompt [combined plan](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
+contained 496 distinct scored medium repeats across 14 models, comprising
 280 API and 216 ChatGPT observations. The latter have requested medium effort
 without confirmation of effective effort. The configured system messages
-and scorer hashes agree across those sources. If all meet the final rules,
-a route-independent medium selection would have 64 open repeats out of 560.
+and scorer hashes agree across those sources. Using all compatible
+medium scores left 64 open repeats out of 560.
 The original API-only definition had 280 open repeats. The combined plan
-also includes 37 scored xhigh repeats and has 67 open repeats out of 600.
+also included 37 scored xhigh repeats and had 67 open repeats out of 600.
 No coverage figure authorizes purchases.
+
+### Combined plan baseline for shared definitions
+
+At `4e3f09f`, [combined.json](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json)
+selects 16 evaluations of 40 prompts. Of 640 repeats, 533 are scored and 107
+are open. The 64 open medium GPT repeats default to ChatGPT, three xhigh GPT
+repeats to Standard API and 40 GLM repeats to Z.ai. One global `agent` override
+also affects GLM. Its configuration does not declare the OpenAI agent.
+These counts describe the saved fixture. Recheck coverage if the data changes.
+
+[OrderedPlan.resolve](../../recallbench/workflow_evaluation.py) currently requires
+an evaluation file ID matching its plan key. [Documents](../../recallbench/workflow_documents.py)
+requires IDs for all versioned documents. Some entries also carry a plan-owned
+`run` selection. [Inspection](../../recallbench/workflow_plan.py) returns JSON
+and already dispatches to an optional experiment `inspection.use` handler.
 
 ### Verified current workflow
 
@@ -362,10 +394,11 @@ No coverage figure authorizes purchases.
 ## Execution plan
 Status: Approved
 
-The revised scope covers agent selection and measurement reuse, the one-time
-conversion of maintained grid plans and the verification of their existing
-measurements and reports. Continue to hold hosted requests, publication,
-source retirement and later historical studies for separate review.
+The next checkpoint applies the agreed design to shared evaluation definitions,
+text inspection and the combined arithmetic plan before later migrations.
+Earlier approved work on agent selection and measurement reuse has already
+run. Hosted requests, publication,
+source retirement and later historical studies remain subject to separate review.
 
 ### Design and ownership
 
@@ -416,11 +449,78 @@ no preset file, registry, hierarchy or dedicated runtime selector.
 The evaluator must decide which previous answers qualify before scheduling.
 Separate the identity of a requested repeat from the execution revision and
 the identity of each attempt. Reuse shared storage, locking, recovery and
-scoring facilities. Preserve the existing default matcher for consumers that
-have not adopted grid equivalence. Carry the grid decision through inspection,
+scoring facilities. Preserve the matching behavior of other evaluators.
+Carry the grid decision through inspection,
 remaining work, merge and both report types. A reporter reads the selected
 observations and owns disclosure. It must not infer the original route from
 the currently selected agent.
+
+### Shared evaluation definitions and text inspection
+
+**Configuration.** Keep the plan's `evaluations` mapping. Every object entry
+names its `evaluation` file relative to the plan. A shared file can omit `id`
+and supply common settings, ordered stages and merge behavior. Supply a title
+in the file or entry. For example, the following entries belong in the same
+mapping and illustrate two different definitions.
+
+```json
+{
+  "gpt-6.2-sol-medium": {
+    "evaluation": "../evaluations/gpt.json",
+    "title": "GPT-6.2 Sol · medium",
+    "conditions": {"model": "gpt-6.2-sol"}
+  },
+  "gpt-6.2-sol-xhigh": {
+    "evaluation": "../evaluations/gpt.json",
+    "title": "GPT-6.2 Sol · xhigh",
+    "conditions": {"model": "gpt-6.2-sol", "effort": "xhigh"}
+  },
+  "glm-5.4-high": {
+    "evaluation": "../evaluations/glm.json",
+    "title": "GLM 5.4 · high",
+    "conditions": {"model": "glm-5.4", "effort": "high"}
+  }
+}
+```
+
+**Resolution.** Resolve one independent configuration per key before stage
+validation. Recursively merge object fields over the referenced definition.
+Arrays and scalar values replace earlier values. Keep `evaluation` and the
+existing plan-level `run` selection separate from evaluation settings. The
+mapping key supplies the resolved ID and drives selection and output paths.
+Preserve existing string references and matching-ID checks for standalone
+files. Keep validation of other document kinds intact. Resolve paths in the
+composed settings relative to the referenced evaluation definition, including
+inline overrides. Keep invocation parameters separate for
+handlers to interpret after composition.
+
+Pass the same resolved settings to inspection, execution, recovery, merge,
+standalone reports and comparisons. Track both the plan and the referenced
+file as inputs so a later edit cannot relabel a saved request. Keep the
+existing `evaluations/<id>/results/` stores and pinned selections. A new
+sibling entry must leave compatible scores reusable.
+
+**Grid behavior.** Use a shared GPT definition with medium effort and
+`api-standard-reason` as defaults, and a GLM definition with `glm-zai` and
+its own pacing. Keep the credential-free agent and provider files separate
+from the evaluation settings. Individual entries may override agent, effort,
+execution settings or other handler options. Declare model and effort once.
+The grid implementation translates them into the effective Crystal Lattice
+request, including the Z.ai request-options effort setting. Preserve explicit
+custom overrides and tool restrictions. Apply the same effective request
+settings to compatibility and provenance. Keep the current measurement rules.
+
+**Inspection, Option A.** Support `inspect --format json` and `inspect --format text`.
+JSON remains the default for existing callers. The CLI passes
+the requested format to the existing optional inspector and prints its text
+verbatim. Internal consumers continue to receive structured inspection data.
+With no custom inspector, structural text describes IDs, stages and paths.
+The grid inspector owns the table, its column options and coverage calculations.
+Show the selected evaluations, model, effort, agent, configured authentication
+and tier where available, concurrency, request rate, repeats, scored and open
+work after overrides. Distinguish intended settings from observed history.
+Other inspectors may return arbitrary text. A reusable formatting helper is
+optional. No common table schema or additional mandatory hook is required.
 
 ### Execution order and review checkpoints
 
@@ -525,6 +625,10 @@ the currently selected agent.
    exports. Reconcile prompt/key identities, outcomes, repeats/retries, usage,
    costs, exclusions, and incomplete provenance. Keep original IDs or verified
    mappings. Review reconciliation before retiring any duplicate working copy.
+
+   **Before batch 3**, demonstrate shared definitions on a small plan, review
+   resolved settings in both formats, then convert the combined panel and
+   verify the end-to-end workflow against `4e3f09f`.
 5. **Regenerate and review historical reports.** Use final configs to generate
    per-model reports and the cross-model shuffled comparison, plus focused and
    follow-up views in their proper experiments. Preserve ordered evidence as
@@ -554,6 +658,22 @@ facts and decisions emerge. A material change requires review before dependent
 work; independent approved work can continue.
 
 ### Implementation decisions and open questions
+
+#### Shared definition and inspection decisions
+
+- Use an explicit reference per entry. Shared files supply defaults. Defer
+  plan-wide defaults and a separate collection of reusable model lists. This
+  keeps each plan's membership visible and can repeat entries across plans.
+- Use handler-produced text. `inspection.options` may configure the grid's
+  columns. The framework assigns no semantics to these options. Keep the
+  existing JSON inspection and structural inspection usable without grid code.
+- Set Standard API as the combined GPT default and use Z.ai through its own
+  definition. An invocation-wide agent override still affects every selected
+  entry. The one-command path needs no override or routing registry.
+- Resolve inline evaluation paths from the referenced evaluation file. With
+  `--format text`, `--output FILE` stores exactly the text sent to stdout.
+  Preserve current JSON output and input protection. Review any change to other plans'
+  defaults or historical selection checksums before migrating them.
 
 #### Agent selection and reuse decisions
 
@@ -635,6 +755,13 @@ work; independent approved work can continue.
   synthesize reasoning/costs or repeated attempts for inferred points.
 
 ### Documentation
+
+Update both living specifications and their requirement evidence with this
+checkpoint. Show the reference and merge rules, JSON compatibility and the
+optional text contract in the workflow and author guides. In the combined
+experiment README, show how to read effective settings, add an entry, override
+one setting, execute the entire mixed-provider plan and find the reports.
+Keep grid fields and provider-specific mappings in the arithmetic documentation.
 
 After implementation and verification, document `--param` and its handler
 context in the workflow and contributor guides. Put agent selection, grid
@@ -756,6 +883,16 @@ must work as a reader's first entry point; shared installation details can be li
 - [x] Reconcile eligible legacy and new observations through inspection, merge
   and reports. Verify route disclosure and the unchanged pinned views.
 - [x] Verify and document the contributor workflow before later migrations.
+- [x] Specify shared references, resolved identity and the optional text
+  response. Confirm path resolution and text output with the user.
+- [x] Implement composition and show a small plan with two entries sharing a
+  file and a third using a different one. Verify independent settings and paths.
+- [x] Add JSON and text selection to inspection and demonstrate both structural
+  text and the grid-owned table with invocation overrides.
+- [x] Convert the combined panel, derive effective request overrides in the grid
+  handler and verify one-command execution offline. Rebuild and compare reports.
+- [x] Update instructions and living specification evidence. Compare the resolved
+  configuration and reports against the committed baseline.
 - [ ] Migrate and reconcile the scaling studies and
   earlier grid presentations (batches 3 and 4). Include source-to-report comparisons.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
@@ -763,6 +900,33 @@ must work as a reader's first entry point; shared installation details can be li
 - [ ] Publish approved artifacts, verify a clean checkout, and update indexes and evidence.
 
 ### Requirement verification
+
+- **Shared definitions.** Exercise the example through public plan commands.
+  Check inherited defaults, nested overrides, whole-list replacement, independent
+  sibling settings, stage and merge dispatch, and distinct result directories.
+  Add a model or effort by editing only the plan. Verify the extra work, the
+  unchanged previous scores and automatic inclusion in the unpinned summary.
+  Recheck existing standalone files, plan-owned omissions and pinned reports.
+- **Inspection.** Compare default and explicit JSON with the resolved plan.
+  Check `--format text` on a structural plan, a custom inspector producing
+  free-form text without model fields, and a grid plan with selected IDs,
+  column options and agent overrides. Verify agreement with scheduled work,
+  no credential disclosure, no provider submissions and no changes to evidence.
+- **Combined API run.** In an isolated checkout, direct both SDK providers to
+  loopback fixtures, block external calls and run these commands from its root. Check the actual SDK requests
+  against the frozen prompts and selected effort. At the baseline expect 67
+  Standard API and 40 Z.ai requests, zero ChatGPT requests and zero additional
+  calls on the second pass after successful grading. Compare all 16 individual
+  reports, the summary, original observation IDs, routes and pinned views.
+  Check inspection and report rebuilding offline without the private journals.
+
+  ```bash
+  plan=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json
+  benchmark-workflow inspect --plan "$plan" --format text
+  benchmark-workflow execute --plan "$plan" --remaining
+  benchmark-workflow execute --plan "$plan" --remaining
+  benchmark-workflow report --plan "$plan" --with-summary
+  ```
 
 - **[BWF-024](../../docs/development/specifications/benchmark-workflow/requirements.md#bwf-024)**
   Exercise `execute` with multiple JSON values and a local evaluation whose
@@ -1357,3 +1521,43 @@ The source check verified 1,307 report input hashes. The CLI examples and
 handler contracts are in the [workflow guide](../../docs/benchmark-workflow.md#pass-evaluation-parameters)
 and [authoring guide](../../docs/development/creating-benchmarks.md#accept-per-invocation-values).
 Review the new comparison and the existing recall studies before batch 3.
+
+### Shared evaluation definitions and inspection
+
+The shared resolver composes per-entry settings before validating stages.
+`tests/test_shared_evaluations.py` exercises two entries referencing one file
+and a standalone third entry. The CLI resolved inline paths from the definition,
+replaced stage arrays, preserved nested defaults and exercised distinct actual
+stage, report and merge outputs. Standalone ID checks still apply.
+
+Structural and custom inspection checks passed through the CLI, including
+byte-for-byte text output, legacy JSON signatures, protected files and a
+non-tabular inspector. Grid inspection retained the same 16 measurement
+revisions, selected attempts and 107 open repeats as `4e3f09f`.
+
+A temporary experiment copy pointed the real SDK's two provider plugins to
+loopback HTTP fixtures with dummy credentials, external connections blocked
+and accelerated pacing. The first combined `execute --remaining` sent 67
+Standard API requests and 40 Z.ai requests. All prompts and requested efforts
+matched the expected open repeats. A second execution submitted zero. Removing
+that copy's journals still allowed all 16 reports and the summary to rebuild.
+These synthetic answers test dispatch and recovery and stay outside the study.
+
+The combined panel uses [two shared definitions](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json).
+GPT entries default to Standard API with concurrency 10 and a 900-second timeout.
+GLM uses Z.ai with concurrency 3. Other plans preserve their original routes and
+standalone definitions. Only the now-unreferenced GLM definition was replaced.
+The [standalone instructions](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#add-a-model-or-effort)
+cover adding a model or effort in the plan alone.
+
+An isolated offline rebuild checked 164 files for the 16 evaluations and
+combined summary, plus 80 files for the cutoff, historical and matched views.
+Against `4e3f09f`, only the combined definition links and input digests changed.
+All recorded answers, prior routes, numerical data and charts were preserved.
+No live provider access, later migration or publication was part of this checkpoint.
+
+The full offline suite passed 177 tests. Ruff and Pyright passed on the nine
+changed Python files. In an isolated copy the README’s one-entry example added
+40 open repeats and a seventeenth report without editing a definition or
+comparison. The author guide’s custom inspector returned its own free-form
+text. Review of the new panel and existing studies remains with the user.

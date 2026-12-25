@@ -26,6 +26,7 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
@@ -38,12 +39,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -51,12 +54,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -64,12 +69,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -77,12 +84,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -90,12 +99,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -103,12 +114,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -116,12 +129,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -129,12 +145,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -230,13 +249,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -270,6 +305,7 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
@@ -282,12 +318,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -295,12 +333,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -308,12 +348,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -321,12 +363,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -334,12 +378,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -347,12 +393,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -360,12 +408,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -373,12 +424,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -474,13 +528,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -514,6 +584,7 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
@@ -526,12 +597,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -539,12 +612,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -552,12 +627,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -565,12 +642,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -578,12 +657,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -591,12 +672,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -604,12 +687,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -617,12 +703,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -718,13 +807,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -758,6 +863,7 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
@@ -770,12 +876,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -783,12 +891,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -796,12 +906,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -809,12 +921,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -822,12 +936,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -835,12 +951,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -848,12 +966,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -861,12 +982,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -962,13 +1086,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1002,6 +1142,7 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
@@ -1014,12 +1155,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1027,12 +1170,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1040,12 +1185,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1053,12 +1200,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1066,12 +1215,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1079,12 +1230,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1092,12 +1245,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1105,12 +1261,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1206,13 +1365,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1246,10 +1421,11 @@
       "gpt-6-sol",
       "gpt-6-astra",
       "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "glm-5.4"
     ],
     "marker": "circle",
-    "missing_points": 196,
+    "missing_points": 274,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -1258,12 +1434,14 @@
       "gpt-6-luna": {
         "evaluation": "gpt-6-luna-medium",
         "condition_revisions": [
-          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2"
+          "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+          "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+          "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
         ],
         "model": "gpt-6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (28). Agent codex-reason. Effective effort unavailable for 28/28 attempts.",
+        "routes": "chatgpt / default (28), unknown authentication / unknown tier (12), api / flex (12). Agents api-flex-reason, codex-reason. Effective effort unavailable for 52/52 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1271,12 +1449,14 @@
       "gpt-5.6-luna": {
         "evaluation": "gpt-5.6-luna-medium",
         "condition_revisions": [
-          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5"
+          "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+          "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+          "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
         ],
         "model": "gpt-5.6-luna",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (19). Agent codex-reason. Effective effort unavailable for 19/19 attempts.",
+        "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1284,12 +1464,14 @@
       "gpt-5.6-terra": {
         "evaluation": "gpt-5.6-terra-medium",
         "condition_revisions": [
-          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8"
+          "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+          "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+          "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
         ],
         "model": "gpt-5.6-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (32), unknown authentication / unknown tier (1). Agent codex-reason. Effective effort unavailable for 33/33 attempts.",
+        "routes": "chatgpt / default (32), unknown authentication / unknown tier (9), api / flex (8). Agents api-flex-reason, codex-reason. Effective effort unavailable for 49/49 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1297,12 +1479,14 @@
       "gpt-6.1-terra": {
         "evaluation": "gpt-6.1-terra-medium",
         "condition_revisions": [
+          "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+          "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
           "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
         ],
         "model": "gpt-6.1-terra",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (26). Agent codex-reason. Effective effort unavailable for 26/26 attempts.",
+        "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1310,12 +1494,14 @@
       "gpt-5.6-sol": {
         "evaluation": "gpt-5.6-sol-medium",
         "condition_revisions": [
+          "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+          "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
           "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
         ],
         "model": "gpt-5.6-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1323,12 +1509,14 @@
       "gpt-6.1-sol": {
         "evaluation": "gpt-6.1-sol-medium",
         "condition_revisions": [
+          "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+          "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
           "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
         ],
         "model": "gpt-6.1-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (3), api / flex (3). Agents api-flex-reason, codex-reason. Effective effort unavailable for 43/43 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1336,12 +1524,15 @@
       "gpt-6.2-sol · medium": {
         "evaluation": "gpt-6.2-sol-medium",
         "condition_revisions": [
-          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+          "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+          "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+          "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+          "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "medium",
         "observed_efforts": [],
-        "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1349,12 +1540,15 @@
       "gpt-6.2-sol · xhigh": {
         "evaluation": "gpt-6.2-sol-xhigh",
         "condition_revisions": [
-          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8"
+          "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+          "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+          "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+          "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
         ],
         "model": "gpt-6.2-sol",
         "requested_effort": "xhigh",
         "observed_efforts": [],
-        "routes": "api / default (37). Agent api-standard-reason. Effective effort unavailable for 37/37 attempts.",
+        "routes": "api / default (40), unknown authentication / unknown tier (6). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 46/46 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
@@ -1450,13 +1644,29 @@
         "scheduled": 40,
         "repeats": 1
       },
+      "gpt-6.3-astra": {
+        "evaluation": "gpt-6.3-astra-medium",
+        "condition_revisions": [
+          "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+          "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+        ],
+        "model": "gpt-6.3-astra",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": "unknown authentication / unknown tier (40), api / default (40). Agents api-flex-reason, api-standard-reason. Effective effort unavailable for 80/80 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
       "glm-5.4": {
         "evaluation": "glm-5.4-high",
-        "condition_revisions": [],
+        "condition_revisions": [
+          "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+        ],
         "model": "glm-5.4",
         "requested_effort": "high",
         "observed_efforts": [],
-        "routes": null,
+        "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1

@@ -8,6 +8,7 @@ All prompts,s4-k1-n12--shuffled-compact-js,27.0,3.871794871794872,104.5384615384
 All prompts,s4-k2-n4--shuffled-compact-js,28.0,2.0,56.0,Pass,1,1,1.0,366.0,1
 All prompts,s3-k2-n6--shuffled-compact-js,34.0,2.6666666666666665,90.66666666666666,Pass,1,1,1.0,248.0,1
 All prompts,s5-k2-n5--shuffled-compact-js,35.0,2.391304347826087,83.69565217391305,Pass,1,1,1.0,333.0,1
+All prompts,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,2.2083333333333335,99.375,Pass,1,1,1.0,462.0,1
 All prompts,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,2.6,130.0,Pass,1,1,1.0,644.0,1
 All prompts,s2-k1-n25--shuffled-compact-js,50.0,9.18,459.0,Pass,1,1,1.0,970.0,1
 All prompts,s5-k2-n16--shuffled-compact-js,64.0,3.986666666666667,255.14666666666668,Pass,1,1,1.0,1511.0,1
@@ -31,8 +32,10 @@ All prompts,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,4.805,1359.8
 All prompts,high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js,371.0,17.29638009049774,6416.957013574661,Fail,0,1,0.0,,0
 All prompts,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,9.225752508361204,3561.1404682274247,Fail,0,1,0.0,,0
 All prompts,high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js,398.0,13.01627486437613,5180.4773960217,Fail,0,1,0.0,,0
+All prompts,balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js,429.0,9.711798839458414,4166.36170212766,Fail,0,1,0.0,,0
 All prompts,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,9.246376811594203,4077.6521739130435,Fail,0,1,0.0,,0
 All prompts,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,10.155263157894737,5209.65,Fail,0,1,0.0,,0
+All prompts,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,11.377952755905511,7338.779527559054,Pass,1,1,1.0,24580.0,1
 All prompts,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,7.825123152709359,5101.980295566503,Fail,0,1,0.0,,0
 All prompts,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,23.475490196078432,16902.352941176472,Fail,0,1,0.0,,0
 All prompts,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,16.06,12269.839999999998,Fail,0,1,0.0,,0

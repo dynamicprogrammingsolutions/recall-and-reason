@@ -74,7 +74,7 @@ The empty list means no transformation is needed. The evaluation receives the do
 }
 ```
 
-The plan key must match the evaluation's `id`. A plan uses explicit membership. A new file has no effect until it is referenced. A local `use` such as `labels.py:grade` is resolved from the declaring file. An installed module can use `package.module:grade`. Both execute ordinary Python with the caller's permissions. Review configurations and handlers before running them.
+For a standalone file reference, the plan key must match the evaluation’s `id`. A plan uses explicit membership. A new file has no effect until it is referenced. A local `use` such as `labels.py:grade` is resolved from the declaring file. An installed module can use `package.module:grade`. Both execute ordinary Python with the caller's permissions. Review configurations and handlers before running them.
 
 ### Write a stage and a report
 
@@ -177,7 +177,7 @@ benchmark-workflow report --plan plan.json --report summary --output preview
 
 ## Choose where work belongs
 
-Return to the repository root for the remaining examples. All walkthrough commands below run offline. `inspect` reads ordered declarations without importing their handlers. Keep the distinction between *inspecting* a path and *validating* the data at that path. The selected handler knows which artifacts must agree.
+Return to the repository root for the remaining examples. All walkthrough commands below run offline. Structural inspection reads ordered declarations without importing their handlers. An experiment can also run its own inspection code. Keep the distinction between *inspecting* a path and *validating* the data at that path. The selected handler knows which artifacts must agree.
 
 | Decision | Configuration or code | Working example |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ Return to the repository root for the remaining examples. All walkthrough comman
 
 | Expression | Meaning |
 | --- | --- |
-| `ctx.path("file.json")` | Resolve from the document declaring the handler. A copied config with relative references needs the same relative layout or edited paths. |
+| `ctx.path("file.json")` | An evaluation resolves paths from its referenced definition, including inline overrides. Generation and comparisons use their own files. |
 | `ctx.experiment_dir` | Experiment root. A shared file can live under `ctx.experiment_dir / "results"` by convention. |
 | `ctx.generation_config` | Original generation document, including the author’s own parameters. |
 | `ctx.output_dir` | Writable directory for the current stage or report. |
@@ -245,6 +245,29 @@ benchmark-workflow execute --plan "$plan" --remaining --results-dir 'scratch/pai
 
 On an empty destination, `scratch/pairs/local-pair/trial/trials.json` now contains one complete pair. The [handler](../../examples/ordered-pair/pair.py) reads the recipe directly, constructs each request at the time of the call and checkpoints its real local byte counts. If only one call survives, the shared in-memory cache is gone. The next invocation retains that evidence and restarts the pair. Increase `options.repeats` in a copy to add a pair. This works because the recipe identity excludes the target count. The local measurements say nothing about a hosted cache.
 
+## Share an evaluation definition
+
+For entries that differ in only a few settings, put the common settings and ordered stages in a file with `version: 1` and `kind: "evaluation"`. Omit its `id` and use an object for each plan entry. Each object supplies an `evaluation` path relative to the plan. The key supplies the ID. The resolved `title` can come from either place.
+
+The [combined panel](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json) demonstrates the pattern. Two entries can reference the same [GPT definition](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/evaluations/gpt.json), while another selects a different procedure. Entries share defaults and keep their own result directories.
+
+Nested objects merge recursively. Arrays and scalars replace earlier values. In particular, an inline `stages` list replaces the entire sequence. A plan-owned `run` stays relative to the plan. The `evaluation` locator and `run` stay outside the composed settings. Read `ctx.evaluation_config` in your stage, report and merge handlers. Reopening `ctx.config` would read only the source file and miss the overrides.
+
+## Provide a text inspection
+
+Without `inspection.use`, the CLI can show the structure of the plan in JSON or text. For a custom view, put a callable reference in the experiment, for example `"inspection": {"use": "labels.py:inspect", "options": {"label": "Graders"}}`. The options become keyword arguments. This inspector works with the label example above.
+
+```python
+def inspect(plan, *, evaluation_ids, execution_path, comparison_path,
+            parameters, format="json", label="Evaluations"):
+    if format == "text":
+        keys = evaluation_ids or plan.evaluations
+        return label + " — " + ", ".join(keys) + "\n"
+    return plan.description()
+```
+
+`benchmark-workflow inspect --plan plan.json --format text` prints the returned string verbatim. `--output FILE` saves the same text. JSON calls retain the original keyword arguments and need no `format` parameter. Return structured data with `files` and `evaluations` for JSON consumers. Keep inspection offline and free of credentials. Use `plan.documents.file(owner, reference)` for additional inputs or `plan.documents.protect(path)` for optional evidence so that `--output` cannot overwrite them. The [grid inspector](../../gridbench/inspection.py) illustrates a configurable table.
+
 ## Accept per-invocation values
 
 `execute --param 'device="cpu"' --param 'threads=8'` makes `ctx.parameters` available to each selected evaluation stage. It contains a string and an integer here. With no parameters the mapping is empty. Stage `options` still arrive as keyword arguments. Decide in the handler which keys to accept, how to apply defaults, and which changes invalidate completed work. Validate inputs before making requests. Keep private values out of report data and CLI output.
@@ -287,7 +310,7 @@ benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium \
 
 The output is `scratch/accuracy-preview/gpt-6-luna-medium/report.md`. Change the visible label in the copied profile, rebuild, and compare the underlying `tables.csv` and source scores. The measured values must stay the same. With a custom profile, resolve local `use` paths from the copy. A named report on an ordered stage instead gets its options from that stage’s `reports` list.
 
-To add a model, copy the evaluation directory’s configuration files to a new ID, leaving measurements and journals behind. Set the ID, title, model, effort, agent and overrides consistently. Reference the new `evaluation.json` in `plan.evaluations`. Run `inspect` before submitting work. In a copy of the four-prompt pilot, adding the existing Sol evaluation to the Luna/Terra plan gives four open Sol repeats while both original evaluations stay complete. A comparison with pinned `runs` also needs an explicit entry for the new evaluation. An empty selection `[]` shows it with zero measured coverage. The [standalone Sol preview](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#read-or-rebuild-the-model-reports) shows how the chart handles missing measurements.
+For a [shared definition](#share-an-evaluation-definition), add the model and effort under a new ID in the plan. For a standalone evaluation, copy only the configuration files and set the matching ID, title, model, effort, agent and overrides. Run `inspect` before submitting work. In a copy of the four-prompt pilot, adding the existing Sol evaluation to the Luna/Terra plan gives four open Sol repeats while both original evaluations stay complete. A comparison with pinned `runs` also needs an explicit entry for the new evaluation. An empty selection `[]` shows it with zero measured coverage. The [standalone Sol preview](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#read-or-rebuild-the-model-reports) shows how the chart handles missing measurements.
 
 The [skip example](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#skip-individual-prompts) uses handler-defined metadata and plan options. A saved assumed pass or fail contributes to the combined result only when no measured grade takes precedence. It generates no usage or repeat observations. Preserve unknown and unresolved outcomes when changing the display.
 

@@ -21,11 +21,13 @@
     "status": "current",
     "population": {
       "evaluation": "glm-5.4-high",
-      "condition_revisions": [],
+      "condition_revisions": [
+        "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+      ],
       "model": "glm-5.4",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": null,
+      "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -46,18 +48,20 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 0,
+    "missing_points": 13,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
     "status": "current",
     "population": {
       "evaluation": "glm-5.4-high",
-      "condition_revisions": [],
+      "condition_revisions": [
+        "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+      ],
       "model": "glm-5.4",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": null,
+      "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

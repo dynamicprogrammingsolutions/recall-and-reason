@@ -22,12 +22,15 @@
     "population": {
       "evaluation": "gpt-6.2-sol-medium",
       "condition_revisions": [
-        "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+        "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+        "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
       ],
       "model": "gpt-6.2-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +51,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 21,
+    "missing_points": 23,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +59,15 @@
     "population": {
       "evaluation": "gpt-6.2-sol-medium",
       "condition_revisions": [
-        "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf"
+        "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+        "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+        "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
       ],
       "model": "gpt-6.2-sol",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (37). Agent codex-reason. Effective effort unavailable for 37/37 attempts.",
+      "routes": "chatgpt / default (37), unknown authentication / unknown tier (6), api / default (3). Agents api-flex-reason, api-standard-reason, codex-reason. Effective effort unavailable for 46/46 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
