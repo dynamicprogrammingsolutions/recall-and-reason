@@ -377,6 +377,59 @@ def _resolve_panel(
     }
 
 
+def _execution_ledger(
+    root: Path, entry: dict, samples: dict, files: dict, plan_path: Path, *, fresh: bool
+) -> dict:
+    """Bind a batch to this evaluation, retaining the original source revisions."""
+    state = root / "execution.json"
+    previous = read_json(state) if state.exists() else {}
+    pending = bool(previous) and (root / previous["id"] / "pending.json").exists()
+    plan_sha = files[str(plan_path)]
+    source_sha = files[entry.get("run_owner", entry["config"])]
+    binding = {
+        "crystal": files[entry["runtime"]["crystal"]],
+        "condition": entry["condition_revision"],
+        "samples": samples,
+        "execution": entry["execution"],
+        "points": entry["point_results"],
+    }
+    # A custom run can change how a request is made independently of the
+    # classifications it returns. Keep its options and implementation bound.
+    inputs = score_digest(
+        {
+            **binding,
+            "sample_order": list(samples),
+            "run": entry.get("run_stage"),
+            "implementation": entry.get("run_sha256"),
+        }
+    )
+    current = {
+        "inputs": inputs,
+        "plan_sha256": plan_sha,
+        "source_sha256": source_sha,
+    }
+    if previous and "plan_sha256" not in previous:
+        # Older ledgers included the entire plan in their only fingerprint.
+        # Upgrade only after verifying that original binding in full.
+        if previous["inputs"] == score_digest({"plan": plan_sha, **binding}):
+            previous = {"id": previous["id"], **current}
+            json_write(state, previous)
+    if pending:
+        if previous["inputs"] != inputs or "source_sha256" not in previous:
+            raise ValueError(
+                f"Pending trial has different inputs for {entry['id']}. "
+                "Resume it with its original evaluation settings and frozen inputs."
+            )
+        return previous
+    # A subsequent batch gets its own current provenance after a source edit.
+    if not fresh and all(previous.get(k) == v for k, v in current.items()):
+        return previous
+    ledger = {"id": uuid4().hex, **current}
+    root.mkdir(parents=True, exist_ok=True)
+    json_write(state, ledger)
+    return ledger
+
+
 def evaluate(ctx):
     """One ordered stage owns coverage, journal recovery and scored export."""
 
@@ -437,31 +490,14 @@ def evaluate(ctx):
         grader = ctx.workflow.experiment["scoring"]["grader"]
         if grader.rpartition(":")[0].endswith(".py"):
             grader = entry["grader_path"] + ":" + grader.rpartition(":")[2]
-        # Changing a route permits reuse of completed scores, never relabeling
-        # an interrupted invocation whose requests still need exporting.
-        inputs = score_digest(
-            {
-                "plan": resolved["files"][str(ctx.plan.path)],
-                "crystal": resolved["files"][entry["runtime"]["crystal"]],
-                "condition": entry["condition_revision"],
-                "samples": samples,
-                "execution": entry["execution"],
-                "points": entry["point_results"],
-            }
+        ledger = _execution_ledger(
+            root,
+            entry,
+            samples,
+            resolved["files"],
+            ctx.plan.path,
+            fresh=bool(force or replace),
         )
-        state = root / "execution.json"
-        previous = read_json(state) if state.exists() else {}
-        pending = previous and (root / previous["id"] / "pending.json").exists()
-        if pending and previous["inputs"] != inputs:
-            raise ValueError(
-                "Pending trial has different inputs. Resume it with its original configuration."
-            )
-        if pending or (previous.get("inputs") == inputs and not force and not replace):
-            ledger = previous
-        else:
-            ledger = {"id": uuid4().hex, "inputs": inputs}
-            root.mkdir(parents=True, exist_ok=True)
-            json_write(state, ledger)
         entry["provenance"] = lambda: provenance(
             entry["condition"], Path(entry["grader_path"])
         )

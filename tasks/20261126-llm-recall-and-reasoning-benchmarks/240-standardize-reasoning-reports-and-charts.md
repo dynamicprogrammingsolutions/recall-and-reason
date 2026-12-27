@@ -25,9 +25,14 @@ grid and recall examples to qualify the workflow for later historical migration.
   submitting work. A benchmark can choose its own text presentation without
   exposing model, provider or table concepts to the generic CLI.
 - [x] One `execute --remaining` on the combined arithmetic plan can fill the
-  GPT gaps through Standard API and the GLM gaps through Z.ai using the configured
-  agents. The grid inspection shows the effective settings and remaining work
+  GPT gaps through the configured Flex and Standard API agents and the GLM
+  gaps through Z.ai. The grid inspection shows the effective settings and remaining work
   per evaluation. Earlier compatible answers retain their original provenance.
+- [ ] Grid authors can identify model and effort from effective agent settings
+  through [condition paths](../../benchmarks/arithmetic/specification/product-spec.md#grid-condition-paths),
+  including agent defaults and plugin-specific overrides. Adding a provider
+  requires no grid request translation. Equivalent measurements retain their
+  coverage, original observations and provenance.
 - [x] Grid contributors can edit or select a Crystal Lattice configuration
   and change agents while retaining evaluation overrides. Equivalent scores
   count across endpoints, authentication methods and tiers by default.
@@ -135,11 +140,11 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Scope and open design questions
 
-The user agreed to [explicit shared definitions and handler-owned inspection](#shared-evaluation-definitions-and-text-inspection)
-including Option A for text. This revision records the next implementation
-checkpoint. The earlier checkpoints retain their approvals and evidence.
-The user approved implementation of this checkpoint, including the relative
-path and text output decisions.
+The next change is [grid condition resolution](#grid-condition-resolution).
+The user requested one implementation task, one review and one commit.
+This draft records the design for review. Implementation awaits authorization.
+The earlier shared definitions, handler-owned text inspection and previous
+checkpoints retain their approvals and evidence.
 
 The user approved the simplified [agent selection and reuse decisions](#agent-selection-and-reuse-decisions).
 Commit `6d38a90` preserves the intermediate layout, the historical scores and
@@ -347,11 +352,36 @@ repeats to Standard API and 40 GLM repeats to Z.ai. One global `agent` override
 also affects GLM. Its configuration does not declare the OpenAI agent.
 These counts describe the saved fixture. Recheck coverage if the data changes.
 
-[OrderedPlan.resolve](../../recallbench/workflow_evaluation.py) currently requires
-an evaluation file ID matching its plan key. [Documents](../../recallbench/workflow_documents.py)
-requires IDs for all versioned documents. Some entries also carry a plan-owned
-`run` selection. [Inspection](../../recallbench/workflow_plan.py) returns JSON
-and already dispatches to an optional experiment `inspection.use` handler.
+At that revision [OrderedPlan.resolve](../../recallbench/workflow_evaluation.py)
+required an evaluation file ID matching its plan key. Some entries also carried
+a plan-owned `run` selection. [Inspection](../../recallbench/workflow_plan.py)
+already dispatched to an optional experiment `inspection.use` handler.
+
+### Condition resolution baseline
+
+Commit `0d53485` preserves the 29-entry combined plan (25 GPT, four GLM),
+its definitions, scores and existing reports. A read-only check found 679 of
+1,160 requested repeats scored and 481 open. The 39 GLM grades would stop
+matching if the extra top-level effort were simply dropped from the hash.
+Using the resolved pair in the existing hash preserved all 29 measurement
+revisions in memory. Compare with fresh reports rebuilt from that revision
+and the same selected evidence. The stored comparison covers 17 entries
+and predates the 29-entry plan. Recheck live coverage before implementation.
+
+Six of 179 tests failed in [the combined panel suite](../../tests/test_combined_cutoff.py).
+All six also failed on an isolated export of `0d53485`. Its tests select
+archived scores from `executions/extended.json` but take the current plan’s
+membership. They assume the previous 17 entries, four Standard selections
+and only high effort for GLM. All 12 tests in that suite passed when the
+isolated copy used the 17 entries in the saved comparison. The archived
+fixture’s 533 grades and the checkout’s 679 grades describe different inputs.
+
+[Grid identity](../../gridbench/identity.py) already combines provider and
+agent settings and normalizes request options for hashing. In the installed
+SDK a flattened effort override preserves sibling options such as `thinking`.
+Replacing the nested options object can discard them. The agent resolver
+applies variants before explicit overrides. A raw configuration lookup alone
+can therefore disagree with the submitted condition.
 
 ### Verified current workflow
 
@@ -392,13 +422,12 @@ and already dispatches to an optional experiment `inspection.use` handler.
   decisions currently expressed as Python constants and path conventions.
 
 ## Execution plan
-Status: Approved
+Status: Draft
 
-The next checkpoint applies the agreed design to shared evaluation definitions,
-text inspection and the combined arithmetic plan before later migrations.
-Earlier approved work on agent selection and measurement reuse has already
-run. Hosted requests, publication,
-source retirement and later historical studies remain subject to separate review.
+This revision covers grid condition resolution as one change before later
+migrations. The completed shared-definition and inspection work is recorded
+[below](#shared-evaluation-definitions-and-inspection). Hosted requests,
+publication, source retirement and later migrations remain separate.
 
 ### Design and ownership
 
@@ -460,28 +489,8 @@ the currently selected agent.
 **Configuration.** Keep the plan's `evaluations` mapping. Every object entry
 names its `evaluation` file relative to the plan. A shared file can omit `id`
 and supply common settings, ordered stages and merge behavior. Supply a title
-in the file or entry. For example, the following entries belong in the same
-mapping and illustrate two different definitions.
-
-```json
-{
-  "gpt-6.2-sol-medium": {
-    "evaluation": "../evaluations/gpt.json",
-    "title": "GPT-6.2 Sol · medium",
-    "conditions": {"model": "gpt-6.2-sol"}
-  },
-  "gpt-6.2-sol-xhigh": {
-    "evaluation": "../evaluations/gpt.json",
-    "title": "GPT-6.2 Sol · xhigh",
-    "conditions": {"model": "gpt-6.2-sol", "effort": "xhigh"}
-  },
-  "glm-5.4-high": {
-    "evaluation": "../evaluations/glm.json",
-    "title": "GLM 5.4 · high",
-    "conditions": {"model": "glm-5.4", "effort": "high"}
-  }
-}
-```
+in the file or entry. The [mixed-provider example](../../benchmarks/arithmetic/specification/product-spec.md#example-of-a-mixed-provider-plan)
+shows two GPT evaluations sharing a definition and a GLM entry with its own.
 
 **Resolution.** Resolve one independent configuration per key before stage
 validation. Recursively merge object fields over the referenced definition.
@@ -500,15 +509,10 @@ file as inputs so a later edit cannot relabel a saved request. Keep the
 existing `evaluations/<id>/results/` stores and pinned selections. A new
 sibling entry must leave compatible scores reusable.
 
-**Grid behavior.** Use a shared GPT definition with medium effort and
-`api-standard-reason` as defaults, and a GLM definition with `glm-zai` and
-its own pacing. Keep the credential-free agent and provider files separate
-from the evaluation settings. Individual entries may override agent, effort,
-execution settings or other handler options. Declare model and effort once.
-The grid implementation translates them into the effective Crystal Lattice
-request, including the Z.ai request-options effort setting. Preserve explicit
-custom overrides and tool restrictions. Apply the same effective request
-settings to compatibility and provenance. Keep the current measurement rules.
+**Grid behavior.** Preserve the combined plan’s GPT medium and Flex defaults,
+per-entry Standard selections and the GLM agent, coding endpoint and pacing.
+Keep agent files separate from the shared definitions. Each entry can change
+agent, request options or execution settings independently.
 
 **Inspection, Option A.** Support `inspect --format json` and `inspect --format text`.
 JSON remains the default for existing callers. The CLI passes
@@ -521,6 +525,31 @@ and tier where available, concurrency, request rate, repeats, scored and open
 work after overrides. Distinguish intended settings from observed history.
 Other inspectors may return arbitrary text. A reusable formatting helper is
 optional. No common table schema or additional mandatory hook is required.
+
+### Grid condition resolution
+
+Keep the shared resolver and dispatcher unchanged. The grid handler consumes
+the composed definition and entry, applies file and agent selection and resolves
+`condition_paths.model` and `condition_paths.effort` against the effective
+agent settings. Read dotted paths from the root. Reuse the current settings
+and request-option handling for the self-contained files. Use Crystal Lattice’s
+configuration functions for includes, mixins, merge policies and variants.
+Keep offline inspection and reporting for the supplied studies independent
+of the SDK and credentials. See the [technical contract](../../benchmarks/arithmetic/specification/technical-spec.md#grid-request-settings-and-inspection).
+
+Pass the derived pair as internal `conditions` to existing jobs, inspection,
+reports and compatibility checks. Keep authored `runtime.overrides` separate.
+Remove reverse translation in grid selection, condition recording,
+[shared submission](../../recallbench/workflow_runtime.py) and the
+[SDK adapter](../../recallbench/crystal.py) for grid callers. Preserve tool and
+web restrictions and leave other callers and system messages unchanged.
+
+Keep the model and effort in the existing measurement hash independently of
+the actual override names. Validate new evidence against its recorded pair and
+old evidence against its original override fields. Preserve exact interruption
+bindings. Convert shared and standalone grid configurations together, including
+paired grid and the structure pilot. Keep the existing IDs, result directories,
+score rows and condition catalogs. No score migration is planned.
 
 ### Execution order and review checkpoints
 
@@ -659,6 +688,16 @@ work; independent approved work can continue.
 
 ### Implementation decisions and open questions
 
+#### Grid condition decisions
+
+- Use `condition_paths` only in the grid. The two paths locate requested
+  values and leave the existing instruction, scoring and route rules intact.
+  There is no template language, provider registry or general cache schema.
+- Keep request configuration and measurement evidence separate. A flat
+  request-options override takes precedence over a nested agent default for
+  lookup. Do not send duplicate overrides. Recheck equivalence before any
+  change to historical evidence or recovery semantics.
+
 #### Shared definition and inspection decisions
 
 - Use an explicit reference per entry. Shared files supply defaults. Defer
@@ -667,8 +706,8 @@ work; independent approved work can continue.
 - Use handler-produced text. `inspection.options` may configure the grid's
   columns. The framework assigns no semantics to these options. Keep the
   existing JSON inspection and structural inspection usable without grid code.
-- Set Standard API as the combined GPT default and use Z.ai through its own
-  definition. An invocation-wide agent override still affects every selected
+- Preserve the combined plan’s GPT Flex default, explicit Standard entries
+  and separate Z.ai definition. An invocation-wide agent override still affects every selected
   entry. The one-command path needs no override or routing registry.
 - Resolve inline evaluation paths from the referenced evaluation file. With
   `--format text`, `--output FILE` stores exactly the text sent to stdout.
@@ -755,6 +794,12 @@ work; independent approved work can continue.
   synthesize reasoning/costs or repeated attempts for inferred points.
 
 ### Documentation
+
+For [AGB-012](../../benchmarks/arithmetic/specification/requirements.md#agb-012),
+update the contributor guide and affected experiment READMEs with the
+implementation. Cover a preconfigured agent, shared defaults, a plan override,
+the effective condition in inspection and how to reproduce existing results.
+Align the specifications and record actual evidence in the requirements.
 
 Update both living specifications and their requirement evidence with this
 checkpoint. Show the reference and merge rules, JSON compatibility and the
@@ -893,6 +938,9 @@ must work as a reader's first entry point; shared installation details can be li
   handler and verify one-command execution offline. Rebuild and compare reports.
 - [x] Update instructions and living specification evidence. Compare the resolved
   configuration and reports against the committed baseline.
+- [ ] Implement and verify [grid condition resolution](#grid-condition-resolution)
+  in one change, including the grid configurations, adapter, compatibility
+  checks, tests and documentation. Review the complete diff together.
 - [ ] Migrate and reconcile the scaling studies and
   earlier grid presentations (batches 3 and 4). Include source-to-report comparisons.
 - [ ] Regenerate and review the full selected historical reports in the final structure.
@@ -901,6 +949,26 @@ must work as a reader's first entry point; shared installation details can be li
 
 ### Requirement verification
 
+- **[AGB-012](../../benchmarks/arithmetic/specification/requirements.md#agb-012)**
+  In an isolated copy run the public `inspect`, `execute --remaining` and
+  `report --with-summary` commands below with external traffic blocked.
+  Use the real SDK with local endpoints for GPT, GLM and a fixture plugin
+  with different field names. Check the effective model and effort against
+  captured requests, covering agent-only values, shared and per-entry overrides,
+  a model-dependent variant and GLM’s nested default with a flat override.
+  Check that sibling options survive, no synthetic model or effort override
+  reaches the SDK, and neither credentials nor raw configuration appear in
+  inspection or public evidence. Repeat execution must skip completed work.
+- **Grid compatibility.** Before adding fixture answers, compare all 29
+  measurement revisions, eligible IDs and missing repeat sets with `0d53485`.
+  Keep the archived cohort checks tied to their original inputs and exercise
+  the expanded plan, including all Standard selections and GLM high and max,
+  against independently expected requests. Compare rebuilt numerical tables
+  and pinned selections on the same inputs without SDK, credentials or
+  journals. Exercise both grid execution paths,
+  merge old and new records, and verify recovery on the original binding.
+  Verify the existing score and condition files remain byte-identical in the
+  source checkout. Run `python -m unittest discover -s tests` with Node.js.
 - **Shared definitions.** Exercise the example through public plan commands.
   Check inherited defaults, nested overrides, whole-list replacement, independent
   sibling settings, stage and merge dispatch, and distinct result directories.
@@ -912,7 +980,7 @@ must work as a reader's first entry point; shared installation details can be li
   free-form text without model fields, and a grid plan with selected IDs,
   column options and agent overrides. Verify agreement with scheduled work,
   no credential disclosure, no provider submissions and no changes to evidence.
-- **Combined API run.** In an isolated checkout, direct both SDK providers to
+- **Original combined API run (`4e3f09f` fixture).** In an isolated checkout, direct both SDK providers to
   loopback fixtures, block external calls and run these commands from its root. Check the actual SDK requests
   against the frozen prompts and selected effort. At the baseline expect 67
   Standard API and 40 Z.ai requests, zero ChatGPT requests and zero additional
@@ -1544,8 +1612,9 @@ that copy's journals still allowed all 16 reports and the summary to rebuild.
 These synthetic answers test dispatch and recovery and stay outside the study.
 
 The combined panel uses [two shared definitions](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/plans/combined.json).
-GPT entries default to Standard API with concurrency 10 and a 900-second timeout.
-GLM uses Z.ai with concurrency 3. Other plans preserve their original routes and
+At this earlier checkpoint GPT entries defaulted to Standard API with
+concurrency 10 and a 900-second timeout. The [later baseline](#condition-resolution-baseline)
+uses Flex with per-entry Standard selections. GLM uses Z.ai with concurrency 3. Other plans preserve their original routes and
 standalone definitions. Only the now-unreferenced GLM definition was replaced.
 The [standalone instructions](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#add-a-model-or-effort)
 cover adding a model or effort in the plan alone.

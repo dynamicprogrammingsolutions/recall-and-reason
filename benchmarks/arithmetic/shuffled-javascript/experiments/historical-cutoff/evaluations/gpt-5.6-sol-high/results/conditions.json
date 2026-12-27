@@ -1,0 +1,27 @@
+{
+  "21d1de4a3dac5e88fff676f514f4ede19b321ccbc569767ae923a5d2b4bd56e9": {
+    "agent": "api-flex-reason",
+    "crystal": {
+      "sha256": "bf86240d21e1453b67b8d95907f63789de33dca6c4b62b371cdcb779b6b428aa"
+    },
+    "overrides": {
+      "reasoning_effort": "high",
+      "model": "gpt-5.6-sol",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "99143e0eb7fcd3167f9a23f873d1a3bc5bb676098b5d331071cbd68ce50a67b1",
+    "measurement_revision": "0f33eb49ce8bb4ba166a610bc8347671f4bb82e4f0adffb097a6328137f0ac8a",
+    "endpoint_sha256": null,
+    "scorer_source": {
+      "commit": "0d5348591fb5ada917b547d80b50f782246a0752",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

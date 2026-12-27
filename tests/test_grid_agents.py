@@ -14,7 +14,7 @@ from unittest.mock import patch
 from test_historical_cutoff import copy_cutoff_snapshot
 from test_workflow_measurements import reply
 
-from recallbench.runner import json_write
+from recallbench.runner import json_write, run_jobs
 from recallbench.workflow import read_json
 from recallbench.workflow_comparison import build_comparison
 from recallbench.workflow_execute import execute_plan
@@ -283,6 +283,72 @@ class GridAgentTests(unittest.TestCase):
         self.assertEqual(
             [r["repeat"] for r in read_json(joined / "scores.json")[-4:]], [2] * 4
         )
+
+    def test_partial_journal_survives_adding_another_plan_entry(self):
+        target = self.base / "partial"
+        plan = read_json(self.plan)
+        other = plan["evaluations"].pop("gpt-6.1-terra-medium")
+        json_write(self.plan, plan)
+
+        def interrupt(jobs, *args, **kwargs):
+            run_jobs(jobs[:2], *args, **kwargs)
+            raise InterruptedError
+
+        with (
+            patch("recallbench.workflow_runtime.run_jobs", side_effect=interrupt),
+            self.assertRaises(InterruptedError),
+        ):
+            self.run_grid({}, remaining=True, results_dir=target)
+        pending = next((self.pilot / "runs").rglob("pending.json"))
+        invocation = pending.parent.name
+        self.assertEqual(len(self.requests), 2)
+        plan["evaluations"]["gpt-6.1-terra-medium"] = other
+        json_write(self.plan, plan)
+
+        result = self.run_grid({}, remaining=True, results_dir=target)
+        self.assertEqual(result["submitted"], 2)
+        self.assertEqual(len(self.requests), 4)
+        self.assertEqual(len({prompt for _, _, prompt in self.requests}), 4)
+        rows = read_json(target / "scores.json")
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({row["invocation"] for row in rows}, {invocation})
+        self.assertFalse(pending.exists())
+        self.assertEqual(
+            self.run_grid({}, remaining=True, results_dir=target)["submitted"], 0
+        )
+
+    def test_custom_run_recovery_checks_its_own_selection_and_preserves_source(self):
+        self.plan = self.pilot / "plans/manual-skips.json"
+        key = "gpt-6-sol-medium"
+        target = self.base / "custom"
+
+        def run():
+            return execute_plan(
+                self.plan, evaluation_ids=[key], remaining=True, results_dir=target
+            )
+
+        with (
+            patch("recallbench.workflow_execute.score", side_effect=InterruptedError),
+            self.assertRaises(InterruptedError),
+        ):
+            run()
+        manifest = next((self.pilot / "runs").rglob("invocation.json"))
+        original = read_json(manifest)
+        count = len(self.requests)
+        self.assertGreater(count, 0)
+        plan = read_json(self.plan)
+        plan["evaluations"].pop(KEY)
+        skip = plan["evaluations"][key]["run"]["options"]["skip"]
+        decision = skip.pop("assume_pass")
+        json_write(self.plan, plan)
+        with self.assertRaisesRegex(ValueError, "Pending trial"):
+            run()
+        skip["assume_pass"] = decision
+        json_write(self.plan, plan)
+        run()
+        self.assertEqual(len(self.requests), count)
+        self.assertEqual(len(read_json(target / "scores.json")), count)
+        self.assertEqual(read_json(manifest), original)
 
     def test_interrupt_binds_original_route_and_substantive_changes_invalidate(self):
         with (

@@ -1,0 +1,23 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+All prompts,s4-k1-n4--shuffled-compact-js,10.0,58.0,580.0,Pass,1,1,1.0,58.0,1
+All prompts,s3-k1-n5--shuffled-compact-js,11.0,64.0,704.0,Pass,1,1,1.0,64.0,1
+All prompts,s4-k1-n7--shuffled-compact-js,17.0,133.0,2261.0,Pass,1,1,1.0,133.0,1
+All prompts,s3-k2-n3--shuffled-compact-js,18.0,124.0,2232.0,Pass,1,1,1.0,124.0,1
+All prompts,s6-k1-n6--shuffled-compact-js,22.0,171.0,3762.0,Pass,1,1,1.0,171.0,1
+All prompts,s4-k2-n4--shuffled-compact-js,28.0,208.0,5824.0,Pass,1,1,1.0,208.0,1
+All prompts,s3-k2-n6--shuffled-compact-js,34.0,198.0,6732.0,Pass,1,1,1.0,198.0,1
+All prompts,s5-k2-n5--shuffled-compact-js,35.0,206.0,7210.0,Pass,1,1,1.0,206.0,1
+All prompts,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,271.0,12195.0,Pass,1,1,1.0,271.0,1
+All prompts,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,394.0,19700.0,Pass,1,1,1.0,394.0,1
+All prompts,s2-k1-n25--shuffled-compact-js,50.0,473.0,23650.0,Pass,1,1,1.0,473.0,1
+All prompts,s5-k2-n16--shuffled-compact-js,64.0,593.0,37952.0,Pass,1,1,1.0,593.0,1
+All prompts,new-s4-k1-n22-69f631d7af551--shuffled-compact-js,70.0,606.0,42420.0,Pass,1,1,1.0,606.0,1
+All prompts,s7-k2-n9--shuffled-compact-js,75.0,569.0,42675.0,Pass,1,1,1.0,569.0,1
+All prompts,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,719.0,66148.0,Pass,1,1,1.0,719.0,1
+All prompts,s6-k2-n10--shuffled-compact-js,94.0,567.0,53298.0,Pass,1,1,1.0,567.0,1
+All prompts,s4-k2-n16--shuffled-compact-js,107.0,714.0,76398.0,Pass,1,1,1.0,714.0,1
+All prompts,s5-k1-n35--shuffled-compact-js,138.0,1552.0,214176.0,Pass,1,1,1.0,1552.0,1
+All prompts,s4-k2-n31--shuffled-compact-js,227.0,2271.0,515517.0,Pass,1,1,1.0,2271.0,1
+All prompts,s7-k2-n25--shuffled-compact-js,242.0,2235.0,540870.0,Pass,1,1,1.0,2235.0,1
+All prompts,s6-k2-n27--shuffled-compact-js,276.0,2017.0,556692.0,Pass,1,1,1.0,2017.0,1
+All prompts,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,2754.0,779382.0,Pass,1,1,1.0,2754.0,1

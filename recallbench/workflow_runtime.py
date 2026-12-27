@@ -145,7 +145,7 @@ def execute(
         "service_tier": service_tier,
         "runtime_version": runtime_version,
         "crystal_sha256": digest(config.read_bytes()),
-        "plan_sha256": digest(ctx.config.read_bytes()),
+        "plan_sha256": ctx.source_sha256 or digest(ctx.config.read_bytes()),
         "samples": ids,
         "sample_sha256": digest((ctx.workspace / "samples.lock.json").read_bytes()),
         "jobs": [job.key for job in jobs],

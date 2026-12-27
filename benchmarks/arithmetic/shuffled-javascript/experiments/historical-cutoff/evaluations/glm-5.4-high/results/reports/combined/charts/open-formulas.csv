@@ -37,5 +37,5 @@ All prompts,high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js,441.0,9.2463768115
 All prompts,high-s6-k2-n65-9655ffd62909c--shuffled-compact-js,513.0,10.155263157894737,5209.65,Fail,0,1,0.0,,0
 All prompts,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,645.0,11.377952755905511,7338.779527559054,Fail,0,1,0.0,,0
 All prompts,high-s8-k2-n55-7569198256367--shuffled-compact-js,652.0,7.825123152709359,5101.980295566503,Fail,0,1,0.0,,0
-All prompts,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,23.475490196078432,16902.352941176472,Unresolved,0,0,,,0
+All prompts,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,720.0,23.475490196078432,16902.352941176472,Fail,0,1,0.0,,0
 All prompts,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,764.0,16.06,12269.839999999998,Fail,0,1,0.0,,0

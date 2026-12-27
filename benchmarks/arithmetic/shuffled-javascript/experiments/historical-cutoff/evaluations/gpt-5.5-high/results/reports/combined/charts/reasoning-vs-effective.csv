@@ -1,0 +1,23 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+All prompts,s4-k1-n4--shuffled-compact-js,10.0,516.0,5160.0,Pass,1,1,1.0,516.0,1
+All prompts,s3-k1-n5--shuffled-compact-js,11.0,465.0,5115.0,Pass,1,1,1.0,465.0,1
+All prompts,s4-k1-n7--shuffled-compact-js,17.0,827.0,14059.0,Pass,1,1,1.0,827.0,1
+All prompts,s3-k2-n3--shuffled-compact-js,18.0,665.0,11970.0,Pass,1,1,1.0,665.0,1
+All prompts,s6-k1-n6--shuffled-compact-js,22.0,1034.0,22748.0,Pass,1,1,1.0,1034.0,1
+All prompts,s4-k1-n12--shuffled-compact-js,27.0,1552.0,41904.0,Pass,1,1,1.0,1552.0,1
+All prompts,s4-k2-n4--shuffled-compact-js,28.0,936.0,26208.0,Pass,1,1,1.0,936.0,1
+All prompts,s3-k2-n6--shuffled-compact-js,34.0,1135.0,38590.0,Pass,1,1,1.0,1135.0,1
+All prompts,s5-k2-n5--shuffled-compact-js,35.0,1514.0,52990.0,Pass,1,1,1.0,1514.0,1
+All prompts,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,1452.0,65340.0,Pass,1,1,1.0,1452.0,1
+All prompts,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,1552.0,77600.0,Pass,1,1,1.0,1552.0,1
+All prompts,s2-k1-n25--shuffled-compact-js,50.0,2070.0,103500.0,Pass,1,1,1.0,2070.0,1
+All prompts,s7-k2-n9--shuffled-compact-js,75.0,4297.0,322275.0,Pass,1,1,1.0,4297.0,1
+All prompts,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,4967.0,456964.0,Pass,1,1,1.0,4967.0,1
+All prompts,s9-k1-n24--shuffled-compact-js,115.0,6403.0,736345.0,Pass,1,1,1.0,6403.0,1
+All prompts,s8-k1-n24--shuffled-compact-js,120.0,7566.0,907920.0,Pass,1,1,1.0,7566.0,1
+All prompts,s4-k1-n56--shuffled-compact-js,164.0,15653.0,2567092.0,Pass,1,1,1.0,15653.0,1
+All prompts,s9-k1-n31--shuffled-compact-js,166.0,8286.0,1375476.0,Pass,1,1,1.0,8286.0,1
+All prompts,s8-k1-n40--shuffled-compact-js,193.0,12052.0,2326036.0,Pass,1,1,1.0,12052.0,1
+All prompts,s4-k1-n89--shuffled-compact-js,199.0,14907.0,2966493.0,Pass,1,1,1.0,14907.0,1
+All prompts,s5-k1-n64--shuffled-compact-js,282.0,14502.0,4089564.0,Pass,1,1,1.0,14502.0,1
+All prompts,high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js,386.0,20350.0,7855100.0,Pass,1,1,1.0,20350.0,1

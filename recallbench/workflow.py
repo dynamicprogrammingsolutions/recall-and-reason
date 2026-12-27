@@ -9,7 +9,7 @@ import importlib.util
 import json
 import platform
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .runner import json_write
@@ -45,6 +45,8 @@ def digest(value: bytes) -> str:
 class Context:
     config: Path
     workspace: Path
+    # A resumed invocation retains its source revision across unrelated edits.
+    source_sha256: str | None = field(default=None, kw_only=True)
 
     def path(self, value: str) -> Path:
         return (self.config.parent / value).resolve()

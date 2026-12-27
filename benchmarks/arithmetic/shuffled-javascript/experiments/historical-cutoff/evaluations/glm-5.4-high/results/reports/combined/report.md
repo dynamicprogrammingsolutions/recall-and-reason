@@ -1,10 +1,10 @@
 # GLM 5.4 · high
 
-**27/39 correct** · 1 unscored · 0 prompts without an attempt. Estimated cost with coverage was — (0/40).
+**27/40 correct** · 2 unscored · 0 prompts without an attempt. Estimated cost with coverage was — (0/42).
 
 The schedule selects 40 of 40 shuffled JavaScript prompts and leaves 0 out. It requests 1 answer per prompt.
 
-Requested effort was high. unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.
+Requested effort was high. unknown authentication / unknown tier (42). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 42/42 attempts.
 
 Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.
 
@@ -23,8 +23,8 @@ These bands count traced operations whose result can change the answer.
 | 128–199<br>4×4, 1, 22 + 1 row<br>8×8, 1, 5<br>5×5, 1, 7<br>4×4, 1, 14<br>9×9, 1, 3 + 4 rows | 270.8/223.4/172 | 1750.6 | 2140.6 | 186.8 | 32.6 | 2/5 · 2/5 | 24,488 / 18,530 (n=2/5) | — (0/5) |
 | 200–319<br>6×6, 2, 4 + 3 rows<br>4×4, 2, 7 + 3 rows<br>7×7, 2, 3 + 4 rows<br>5×5, 1, 12 + 4 rows<br>8×8, 2, 3 + 4 rows | 338/314.8/262 | 1831.6 | 2288.2 | 259 | 33.8 | 3/5 · 3/5 | 32,272 / 28,271 (n=3/5) | — (0/5) |
 | 320–511<br>6×6, 1, 13 + 5 rows<br>8×8, 1, 8 + 7 rows<br>10×10, 1, 7 + 9 rows<br>6×6, 1, 17 + 2 rows<br>9×9, 1, 7 + 5 rows | 618.4/518.6/405 | 4094.6 | 5969.4 | 464.4 | 36.6 | 2/5 · 2/5 | 31,982 / 34,428 (n=2/5) | — (0/5) |
-| 512–799<br>6×6, 2, 10 + 5 rows<br>8×8, 2, 6 + 7 rows<br>6×6, 1, 26 + 5 rows<br>7×7, 1, 18 + 4 rows | 863.2/790/658.8 | 5094.8 | 10949.2 | 731.8 | 71.8 | 0/5 · 0/4 (1 unresolved) + 1 unscored | — / 70,530 (n=0/4) | — (0/5) |
-| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 27/40 · 27/39 (1 unresolved) + 1 unscored | 10,066 / 19,238 (n=27/39) | — (0/40) |
+| 512–799<br>6×6, 2, 10 + 5 rows<br>8×8, 2, 6 + 7 rows<br>6×6, 1, 26 + 5 rows<br>7×7, 1, 18 + 4 rows | 863.2/790/658.8 | 5094.8 | 10949.2 | 731.8 | 71.8 | 0/5 · 0/5 + 2 unscored | — / 68,933 (n=0/5) | — (0/7) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 27/40 · 27/40 + 2 unscored | 10,066 / 20,321 (n=27/40) | — (0/42) |
 
 
 ## Puzzle settings
@@ -68,9 +68,9 @@ These bands count traced operations whose result can change the answer.
 | 8×8, 1, 8 + 7 rows | 568/483/441 | 3814 | 4466 | 433 | 36 | 0/1 · 0/1 | — / 12,741 (n=0/1) | — (0/1) |
 | 6×6, 2, 10 + 5 rows | 780/761/579 | 4125.5 | 8194 | 701 | 80.5 | 0/2 · 0/2 | — / 50,984 (n=0/2) | — (0/2) |
 | 8×8, 2, 6 + 7 rows | 880/812/652 | 4371 | 6354 | 717 | 50 | 0/1 · 0/1 | — / 109,737 (n=0/1) | — (0/1) |
-| 6×6, 1, 26 + 5 rows | 966/816/720 | 6499 | 19156 | 787 | 73 | — (1 unresolved) + 1 unscored | — | — (0/1) |
+| 6×6, 1, 26 + 5 rows | 966/816/720 | 6499 | 19156 | 787 | 73 | 0/1 · 0/1 + 2 unscored | — / 62,546 (n=0/1) | — (0/3) |
 | 7×7, 1, 18 + 4 rows | 910/800/764 | 6353 | 12848 | 753 | 75 | 0/1 · 0/1 | — / 70,415 (n=0/1) | — (0/1) |
-| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 27/40 · 27/39 (1 unresolved) + 1 unscored | 10,066 / 19,238 (n=27/39) | — (0/40) |
+| Overall | 300.5/262.6/214.3 | 1793.7 | 2824.8 | 223.5 | 28.2 | 27/40 · 27/40 + 2 unscored | 10,066 / 20,321 (n=27/40) | — (0/42) |
 
 
 ## Effective work and open formulas

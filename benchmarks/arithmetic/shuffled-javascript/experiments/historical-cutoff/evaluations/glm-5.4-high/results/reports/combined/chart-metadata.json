@@ -27,7 +27,7 @@
       "model": "glm-5.4",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
+      "routes": "unknown authentication / unknown tier (42). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -61,7 +61,7 @@
       "model": "glm-5.4",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (40). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 40/40 attempts.",
+      "routes": "unknown authentication / unknown tier (42). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

@@ -1,0 +1,23 @@
+panel,sample_id,x,y,xy,outcome,correct,scored,accuracy,correct_reasoning,correct_reasoning_n
+All prompts,s4-k1-n4--shuffled-compact-js,10.0,1519.0,15190.0,Pass,1,1,1.0,1519.0,1
+All prompts,s3-k1-n5--shuffled-compact-js,11.0,981.0,10791.0,Pass,1,1,1.0,981.0,1
+All prompts,s4-k1-n7--shuffled-compact-js,17.0,1452.0,24684.0,Pass,1,1,1.0,1452.0,1
+All prompts,s3-k2-n3--shuffled-compact-js,18.0,1914.0,34452.0,Pass,1,1,1.0,1914.0,1
+All prompts,s6-k1-n6--shuffled-compact-js,22.0,1556.0,34232.0,Pass,1,1,1.0,1556.0,1
+All prompts,s4-k1-n12--shuffled-compact-js,27.0,2711.0,73197.0,Pass,1,1,1.0,2711.0,1
+All prompts,s4-k2-n4--shuffled-compact-js,28.0,2138.0,59864.0,Pass,1,1,1.0,2138.0,1
+All prompts,s3-k2-n6--shuffled-compact-js,34.0,1560.0,53040.0,Pass,1,1,1.0,1560.0,1
+All prompts,s5-k2-n5--shuffled-compact-js,35.0,1991.0,69685.0,Pass,1,1,1.0,1991.0,1
+All prompts,balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js,45.0,2883.0,129735.0,Pass,1,1,1.0,2883.0,1
+All prompts,new-s4-k2-n7-804825184d505--shuffled-compact-js,50.0,3422.0,171100.0,Pass,1,1,1.0,3422.0,1
+All prompts,s2-k1-n25--shuffled-compact-js,50.0,3604.0,180200.0,Pass,1,1,1.0,3604.0,1
+All prompts,s5-k2-n16--shuffled-compact-js,64.0,10090.0,645760.0,Pass,1,1,1.0,10090.0,1
+All prompts,new-s4-k1-n22-69f631d7af551--shuffled-compact-js,70.0,6229.0,436030.0,Pass,1,1,1.0,6229.0,1
+All prompts,s7-k2-n9--shuffled-compact-js,75.0,6617.0,496275.0,Pass,1,1,1.0,6617.0,1
+All prompts,new-s2-k1-n46-729955b292513--shuffled-compact-js,92.0,8222.0,756424.0,Pass,1,1,1.0,8222.0,1
+All prompts,s4-k2-n16--shuffled-compact-js,107.0,8188.0,876116.0,Pass,1,1,1.0,8188.0,1
+All prompts,s8-k1-n24--shuffled-compact-js,120.0,14261.0,1711320.0,Pass,1,1,1.0,14261.0,1
+All prompts,s4-k1-n56--shuffled-compact-js,164.0,27628.0,4530992.0,Pass,1,1,1.0,27628.0,1
+All prompts,s9-k1-n31--shuffled-compact-js,166.0,13164.0,2185224.0,Pass,1,1,1.0,13164.0,1
+All prompts,s8-k1-n40--shuffled-compact-js,193.0,24553.0,4738729.0,Pass,1,1,1.0,24553.0,1
+All prompts,s6-k2-n27--shuffled-compact-js,276.0,43129.0,11903604.0,Pass,1,1,1.0,43129.0,1

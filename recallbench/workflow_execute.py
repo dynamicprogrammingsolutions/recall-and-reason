@@ -133,7 +133,11 @@ def run_evaluation(
         json.dumps(list(samples.values()), ensure_ascii=False, indent=2) + "\n"
     ).encode()
     retain(raw_dir / "samples.lock.json", snapshot)
-    context = Context(Path(entry.get("run_owner", entry["config"])), raw_dir)
+    context = Context(
+        Path(entry.get("run_owner", entry["config"])),
+        raw_dir,
+        source_sha256=ledger["source_sha256"],
+    )
     context.output(
         "selection", list(dict.fromkeys(sample_id for sample_id, _ in slots))
     )

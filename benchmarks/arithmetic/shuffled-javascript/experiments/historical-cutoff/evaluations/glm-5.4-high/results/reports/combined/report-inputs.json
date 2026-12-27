@@ -82,14 +82,17 @@
     "4ac008069b474443b171aa791adc166b/glm-5.4-high/glm-5.4/high/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
     "4ac008069b474443b171aa791adc166b/glm-5.4-high/glm-5.4/high/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
     "4ac008069b474443b171aa791adc166b/glm-5.4-high/glm-5.4/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-    "4ac008069b474443b171aa791adc166b/glm-5.4-high/glm-5.4/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+    "4ac008069b474443b171aa791adc166b/glm-5.4-high/glm-5.4/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+    "b005bf6fa8ae4566abcf1f1199de4152/glm-5.4-high/glm-5.4/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+    "b005bf6fa8ae4566abcf1f1199de4152/glm-5.4-high/glm-5.4/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
   ],
   "measurement_revision": "031693ade8328a75743df13d79bbe317207b650b4f25232bb351f9213b115ccb",
   "condition_revisions": [
     "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
   ],
   "invocations": [
-    "4ac008069b474443b171aa791adc166b"
+    "4ac008069b474443b171aa791adc166b",
+    "b005bf6fa8ae4566abcf1f1199de4152"
   ],
   "report_stage": {
     "implementation": "gridbench.cutoff_report:model",
@@ -142,7 +145,7 @@
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../../../plans/combined.json": "fee277714a957cd4e713dfe107636f9ca2f19d4975cc3b933d28c05bb9f04fc3",
+    "../../../../../plans/combined.json": "86f3a2c6914e00b3903d54a70eec969a401f2d5bb6bb1eccea473b3714e9f25a",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
     "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
@@ -154,7 +157,7 @@
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
     "../../../../glm.json": "614058554c4294402a1875c21970ead858385ead74100d28eb4d34a223242065",
     "../../../../../crystal-zai.json": "ccad041e4e8dde9319e1bedbc1d82286235137af32d064fd89551b02ce3cfeca",
-    "../../scores.json": "532cc536694e060792c2c58d89b477169ad85118aed6db6991f95462c9c059d1",
+    "../../scores.json": "99887899c0f6f3c0171c7ed69f3bb02a882b2cdaf342572c0769e419f4b589f6",
     "../../conditions.json": "2346b32f92fdae92354b5422508bd795838d8d07d5695d72e89d1902b46d7c6a"
   }
 }

@@ -3,16 +3,33 @@ gpt-6-luna,work_sensitive,35,75,55.0,40
 gpt-5.6-luna,work_sensitive,22,115,68.5,93
 gpt-5.6-terra,work_sensitive,50,242,146.0,192
 gpt-6.1-terra,work_sensitive,50,282,166.0,232
-gpt-5.6-sol,work_sensitive,107,441,274.0,334
-gpt-6.1-sol,work_sensitive,193,764,478.5,571
+gpt-5.6-sol · medium,work_sensitive,107,441,274.0,334
+gpt-5.6-sol · high,work_sensitive,92,645,368.5,553
+gpt-5.6-sol · xhigh,work_sensitive,92,764,428.0,672
+gpt-6.1-sol · medium,work_sensitive,193,764,478.5,571
+gpt-6.1-sol · high,work_sensitive,193,764,478.5,571
+gpt-6.1-sol · xhigh,work_sensitive,199,764,481.5,565
 gpt-6.2-sol · medium,work_sensitive,50,276,163.0,226
+gpt-6.2-sol · high,work_sensitive,27,283,155.0,256
 gpt-6.2-sol · xhigh,work_sensitive,164,645,404.5,481
-gpt-5.2,work_sensitive,398,652,525.0,254
-gpt-5.4,work_sensitive,64,764,414.0,700
+gpt-5.2 · medium,work_sensitive,398,652,525.0,254
+gpt-5.2 · high,work_sensitive,276,652,464.0,376
+gpt-5.4 · medium,work_sensitive,64,764,414.0,700
+gpt-5.4 · high,work_sensitive,199,429,314.0,230
 gpt-5.4-mini,work_sensitive,50,164,107.0,114
-gpt-5.5,work_sensitive,70,764,417.0,694
-gpt-6-sol,work_sensitive,50,283,166.5,233
-gpt-6-astra,work_sensitive,164,764,464.0,600
-gpt-6.2-astra,work_sensitive,199,441,320.0,242
-gpt-6.3-astra,work_sensitive,70,283,176.5,213
-glm-5.4,work_sensitive,138,398,268.0,260
+gpt-5.5 · medium,work_sensitive,70,764,417.0,694
+gpt-5.5 · high,work_sensitive,64,386,225.0,322
+gpt-6-sol · medium,work_sensitive,50,283,166.5,233
+gpt-6-sol · high,work_sensitive,64,398,231.0,334
+gpt-6-astra · medium,work_sensitive,164,764,464.0,600
+gpt-6-astra · high,work_sensitive,115,764,439.5,649
+gpt-6.2-astra · medium,work_sensitive,199,441,320.0,242
+gpt-6.2-astra · high,work_sensitive,70,645,357.5,575
+gpt-6.2-astra · xhigh,work_sensitive,645,720,682.5,75
+gpt-6.3-astra · medium,work_sensitive,70,283,176.5,213
+gpt-6.3-astra · high,work_sensitive,64,371,217.5,307
+gpt-6.3-astra · xhigh,work_sensitive,120,720,420.0,600
+glm-5.2,work_sensitive,199,283,241.0,84
+glm-5.3,work_sensitive,94,276,185.0,182
+glm-5.4 · high,work_sensitive,138,398,268.0,260
+glm-5.4 · max,work_sensitive,164,513,338.5,349
