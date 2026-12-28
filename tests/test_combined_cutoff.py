@@ -108,7 +108,10 @@ class CombinedCutoffTests(unittest.TestCase):
         return json.loads(result.stdout)
 
     def without_plots(self):
-        for path in (self.root / "reports").glob("extended-*.json"):
+        for path in [
+            *(self.root / "reports").glob("extended-*.json"),
+            self.root / "reports/combined-summary.json",
+        ]:
             profile = read_json(path)
             profile["stages"]["report"]["options"]["charts"] = []
             json_write(path, profile)
@@ -148,6 +151,37 @@ class CombinedCutoffTests(unittest.TestCase):
             [len(set(b["sample_ids"]) & set(self.groups["balanced"])) for b in bands],
             [5] * 8,
         )
+
+    def test_normative_efficiency_counts_work_only_for_eligible_correct_repeats(self):
+        from gridbench.cutoff_report import token_efficiency, metric_groups
+        from gridbench.workflow_report import WORK
+
+        metrics = {"a": {WORK: 64}, "b": {WORK: 128}}
+        rows = [
+            {"sample_id": sample, "correct": grade, "reasoning_tokens": tokens}
+            for sample, grade, tokens in [
+                ("a", True, 0),
+                ("a", True, 64),
+                ("b", True, 32),
+                ("b", True, None),
+                ("a", False, 256),
+                ("a", None, 512),
+            ]
+        ]
+        self.assertEqual(
+            token_efficiency(rows, metrics),
+            {
+                "correct_reasoning_tokens": 96,
+                "eligible_normative_actions": 256,
+                "tokens_per_normative_action": 96 / 256,
+            },
+        )
+        self.assertIsNone(
+            token_efficiency(rows[3:], metrics)["tokens_per_normative_action"]
+        )
+        dimension = {"actions": {"metric": WORK, "edges": [64, 128, 256]}}
+        groups = metric_groups(metrics, metrics, dimension)["actions"]["groups"]
+        self.assertEqual([g["sample_ids"] for g in groups], [["a"], ["b"]])
 
     def select_original_panel(self):
         """Keep the 17-entry coverage fixture independent of later plan additions."""

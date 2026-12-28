@@ -203,6 +203,24 @@ historical-liveness,glm-5.4 · max,accuracy,xy,40,-0.7336940153021488
 historical-liveness,glm-5.4 · max,correct_reasoning,x,25,0.98268572106608
 historical-liveness,glm-5.4 · max,correct_reasoning,y,25,0.7697675561796112
 historical-liveness,glm-5.4 · max,correct_reasoning,xy,25,0.9184615384615384
+historical-liveness,claude-sonnet-5-6,accuracy,x,0,
+historical-liveness,claude-sonnet-5-6,accuracy,y,0,
+historical-liveness,claude-sonnet-5-6,accuracy,xy,0,
+historical-liveness,claude-sonnet-5-6,correct_reasoning,x,0,
+historical-liveness,claude-sonnet-5-6,correct_reasoning,y,0,
+historical-liveness,claude-sonnet-5-6,correct_reasoning,xy,0,
+historical-liveness,claude-opus-5-6,accuracy,x,0,
+historical-liveness,claude-opus-5-6,accuracy,y,0,
+historical-liveness,claude-opus-5-6,accuracy,xy,0,
+historical-liveness,claude-opus-5-6,correct_reasoning,x,0,
+historical-liveness,claude-opus-5-6,correct_reasoning,y,0,
+historical-liveness,claude-opus-5-6,correct_reasoning,xy,0,
+historical-liveness,claude-fable-5-2,accuracy,x,0,
+historical-liveness,claude-fable-5-2,accuracy,y,0,
+historical-liveness,claude-fable-5-2,accuracy,xy,0,
+historical-liveness,claude-fable-5-2,correct_reasoning,x,0,
+historical-liveness,claude-fable-5-2,correct_reasoning,y,0,
+historical-liveness,claude-fable-5-2,correct_reasoning,xy,0,
 open-formulas,gpt-6-luna,accuracy,x,40,-0.7421348936190635
 open-formulas,gpt-6-luna,accuracy,y,40,-0.7445252471451851
 open-formulas,gpt-6-luna,accuracy,xy,40,-0.7493755744881505
@@ -407,6 +425,24 @@ open-formulas,glm-5.4 · max,accuracy,xy,40,-0.7224757656973778
 open-formulas,glm-5.4 · max,correct_reasoning,x,25,0.9724947285106935
 open-formulas,glm-5.4 · max,correct_reasoning,y,25,0.8253846153846154
 open-formulas,glm-5.4 · max,correct_reasoning,xy,25,0.9307692307692308
+open-formulas,claude-sonnet-5-6,accuracy,x,0,
+open-formulas,claude-sonnet-5-6,accuracy,y,0,
+open-formulas,claude-sonnet-5-6,accuracy,xy,0,
+open-formulas,claude-sonnet-5-6,correct_reasoning,x,0,
+open-formulas,claude-sonnet-5-6,correct_reasoning,y,0,
+open-formulas,claude-sonnet-5-6,correct_reasoning,xy,0,
+open-formulas,claude-opus-5-6,accuracy,x,0,
+open-formulas,claude-opus-5-6,accuracy,y,0,
+open-formulas,claude-opus-5-6,accuracy,xy,0,
+open-formulas,claude-opus-5-6,correct_reasoning,x,0,
+open-formulas,claude-opus-5-6,correct_reasoning,y,0,
+open-formulas,claude-opus-5-6,correct_reasoning,xy,0,
+open-formulas,claude-fable-5-2,accuracy,x,0,
+open-formulas,claude-fable-5-2,accuracy,y,0,
+open-formulas,claude-fable-5-2,accuracy,xy,0,
+open-formulas,claude-fable-5-2,correct_reasoning,x,0,
+open-formulas,claude-fable-5-2,correct_reasoning,y,0,
+open-formulas,claude-fable-5-2,correct_reasoning,xy,0,
 retrieval-intensity,gpt-6-luna,accuracy,x,40,-0.7421348936190635
 retrieval-intensity,gpt-6-luna,accuracy,y,40,-0.7008723010584967
 retrieval-intensity,gpt-6-luna,accuracy,xy,40,-0.7445601710491911
@@ -611,6 +647,24 @@ retrieval-intensity,glm-5.4 · max,accuracy,xy,40,-0.7627733512744901
 retrieval-intensity,glm-5.4 · max,correct_reasoning,x,25,0.9724947285106935
 retrieval-intensity,glm-5.4 · max,correct_reasoning,y,25,0.7215384615384616
 retrieval-intensity,glm-5.4 · max,correct_reasoning,xy,25,0.937103306428817
+retrieval-intensity,claude-sonnet-5-6,accuracy,x,0,
+retrieval-intensity,claude-sonnet-5-6,accuracy,y,0,
+retrieval-intensity,claude-sonnet-5-6,accuracy,xy,0,
+retrieval-intensity,claude-sonnet-5-6,correct_reasoning,x,0,
+retrieval-intensity,claude-sonnet-5-6,correct_reasoning,y,0,
+retrieval-intensity,claude-sonnet-5-6,correct_reasoning,xy,0,
+retrieval-intensity,claude-opus-5-6,accuracy,x,0,
+retrieval-intensity,claude-opus-5-6,accuracy,y,0,
+retrieval-intensity,claude-opus-5-6,accuracy,xy,0,
+retrieval-intensity,claude-opus-5-6,correct_reasoning,x,0,
+retrieval-intensity,claude-opus-5-6,correct_reasoning,y,0,
+retrieval-intensity,claude-opus-5-6,correct_reasoning,xy,0,
+retrieval-intensity,claude-fable-5-2,accuracy,x,0,
+retrieval-intensity,claude-fable-5-2,accuracy,y,0,
+retrieval-intensity,claude-fable-5-2,accuracy,xy,0,
+retrieval-intensity,claude-fable-5-2,correct_reasoning,x,0,
+retrieval-intensity,claude-fable-5-2,correct_reasoning,y,0,
+retrieval-intensity,claude-fable-5-2,correct_reasoning,xy,0,
 action-intensity,gpt-6-luna,accuracy,x,40,-0.7421348936190635
 action-intensity,gpt-6-luna,accuracy,y,40,-0.46320626125319336
 action-intensity,gpt-6-luna,accuracy,xy,40,-0.7445252471451851
@@ -815,6 +869,24 @@ action-intensity,glm-5.4 · max,accuracy,xy,40,-0.789578777991252
 action-intensity,glm-5.4 · max,correct_reasoning,x,25,0.9724947285106935
 action-intensity,glm-5.4 · max,correct_reasoning,y,25,0.3415384615384615
 action-intensity,glm-5.4 · max,correct_reasoning,xy,25,0.9638461538461538
+action-intensity,claude-sonnet-5-6,accuracy,x,0,
+action-intensity,claude-sonnet-5-6,accuracy,y,0,
+action-intensity,claude-sonnet-5-6,accuracy,xy,0,
+action-intensity,claude-sonnet-5-6,correct_reasoning,x,0,
+action-intensity,claude-sonnet-5-6,correct_reasoning,y,0,
+action-intensity,claude-sonnet-5-6,correct_reasoning,xy,0,
+action-intensity,claude-opus-5-6,accuracy,x,0,
+action-intensity,claude-opus-5-6,accuracy,y,0,
+action-intensity,claude-opus-5-6,accuracy,xy,0,
+action-intensity,claude-opus-5-6,correct_reasoning,x,0,
+action-intensity,claude-opus-5-6,correct_reasoning,y,0,
+action-intensity,claude-opus-5-6,correct_reasoning,xy,0,
+action-intensity,claude-fable-5-2,accuracy,x,0,
+action-intensity,claude-fable-5-2,accuracy,y,0,
+action-intensity,claude-fable-5-2,accuracy,xy,0,
+action-intensity,claude-fable-5-2,correct_reasoning,x,0,
+action-intensity,claude-fable-5-2,correct_reasoning,y,0,
+action-intensity,claude-fable-5-2,correct_reasoning,xy,0,
 dependency-depth,gpt-6-luna,accuracy,x,40,-0.7421348936190635
 dependency-depth,gpt-6-luna,accuracy,y,40,-0.7135002897700401
 dependency-depth,gpt-6-luna,accuracy,xy,40,-0.7542259018311158
@@ -1019,3 +1091,21 @@ dependency-depth,glm-5.4 · max,accuracy,xy,40,-0.7180022315444529
 dependency-depth,glm-5.4 · max,correct_reasoning,x,25,0.9724947285106935
 dependency-depth,glm-5.4 · max,correct_reasoning,y,25,0.8008507897555281
 dependency-depth,glm-5.4 · max,correct_reasoning,xy,25,0.9230769230769231
+dependency-depth,claude-sonnet-5-6,accuracy,x,0,
+dependency-depth,claude-sonnet-5-6,accuracy,y,0,
+dependency-depth,claude-sonnet-5-6,accuracy,xy,0,
+dependency-depth,claude-sonnet-5-6,correct_reasoning,x,0,
+dependency-depth,claude-sonnet-5-6,correct_reasoning,y,0,
+dependency-depth,claude-sonnet-5-6,correct_reasoning,xy,0,
+dependency-depth,claude-opus-5-6,accuracy,x,0,
+dependency-depth,claude-opus-5-6,accuracy,y,0,
+dependency-depth,claude-opus-5-6,accuracy,xy,0,
+dependency-depth,claude-opus-5-6,correct_reasoning,x,0,
+dependency-depth,claude-opus-5-6,correct_reasoning,y,0,
+dependency-depth,claude-opus-5-6,correct_reasoning,xy,0,
+dependency-depth,claude-fable-5-2,accuracy,x,0,
+dependency-depth,claude-fable-5-2,accuracy,y,0,
+dependency-depth,claude-fable-5-2,accuracy,xy,0,
+dependency-depth,claude-fable-5-2,correct_reasoning,x,0,
+dependency-depth,claude-fable-5-2,correct_reasoning,y,0,
+dependency-depth,claude-fable-5-2,correct_reasoning,xy,0,

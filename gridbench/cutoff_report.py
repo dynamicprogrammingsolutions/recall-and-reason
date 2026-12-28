@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from dataclasses import replace
+from itertools import pairwise
 from math import sqrt
 
 from recallbench.workflow import digest, read_json
@@ -18,6 +19,7 @@ from .model_report import (
 )
 from .workflow import csv_write
 from .workflow_report import (
+    WORK,
     companion,
     cost_label,
     execution_summary,
@@ -164,12 +166,57 @@ def model(ctx: ModelReportContext, *, tables, fields, charts, note=""):
     )
 
 
-def band_rows(ctx, dimension, models, active, attempts):
+def metric_groups(samples, metrics, definitions):
+    """Form display-only bands without editing the frozen execution cohorts."""
+    dimensions = {}
+    for name, spec in definitions.items():
+        metric, edges = spec["metric"], spec["edges"]
+        if len(edges) < 2 or any(a >= b for a, b in pairwise(edges)):
+            raise ValueError(f"Expected increasing band edges for {name}")
+        if any(not edges[0] <= metrics[k][metric] < edges[-1] for k in samples):
+            raise ValueError(f"{name} does not cover the selected prompts")
+        dimensions[name] = {
+            "metric": metric,
+            "groups": [
+                {
+                    "label": f"{lo:,}–{hi - 1:,}",
+                    "interval": [lo, hi],
+                    "sample_ids": [k for k in samples if lo <= metrics[k][metric] < hi],
+                }
+                for lo, hi in pairwise(edges)
+            ],
+        }
+    return dimensions
+
+
+def token_efficiency(rows, metrics):
+    eligible = [
+        r for r in rows if r["correct"] is True and r["reasoning_tokens"] is not None
+    ]
+    actions = sum(metrics[r["sample_id"]][WORK] for r in eligible)
+    tokens = sum(r["reasoning_tokens"] for r in eligible)
+    return {
+        "correct_reasoning_tokens": tokens,
+        "eligible_normative_actions": actions,
+        "tokens_per_normative_action": tokens / actions if actions else None,
+    }
+
+
+def efficiency_label(stats):
+    value = stats["tokens_per_normative_action"]
+    label = "—" if value is None else f"{value:,.2f}"
+    if stats["correct_reasoning_n"] < stats["correct"]:
+        label += f" ({stats['correct_reasoning_n']}/{stats['correct']} with usage)"
+    return label
+
+
+def band_rows(ctx, dimension, models, active, attempts, metrics=None):
     for group in ctx.groups[dimension]["groups"]:
         lo, upper = group["interval"]
         for key, m in models.items():
             ids = [k for k in group["sample_ids"] if k in m.samples]
-            stats = summary([r for k in ids for r in active[key][k]])
+            rows = [r for k in ids for r in active[key][k]]
+            stats = summary(rows)
             costs = summary([r for k in ids for r in attempts[key][k]])
             yield {
                 "evaluation": key,
@@ -180,13 +227,20 @@ def band_rows(ctx, dimension, models, active, attempts):
                 "label": group["label"],
                 "scheduled": len(ids),
                 **stats,
+                **(token_efficiency(rows, metrics) if metrics is not None else {}),
                 "cost_n": costs["cost_n"],
                 "cost_attempts": costs["attempts"],
                 "estimated_cost_usd": costs["estimated_cost_usd"],
             }
 
 
-def band_cell(stats):
+def band_cell(stats, cell=None):
+    if cell == "token_efficiency":
+        return (
+            f"{stats['correct']}/{stats['scored']} · {efficiency_label(stats)}"
+            if stats["scored"]
+            else "—"
+        )
     label = (
         f"{stats['correct']}/{stats['scored']} · {token_label(stats['mean_reasoning'])}"
         if stats["scored"]
@@ -305,7 +359,7 @@ def verify_extended(ctx: ComparisonReportContext, group: str) -> None:
             raise ValueError(f"Changed archive evidence for {key}")
 
 
-def export_coverage(ctx, models, names, points, active, attempts):
+def export_coverage(ctx, models, names, points, active, attempts, metrics=None):
     cells = []
     totals = []
     for key, m in models.items():
@@ -338,6 +392,11 @@ def export_coverage(ctx, models, names, points, active, attempts):
                 "requested_effort": m.evaluation["conditions"]["effort"],
                 "recorded_routes": scope(m)["routes"],
                 **stats,
+                **(
+                    token_efficiency(m.active_scores, metrics)
+                    if metrics is not None
+                    else {}
+                ),
                 "cost_attempts": costs["attempts"],
                 "cost_n": costs["cost_n"],
                 "estimated_cost_usd": costs["estimated_cost_usd"],
@@ -366,10 +425,10 @@ def export_coverage(ctx, models, names, points, active, attempts):
     return totals
 
 
-def write_bands(ctx, lines, models, names, active, attempts, totals, tables):
+def write_bands(ctx, lines, models, names, active, attempts, totals, tables, metrics):
     bands = []
     for spec in tables:
-        series = list(band_rows(ctx, spec["rows"], models, active, attempts))
+        series = list(band_rows(ctx, spec["rows"], models, active, attempts, metrics))
         bands.extend(series)
         lines.extend(["", f"## {spec['title']}", "", spec.get("note", "")])
         groups = ctx.groups[spec["rows"]]["groups"]
@@ -380,12 +439,12 @@ def write_bands(ctx, lines, models, names, active, attempts, totals, tables):
             keys = list(models)[start : start + size]
             table(
                 lines,
-                ["Calculations", *[names[k] for k in keys]],
+                [spec.get("label", "Calculations"), *[names[k] for k in keys]],
                 [
                     [
                         g["label"],
                         *[
-                            band_cell(x)
+                            band_cell(x, spec.get("cell"))
                             for x in series
                             if x["low"] == g["interval"][0] and x["evaluation"] in keys
                         ],
@@ -393,7 +452,13 @@ def write_bands(ctx, lines, models, names, active, attempts, totals, tables):
                     for g in groups
                 ]
                 + [
-                    ["Overall", *[band_cell(x) for x in totals[start : start + size]]],
+                    [
+                        "Overall",
+                        *[
+                            band_cell(x, spec.get("cell"))
+                            for x in totals[start : start + size]
+                        ],
+                    ],
                     [
                         "Estimated cost",
                         *[
@@ -497,8 +562,18 @@ def compare(
     note="",
     efficiency=None,
     transition_axes=None,
+    metric_bands=None,
 ):
     metrics = verified_metrics(ctx)
+    if metric_bands:
+        if metric_bands.keys() & ctx.groups.keys():
+            raise ValueError(
+                "Report bands must have distinct names from frozen dimensions"
+            )
+        ctx = replace(
+            ctx,
+            groups={**ctx.groups, **metric_groups(ctx.samples, metrics, metric_bands)},
+        )
     history = verify_history(ctx) if ctx.definition.get("historical") else None
     if "archive_group" in ctx.definition:
         verify_extended(ctx, ctx.definition["archive_group"])
@@ -518,10 +593,21 @@ def compare(
         k: report_points(m, metrics, active[k], show_assumptions=False)
         for k, m in models.items()
     }
-    totals = export_coverage(ctx, models, names, points, active, attempts)
+    efficiency_metrics = (
+        metrics
+        if "token_efficiency" in fields
+        or any(t.get("cell") == "token_efficiency" for t in tables)
+        else None
+    )
+    totals = export_coverage(
+        ctx, models, names, points, active, attempts, efficiency_metrics
+    )
     scores = [r for m in models.values() for r in m.active_scores]
     total = summary(scores)
     all_attempts = [row for m in models.values() for row in m.all_attempts]
+    unscored_label = (
+        "unscored attempts" if efficiency_metrics is not None else "unscored"
+    )
     lines = [
         f"# {ctx.definition['title']}",
         "",
@@ -530,7 +616,7 @@ def compare(
             if total["scored"]
             else "**No scored answers**"
         )
-        + f" across {len(models)} evaluations · {total['unscored']} unscored · {len(ctx.samples)} frozen shuffled JavaScript prompts.",
+        + f" across {len(models)} evaluations · {total['unscored']} {unscored_label} · {len(ctx.samples)} frozen shuffled JavaScript prompts.",
         "",
         f"{sum(x['no_attempt'] for x in totals)} selected model–prompt combinations have no attempt. Only scored answers enter accuracy.",
         "",
@@ -544,6 +630,12 @@ def compare(
     rows = []
     for stats, m in zip(totals, models.values(), strict=True):
         details = scope(m)
+        repeat_target = details["repeats"]
+        completed = {
+            (r["sample_id"], r["repeat"])
+            for r in m.active_scores
+            if r["correct"] is not None and 1 <= r["repeat"] <= repeat_target
+        }
         reasoning = f"{token_label(stats['mean_correct_reasoning'])} / {token_label(stats['mean_reasoning'])} (n={stats['correct_reasoning_n']}/{stats['reasoning_n']})"
         values = {
             **stats,
@@ -553,6 +645,10 @@ def compare(
             "title": m.evaluation["title"],
             "recorded": stats["scheduled"] - stats["no_attempt"],
             "reasoning": reasoning if stats["reasoning_n"] else "—",
+            "coverage": f"{len(completed)}/{stats['scheduled'] * repeat_target}",
+            "token_efficiency": efficiency_label(stats)
+            if efficiency_metrics is not None
+            else None,
             "cost": cost_label(summary(m.all_attempts), precision=4)
             if m.all_attempts
             else "—",
@@ -563,7 +659,9 @@ def compare(
     table(lines, list(fields.values()), rows)
     lines.extend(
         [
-            "Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.",
+            "Efficiency divides total reasoning tokens by total reference actions on exactly the measured, correct attempts with reasoning usage. Lower values mean fewer tokens per reference action on that model’s solved subset. Cost includes attempts with reported estimates."
+            if "token_efficiency" in fields
+            else "Reasoning shows mean tokens on correct answers and on all scored attempts, with the counts reporting usage. Cost coverage includes all selected attempts.",
             "",
             route_summary(all_attempts) if all_attempts else "No recorded attempts.",
             "",
@@ -596,7 +694,9 @@ def compare(
         )
     if "archive_group" in ctx.definition:
         lines.extend(["", ctx.definition["findings"]])
-    write_bands(ctx, lines, models, names, active, attempts, totals, tables)
+    write_bands(
+        ctx, lines, models, names, active, attempts, totals, tables, efficiency_metrics
+    )
     if transition_axes:
         write_transitions(ctx, lines, points, names, transition_axes)
     plotted = {

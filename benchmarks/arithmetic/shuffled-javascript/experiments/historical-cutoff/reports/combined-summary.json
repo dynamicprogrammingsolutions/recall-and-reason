@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.cutoff_report:compare",
+      "options": {
+        "fields": {
+          "title": "Evaluation",
+          "coverage": "Scored / planned",
+          "result": "Correct / scored",
+          "token_efficiency": "Reasoning tokens / normative action · correct",
+          "cost": "Estimated cost (coverage)"
+        },
+        "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.",
+        "tables": [
+          {
+            "title": "Effective calculations",
+            "rows": "effective-work",
+            "note": "Each cell shows correct / scored attempts and reasoning tokens per normative action on correct answers with usage. A dash means the quantity is unavailable.",
+            "columns": 4,
+            "cell": "token_efficiency"
+          },
+          {
+            "title": "Normative actions (experimental grouping)",
+            "rows": "normative-actions",
+            "note": "The same 40 prompts are regrouped by the action count of the shuffled reference solution. Each cell shows correct / scored and reasoning tokens per normative action on correct answers with usage. Band populations can differ.",
+            "columns": 4,
+            "cell": "token_efficiency",
+            "label": "Normative actions"
+          }
+        ],
+        "charts": [
+          {
+            "view": "historical-liveness",
+            "title": "Listed work and peak live computed values",
+            "x_scale": "log",
+            "y_scale": "log",
+            "note": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
+            "status": "historical",
+            "x_bands": "listed-work"
+          },
+          {
+            "view": "open-formulas",
+            "title": "Effective work and open formulas",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
+            "status": "current",
+            "x_bands": "effective-work"
+          },
+          {
+            "view": "retrieval-intensity",
+            "title": "Cache reads per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights total traced cache retrievals by effective over traced work.",
+            "status": "current",
+            "x_bands": "effective-work"
+          },
+          {
+            "view": "action-intensity",
+            "title": "Reference actions per traced calculation",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
+            "status": "current",
+            "x_bands": "effective-work"
+          },
+          {
+            "view": "dependency-depth",
+            "title": "Arithmetic dependency depth",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "The product weights effective calculations by the longest arithmetic dependency chain.",
+            "status": "current",
+            "x_bands": "effective-work"
+          },
+          {
+            "view": "reasoning-vs-normative",
+            "title": "Reasoning tokens by normative work on correct answers",
+            "x_scale": "log",
+            "y_scale": "linear",
+            "note": "Each dot places one prompt at its exact reference action count. Its height is the mean reasoning tokens across correct attempts with recorded usage. Vertical lines mark normative-action band boundaries.",
+            "status": "current",
+            "x_bands": "normative-actions"
+          }
+        ],
+        "transition_axes": {
+          "work_sensitive": "Effective"
+        },
+        "metric_bands": {
+          "normative-actions": {
+            "metric": "shuffled_work_estimated_total_work",
+            "edges": [
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192
+            ]
+          }
+        }
+      }
+    }
+  }
+}

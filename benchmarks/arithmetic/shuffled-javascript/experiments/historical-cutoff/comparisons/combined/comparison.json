@@ -5,5 +5,6 @@
   "title": "Balanced panel · All selected evaluations",
   "experiment": "../../extended.json",
   "inference": "off",
-  "description": "Each evaluation uses the same 40 prompts. Effort labels describe the request. The historical ChatGPT results lack confirmation of effective effort. Missing measurements have no grade."
+  "description": "Each evaluation uses the same 40 prompts. Effort labels describe the request. The historical ChatGPT results lack confirmation of effective effort. Missing measurements have no grade.",
+  "profile": "../../reports/combined-summary.json"
 }

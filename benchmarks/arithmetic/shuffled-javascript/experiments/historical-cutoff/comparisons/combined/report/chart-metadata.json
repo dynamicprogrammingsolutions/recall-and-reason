@@ -2,6 +2,99 @@
   {
     "chart": "historical-liveness",
     "x": "work_listed",
+    "x_bands": [
+      {
+        "interval": [
+          12,
+          19
+        ],
+        "label": "12–18"
+      },
+      {
+        "interval": [
+          19,
+          29
+        ],
+        "label": "19–28"
+      },
+      {
+        "interval": [
+          29,
+          44
+        ],
+        "label": "29–43"
+      },
+      {
+        "interval": [
+          44,
+          67
+        ],
+        "label": "44–66"
+      },
+      {
+        "interval": [
+          67,
+          90
+        ],
+        "label": "67–89"
+      },
+      {
+        "interval": [
+          90,
+          108
+        ],
+        "label": "90–107"
+      },
+      {
+        "interval": [
+          108,
+          142
+        ],
+        "label": "108–141"
+      },
+      {
+        "interval": [
+          142,
+          200
+        ],
+        "label": "142–199"
+      },
+      {
+        "interval": [
+          200,
+          283
+        ],
+        "label": "200–282"
+      },
+      {
+        "interval": [
+          283,
+          401
+        ],
+        "label": "283–400"
+      },
+      {
+        "interval": [
+          401,
+          566
+        ],
+        "label": "401–565"
+      },
+      {
+        "interval": [
+          566,
+          801
+        ],
+        "label": "566–800"
+      },
+      {
+        "interval": [
+          801,
+          1132
+        ],
+        "label": "801–1131"
+      }
+    ],
     "x_scale": "log",
     "y": "peak_live_computed_values",
     "y_scale": "log",
@@ -44,7 +137,10 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -513,12 +609,103 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
   {
     "chart": "open-formulas",
     "x": "work_sensitive",
+    "x_bands": [
+      {
+        "interval": [
+          8,
+          24
+        ],
+        "label": "8–23"
+      },
+      {
+        "interval": [
+          24,
+          48
+        ],
+        "label": "24–47"
+      },
+      {
+        "interval": [
+          48,
+          80
+        ],
+        "label": "48–79"
+      },
+      {
+        "interval": [
+          80,
+          128
+        ],
+        "label": "80–127"
+      },
+      {
+        "interval": [
+          128,
+          200
+        ],
+        "label": "128–199"
+      },
+      {
+        "interval": [
+          200,
+          320
+        ],
+        "label": "200–319"
+      },
+      {
+        "interval": [
+          320,
+          512
+        ],
+        "label": "320–511"
+      },
+      {
+        "interval": [
+          512,
+          800
+        ],
+        "label": "512–799"
+      }
+    ],
     "x_scale": "log",
     "y": "all_open_formulas_mean",
     "y_scale": "linear",
@@ -561,7 +748,10 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -1030,12 +1220,103 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
   {
     "chart": "retrieval-intensity",
     "x": "work_sensitive",
+    "x_bands": [
+      {
+        "interval": [
+          8,
+          24
+        ],
+        "label": "8–23"
+      },
+      {
+        "interval": [
+          24,
+          48
+        ],
+        "label": "24–47"
+      },
+      {
+        "interval": [
+          48,
+          80
+        ],
+        "label": "48–79"
+      },
+      {
+        "interval": [
+          80,
+          128
+        ],
+        "label": "80–127"
+      },
+      {
+        "interval": [
+          128,
+          200
+        ],
+        "label": "128–199"
+      },
+      {
+        "interval": [
+          200,
+          320
+        ],
+        "label": "200–319"
+      },
+      {
+        "interval": [
+          320,
+          512
+        ],
+        "label": "320–511"
+      },
+      {
+        "interval": [
+          512,
+          800
+        ],
+        "label": "512–799"
+      }
+    ],
     "x_scale": "log",
     "y": "shuffled_work_cache_retrievals",
     "y_scale": "linear",
@@ -1078,7 +1359,10 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -1547,12 +1831,103 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
   {
     "chart": "action-intensity",
     "x": "work_sensitive",
+    "x_bands": [
+      {
+        "interval": [
+          8,
+          24
+        ],
+        "label": "8–23"
+      },
+      {
+        "interval": [
+          24,
+          48
+        ],
+        "label": "24–47"
+      },
+      {
+        "interval": [
+          48,
+          80
+        ],
+        "label": "48–79"
+      },
+      {
+        "interval": [
+          80,
+          128
+        ],
+        "label": "80–127"
+      },
+      {
+        "interval": [
+          128,
+          200
+        ],
+        "label": "128–199"
+      },
+      {
+        "interval": [
+          200,
+          320
+        ],
+        "label": "200–319"
+      },
+      {
+        "interval": [
+          320,
+          512
+        ],
+        "label": "320–511"
+      },
+      {
+        "interval": [
+          512,
+          800
+        ],
+        "label": "512–799"
+      }
+    ],
     "x_scale": "log",
     "y": "shuffled_work_estimated_total_work",
     "y_scale": "linear",
@@ -1595,7 +1970,10 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -2064,12 +2442,103 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
   {
     "chart": "dependency-depth",
     "x": "work_sensitive",
+    "x_bands": [
+      {
+        "interval": [
+          8,
+          24
+        ],
+        "label": "8–23"
+      },
+      {
+        "interval": [
+          24,
+          48
+        ],
+        "label": "24–47"
+      },
+      {
+        "interval": [
+          48,
+          80
+        ],
+        "label": "48–79"
+      },
+      {
+        "interval": [
+          80,
+          128
+        ],
+        "label": "80–127"
+      },
+      {
+        "interval": [
+          128,
+          200
+        ],
+        "label": "128–199"
+      },
+      {
+        "interval": [
+          200,
+          320
+        ],
+        "label": "200–319"
+      },
+      {
+        "interval": [
+          320,
+          512
+        ],
+        "label": "320–511"
+      },
+      {
+        "interval": [
+          512,
+          800
+        ],
+        "label": "512–799"
+      }
+    ],
     "x_scale": "log",
     "y": "dependency_depth",
     "y_scale": "linear",
@@ -2112,7 +2581,10 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 0,
@@ -2581,12 +3053,96 @@
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
       }
     }
   },
   {
-    "chart": "reasoning-vs-effective",
-    "x": "work_sensitive",
+    "chart": "reasoning-vs-normative",
+    "x": "shuffled_work_estimated_total_work",
+    "x_bands": [
+      {
+        "interval": [
+          64,
+          128
+        ],
+        "label": "64–127"
+      },
+      {
+        "interval": [
+          128,
+          256
+        ],
+        "label": "128–255"
+      },
+      {
+        "interval": [
+          256,
+          512
+        ],
+        "label": "256–511"
+      },
+      {
+        "interval": [
+          512,
+          1024
+        ],
+        "label": "512–1,023"
+      },
+      {
+        "interval": [
+          1024,
+          2048
+        ],
+        "label": "1,024–2,047"
+      },
+      {
+        "interval": [
+          2048,
+          4096
+        ],
+        "label": "2,048–4,095"
+      },
+      {
+        "interval": [
+          4096,
+          8192
+        ],
+        "label": "4,096–8,191"
+      }
+    ],
     "x_scale": "log",
     "y": "mean_correct_reasoning",
     "y_scale": "linear",
@@ -2594,7 +3150,7 @@
     "product": "raw x × raw y",
     "outcomes": "measured only",
     "unit": "one frozen prompt per panel",
-    "source": "charts/reasoning-vs-effective.csv",
+    "source": "charts/reasoning-vs-normative.csv",
     "panels": [
       "gpt-6-luna",
       "gpt-5.6-luna",
@@ -2629,13 +3185,16 @@
       "glm-5.2",
       "glm-5.3",
       "glm-5.4 · high",
-      "glm-5.4 · max"
+      "glm-5.4 · max",
+      "claude-sonnet-5-6",
+      "claude-opus-5-6",
+      "claude-fable-5-2"
     ],
     "marker": "circle",
     "missing_points": 451,
-    "title": "Reasoning on correct answers",
+    "title": "Reasoning tokens by normative work on correct answers",
     "panel_dimension": null,
-    "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
+    "interpretation": "Each dot places one prompt at its exact reference action count. Its height is the mean reasoning tokens across correct attempts with recorded usage. Vertical lines mark normative-action band boundaries.",
     "status": "current",
     "populations": {
       "gpt-6-luna": {
@@ -3095,6 +3654,39 @@
         "requested_effort": "max",
         "observed_efforts": [],
         "routes": "unknown authentication / unknown tier (82). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 82/82 attempts.",
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-sonnet-5-6": {
+        "evaluation": "claude-sonnet-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-sonnet-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-opus-5-6": {
+        "evaluation": "claude-opus-5-6-medium",
+        "condition_revisions": [],
+        "model": "claude-opus-5-6",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
+        "presentation": "shuffled-compact-js",
+        "scheduled": 40,
+        "repeats": 1
+      },
+      "claude-fable-5-2": {
+        "evaluation": "claude-fable-5-2-medium",
+        "condition_revisions": [],
+        "model": "claude-fable-5-2",
+        "requested_effort": "medium",
+        "observed_efforts": [],
+        "routes": null,
         "presentation": "shuffled-compact-js",
         "scheduled": 40,
         "repeats": 1

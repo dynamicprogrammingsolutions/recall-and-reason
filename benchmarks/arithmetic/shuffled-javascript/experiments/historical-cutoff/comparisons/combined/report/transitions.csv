@@ -33,3 +33,6 @@ glm-5.2,work_sensitive,199,283,241.0,84
 glm-5.3,work_sensitive,94,276,185.0,182
 glm-5.4 · high,work_sensitive,138,398,268.0,260
 glm-5.4 · max,work_sensitive,164,513,338.5,349
+claude-sonnet-5-6,work_sensitive,,,,
+claude-opus-5-6,work_sensitive,,,,
+claude-fable-5-2,work_sensitive,,,,

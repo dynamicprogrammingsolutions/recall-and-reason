@@ -150,6 +150,8 @@ Set `execution.repeats` in the shared definition to change its default, or add `
 
 ## Find the results and reports
 
+The [combined comparison](comparisons/combined/report/report.md) shows accuracy alongside reasoning tokens per normative action. It divides total reasoning tokens by the reference actions for the same correct, measured attempts with usage. Models can solve different subsets. Read the effective-work table and the experimental normative-action table to compare within a band. The reasoning chart places each eligible prompt at its exact normative workload. The vertical lines and range labels use the [combined report profile](reports/combined-summary.json). The detailed CSV retains unscored attempts, including failed requests followed by a graded retry.
+
 The `report` command prints the paths it wrote. For the balanced plans, paths below start in this directory. `<id>` is an evaluation ID. The combined plan and its comparison both use `combined` as their ID.
 
 ```text

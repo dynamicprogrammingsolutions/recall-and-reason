@@ -58,7 +58,18 @@ ACCURACY_VIEW = (
     "Effective calculations",
     "Correct / scored attempts",
 )
-CHARTS = {v[0]: v for v in (*VIEWS, *DIAGNOSTICS, ACCURACY_VIEW, REASONING_VIEW)}
+NORMATIVE_REASONING = (
+    "reasoning-vs-normative",
+    WORK,
+    "mean_correct_reasoning",
+    None,
+    "Normative actions",
+    "Mean correct-only reasoning tokens",
+)
+CHARTS = {
+    v[0]: v
+    for v in (*VIEWS, *DIAGNOSTICS, ACCURACY_VIEW, REASONING_VIEW, NORMATIVE_REASONING)
+}
 
 
 def groups_for(ctx, dimension, ids):
@@ -250,6 +261,9 @@ def write_charts(ctx, lines, charts, point_sets, *, revisions):
             raise ValueError(f"No frozen groups for chart: {name}")
         chart_dir = ctx.workspace / "charts"
         chart_dir.mkdir(exist_ok=True)
+        bands = ctx.groups[spec["x_bands"]] if "x_bands" in spec else None
+        if bands and bands["metric"] != view[1]:
+            raise ValueError(f"Band metric differs from the x-axis for {name}")
         correlations.extend(
             scatter(
                 chart_dir,
@@ -260,6 +274,7 @@ def write_charts(ctx, lines, charts, point_sets, *, revisions):
                 unresolved="Unresolved",
                 x_scale=spec.get("x_scale", "auto"),
                 y_scale=spec.get("y_scale", "linear"),
+                x_bands=bands["groups"] if bands else None,
             )
         )
         metadata[-1].update(

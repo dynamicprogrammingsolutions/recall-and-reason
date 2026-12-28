@@ -3662,6 +3662,27 @@
         "a1d52c3a4c9c4295a2758a0e9faba088/glm-5.4-max/glm-5.4/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "a1d52c3a4c9c4295a2758a0e9faba088/glm-5.4-max/glm-5.4/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ]
+    },
+    "claude-sonnet-5-6-medium": {
+      "measurement_revision": "608619e28d90777a7a680f699f95474adcf73a05247c7b28ba8312b8aa5fabf3",
+      "condition_revisions": [],
+      "runs": [],
+      "active_score_ids": [],
+      "attempt_ids": []
+    },
+    "claude-opus-5-6-medium": {
+      "measurement_revision": "6f2c2831006dc2d16b1fae48c42a44f38abcbfdfa619b81577722f58fb4ba0d8",
+      "condition_revisions": [],
+      "runs": [],
+      "active_score_ids": [],
+      "attempt_ids": []
+    },
+    "claude-fable-5-2-medium": {
+      "measurement_revision": "fe07d7583342ca748838ae25a542c7be2387765a718a471f9391a1c9d55dc4a1",
+      "condition_revisions": [],
+      "runs": [],
+      "active_score_ids": [],
+      "attempt_ids": []
     }
   },
   "inference": "off",
@@ -3671,20 +3692,27 @@
     "options": {
       "fields": {
         "title": "Evaluation",
-        "recorded": "Prompts attempted",
-        "no_attempt": "No attempt",
+        "coverage": "Scored / planned",
         "result": "Correct / scored",
-        "unscored": "Unscored",
-        "reasoning": "Reasoning correct / all",
+        "token_efficiency": "Reasoning tokens / normative action · correct",
         "cost": "Estimated cost (coverage)"
       },
-      "note": "Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.",
+      "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.",
       "tables": [
         {
           "title": "Effective calculations",
           "rows": "effective-work",
-          "note": "Each cell gives correct / scored and mean reasoning tokens over scored answers with usage. A dash means no scored answers. Unscored attempts are marked separately.",
-          "columns": 4
+          "note": "Each cell shows correct / scored attempts and reasoning tokens per normative action on correct answers with usage. A dash means the quantity is unavailable.",
+          "columns": 4,
+          "cell": "token_efficiency"
+        },
+        {
+          "title": "Normative actions (experimental grouping)",
+          "rows": "normative-actions",
+          "note": "The same 40 prompts are regrouped by the action count of the shuffled reference solution. Each cell shows correct / scored and reasoning tokens per normative action on correct answers with usage. Band populations can differ.",
+          "columns": 4,
+          "cell": "token_efficiency",
+          "label": "Normative actions"
         }
       ],
       "charts": [
@@ -3694,7 +3722,8 @@
           "x_scale": "log",
           "y_scale": "log",
           "note": "Both axes are logarithmic. The product weights listed operations by the most computed values simultaneously needed at a row boundary.",
-          "status": "historical"
+          "status": "historical",
+          "x_bands": "listed-work"
         },
         {
           "view": "open-formulas",
@@ -3702,7 +3731,8 @@
           "x_scale": "log",
           "y_scale": "linear",
           "note": "Mean open formulas divides cumulative open formulas by traced calculations. The product weights the cumulative count by effective over traced work.",
-          "status": "current"
+          "status": "current",
+          "x_bands": "effective-work"
         },
         {
           "view": "retrieval-intensity",
@@ -3710,7 +3740,8 @@
           "x_scale": "log",
           "y_scale": "linear",
           "note": "The product weights total traced cache retrievals by effective over traced work.",
-          "status": "current"
+          "status": "current",
+          "x_bands": "effective-work"
         },
         {
           "view": "action-intensity",
@@ -3718,7 +3749,8 @@
           "x_scale": "log",
           "y_scale": "linear",
           "note": "The product weights the work of the shuffled reference strategy by effective over traced calculations.",
-          "status": "current"
+          "status": "current",
+          "x_bands": "effective-work"
         },
         {
           "view": "dependency-depth",
@@ -3726,37 +3758,54 @@
           "x_scale": "log",
           "y_scale": "linear",
           "note": "The product weights effective calculations by the longest arithmetic dependency chain.",
-          "status": "current"
+          "status": "current",
+          "x_bands": "effective-work"
         },
         {
-          "view": "reasoning-vs-effective",
-          "title": "Reasoning on correct answers",
+          "view": "reasoning-vs-normative",
+          "title": "Reasoning tokens by normative work on correct answers",
           "x_scale": "log",
           "y_scale": "linear",
-          "note": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
-          "status": "current"
+          "note": "Each dot places one prompt at its exact reference action count. Its height is the mean reasoning tokens across correct attempts with recorded usage. Vertical lines mark normative-action band boundaries.",
+          "status": "current",
+          "x_bands": "normative-actions"
         }
       ],
       "transition_axes": {
         "work_sensitive": "Effective"
+      },
+      "metric_bands": {
+        "normative-actions": {
+          "metric": "shuffled_work_estimated_total_work",
+          "edges": [
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096,
+            8192
+          ]
+        }
       }
     },
-    "config_sha256": "f07b02d8c96a673120c4502cc002e5d78565bbbaf33c4f0cf0334344094f3d39",
-    "implementation_sha256": "4b0add880d3897fa2c5f69e6eb4a07bc11cfb1d725e284f9585827e407165f17",
+    "config_sha256": "48792799d8740a8b017e98efcda6285a662b25ee9a33d8443a060bcd7e9b6e65",
+    "implementation_sha256": "4c502da15168b24b4d4cd1db1dd12b4b07a055662fbad36532a1e76b51507081",
     "python": "3.12.1"
   },
   "sources_sha256": {
-    "../../../plans/combined.json": "d70db9bdc0b317b719d2344ed515cc6156927b42e6cbe08c708df8d8a3fe95c0",
+    "../../../plans/combined.json": "ea8a79a4c6382f91a9a0e1e529103b0cf673b42bc8e2215a3b8a1924d3a28479",
     "../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
-    "../../../reports/extended-summary.json": "f07b02d8c96a673120c4502cc002e5d78565bbbaf33c4f0cf0334344094f3d39",
+    "../../../reports/combined-summary.json": "48792799d8740a8b017e98efcda6285a662b25ee9a33d8443a060bcd7e9b6e65",
     "../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
     "../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
     "../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",
     "../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../comparison.json": "2c8f65ae45f8187dd95ba80e139cdc6552556687df14afe78aa2defe18649cdb",
+    "../comparison.json": "9d488f00ca97c48200cd0baa44328a695d9a999ef4ad3bd0d95a7f4d31f03eed",
     "../../../evaluations/gpt.json": "16635848030e84a9555cd418113f4204519302a83050c38eb3826e071bf75532",
     "../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
     "../../../evaluations/gpt-6-luna-medium/results/scores.json": "c4bef5ce03e8d14e4c9c5378eb61970821f41e358593ddc29c25321cbaed1b29",
@@ -3862,6 +3911,11 @@
     "../../../evaluations/glm-5.4-high/results/reports/combined/report.md": "62e1ecaecb695731a5290a1902a577692b8e6ab8cf31fd7448ad0927a03281bb",
     "../../../evaluations/glm-5.4-max/results/scores.json": "e664759c11435130bcbfa84885d1781f69d8bb49c6e7623d8986af4bfeb96ef7",
     "../../../evaluations/glm-5.4-max/results/conditions.json": "b55e504cfa515759aa055a4fa904cac78fc389d06594aa7395edf07c587a0071",
-    "../../../evaluations/glm-5.4-max/results/reports/combined/report.md": "1ca59c13359e2f9414ed50a9e1e9f54869b883ed1be70040de18012e5071000c"
+    "../../../evaluations/glm-5.4-max/results/reports/combined/report.md": "1ca59c13359e2f9414ed50a9e1e9f54869b883ed1be70040de18012e5071000c",
+    "../../../evaluations/anthropic.json": "5f07915243f51af88ecccfc1d0ed05076abc8343974313c6bdd20d2836ceef81",
+    "../../../crystal-anthropic.json": "6141c9f74508939b02a676156baa1bff5bd6b9fd717e30516c71a7247c5c9bdb",
+    "../../../evaluations/claude-sonnet-5-6-medium/results/reports/combined/report.md": "3fbe01f6dc4cf8ecc76dd846617db29edb4b202641c78bce676aca33f833a97f",
+    "../../../evaluations/claude-opus-5-6-medium/results/reports/combined/report.md": "b0571cf59df014fd1329576fd8ff018a37644ff04bbab167e8b7c83962238106",
+    "../../../evaluations/claude-fable-5-2-medium/results/reports/combined/report.md": "58a8fac2d5f4ccdeec0f884ab71becbdb1e395d189a98c3ed28ec1406663a229"
   }
 }

@@ -372,7 +372,7 @@ The primary charts use comparable axis scales for the control and each focused d
 | Action-work intensity | Effective calculations | Normative action work / traced calculations for the traced reference strategy | Their product is traced action work weighted by effective/traced calculations. Historical views using listed action work identify the strategy and scope. |
 | Dependency structure | Effective calculations | Arithmetic dependency depth | The product is a depth-weighted workload heuristic. |
 | Exact accuracy | Effective calculations or the declared workload metric | Correct/scored attempts | Each model and direction has a sample count. |
-| Reasoning efficiency | Effective calculations or normative action work | Reasoning tokens from correct attempts | Usage coverage is explicit. Settings with no correct answer remain in the accuracy view. |
+| Reasoning efficiency | Effective calculations or normative action work | Reasoning tokens from correct attempts | Usage coverage is explicit. Settings with no correct answer remain in the accuracy view. A comparison can report total reasoning tokens per normative action across the same measured correct attempts with recorded usage. Each eligible repeat contributes its prompt’s action count once. Workload-band tables and charts can use the same half-open intervals on the selected reference metric. |
 | Prompt-level reasoning | Effective calculations | Mean reported reasoning tokens from correct attempts on that prompt | One dot represents a prompt with a correct attempt and reported usage. Prompts without a y value remain in the outcome charts. |
 
 The default arithmetic charts use circular dots for observations. Outcome colors are dark green for

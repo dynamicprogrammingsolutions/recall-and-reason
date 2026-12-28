@@ -269,6 +269,7 @@ def scatter(
     y_scale="linear",
     title=None,
     unresolved="Unscored",
+    x_bands=None,
 ):
     plt = plotter()
     name, x_key, y_key, denominator, x_label, y_label = view
@@ -343,7 +344,9 @@ def scatter(
                 label=label,
             )
         for outcome in (
-            () if view == REASONING_VIEW else ("accuracy", "correct_reasoning")
+            ()
+            if y_key == "mean_correct_reasoning"
+            else ("accuracy", "correct_reasoning")
         ):
             subset = [row for row in valid if row[outcome] is not None]
             for axis in ("x", "y", "xy"):
@@ -377,7 +380,25 @@ def scatter(
         ax.set_yscale(y_scale)
         ax.tick_params(labelbottom=True)
         ax.set_xlabel(x_label)
-        ax.grid(alpha=0.2)
+        ax.grid(alpha=0.2, axis="y" if x_bands else "both")
+        if x_bands:
+            from matplotlib.ticker import NullLocator
+
+            bounds = [g["interval"] for g in x_bands]
+            centers = [
+                (lo * hi) ** 0.5 if log_x else (lo + hi) / 2 for lo, hi in bounds
+            ]
+            ax.set_xticks(
+                centers,
+                [g["label"] for g in x_bands],
+                rotation=60,
+                ha="right",
+                fontsize=7,
+            )
+            ax.xaxis.set_minor_locator(NullLocator())
+            ax.set_xlim(bounds[0][0], bounds[-1][1])
+            for lo, _ in bounds[1:]:
+                ax.axvline(lo, linewidth=0.6, color="0.85", zorder=0)
     for ax in list(axes.flat)[len(panels) :]:
         ax.set_visible(False)
     for ax in axes[:, 0]:
@@ -398,6 +419,16 @@ def scatter(
         {
             "chart": name,
             "x": x_key,
+            **(
+                {
+                    "x_bands": [
+                        {"interval": g["interval"], "label": g["label"]}
+                        for g in x_bands
+                    ]
+                }
+                if x_bands
+                else {}
+            ),
             "x_scale": "log" if log_x else "linear",
             "y": y_key,
             "y_scale": y_scale,
