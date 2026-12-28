@@ -28,7 +28,7 @@ grid and recall examples to qualify the workflow for later historical migration.
   GPT gaps through the configured Flex and Standard API agents and the GLM
   gaps through Z.ai. The grid inspection shows the effective settings and remaining work
   per evaluation. Earlier compatible answers retain their original provenance.
-- [ ] Grid authors can identify model and effort from effective agent settings
+- [x] Grid authors can identify model and effort from effective agent settings
   through [condition paths](../../benchmarks/arithmetic/specification/product-spec.md#grid-condition-paths),
   including agent defaults and plugin-specific overrides. Adding a provider
   requires no grid request translation. Equivalent measurements retain their
@@ -140,9 +140,9 @@ grid and recall examples to qualify the workflow for later historical migration.
 
 ## Scope and open design questions
 
-The next change is [grid condition resolution](#grid-condition-resolution).
-The user requested one implementation task, one review and one commit.
-This draft records the design for review. Implementation awaits authorization.
+The user approved [grid condition resolution](#grid-condition-resolution) as one
+implementation change. Its [verification record](#grid-condition-resolution-and-comparison-baselines)
+covers both the earlier 29-entry plan and the expanded 34-entry plan.
 The earlier shared definitions, handler-owned text inspection and previous
 checkpoints retain their approvals and evidence.
 
@@ -422,7 +422,7 @@ can therefore disagree with the submitted condition.
   decisions currently expressed as Python constants and path conventions.
 
 ## Execution plan
-Status: Draft
+Status: Approved
 
 This revision covers grid condition resolution as one change before later
 migrations. The completed shared-definition and inspection work is recorded
@@ -938,7 +938,7 @@ must work as a reader's first entry point; shared installation details can be li
   handler and verify one-command execution offline. Rebuild and compare reports.
 - [x] Update instructions and living specification evidence. Compare the resolved
   configuration and reports against the committed baseline.
-- [ ] Implement and verify [grid condition resolution](#grid-condition-resolution)
+- [x] Implement and verify [grid condition resolution](#grid-condition-resolution)
   in one change, including the grid configurations, adapter, compatibility
   checks, tests and documentation. Review the complete diff together.
 - [ ] Migrate and reconcile the scaling studies and
@@ -1630,3 +1630,46 @@ changed Python files. In an isolated copy the README’s one-entry example added
 40 open repeats and a seventeenth report without editing a definition or
 comparison. The author guide’s custom inspector returned its own free-form
 text. Review of the new panel and existing studies remains with the user.
+
+### Grid condition resolution and comparison baselines
+
+Implementation started from `7012904`, which expands the 29-entry plan to
+34 evaluations with all 1,360 repeats covered. The panel and paired-grid
+handlers now read two public strings from effective settings through
+`condition_paths`. Grid submission forwards the requested overrides plus
+tool restrictions. Standalone workflow runs preserve their conventional
+model and effort overrides. Neither the system messages nor the ordered
+dispatcher's configuration contract changed.
+
+The first report checks exposed a pin on literal evaluation-file bytes in
+both historical comparison formats. The report now checks the exact converted
+definition against the original digest by restoring the literal condition
+in memory. A test changes an unrelated setting and confirms rejection.
+Archived inputs, scores, condition catalogs and selections remain intact.
+
+- A temporary loopback HTTP fixture exercised the public inspect, execute and
+  report commands with the installed SDK, real Responses and Z.ai-compatible
+  plugins, a custom provider and external network access blocked. One frozen
+  prompt across six entries verified GPT medium and xhigh, GLM high and max
+  with sibling thinking options, and custom `deployment` and `inference.level`
+  defaults and variant. A second `--remaining` made no calls. All six reports
+  and the summary rebuilt. No hosted submissions were made.
+- Offline checks in isolated exports without the SDK or journals compared all
+  six cutoff plans before and after conversion. Measurement revisions, eligible
+  IDs, coverage and open repeats matched `0d53485` (481 open) and `7012904`
+  (zero open). The combined, historical, matched and cutoff views reproduced
+  355 and 390 identical data and chart files respectively. All 78 arithmetic
+  score and condition files matched the checkout baseline byte for byte.
+- Refreshed 39 generated `report-inputs.json` files for the combined study and
+  structure pilot. Only source and implementation fingerprints changed. Other
+  report snapshots already predated newer measurements or agent settings.
+  They remain as recorded. Use a separate output directory to rebuild those
+  views against current evidence.
+- The 17-entry historical test fixture now selects its own membership. The
+  expanded plan checks cover all nine Standard entries and both GLM efforts.
+  `python -m unittest discover -s tests -q` passed 187 tests with Node.js.
+  Ruff and Pyright passed for 19 Python files. The README example added a
+  new model with 40 open repeats in a temporary SDK-free study copy.
+
+The larger historical migration, hosted work and publication are still
+separate review items.

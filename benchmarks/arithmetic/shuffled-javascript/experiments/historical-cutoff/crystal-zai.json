@@ -11,6 +11,7 @@
   "providers": {
     "zai": {
       "provider": "reference_openai_compatible",
+      "$merge": {"deep": ["request_options"]},
       "base_url": "https://api.z.ai/api/coding/paas/v4",
       "api_key": "${env:ZAI_API_KEY}",
       "timeout": 900

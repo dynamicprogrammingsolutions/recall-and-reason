@@ -21,6 +21,7 @@ from recallbench.workflow_results import (
     matching_rows,
     measurement_slots,
     missing_slots,
+    public_overrides,
     score_digest,
     scored_rows,
 )
@@ -30,8 +31,7 @@ from .identity import (
     configured_route,
     measurement_revision,
     provenance,
-    public_overrides,
-    select_runtime,
+    resolve_evaluation,
 )
 from .inspection import format_panel
 
@@ -222,15 +222,13 @@ def _resolve_panel(
             evaluations[key] = declared.description()
             continue
         path = declared.path
-        evaluation = declared.config
-        runtime, crystal, crystal_config = select_runtime(
-            path, evaluation, parameters if key in selected else {}
+        evaluation, crystal_config = resolve_evaluation(
+            path, declared.config, parameters if key in selected else {}
         )
-        documents.file(path, str(crystal))
+        runtime = evaluation["runtime"]
+        documents.file(path, runtime["crystal"])
         destination = declared.results_dir
-        condition = condition_record(
-            {**evaluation, "runtime": runtime}, crystal_config, scoring, grader_path
-        )
+        condition = condition_record(evaluation, crystal_config, scoring, grader_path)
         revision = score_digest(condition)
         measurement = measurement_revision(condition)
         scores_file = destination / "scores.json"

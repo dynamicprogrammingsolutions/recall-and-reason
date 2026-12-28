@@ -63,7 +63,7 @@ Both attempts recorded API authentication and Flex service tier. Medium effort w
 
 ## Collect or resume measurements
 
-To use a different agent in the same file, pass `--param 'agent="my-agent"'` to `execute`. To choose another file, add `--param 'crystal="./my-config.json"'`. The evaluator keeps its model and effort overrides. `--remaining` reuses compatible scored repeats across authentication methods, endpoints and tiers. A change to instructions can invalidate reuse. Start with a separate result root to isolate a controlled run. Existing attempts retain their original routing evidence.
+To use a different agent in the same file, pass `--param 'agent="my-agent"'` to `execute`. To choose another file, add `--param 'crystal="./my-config.json"'`. The supplied `runtime.overrides` still apply. Each definition’s `condition_paths` reads `model` and `reasoning_effort` from the effective agent settings. To use a preconfigured agent’s values, remove those overrides from a copy of the definition. The score report displays the resolved pair. `--remaining` reuses compatible scored repeats across authentication methods, endpoints and tiers. A change to instructions can invalidate reuse. Start with a separate result root to isolate a controlled run. Existing attempts retain their original routing evidence.
 
 The default hosted execution requires the Crystal Lattice SDK, the plugins declared by the adjacent `crystal.json` files, a local `OPENAI_API_KEY`, and access to the configured model and tier. The [hosted setup](../../../../docs/crystal-lattice.md) lists the installation commands. Each model sees only the rendered prompt and its configured instructions. The reference answer stays with the grader.
 

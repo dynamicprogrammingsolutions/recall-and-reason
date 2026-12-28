@@ -9,8 +9,10 @@ import importlib.util
 import json
 import platform
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from .runner import json_write
 
@@ -58,7 +60,9 @@ class Context:
         json_write(self.workspace / f"{name}.json", data)
 
 
-def implementation(reference: str, context: Context):
+def implementation(
+    reference: str, context: Context
+) -> tuple[Callable[..., Any], str | None]:
     module_name, separator, name = reference.rpartition(":")
     if not separator or not name.isidentifier():
         raise ValueError(f"Expected module or Python file and callable: {reference}")

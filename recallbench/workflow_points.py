@@ -12,12 +12,13 @@ from .workflow_runtime import execute
 def invoke_run(ctx, entry, **controls):
     settings = entry["execution"]
     runtime = entry["runtime"]
-    arguments = dict(
+    arguments: dict = dict(
         crystal=runtime["crystal"],
         agent=runtime["agent"],
         model=entry["conditions"]["model"],
         effort=entry["conditions"]["effort"],
         overrides=runtime["overrides"],
+        use_job_settings=False,
         repeats=settings["repeats"],
         concurrency=settings["concurrency"],
         requests_per_minute=settings["requests_per_minute"],

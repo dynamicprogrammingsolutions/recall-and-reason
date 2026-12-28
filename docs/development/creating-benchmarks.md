@@ -276,7 +276,26 @@ The [grid implementation](../../gridbench/identity.py) defines how `agent` and `
 
 ## Connect a model and preserve evidence
 
-A new evaluator can use [Crystal Lattice](../crystal-lattice.md) through the existing adapter. Start from the [paired-grid evaluation](../../benchmarks/arithmetic/experiments/paired-grid/evaluations/table-medium/evaluation.json). Keep the display title, requested `conditions.model` and `conditions.effort`, `runtime.agent`, the path `runtime.crystal`, supported `runtime.overrides`, and `execution` settings together. Use local environment variables or a provider credential store for secrets. For this adapter, `expected_auth_mode` and `expected_service_tier` check observed routing. If a required route is absent or different, the attempt is unscored. A title cannot establish which route the provider used.
+A new evaluator can use [Crystal Lattice](../crystal-lattice.md) through the existing adapter. Start from the [paired-grid evaluation](../../benchmarks/arithmetic/experiments/paired-grid/evaluations/table-medium/evaluation.json). Keep the display title, `runtime.agent`, the path `runtime.crystal`, optional `runtime.overrides` and `execution` settings together. Use local environment variables or a provider credential store for secrets. For this adapter, `expected_auth_mode` and `expected_service_tier` check observed routing. If a required route is absent or different, the attempt is unscored. A title cannot establish which route the provider used.
+
+### Map grid conditions to agent settings
+
+The grid handlers read two public strings from the effective configuration of the selected agent. For example, a plugin might use `deployment` and `inference.level`. The following fragment lets the agent provide both defaults.
+
+```json
+{
+  "runtime": {"crystal": "../crystal.json", "agent": "my-agent"},
+  "condition_paths": {"model": "deployment", "effort": "inference.level"}
+}
+```
+
+To vary only the deployment, add `"runtime": {"overrides": {"deployment": "other"}}` to one plan entry. `condition_paths` stays in the shared definition. Paths start at the effective settings root. Each dot selects a nested field. Use only public identifiers here because the grid publishes the resolved model and effort. Missing, empty or non-string values fail before submission. The paths never produce request settings. The grid applies its tool restrictions and passes the overrides to Crystal Lattice unchanged.
+
+The [GPT definition](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/evaluations/gpt.json) reads `reasoning_effort`. The [GLM definition](../../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/evaluations/glm.json) reads `request_options.reasoning_effort`. The GLM plan sets `request_options.reasoning_effort` in a nested object. Declare `"$merge": {"deep": ["request_options"]}` on the Crystal Lattice provider or agent to preserve siblings such as `thinking` through request overrides. Without an inherited policy, the override replaces the object. The request-options plugin also accepts flat `request_options__reasoning_effort` settings and gives them precedence over nested fields.
+
+Grid JSON inspection exposes the requested pair as `conditions`. It can differ from provider-reported evidence. Check `inspect --format text` and `--remaining` against the same agent and file. Changing the title alone preserves coverage. For an evaluation that has no model or effort concept, choose handlers that define their own trial identity. The ordered workflow imposes no `condition_paths` requirement.
+
+### Measure a rendered prompt
 
 For one prompt per repeat, the [grid stage code](../../benchmarks/arithmetic/experiments/paired-grid/stages/grid.py) demonstrates the optional `PromptMeasurement` facility.
 
@@ -310,7 +329,7 @@ benchmark-workflow report --plan "$plan" --evaluation gpt-6-luna-medium \
 
 The output is `scratch/accuracy-preview/gpt-6-luna-medium/report.md`. Change the visible label in the copied profile, rebuild, and compare the underlying `tables.csv` and source scores. The measured values must stay the same. With a custom profile, resolve local `use` paths from the copy. A named report on an ordered stage instead gets its options from that stage’s `reports` list.
 
-For a [shared definition](#share-an-evaluation-definition), add the model and effort under a new ID in the plan. For a standalone evaluation, copy only the configuration files and set the matching ID, title, model, effort, agent and overrides. Run `inspect` before submitting work. In a copy of the four-prompt pilot, adding the existing Sol evaluation to the Luna/Terra plan gives four open Sol repeats while both original evaluations stay complete. A comparison with pinned `runs` also needs an explicit entry for the new evaluation. An empty selection `[]` shows it with zero measured coverage. The [standalone Sol preview](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#read-or-rebuild-the-model-reports) shows how the chart handles missing measurements.
+For a [shared definition](#share-an-evaluation-definition), add the model and effort under a new ID in the plan. For a standalone grid evaluation, copy only the configuration files and set the matching ID, title, agent, condition paths and any request overrides. Run `inspect` before submitting work. In a copy of the four-prompt pilot, adding the existing Sol evaluation to the Luna/Terra plan gives four open Sol repeats while both original evaluations stay complete. A comparison with pinned `runs` also needs an explicit entry for the new evaluation. An empty selection `[]` shows it with zero measured coverage. The [standalone Sol preview](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#read-or-rebuild-the-model-reports) shows how the chart handles missing measurements.
 
 The [skip example](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md#skip-individual-prompts) uses handler-defined metadata and plan options. A saved assumed pass or fail contributes to the combined result only when no measured grade takes precedence. It generates no usage or repeat observations. Preserve unknown and unresolved outcomes when changing the display.
 

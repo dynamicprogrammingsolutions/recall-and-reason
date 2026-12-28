@@ -8,9 +8,16 @@ resolved by `${env:BUILTIN_PLUGINS}` in the example configs.
 ```bash
 mkdir -p .deps
 git clone https://github.com/dynamicprogrammingsolutions/crystal-lattice.git .deps/crystal-lattice
-git -C .deps/crystal-lattice checkout --detach 88d1ce24b200650e868214e63a8e4d483f64e961
+git -C .deps/crystal-lattice checkout --detach f966e42419be8a8b5915fedfb835f2b1c7c95595
 python -m pip install -e .deps/crystal-lattice/core/python -e .deps/crystal-lattice/application/python
 ```
+
+The pinned revision inherits `$merge` policies from the provider and agent.
+The [Z.ai configuration](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/crystal-zai.json)
+uses `"$merge": {"deep": ["request_options"]}` so a nested effort override
+keeps the agent’s other request options. When changing configuration files,
+check the selected provider or agent for this policy. Without it, an override
+replaces the whole object.
 
 The [combined arithmetic panel](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
 reads `OPENAI_API_KEY` for Standard and Flex, and `ZAI_API_KEY` for the

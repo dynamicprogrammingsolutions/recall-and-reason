@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "gpt-6-sol-medium",
   "title": "GPT-6 Sol · medium",
-  "conditions": {
-    "model": "gpt-6-sol",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "crystal": "crystal.json",

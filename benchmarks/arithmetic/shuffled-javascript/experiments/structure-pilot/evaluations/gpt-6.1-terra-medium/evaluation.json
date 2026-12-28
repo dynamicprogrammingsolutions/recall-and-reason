@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "gpt-6.1-terra-medium",
   "title": "GPT-6.1 Terra · medium",
-  "conditions": {
-    "model": "gpt-6.1-terra",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "crystal": "crystal.json",

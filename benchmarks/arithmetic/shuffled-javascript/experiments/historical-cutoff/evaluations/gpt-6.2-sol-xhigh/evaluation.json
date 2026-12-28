@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "gpt-6.2-sol-xhigh",
   "title": "GPT-6.2 Sol · xhigh",
-  "conditions": {
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "agent": "api-standard-reason",

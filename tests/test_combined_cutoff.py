@@ -55,13 +55,15 @@ class CombinedCutoffTests(unittest.TestCase):
             self.invocations.append(
                 (
                     overrides["model"],
-                    overrides["reasoning_effort"],
+                    overrides["request_options"]["reasoning_effort"]
+                    if agent_id == "glm-zai"
+                    else overrides["reasoning_effort"],
                     agent_id,
                     digest(prompt.encode()),
                 )
             )
             if agent_id == "glm-zai":
-                self.assertEqual(overrides["request_options__reasoning_effort"], "high")
+                self.assertNotIn("reasoning_effort", overrides)
             self.assertTrue(overrides["disable_all_tools"])
             self.assertFalse(overrides["enable_web_search"])
             result = reply(
@@ -143,7 +145,20 @@ class CombinedCutoffTests(unittest.TestCase):
             [5] * 8,
         )
 
+    def select_original_panel(self):
+        """Keep the 17-entry coverage fixture independent of later plan additions."""
+        plan = read_json(self.plan)
+        ids = set(read_json(self.full)["evaluations"]) | {
+            "glm-5.4-high",
+            "gpt-6.3-astra-medium",
+        }
+        plan["evaluations"] = {
+            key: entry for key, entry in plan["evaluations"].items() if key in ids
+        }
+        json_write(self.plan, plan)
+
     def test_scope_and_conditions_are_shared_by_inspection_execution_and_reports(self):
+        self.select_original_panel()
         self.without_plots()
         for name, group, conditions, scored, unscored in [
             ("combined", "balanced", 17, 533, 1),
@@ -209,7 +224,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self,
     ):
         self.without_plots()
-        for plan, count in [(self.plan, 680), (self.medium, 560)]:
+        for plan, count in [(self.plan, 1360), (self.medium, 560)]:
             fresh = self.base / plan.stem / "{evaluation}"
             info = inspect_plan(plan, results_dir=fresh)
             expected = Counter(
@@ -265,10 +280,9 @@ class CombinedCutoffTests(unittest.TestCase):
             len({entry["config"] for entry in info["evaluations"].values()}), 2
         )
         standard = {
-            "gpt-6.2-sol-medium",
-            "gpt-6.2-sol-xhigh",
-            "gpt-6.2-astra-medium",
-            "gpt-6.3-astra-medium",
+            f"{model}-{effort}"
+            for model in ("gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra")
+            for effort in ("medium", "high", "xhigh")
         }
         entries = info["evaluations"]
         self.assertEqual(
@@ -280,7 +294,7 @@ class CombinedCutoffTests(unittest.TestCase):
             standard,
         )
         for key, entry in entries.items():
-            if key == "glm-5.4-high":
+            if key.startswith("glm-"):
                 self.assertEqual(entry["runtime"]["agent"], "glm-zai")
                 continue
             tier = "standard" if key in standard else "flex"
@@ -295,27 +309,35 @@ class CombinedCutoffTests(unittest.TestCase):
             {
                 ("api-flex-reason", "medium"): 61,
                 ("api-standard-reason", "medium"): 43,
-                ("api-standard-reason", "xhigh"): 3,
+                ("api-flex-reason", "high"): 280,
+                ("api-flex-reason", "xhigh"): 80,
+                ("api-standard-reason", "high"): 120,
+                ("api-standard-reason", "xhigh"): 83,
                 ("glm-zai", "high"): 40,
+                ("glm-zai", "max"): 120,
             },
         )
         execute_plan(self.plan, remaining=True)
-        self.assertEqual(len(self.invocations), 147)
+        self.assertEqual(len(self.invocations), 827)
         for key, old in saved.items():
             self.assertEqual(old, read_json(baseline[key])[: len(old)])
         self.assertIn(
-            "680 scored · 0 remaining", inspect_plan(self.plan, format="text")
+            "1360 scored · 0 remaining", inspect_plan(self.plan, format="text")
         )
 
     def test_inline_extension_scopes_settings_and_enters_unpinned_report(self):
+        self.select_original_panel()
         self.without_plots()
         plan = read_json(self.plan)
         new = "gpt-6.2-astra-xhigh"
         plan["evaluations"][new] = {
             "evaluation": "../evaluations/gpt.json",
             "title": "GPT-6.2 Astra · xhigh",
-            "conditions": {"model": "gpt-6.2-astra", "effort": "xhigh"},
-            "runtime": {"agent": "api-standard-reason", "crystal": "../crystal.json"},
+            "runtime": {
+                "agent": "api-standard-reason",
+                "crystal": "../crystal.json",
+                "overrides": {"model": "gpt-6.2-astra", "reasoning_effort": "xhigh"},
+            },
             "execution": {"concurrency": 2},
         }
         json_write(self.plan, plan)
@@ -399,37 +421,129 @@ class CombinedCutoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "only the columns option"):
             inspect_plan(self.plan)
 
-    def test_derived_and_explicit_provider_effort_and_safe_override_inspection(self):
+    def test_nested_effort_round_trips_through_merge_without_private_options(self):
+        from recallbench.workflow_merge import merge_plan
+
         key = "glm-5.4-high"
-        original = inspect_plan(self.plan)["evaluations"][key]
+        source = self.base / "new"
+        target = self.base / "merged"
+        execute_plan(
+            self.plan, evaluation_ids=[key], results_dir=source, remaining=True
+        )
+        merge_plan(
+            self.plan, evaluation_ids=[key], from_results=[source], results_dir=target
+        )
+        info = inspect_plan(self.plan, evaluation_ids=[key], results_dir=target)
+        self.assertEqual(info["evaluations"][key]["missing_measurements"], [])
+        catalog = read_json(source / "conditions.json")
+        record = next(iter(catalog.values()))
+        self.assertEqual(
+            record["overrides"]["request_options"], {"reasoning_effort": "high"}
+        )
+        record["overrides"]["request_options"]["secret"] = "private-marker"
+        json_write(source / "conditions.json", catalog)
+        with self.assertRaisesRegex(ValueError, "Saved runtime"):
+            merge_plan(
+                self.plan,
+                evaluation_ids=[key],
+                from_results=[source],
+                results_dir=target,
+            )
+        self.assertNotIn("private-marker", (target / "conditions.json").read_text())
+
+    def test_nested_options_reuse_the_same_measurements_as_flat_overrides(self):
+        key = "glm-5.4-high"
         plan = read_json(self.plan)
-        settings: dict[str, object] = {
-            "model": "glm-5.4",
-            "reasoning_effort": "high",
-            "request_options__reasoning_effort": "high",
-        }
-        plan["evaluations"][key]["runtime"] = {"overrides": settings}
+        with patch("gridbench.identity._resolve_crystal", side_effect=AssertionError):
+            nested = inspect_plan(self.plan)["evaluations"][key]
+        overrides = plan["evaluations"][key]["runtime"]["overrides"]
+        overrides["request_options__reasoning_effort"] = overrides.pop(
+            "request_options"
+        )["reasoning_effort"]
+        json_write(self.plan, plan)
+        flat = inspect_plan(self.plan)["evaluations"][key]
+        self.assertEqual(flat["measurement_revision"], nested["measurement_revision"])
+        self.assertEqual(flat["conditions"], nested["conditions"])
+
+    @unittest.skipUnless(
+        find_spec("agent_terminal_app"), "requires Crystal Lattice SDK"
+    )
+    def test_measurement_tracks_the_sdk_result_after_merging_nested_options(self):
+        key = "glm-5.4-high"
+        path = self.root / "crystal-zai.json"
+        config = read_json(path)
+        agent = config["agents"]["glm-zai"]
+        agent["request_options"] = {"thinking": {"type": "enabled"}}
+        json_write(path, config)
+        plan = read_json(self.plan)
+        settings = plan["evaluations"][key]["runtime"]["overrides"]
+        composed = inspect_plan(self.plan)["evaluations"][key]
+        del agent["request_options"]
+        json_write(path, config)
+        settings["request_options"]["thinking"] = {"type": "enabled"}
         json_write(self.plan, plan)
         explicit = inspect_plan(self.plan)["evaluations"][key]
         self.assertEqual(
-            original["measurement_revision"], explicit["measurement_revision"]
+            composed["measurement_revision"], explicit["measurement_revision"]
         )
-        self.assertEqual(original["condition_revision"], explicit["condition_revision"])
+        self.assertEqual(composed["conditions"], explicit["conditions"])
+        self.assertFalse(self.invocations)
+
+    def test_nested_agent_effort_flat_override_and_safe_inspection(self):
+        key = "glm-5.4-high"
+        original = inspect_plan(self.plan)["evaluations"][key]
+        plan = read_json(self.plan)
+        settings = plan["evaluations"][key]["runtime"]["overrides"]
+        self.assertEqual(
+            settings,
+            {"model": "glm-5.4", "request_options": {"reasoning_effort": "high"}},
+        )
         self.assertEqual(original["runtime"]["overrides"], settings)
-        settings["api_key"] = "private-marker"
-        settings["temperature"] = 0.3
+        settings["request_options"]["secret"] = "private-marker"
         json_write(self.plan, plan)
+        self.assertNotIn("private-marker", str(inspect_plan(self.plan)))
+        path = self.root / "crystal-zai.json"
+        config = read_json(path)
+        agent = config["agents"]["glm-zai"]
+        agent["request_options"] = {"reasoning_effort": "high"}
+        json_write(path, config)
+        plan["evaluations"][key].pop("runtime")
+        json_write(self.plan, plan)
+        inherited = inspect_plan(self.plan)["evaluations"][key]
+        self.assertEqual(inherited["conditions"], original["conditions"])
+        self.assertEqual(inherited["runtime"]["overrides"], {})
+        self.assertEqual(
+            inherited["measurement_revision"], original["measurement_revision"]
+        )
+        self.assertNotEqual(
+            inherited["condition_revision"], original["condition_revision"]
+        )
+        agent["request_options"]["reasoning_effort"] = "medium"
+        # Exercise the plugin's legacy flat override separately.
+        settings.pop("request_options")
+        settings["request_options__reasoning_effort"] = "high"
+        json_write(path, config)
+        settings["api_key"] = "private-marker"
+        plan["evaluations"][key]["runtime"] = {"overrides": settings}
+        json_write(self.plan, plan)
+        self.assertEqual(
+            inspect_plan(self.plan)["evaluations"][key]["conditions"]["effort"], "high"
+        )
         for kind in ("json", "text"):
             self.assertNotIn(
                 "private-marker", str(inspect_plan(self.plan, format=kind))
             )
         settings["request_options__reasoning_effort"] = "low"
         json_write(self.plan, plan)
-        with self.assertRaisesRegex(ValueError, "override conflicts"):
-            execute_plan(self.plan, evaluation_ids=[key], remaining=True)
+        changed = inspect_plan(self.plan)["evaluations"][key]
+        self.assertEqual(changed["conditions"]["effort"], "low")
+        self.assertNotEqual(
+            changed["measurement_revision"], original["measurement_revision"]
+        )
         self.assertFalse(self.invocations)
 
     def test_add_and_finish_one_evaluation_then_refresh_the_whole_panel(self):
+        self.select_original_panel()
         self.without_plots()
         key = "glm-5.4-high"
         info = inspect_plan(self.plan)
@@ -473,6 +587,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.assertEqual(totals[key]["requested_effort"], "high")
 
     def test_only_gaps_run_and_new_attempts_preserve_pinned_archive(self):
+        self.select_original_panel()
         self.without_plots()
         for plan, n in [(self.medium, 64), (self.plan, 83)]:
             before = inspect_plan(plan)

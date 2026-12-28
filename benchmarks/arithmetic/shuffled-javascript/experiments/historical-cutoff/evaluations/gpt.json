@@ -1,12 +1,16 @@
 {
   "version": 1,
   "kind": "evaluation",
-  "conditions": {
-    "effort": "medium"
-  },
   "runtime": {
     "crystal": "../crystal.json",
-    "agent": "api-flex-reason"
+    "agent": "api-flex-reason",
+    "overrides": {
+      "reasoning_effort": "medium"
+    }
+  },
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "execution": {
     "repeats": 1,

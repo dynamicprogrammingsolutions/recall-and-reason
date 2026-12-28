@@ -11,285 +11,343 @@
     "gpt-6-luna-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6 Luna · medium",
-      "conditions": {
-        "model": "gpt-6-luna"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-luna"
+        }
       }
     },
     "gpt-5.6-luna-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.6 Luna · medium",
-      "conditions": {
-        "model": "gpt-5.6-luna"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-luna"
+        }
       }
     },
     "gpt-5.6-terra-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.6 Terra · medium",
-      "conditions": {
-        "model": "gpt-5.6-terra"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-terra"
+        }
       }
     },
     "gpt-6.1-terra-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.1 Terra · medium",
-      "conditions": {
-        "model": "gpt-6.1-terra"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-terra"
+        }
       }
     },
     "gpt-5.6-sol-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.6 Sol · medium",
-      "conditions": {
-        "model": "gpt-5.6-sol"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol"
+        }
       }
     },
     "gpt-5.6-sol-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.6 Sol · high",
-      "conditions": {
-        "model": "gpt-5.6-sol",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-5.6-sol-xhigh": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.6 Sol · xhigh",
-      "conditions": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol",
+          "reasoning_effort": "xhigh"
+        }
       }
     },
     "gpt-6.1-sol-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.1 Sol · medium",
-      "conditions": {
-        "model": "gpt-6.1-sol"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol"
+        }
       }
     },
     "gpt-6.1-sol-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.1 Sol · high",
-      "conditions": {
-        "model": "gpt-6.1-sol",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6.1-sol-xhigh": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.1 Sol · xhigh",
-      "conditions": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "xhigh"
+        }
       }
     },
     "gpt-6.2-sol-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Sol · medium",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-sol"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol"
+        }
       }
     },
     "gpt-6.2-sol-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Sol · high",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-sol",
-        "effort": "high"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6.2-sol-xhigh": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Sol · xhigh",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-sol",
-        "effort": "xhigh"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        }
       }
     },
     "gpt-5.2-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.2 · medium",
-      "conditions": {
-        "model": "gpt-5.2"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.2"
+        }
       }
     },
     "gpt-5.2-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.2 · high",
-      "conditions": {
-        "model": "gpt-5.2",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.2",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-5.4-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.4 · medium",
-      "conditions": {
-        "model": "gpt-5.4"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4"
+        }
       }
     },
     "gpt-5.4-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.4 · high",
-      "conditions": {
-        "model": "gpt-5.4",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-5.4-mini-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.4 mini · medium",
-      "conditions": {
-        "model": "gpt-5.4-mini"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4-mini"
+        }
       }
     },
     "gpt-5.5-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.5 · medium",
-      "conditions": {
-        "model": "gpt-5.5"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.5"
+        }
       }
     },
     "gpt-5.5-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-5.5 · high",
-      "conditions": {
-        "model": "gpt-5.5",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.5",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6-sol-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6 Sol · medium",
-      "conditions": {
-        "model": "gpt-6-sol"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-sol"
+        }
       }
     },
     "gpt-6-sol-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6 Sol · high",
-      "conditions": {
-        "model": "gpt-6-sol",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-sol",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6-astra-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6 Astra · medium",
-      "conditions": {
-        "model": "gpt-6-astra"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-astra"
+        }
       }
     },
     "gpt-6-astra-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6 Astra · high",
-      "conditions": {
-        "model": "gpt-6-astra",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6.2-astra-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Astra · medium",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-astra"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra"
+        }
       }
     },
     "gpt-6.2-astra-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Astra · high",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-astra",
-        "effort": "high"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6.2-astra-xhigh": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.2 Astra · xhigh",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.2-astra",
-        "effort": "xhigh"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra",
+          "reasoning_effort": "xhigh"
+        }
       }
     },
     "gpt-6.3-astra-medium": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.3 Astra · medium",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.3-astra"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra"
+        }
       }
     },
     "gpt-6.3-astra-high": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.3 Astra · high",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.3-astra",
-        "effort": "high"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "high"
+        }
       }
     },
     "gpt-6.3-astra-xhigh": {
       "evaluation": "../evaluations/gpt.json",
       "title": "GPT-6.3 Astra · xhigh",
       "runtime": {
-        "agent": "api-standard-reason"
-      },
-      "conditions": {
-        "model": "gpt-6.3-astra",
-        "effort": "xhigh"
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "xhigh"
+        }
       }
     },
     "glm-5.2-max": {
       "evaluation": "../evaluations/glm.json",
       "title": "GLM 5.2 · max",
-      "conditions": {
-        "model": "glm-5.2",
-        "effort": "max"
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.2",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
       }
     },
     "glm-5.3-max": {
       "evaluation": "../evaluations/glm.json",
       "title": "GLM 5.3 · max",
-      "conditions": {
-        "model": "glm-5.3",
-        "effort": "max"
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.3",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
       }
     },
     "glm-5.4-high": {
       "evaluation": "../evaluations/glm.json",
       "title": "GLM 5.4 · high",
-      "conditions": {
-        "model": "glm-5.4",
-        "effort": "high"
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.4",
+          "request_options": {
+            "reasoning_effort": "high"
+          }
+        }
       }
     },
     "glm-5.4-max": {
       "evaluation": "../evaluations/glm.json",
       "title": "GLM 5.4 · max",
-      "conditions": {
-        "model": "glm-5.4",
-        "effort": "max"
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.4",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
       }
     }
   },

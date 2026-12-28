@@ -75,25 +75,68 @@ def selected_crystal(crystal: dict, agent_id: str) -> dict:
     return crystal
 
 
+PUBLIC_OVERRIDE_KEYS = {
+    "model",
+    "reasoning_effort",
+    "request_options__reasoning_effort",
+    "disable_all_tools",
+    "enable_web_search",
+    "enable_flex_processing",
+    "temperature",
+    "top_p",
+    "seed",
+    "max_tokens",
+    "max_output_tokens",
+}
+
+
+def public_overrides(overrides: dict) -> dict:
+    """Export only known public request fields. Other settings may carry credentials."""
+    public = {
+        key: value for key, value in overrides.items() if key in PUBLIC_OVERRIDE_KEYS
+    }
+    options = overrides.get("request_options")
+    if isinstance(options, dict) and isinstance(options.get("reasoning_effort"), str):
+        public["request_options"] = {"reasoning_effort": options["reasoning_effort"]}
+    return public
+
+
+def tool_free_overrides(overrides: dict) -> dict:
+    for key, value in (("disable_all_tools", True), ("enable_web_search", False)):
+        if overrides.get(key, value) is not value:
+            raise ValueError(f"Evaluation override conflicts with {key}")
+    return {**overrides, "disable_all_tools": True, "enable_web_search": False}
+
+
+def recorded_conditions(record: dict) -> dict:
+    """Earlier catalogs stored both requested values in the override object."""
+    if "conditions" in record:
+        pair = record["conditions"]
+    else:
+        overrides = record["overrides"]
+        pair = {
+            "model": overrides.get("model"),
+            "effort": overrides.get("reasoning_effort"),
+        }
+    if (
+        not isinstance(pair, dict)
+        or set(pair) != {"model", "effort"}
+        or not all(isinstance(v, str) and v for v in pair.values())
+    ):
+        raise ValueError("Invalid recorded model or effort")
+    return pair
+
+
 def condition_record(evaluation, crystal, scoring, grader_path):
     runtime = evaluation["runtime"]
-    conditions = evaluation["conditions"]
-    overrides = {"reasoning_effort": conditions["effort"], **runtime["overrides"]}
-    for key, value in (
-        ("model", conditions["model"]),
-        ("reasoning_effort", conditions["effort"]),
-        ("disable_all_tools", True),
-        ("enable_web_search", False),
-    ):
-        if overrides.get(key, value) != value:
-            raise ValueError(f"Evaluation override conflicts with {key}")
-        overrides[key] = value
+    overrides = tool_free_overrides(runtime["overrides"])
     crystal = selected_crystal(crystal, runtime["agent"])
     settings = evaluation["execution"]
     return {
         "agent": runtime["agent"],
         "crystal": crystal,
         "overrides": overrides,
+        "conditions": evaluation["conditions"],
         "required_auth_mode": settings.get("expected_auth_mode"),
         "required_service_tier": settings.get("expected_service_tier"),
         "scoring": scoring,
@@ -296,10 +339,10 @@ def scored_rows(
         record = catalog.get(row["condition_revision"])
         if not record or record.get("measurement_revision") != measurement:
             continue
-        if (
-            row["model"] != record["overrides"]["model"]
-            or row["effort"] != record["overrides"]["reasoning_effort"]
-        ):
+        if recorded_conditions(record) != {
+            "model": row["model"],
+            "effort": row["effort"],
+        }:
             raise ValueError(f"Incompatible model or effort for {key}")
         result.append(row)
     return result

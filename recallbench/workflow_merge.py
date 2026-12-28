@@ -20,7 +20,9 @@ from .workflow_results import (
     configured_paths,
     exclusive_directory,
     matching_rows,
+    public_overrides,
     read_scores,
+    recorded_conditions,
     score_digest,
     validate_scores,
 )
@@ -41,7 +43,7 @@ MEASUREMENT_FIELDS = set(SCORE_FIELDS) | {
 def _check_condition(record: dict, expected: dict, measurement: str) -> None:
     if (
         not isinstance(record, dict)
-        or expected.keys() - record.keys()
+        or expected.keys() - record.keys() - {"conditions"}
         or set(record)
         - expected.keys()
         - {
@@ -55,26 +57,13 @@ def _check_condition(record: dict, expected: dict, measurement: str) -> None:
         raise ValueError("Invalid condition record")
     if (
         not isinstance(record.get("overrides"), dict)
-        or set(record["overrides"])
-        - set(expected["overrides"])
-        - {
-            "enable_flex_processing",
-            "temperature",
-            "top_p",
-            "max_tokens",
-            "max_output_tokens",
-            "seed",
-        }
+        or public_overrides(record["overrides"]) != record["overrides"]
         or record.get("measurement_revision") != measurement
         or any(record.get(k) != expected[k] for k in ("scoring", "scorer_sha256"))
+        or recorded_conditions(record) != recorded_conditions(expected)
         or any(
             record["overrides"].get(k) != expected["overrides"][k]
-            for k in (
-                "model",
-                "reasoning_effort",
-                "disable_all_tools",
-                "enable_web_search",
-            )
+            for k in ("disable_all_tools", "enable_web_search")
         )
     ):
         raise ValueError("Saved runtime or grader does not match the plan condition")
@@ -111,10 +100,10 @@ def _check_attempt(
         raise ValueError(f"Incompatible presentation or input for {key}")
     if set(row) - allowed or any(isinstance(v, (list, dict)) for v in row.values()):
         raise ValueError(f"Unexpected score fields for {key}")
-    if any(
-        row.get(k) != condition["overrides"][option]
-        for k, option in [("model", "model"), ("effort", "reasoning_effort")]
-    ):
+    if recorded_conditions(condition) != {
+        "model": row.get("model"),
+        "effort": row.get("effort"),
+    }:
         raise ValueError(f"Incompatible model or effort for {key}")
     if not all(
         isinstance(row.get(k), str) and row[k]

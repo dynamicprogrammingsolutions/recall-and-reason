@@ -83,6 +83,7 @@ class CrystalBackend:
     request_overrides: Mapping[str, object] | None = None
     required_auth_mode: str | None = None
     required_service_tier: str | None = None
+    use_job_model: bool = True
 
     def __call__(self, job: Schedulable) -> Reply:
         r = self.runtime.run(
@@ -92,7 +93,7 @@ class CrystalBackend:
             timeout=self.timeout,
             overrides={
                 **(self.request_overrides or {}),
-                "model": job.model,
+                **({"model": job.model} if self.use_job_model else {}),
                 "disable_all_tools": True,
                 "enable_web_search": False,
             },

@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 from urllib.parse import quote
 
+from gridbench.identity import measurement_revision, provenance, resolve_evaluation
 from gridbench.loop import LoopSpec
 from gridbench.loop import generate as generate_loop
 from gridbench.loop_analyze import evaluate
@@ -131,9 +132,12 @@ def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
     if unknown:
         raise ValueError(f"Unknown grid parameters: {sorted(unknown)}")
     key = ctx.evaluation_config["id"]
-    if rendered is None:
-        rendered = ctx.stage_dir("render", evaluation=key)
-    metadata = read_json(rendered / "presentation.json")
+    render_dir = (
+        rendered
+        if rendered is not None
+        else Path(ctx.stage_dir("render", evaluation=key))
+    )
+    metadata = read_json(render_dir / "presentation.json")
     source = ctx.stage_dir("generate") / "puzzle.json"
     puzzle = read_json(source)
     if metadata["evaluation"] != key or metadata["puzzle_sha256"] != digest(
@@ -144,20 +148,20 @@ def measurement(ctx, rendered: Path | None = None) -> PromptMeasurement:
         )
     from dataclasses import replace
 
-    from gridbench.identity import measurement_revision, provenance, select_runtime
-
-    runtime, _, _ = select_runtime(ctx.config, ctx.evaluation_config, ctx.parameters)
-    config = {**ctx.evaluation_config, "runtime": runtime}
+    config, crystal = resolve_evaluation(
+        ctx.config, ctx.evaluation_config, ctx.parameters
+    )
     return PromptMeasurement.from_sample(
         replace(ctx, evaluation=replace(ctx.evaluation, config=config)),
         {
             "id": metadata["puzzle_id"],
             "presentation": metadata["presentation"],
             "input_sha256": metadata["puzzle_sha256"],
-            "prompt": (rendered / "prompt.txt").read_bytes().decode("utf-8"),
+            "prompt": (render_dir / "prompt.txt").read_bytes().decode("utf-8"),
             "prompt_sha256": metadata["prompt_sha256"],
             "answer": puzzle["answer"],
         },
+        crystal_config=crystal,
         identity=measurement_revision,
         provenance=provenance,
     )
@@ -226,11 +230,13 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
     render_stage = next(stage for stage in config["stages"] if stage["id"] == "render")
     presentation = VARIANTS[render_stage["options"]["presentation"]]
     attempts = []
+    catalog = {}
     span = None
     prompt_sha256 = renderer = None
     rendered = ctx.stage_dir("render", evaluation=key)
     if (rendered / "presentation.json").exists():
         source = measurement(ctx)
+        config = source.ctx.evaluation_config
         if (
             source.sample["presentation"] != presentation
             or source.sample["id"] != puzzle["id"]
@@ -247,12 +253,15 @@ def report_row(ctx, puzzle: dict, overlap: str | None) -> tuple[dict, list[dict]
             for row in source.compatible_scores(include_superseded=True)
             if 1 <= row["repeat"] <= target
         ]
+        if attempts:
+            catalog = read_json(source.score_dir / "conditions.json")
     elif (ctx.stage_dir("score", evaluation=key) / "scores.json").exists() or (
         rendered / "prompt.txt"
     ).exists():
         raise ValueError(f"Missing presentation metadata for {key}")
+    else:
+        config, _ = resolve_evaluation(ctx.config, config, ctx.parameters)
     revisions = sorted({row["condition_revision"] for row in attempts})
-    catalog = read_json(source.score_dir / "conditions.json") if attempts else {}
     agents = sorted({catalog[r]["agent"] for r in revisions})
     endpoints = sorted(
         {(catalog[r].get("endpoint_sha256") or "unspecified")[:12] for r in revisions}

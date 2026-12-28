@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "gpt-5.6-sol-medium",
   "title": "GPT-5.6 Sol · medium",
-  "conditions": {
-    "model": "gpt-5.6-sol",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "agent": "codex-reason",

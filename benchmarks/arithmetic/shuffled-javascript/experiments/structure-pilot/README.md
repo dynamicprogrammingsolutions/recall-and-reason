@@ -214,7 +214,7 @@ same repeat.
 | Add a prompt | Extend the generation recipe and freeze the extended cohort and group revision. | Nine for a plan with three models at three repeats each. |
 | Report on selected points | Put the desired `sample_ids` in the comparison config and inspect that comparison. | Zero. All original observations remain saved. |
 
-Use `--evaluation ID --remaining` to fill just one condition. To select a different configuration file and agent, pass `--param 'crystal="./my-config.json"' --param 'agent="my-agent"'` to `inspect` and `execute`. Each parameter is optional. The model and effort overrides still apply. The [historical study](../historical-cutoff/README.md#change-agents-or-collect-an-independent-sample) demonstrates an alternative agent from one shared file. Select an empty results directory to isolate a controlled run.
+Use `--evaluation ID --remaining` to fill just one condition. To select a different configuration file and agent, pass `--param 'crystal="./my-config.json"' --param 'agent="my-agent"'` to `inspect` and `execute`. Each parameter is optional. The supplied `runtime.overrides` still apply. Each evaluation’s `condition_paths` reads `model` and `reasoning_effort` from the effective settings. To use an agent’s defaults, remove those overrides from a copy of the definition and check the resulting `Model` and `Effort` with `inspect --format text`. The [historical study](../historical-cutoff/README.md#change-agents-or-collect-an-independent-sample) demonstrates an alternative agent from one shared file. Select an empty results directory to isolate a controlled run.
 
 Use `--param new_run=true`
 to deliberately collect independent answers for the full selection. Those

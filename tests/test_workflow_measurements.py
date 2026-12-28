@@ -199,12 +199,57 @@ class OrderedMeasurementTests(OrderedWorkflowCase):
         self.assertEqual(entry["agents"], ["api-flex-reason", "api-standard-reason"])
         self.assertEqual((entry["attempts"], entry["covered"]), (2, 1))
 
+    def test_paired_grid_accepts_an_sdk_resolved_agent(self):
+        from importlib.util import find_spec
+
+        if not find_spec("agent_terminal_app"):
+            self.skipTest("requires Crystal Lattice SDK")
+        path = self.results(TABLE).parent / "crystal.json"
+        crystal = read_json(path)
+        crystal["agents"]["api-flex-reason"]["$merge"] = {"deep": ["request_options"]}
+        json_write(path, crystal)
+        for _ in range(2):
+            execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
+        self.invoke.assert_called_once()
+        rows = read_json(self.results(TABLE) / "score/scores.json")
+        self.assertEqual(
+            (rows[0]["model"], rows[0]["effort"]), ("gpt-6-luna", "medium")
+        )
+
+    def test_default_agent_fields_supply_paired_measurement_and_report(self):
+        config = self.results(TABLE).parent / "evaluation.json"
+        data = read_json(config)
+        data["runtime"].pop("overrides")
+        data["condition_paths"] = {"model": "deployment", "effort": "inference.level"}
+        json_write(config, data)
+        path = config.with_name("crystal.json")
+        crystal = read_json(path)
+        agent = crystal["agents"][data["runtime"]["agent"]]
+        agent.update(deployment="other", inference={"level": "deep"})
+        json_write(path, crystal)
+        for _ in range(2):
+            execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
+        self.invoke.assert_called_once()
+        self.assertEqual(
+            self.invoke.call_args.kwargs["overrides"],
+            {"disable_all_tools": True, "enable_web_search": False},
+        )
+        self.cli(
+            "report", "--report", "accuracy", "--stage", f"evaluations/{TABLE}/score"
+        )
+        (row,) = read_json(self.results(TABLE) / "score/reports/accuracy/data.json")[
+            "evaluations"
+        ]
+        self.assertEqual(
+            (row["model"], row["requested_effort"], row["covered"]),
+            ("other", "deep", 1),
+        )
+
     def test_changed_agent_condition_invalidates_only_its_measurement(self):
         execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
         config = self.results(TABLE).parent / "evaluation.json"
         data = read_json(config)
         data["runtime"]["overrides"]["reasoning_effort"] = "low"
-        data["conditions"]["effort"] = "low"
         json_write(config, data)
         execute_plan(self.plan, evaluation_ids=[TABLE], remaining=True)
         scores = read_json(self.results(TABLE) / "score/scores.json")

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unittest
 from contextlib import nullcontext
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -19,6 +20,7 @@ from recallbench.workflow import read_json
 from recallbench.workflow_comparison import build_comparison
 from recallbench.workflow_execute import execute_plan
 from recallbench.workflow_merge import merge_plan
+from recallbench.workflow_plan import inspect_plan
 from recallbench.workflow_report import build_reports
 
 ROOT = (
@@ -73,6 +75,159 @@ class GridAgentTests(unittest.TestCase):
         return execute_plan(
             self.plan, evaluation_ids=[KEY], parameters=params, **kwargs
         )["evaluations"][KEY]["stages"][0]["result"]
+
+    def test_agent_only_condition_uses_custom_fields_and_reuses_original_scores(self):
+        definition = self.store.parent / "evaluation.json"
+        data = read_json(definition)
+        data["condition_paths"] = {"model": "deployment", "effort": "options.level"}
+        data["runtime"].pop("overrides")
+        json_write(definition, data)
+        crystal = definition.with_name("crystal.json")
+        cfg = read_json(crystal)
+        provider = cfg["providers"]["openai-flex"]
+        provider.pop("reasoning_effort")
+        provider.update(provider="other", options={"level": "medium"})
+        agent = cfg["agents"]["api-flex-reason"]
+        agent["deployment"] = agent.pop("model")
+        json_write(crystal, cfg)
+        self.assertEqual(self.run_grid({}, remaining=True)["submitted"], 0)
+        other = self.base / "new"
+        self.run_grid({}, results_dir=other, remaining=True)
+        self.assertEqual(len(self.requests), 4)
+        restrictions = {"disable_all_tools": True, "enable_web_search": False}
+        self.assertTrue(all(call[1] == restrictions for call in self.requests))
+        (record,) = read_json(other / "conditions.json").values()
+        self.assertEqual(record["overrides"], restrictions)
+        self.assertEqual(
+            record["conditions"], {"model": "gpt-6-luna", "effort": "medium"}
+        )
+        joined = self.base / "joined"
+        merge_plan(
+            self.plan,
+            evaluation_ids=[KEY],
+            from_results=[self.store, other],
+            results_dir=joined,
+        )
+        self.assertEqual(len(read_json(joined / "scores.json")), 9)
+        self.assertEqual(
+            self.run_grid({}, results_dir=joined, remaining=True)["submitted"], 0
+        )
+        agent["options"] = {"level": "high"}
+        json_write(crystal, cfg)
+        self.assertEqual(
+            self.run_grid({}, results_dir=joined, remaining=True)["submitted"], 4
+        )
+        self.assertEqual(read_json(joined / "scores.json")[-1]["effort"], "high")
+
+    def test_invalid_or_private_condition_paths_fail_before_submission(self):
+        path = self.store.parent / "evaluation.json"
+        data = read_json(path)
+        data["runtime"]["overrides"].update(
+            options={"missing": None}, api_key="private-marker"
+        )
+        for invalid in [
+            None,
+            "",
+            "absent",
+            "options",
+            "options.missing",
+            "api_key",
+            "model..name",
+        ]:
+            with self.subTest(path=invalid):
+                data["condition_paths"]["effort"] = invalid
+                json_write(path, data)
+                with self.assertRaisesRegex(
+                    ValueError, "condition_paths.effort"
+                ) as exc:
+                    self.run_grid({}, remaining=True)
+                self.assertNotIn("private-marker", str(exc.exception))
+        self.assertFalse(self.requests)
+        self.connect.assert_not_called()
+
+    @unittest.skipUnless(
+        find_spec("agent_terminal_app"), "requires Crystal Lattice SDK"
+    )
+    def test_sdk_includes_mixins_merge_and_model_variant_use_request_settings(self):
+        path = self.store.parent / "evaluation.json"
+        data = read_json(path)
+        data["condition_paths"] = {"model": "deployment", "effort": "options.level"}
+        json_write(
+            self.base / "provider.json",
+            {
+                "provider": "custom",
+                "options": {"level": "low"},
+                "api_key": "private-marker",
+            },
+        )
+        json_write(
+            self.config,
+            {
+                "mixins": {"shared": {"deployment": "small"}},
+                "providers": {"local": {"$include": "provider.json"}},
+                "agents": {
+                    "codex-reason": {
+                        "provider": "local",
+                        "mixin_refs": ["shared"],
+                        "$merge": "deep",
+                        "options": {"detail": "short"},
+                        "$variants": [
+                            {
+                                "$when": {"deployment": "large"},
+                                "options": {"level": "high"},
+                            }
+                        ],
+                    }
+                },
+            },
+        )
+        for overrides, model, effort in [
+            ({}, "small", "low"),
+            ({"deployment": "large"}, "large", "high"),
+            (
+                {"deployment": "large", "options": {"level": "medium"}},
+                "large",
+                "medium",
+            ),
+        ]:
+            data["runtime"]["overrides"] = overrides
+            json_write(path, data)
+            info = inspect_plan(self.plan, evaluation_ids=[KEY], parameters=self.params)
+            self.assertNotIn("private-marker", json.dumps(info))
+            self.assertEqual(
+                info["evaluations"][KEY]["conditions"],
+                {"model": model, "effort": effort},
+            )
+            self.run_grid(
+                self.params, results_dir=self.base / "dynamic", remaining=True
+            )
+            self.assertEqual(
+                self.requests[-1][1],
+                {**overrides, "disable_all_tools": True, "enable_web_search": False},
+            )
+        self.assertEqual(len(self.requests), 12)
+        self.assertNotIn(
+            "private-marker", (self.base / "dynamic/conditions.json").read_text()
+        )
+
+    @unittest.skipUnless(
+        find_spec("agent_terminal_app"), "requires Crystal Lattice SDK"
+    )
+    def test_agent_condition_can_come_from_crystal_dotenv(self):
+        path = self.store.parent / "evaluation.json"
+        data = read_json(path)
+        data["runtime"].pop("overrides")
+        json_write(path, data)
+        config = read_json(self.config)
+        config["agents"]["codex-reason"]["model"] = "${env:GRID_FIXTURE_MODEL}"
+        json_write(self.config, config)
+        (self.base / ".env").write_text("GRID_FIXTURE_MODEL=from-config-dir\n")
+        info = inspect_plan(self.plan, evaluation_ids=[KEY], parameters=self.params)
+        self.assertEqual(
+            info["evaluations"][KEY]["conditions"],
+            {"model": "from-config-dir", "effort": "low"},
+        )
+        self.connect.assert_not_called()
 
     def test_unscored_retry_on_another_route_and_new_run_modes(self):
         target = self.base / "separate"

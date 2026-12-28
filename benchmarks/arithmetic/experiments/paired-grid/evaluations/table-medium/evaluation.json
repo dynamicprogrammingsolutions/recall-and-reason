@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "table-medium",
   "title": "GPT-6 Luna · medium · positional table",
-  "conditions": {
-    "model": "gpt-6-luna",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "crystal": "crystal.json",

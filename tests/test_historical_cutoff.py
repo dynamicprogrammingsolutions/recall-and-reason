@@ -394,6 +394,15 @@ class HistoricalCutoffTests(unittest.TestCase):
             read_json(self.execution)["original_bands_sha256"],
         )
 
+    def test_pinned_definition_accepts_only_the_condition_path_conversion(self):
+        args = ["--comparison", self.comparison, "--profile", self.table_profile()]
+        self.cli("report", *args)
+        path = self.results(TERRA).parent / "evaluation.json"
+        definition = read_json(path)
+        definition["execution"]["concurrency"] += 1
+        json_write(path, definition)
+        self.cli("report", *args, error="changed historical evidence")
+
     def test_pinned_report_rejects_changed_archive_without_replacing_previous_output(
         self,
     ):

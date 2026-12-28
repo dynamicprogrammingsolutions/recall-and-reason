@@ -23,6 +23,7 @@ class WorkflowTests(unittest.TestCase):
                 agent="test",
                 model="demo",
                 effort="medium",
+                overrides={"temperature": 0.3},
                 repeats=1,
                 concurrency=1,
                 requests_per_minute=60,
@@ -93,6 +94,10 @@ class WorkflowTests(unittest.TestCase):
             runtime.run.assert_called_once()
             self.assertEqual(runtime.run.call_args.args, (prompt,))
             self.assertEqual(runtime.run.call_args.kwargs["persistence"], "ephemeral")
+            self.assertEqual(runtime.run.call_args.kwargs["overrides"]["model"], "demo")
+            self.assertEqual(
+                runtime.run.call_args.kwargs["overrides"]["temperature"], 0.3
+            )
             self.assertEqual(
                 runtime.run.call_args.kwargs["overrides"]["reasoning_effort"], "medium"
             )

@@ -3,9 +3,9 @@
   "kind": "evaluation",
   "id": "gpt-5.4-medium",
   "title": "GPT-5.4 · medium",
-  "conditions": {
-    "model": "gpt-5.4",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "agent": "api-flex-reason",

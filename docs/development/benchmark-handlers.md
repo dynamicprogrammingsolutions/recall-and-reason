@@ -18,7 +18,11 @@ Every plan uses the ordered loader. Structural inspection needs no domain logic.
 
 `--format text` uses [the grid formatter](../../gridbench/inspection.py). Set `inspection.options.columns` to a list of supported keys in display order. Available keys are `id`, `title`, `model`, `effort`, `agent`, `auth_mode`, `service_tier`, `concurrency`, `requests_per_minute`, `timeout_seconds`, `repeats`, `scored` and `remaining`. `scored` counts covered target repeats. Provider settings describe new requests. The experiment’s `inspection` configuration has no effect on JSON column selection or report profiles.
 
-The grid inspector reads declared provider and agent settings and request overrides offline. Include any additional plugin settings that change the answer in `gridbench.identity` before reusing scores. For dynamic instructions or externally expanded configuration, use a distinct evaluation or results root when their equality cannot be established. The [agent tests](../../tests/test_grid_agents.py) exercise coverage, remeasurement, recovery and merged evidence.
+[Grid condition resolution](../../gridbench/identity.py) reads the [declared paths](creating-benchmarks.md#map-grid-conditions-to-agent-settings) after selecting the configuration and agent. The shipped files work offline without the SDK. Includes, mixins, merge directives, configuration variants and placeholders supplying the selected pair use Crystal Lattice’s configuration functions and their local inputs. This needs the SDK but opens no session. The grid uses the same resolved pair for panel execution and the paired-grid example.
+
+`conditions.json` records the requested pair separately from the public request overrides and their digest. Earlier records keep the pair in `overrides.model` and `overrides.reasoning_effort`. Explicit grid request settings belong in `runtime.overrides`. Keep `use_job_settings=False` when forwarding the grid’s execution arguments to the shared adapter so the job labels cannot change the request.
+
+Include any additional plugin settings that change the answer in `gridbench.identity` before reusing scores. For dynamic instructions or externally expanded configuration, use a distinct evaluation or results root when their equality cannot be established. The [agent tests](../../tests/test_grid_agents.py) exercise coverage, remeasurement, recovery and merged evidence.
 
 ## Merging plan results
 

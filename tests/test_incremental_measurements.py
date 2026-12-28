@@ -88,7 +88,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         ev = read_json(original / "evaluation.json")
         ev.update(id=SOL, title="Sol")
         ev["execution"]["repeats"] = 1
-        ev["conditions"]["model"] = ev["runtime"]["overrides"]["model"] = "gpt-6.1-sol"
+        ev["runtime"]["overrides"]["model"] = "gpt-6.1-sol"
         json_write(target / "evaluation.json", ev)
         plan = read_json(self.plan)
         plan["evaluations"][SOL] = f"../evaluations/{SOL}/evaluation.json"

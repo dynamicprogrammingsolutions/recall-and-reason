@@ -5,6 +5,10 @@
     "crystal": "../crystal-zai.json",
     "agent": "glm-zai"
   },
+  "condition_paths": {
+    "model": "model",
+    "effort": "request_options.reasoning_effort"
+  },
   "execution": {
     "repeats": 1,
     "concurrency": 3,

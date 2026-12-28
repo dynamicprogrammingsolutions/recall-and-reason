@@ -9,7 +9,7 @@ from importlib.metadata import PackageNotFoundError, version
 from .crystal import CrystalBackend, connect
 from .runner import SessionUsage, read_attempts, run_jobs
 from .workflow import Context, digest, implementation
-from .workflow_results import checked_points
+from .workflow_results import checked_points, tool_free_overrides
 
 USAGE_FIELDS = tuple(SessionUsage.__dataclass_fields__) + ("observed_effort",)
 SCORE_FIELDS = (
@@ -86,6 +86,7 @@ def execute(
     auth_mode: str | None = None,
     service_tier: str | None = None,
     overrides: dict | None = None,
+    use_job_settings: bool = True,
     retry_unscored: bool = False,
     selected_jobs: list[str] | None = None,
     attempt_offsets: dict | None = None,
@@ -122,17 +123,15 @@ def execute(
         runtime_version = version("crystal-lattice-cli")
     except PackageNotFoundError:
         runtime_version = None
-    request = {"reasoning_effort": effort, **(overrides or {})}
-    for key, value in (
-        ("model", model),
-        ("reasoning_effort", effort),
-        ("disable_all_tools", True),
-        ("enable_web_search", False),
-    ):
-        if key in request and request[key] != value:
-            raise ValueError(
-                f"Request override conflicts with execution condition: {key}"
-            )
+    request = tool_free_overrides(overrides or {})
+    if use_job_settings:
+        # Standalone workflows historically selected the provider fields here.
+        for key, value in (("model", model), ("reasoning_effort", effort)):
+            if request.get(key, value) != value:
+                raise ValueError(
+                    f"Request override conflicts with execution condition: {key}"
+                )
+            request[key] = value
     manifest = {
         "model": model,
         "effort": effort,
@@ -151,12 +150,7 @@ def execute(
         "jobs": [job.key for job in jobs],
     }
     if overrides is not None:
-        manifest["overrides"] = {
-            **request,
-            "model": model,
-            "disable_all_tools": True,
-            "enable_web_search": False,
-        }
+        manifest["overrides"] = request
     log = ctx.workspace / "requests.jsonl"
     saved_manifest = ctx.workspace / "invocation.json"
     if saved_manifest.exists() and ctx.input("invocation") != manifest:
@@ -190,6 +184,7 @@ def execute(
                 request,
                 auth_mode,
                 service_tier,
+                use_job_model=False,
             )
             run_jobs(
                 pending,

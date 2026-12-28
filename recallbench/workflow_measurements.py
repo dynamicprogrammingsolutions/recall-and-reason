@@ -47,12 +47,13 @@ class PromptMeasurement:
         identity,
         provenance,
         score_stage: str = "score",
+        crystal_config: dict | None = None,
     ) -> PromptMeasurement:
         config = ctx.evaluation_config
         frozen_index([sample])
         runtime = config["runtime"]
         crystal_path = ctx.path(runtime["crystal"])
-        crystal = read_json(crystal_path)
+        crystal = read_json(crystal_path) if crystal_config is None else crystal_config
         if runtime["agent"] not in crystal["agents"]:
             raise ValueError(f"Unknown agent: {runtime['agent']}")
         scoring = config["scoring"]

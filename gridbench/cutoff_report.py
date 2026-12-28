@@ -1,5 +1,6 @@
 """Compare a historically staggered survey on its frozen listed and effective bands."""
 
+import json
 from collections import Counter
 from dataclasses import replace
 from math import sqrt
@@ -207,15 +208,44 @@ def transitions(points, names, axes):
                 (p[axis] for p in group.values() if p["outcome"] == "Pass"),
                 default=None,
             )
-            complete = first is not None and last is not None
+            midpoint = overlap = None
+            if first is not None and last is not None:
+                midpoint = (first + last) / 2
+                overlap = max(0, last - first)
             yield {
                 "model": names[key],
                 "metric": axis,
                 "first_fail": first,
                 "last_pass": last,
-                "midpoint": (first + last) / 2 if complete else None,
-                "overlap": max(0, last - first) if complete else None,
+                "midpoint": midpoint,
+                "overlap": overlap,
             }
+
+
+def _matches_definition(model: ModelReportContext, expected: str) -> bool:
+    """Accept only the pinned bytes or the exact condition-path conversion."""
+    source = model.sources["evaluation"].read_bytes()
+    if digest(source) == expected:
+        return True
+    definition = json.loads(source)
+    if definition.get("condition_paths") != {
+        "model": "model",
+        "effort": "reasoning_effort",
+    }:
+        return False
+    # These archived definitions used the same JSON layout with literal conditions.
+    # Verify both serializations so unrelated edits still break the archive pin.
+    original = {
+        ("conditions" if key == "condition_paths" else key): (
+            model.evaluation["conditions"] if key == "condition_paths" else value
+        )
+        for key, value in definition.items()
+    }
+
+    def encoded(document: dict) -> bytes:
+        return (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode()
+
+    return source == encoded(definition) and digest(encoded(original)) == expected
 
 
 def verify_history(ctx: ComparisonReportContext) -> dict:
@@ -237,8 +267,7 @@ def verify_history(ctx: ComparisonReportContext) -> dict:
         if (
             {r["condition_revision"] for r in model.all_attempts}
             != {saved["condition_revision"]}
-            or digest(model.sources["evaluation"].read_bytes())
-            != saved["evaluation_sha256"]
+            or not _matches_definition(model, saved["evaluation_sha256"])
             or model.evaluation["execution"]["repeats"] != 1
             or score_digest(sorted(model.all_attempts, key=lambda r: r["id"]))
             != saved["observations_sha256"]
@@ -269,8 +298,7 @@ def verify_extended(ctx: ComparisonReportContext, group: str) -> None:
         if (
             {r["condition_revision"] for r in model.all_attempts}
             != {expected["condition_revision"]}
-            or digest(model.sources["evaluation"].read_bytes())
-            != expected["evaluation_sha256"]
+            or not _matches_definition(model, expected["evaluation_sha256"])
             or score_digest(sorted(model.all_attempts, key=lambda r: r["id"]))
             != expected["observations_sha256"]
         ):

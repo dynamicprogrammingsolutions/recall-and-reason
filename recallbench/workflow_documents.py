@@ -14,13 +14,13 @@ def identifier(value, label):
     return value
 
 
-def _compose(defaults: dict, overrides: dict) -> dict:
+def compose_settings(defaults: dict, overrides: dict) -> dict:
     """Merge nested settings. Lists (including ordered stages) are indivisible."""
     result = {**defaults}
     for key, value in overrides.items():
         previous = defaults.get(key)
         result[key] = (
-            _compose(previous, value)
+            compose_settings(previous, value)
             if isinstance(previous, dict) and isinstance(value, dict)
             else value
         )
@@ -81,7 +81,7 @@ class Documents:
                 for k, v in entry.items()
                 if k not in {"evaluation", "run", "id", "kind", "version"}
             }
-            definition = _compose(definition, settings)
+            definition = compose_settings(definition, settings)
         if (
             not isinstance(definition.get("title"), str)
             or not definition["title"].strip()

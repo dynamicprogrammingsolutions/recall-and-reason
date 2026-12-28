@@ -15,7 +15,7 @@ plan="$study/plans/combined.json"
 benchmark-workflow report --plan "$plan" --with-summary --output scratch/combined
 ```
 
-Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 680 repeats. The snapshot of the original studies supplies 533 grades. Subsequent runs can add more. Missing answers have no grade.
+Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,360 repeats across 34 evaluations. The supplied GPT and GLM results cover all 1,360. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
 
 **Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md). For the [combined plan](plans/combined.json), define `OPENAI_API_KEY` and `ZAI_API_KEY` in `~/.crystal/.env` or export them in the shell that starts the benchmark. Exported values take precedence. Both API configurations use Crystal Lattice’s `${env:...}` references. Check model and effort access on each account. Inspection and reporting run offline.
 
@@ -25,7 +25,7 @@ Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section
 | [GPT entries with a tier override](plans/combined.json) | [OpenAI Standard](crystal.json) · `api-standard-reason` | 10 | 60 | 900 s |
 | [GLM](evaluations/glm.json) | [Z.ai coding endpoint](crystal-zai.json) · `glm-zai` | 3 | 30 | 900 s |
 
-**One execution fills both providers’ gaps.** The combined plan selects Standard for GPT-6.2 Sol (medium and xhigh), GPT-6.2 Astra and GPT-6.3 Astra. These models do not support Flex. The other GPT entries inherit Flex. Check `Agent`, `Tier` and `Remaining` before submitting. Leave off `--param agent=...` to preserve the per-entry choices. Both OpenAI agents use the same API key.
+**One execution fills the selected providers’ gaps.** The combined plan selects Standard at every included effort for GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra. The other GPT entries inherit Flex. Check `Agent`, `Tier` and `Remaining` before submitting. Leave off `--param agent=...` to preserve the per-entry choices. Both OpenAI agents use the same API key.
 
 ```bash
 benchmark-workflow inspect --plan "$plan" --format text
@@ -37,18 +37,18 @@ benchmark-workflow report --plan "$plan" --with-summary
 
 ## Choose a plan
 
-The table applies the plans at one repeat to the [archived observations](executions/extended.json). Use `inspect --format text` for the live counts after collecting more evidence. **Open** counts repeats without a scored answer, including cancellations. An empty results directory needs the full target. Plans reuse compatible answers by evaluation ID, so their totals overlap. The other plans retain their original per-evaluation files and agent defaults. Check their settings with `inspect --format text` before running them.
+**The table counts only the [original archived observations](executions/extended.json).** It shows how much each plan could reuse before the later measurements. Use `inspect --format text` for the live counts after collecting more evidence. **Open** counts repeats without a scored answer, including cancellations. An empty results directory needs the full target. Plans reuse compatible answers by evaluation ID, so their totals overlap. The other plans retain their original per-evaluation files and agent defaults. Check their settings with `inspect --format text` before running them.
 
 | Plan | Prompts | Evaluations | Target | Scored | Open | Comparison |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Combined](plans/combined.json) | 40 | 17 | 680 | 533 | 147 | [All selected models and efforts](comparisons/combined/report/report.md) |
+| [Combined](plans/combined.json) | 40 | 34 | 1,360 | 533 | 827 | [All selected models and efforts](comparisons/combined/report/report.md) |
 | [Medium](plans/medium.json) | 40 | 14 | 560 | 496 | 64 | [One medium effort per GPT model](comparisons/medium/report/report.md) |
 | [Balanced medium](plans/balanced-medium.json) | 40 | 7 | 280 | 280 | 0 | [Corrected seven-model panel](comparisons/balanced-medium/report/report.md) |
 | [Sol extension](plans/sol-extension.json) | 73 | 4 | 292 | 292 | 0 | [Three Sol models](comparisons/sol-extension/report/report.md) |
 | [Full coverage](plans/full-coverage.json) | 80 | 15 | 1,200 | 800 | 400 | [Historical evaluations on the complete prompt union](comparisons/full-coverage/report/report.md) |
 | [Original cutoff](plans/cutoff.json) | 77 | 4 | 230 | 228 | 2 | [Original selection](comparisons/cutoff/report/report.md) |
 
-The combined plan contains 15 GPT models at medium, one additional xhigh evaluation and one GLM model at high. The archived medium scores include 280 API and 216 ChatGPT answers. Those historical ChatGPT requests specified medium effort without provider confirmation of the effective effort. The seven-model view uses corrected explicit-medium API runs.
+The combined plan contains 30 GPT evaluations across 15 models and four GLM evaluations across three models. The archived medium scores include 280 API and 216 ChatGPT answers. Those historical ChatGPT requests specified medium effort without provider confirmation of the effective effort. The seven-model view uses corrected explicit-medium API runs.
 
 ## Run selected evaluations
 
@@ -60,7 +60,7 @@ benchmark-workflow execute --plan "$plan" --remaining
 benchmark-workflow report --plan "$plan" --with-summary
 ```
 
-For GPT only, the [medium subset](plans/medium.json) covers the original 14 models. This example runs those entries on Standard, then selects the two additional GPT evaluations from the combined plan.
+For GPT only, the [medium subset](plans/medium.json) covers the original 14 models. This example runs those entries on Standard, then selects two more GPT evaluations from the combined plan.
 
 ```bash
 benchmark-workflow execute --plan "$study/plans/medium.json" --remaining --param 'agent="api-standard-reason"'
@@ -81,7 +81,9 @@ benchmark-workflow inspect --plan "$plan" --format text --output scratch/coverag
 benchmark-workflow inspect --plan "$plan" --output scratch/coverage.json > /dev/null
 ```
 
-A complete combined plan has zero open repeats. Confirm that the summary lists every intended evaluation. With the supplied plan each needs 40 scored answers. Old cancelled attempts can still appear in the report after successful retries. If execution ends with `unscored-attempts`, check credentials, model access and service limits, then repeat `execute --remaining`. For an interrupted export, resume with the original settings and workspace before changing the plan.
+A complete combined plan has zero open repeats. Confirm that the summary lists every intended evaluation. With the supplied plan each needs 40 scored answers. Old cancelled attempts can still appear in the report after successful retries. If execution ends with `unscored-attempts`, check credentials, model access and service limits, then repeat `execute --remaining`.
+
+After an interruption, repeat `benchmark-workflow execute --plan "$plan" --remaining` with the same run and results directories. You can add other evaluations between runs. Keep the interrupted evaluation’s inputs and runtime settings unchanged. Until the batch exports its scores, `inspect` can count replies saved in the private journal as remaining. Recovery reads those replies and submits only the jobs without a recorded attempt in that batch. A request interrupted before its reply was saved may be charged again.
 
 If `Pending trial has different inputs` appears after an edit, check the old journal for successful replies awaiting export. Recover those with the original configuration first. If the interrupted batch contains only failed attempts, use a fresh workspace such as `--run-dir runs/combined-retry` with `execute --remaining`. Keep the same results directory to reuse all exported grades. Retain the old workspace and use the new one on subsequent retries.
 
@@ -96,13 +98,18 @@ For example, the following fragment adds a high-effort entry. Replace `my-model`
   "my-model-high": {
     "evaluation": "../evaluations/gpt.json",
     "title": "My model · high",
-    "conditions": {"model": "my-model", "effort": "high"}
+    "runtime": {
+      "overrides": {"model": "my-model", "reasoning_effort": "high"}
+    }
   }
 }
 ```
 
-- Choose the shared definition for the provider. [GPT](evaluations/gpt.json) supplies `medium` when `effort` is omitted. For [GLM](evaluations/glm.json), set `effort` in the entry. The grid handler translates the selected model and effort into the provider's request settings.
-- To override just one setting, add a field such as `"execution": {"concurrency": 3}` or `"runtime": {"agent": "api-standard-reason"}` inside that entry. Check Flex availability before relying on the GPT default. Other nested defaults remain in effect. An array such as `stages` replaces the whole list.
+- [GPT](evaluations/gpt.json) supplies `reasoning_effort` of `medium` by default. For that effort, just set `model`. To use Standard instead of Flex, put `"agent": "api-standard-reason"` alongside `overrides` inside `runtime`.
+- For [GLM](evaluations/glm.json), reference `../evaluations/glm.json` and use `"overrides": {"model": "glm-5.4", "request_options": {"reasoning_effort": "high"}}`. The [provider configuration](crystal-zai.json) declares `"$merge": {"deep": ["request_options"]}`. The [pinned Crystal Lattice revision](../../../../../docs/crystal-lattice.md) keeps other agent options such as `thinking` when the plan sets effort.
+- Each shared file declares `condition_paths` once. The grid reads `model` and `reasoning_effort` for GPT, or `model` and `request_options.reasoning_effort` for GLM, from the effective agent settings. The title is a display label. Check the `Model` and `Effort` columns before executing.
+- A preconfigured agent can supply both values. Omit `runtime.overrides` when neither the definition nor the entry needs to override them. An entry inherits any settings already in the shared file, including the GPT medium default. Use a separate shared definition without that default to let the agent choose the effort.
+- To change just the scheduling, add `"execution": {"concurrency": 3}` inside the entry. Other nested defaults remain in effect. An array such as `stages` replaces the whole list.
 - `evaluation` is relative to the plan. Paths inside the resolved evaluation, including an inline `runtime.crystal`, are relative to the referenced definition. Command-line paths start in your working directory.
 - Only plans you edit gain the entry. The [combined comparison](comparisons/combined/comparison.json) uses every entry because it omits `runs`. Leave the pinned historical comparisons unchanged.
 
@@ -152,7 +159,7 @@ To customize tables or charts, copy the [model profile](reports/extended-model.j
 
 ## Change agents or collect an independent sample
 
-For the GPT entries, `--param 'agent="codex-reason"'` uses a ChatGPT login at `~/.crystal/auth/chatgpt-auth.json`. `--param 'agent="api-flex-reason"'` selects Flex using `OPENAI_API_KEY`. `--param 'crystal="./my-config.json"'` selects a file relative to your working directory. Supply either or both to `inspect` and `execute`. The evaluation still sets the model, effort and tool restrictions. **An override applies to every selected evaluation.** Use `--evaluation` or a compatible subplan when agents differ across providers.
+For the GPT entries, `--param 'agent="codex-reason"'` uses a ChatGPT login at `~/.crystal/auth/chatgpt-auth.json`. `--param 'agent="api-flex-reason"'` selects Flex using `OPENAI_API_KEY`. `--param 'crystal="./my-config.json"'` selects a file relative to your working directory. Supply either or both to `inspect` and `execute`. Evaluation overrides and tool restrictions still apply. Values inherited from the agent can change with the selection. **An override applies to every selected evaluation.** Use `--evaluation` or a compatible subplan when agents differ across providers.
 
 Changing only the agent name, authentication, endpoint or service tier reuses completed repeats. To collect an independent sample, select an empty results directory. This example can submit **560 requests** across the medium panel. Keep external files with credentials private. If custom plugins generate instructions or read them from other files, isolate changed inputs in a new store. For offline reports on changed instructions, reference the corresponding agent and file in the evaluation entry.
 

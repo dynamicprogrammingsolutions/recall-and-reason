@@ -297,7 +297,7 @@ def workload(ctx, *, source_stage):
 
 ### Example — evaluation declarations and rendered evidence
 
-The table definition below and the [JavaScript definition](../../../../benchmarks/arithmetic/experiments/paired-grid/evaluations/javascript-medium/evaluation.json) use the same model condition and ordered stage handlers. The other entry changes `id`, `title` and `render.options.presentation`. The adjacent `crystal.json` files declare the provider, plugin configuration, instructions and tool restrictions. The handler references resolve from the individual evaluation files.
+The example table and JavaScript evaluations use the same [grid condition paths](../../../../benchmarks/arithmetic/specification/product-spec.md#grid-condition-paths) and ordered stage handlers. The JavaScript entry differs from the table definition below in `id`, `title` and `render.options.presentation`. The adjacent `crystal.json` files declare the provider, plugin configuration, instructions and tool restrictions. The handler references resolve from the individual evaluation files.
 
 `evaluations/table-medium/evaluation.json`
 
@@ -307,9 +307,9 @@ The table definition below and the [JavaScript definition](../../../../benchmark
   "kind": "evaluation",
   "id": "table-medium",
   "title": "GPT-6 Luna · medium · positional table",
-  "conditions": {
-    "model": "gpt-6-luna",
-    "effort": "medium"
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
   },
   "runtime": {
     "crystal": "crystal.json",
@@ -463,7 +463,7 @@ A **trial** is the evaluator’s unit of completion. A **repeat** requests anoth
 | Facility | Configuration and interpretation |
 | --- | --- |
 | Frozen prompts | Experiment `inputs.samples` identifies the prepared sample manifest. `inputs.groups` optionally references group memberships. `analysis.metrics`, `analysis.analysis_provenance` and `scoring.grader` identify supporting analysis and the grader as applicable. |
-| Frozen-prompt Crystal Lattice adapter | Evaluation `conditions.model` and `conditions.effort` specify the requested condition for this adapter. `runtime.crystal`, `runtime.agent` and `runtime.overrides` select the provider configuration, agent and supported overrides. The title is a label. A run retains resolved settings and available provider observations separately. |
+| Frozen-prompt Crystal Lattice adapter | `runtime.crystal` and `runtime.agent` select a configuration and agent. Optional `runtime.overrides` supplies Crystal Lattice request settings. The evaluator supplies the requested model and effort as measurement metadata, for example through [grid condition paths](../../../../benchmarks/arithmetic/specification/product-spec.md#grid-condition-paths). A run retains requested settings and available provider observations separately. The title is a label. |
 | Shared scheduling | `execution.repeats`, `concurrency`, `requests_per_minute` and `timeout_seconds` control the number of measurements, concurrent requests, pacing and timeout. `expected_auth_mode` and `expected_service_tier` check observed routing. Failed checks are operationally unscored. |
 | Comparison selection | `runs` maps evaluation IDs to invocation IDs. Omission selects compatible plan evidence. An empty list selects no measured runs for that entry. `sample_ids` restricts the cohort without deleting scores. Independent overlapping observations require an explicit selection or aggregation such as `overlap: "pool-attempts"`. |
 
@@ -471,7 +471,7 @@ A frozen-prompt plan can set `sample_group` to an object containing `dimension` 
 
 In addition to the [evaluation overrides](#evaluation-references-and-overrides), a frozen-prompt object entry may carry a `run` declaration. `run.use` selects the evaluator for that entry. `run.options` passes its custom keyword arguments. In this adapter, a handler such as `evaluate(ctx, *, skip=None, **execution)` reads the frozen cohort through `ctx.input("samples.lock")`. The `skip` key in this example belongs to the [pilot evaluator](../../../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/stages/evaluate.py).
 
-The adapter supplies `crystal`, `agent`, `model`, `effort`, `overrides`, `repeats`, `concurrency`, `requests_per_minute`, `timeout`, `auth_mode`, `service_tier` and applicable preparation or job-selection controls. A handler can delegate to `recallbench.workflow_runtime.execute(ctx, point_results=points, **execution)`. Shared execution applies scheduling, submits the model requests and journals their evidence. The configured grader and scored export supply the rows consumed by incremental coverage. A handler consuming a different instance format can own these operations itself. [BWF-007](requirements.md#bwf-007) · [BWF-008](requirements.md#bwf-008)
+The adapter supplies `crystal`, `agent`, `model`, `effort`, `overrides`, `repeats`, `concurrency`, `requests_per_minute`, `timeout`, `auth_mode`, `service_tier` and applicable preparation or job-selection controls. The grid passes `use_job_settings=False` so `model` and `effort` describe the measurement without adding provider overrides. A standalone low-level run defaults to `use_job_settings=True` and supplies its model and reasoning effort as request settings. A handler can delegate to `recallbench.workflow_runtime.execute(ctx, point_results=points, **execution)`. Shared execution applies scheduling, submits the model requests and journals their evidence. The configured grader and scored export supply the rows consumed by incremental coverage. A handler consuming a different instance format can own these operations itself. [BWF-007](requirements.md#bwf-007) · [BWF-008](requirements.md#bwf-008)
 
 ### Single-prompt measurements in ordered stages
 

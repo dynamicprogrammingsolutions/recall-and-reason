@@ -219,7 +219,7 @@ class PlanInspectionTests(unittest.TestCase):
             definition = json.loads(path.read_text())
             definition["runtime"]["overrides"]["reasoning_effort"] = "xhigh"
             path.write_text(json.dumps(definition))
-            with self.assertRaisesRegex(ValueError, "override conflicts"):
+            with self.assertRaisesRegex(ValueError, "no compatible score rows"):
                 inspect_plan(plan, execution_path=execution)
 
     def test_execution_drift_and_overwriting_an_input_are_rejected(self):
