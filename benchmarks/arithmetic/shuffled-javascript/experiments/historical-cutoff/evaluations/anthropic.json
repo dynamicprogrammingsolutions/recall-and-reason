@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "runtime": {
+    "crystal": "../crystal-anthropic.json",
+    "agent": "claude-api",
+    "overrides": {
+      "anthropic_reasoning_effort": "medium"
+    }
+  },
+  "condition_paths": {
+    "model": "model",
+    "effort": "anthropic_reasoning_effort"
+  },
+  "execution": {
+    "repeats": 1,
+    "concurrency": 2,
+    "requests_per_minute": 15,
+    "timeout_seconds": 900
+  },
+  "stages": [
+    {
+      "id": "evaluate",
+      "use": "gridbench.panel:evaluate"
+    }
+  ],
+  "merge": {
+    "use": "gridbench.panel:merge"
+  }
+}

@@ -57,7 +57,11 @@ class CombinedCutoffTests(unittest.TestCase):
                     overrides["model"],
                     overrides["request_options"]["reasoning_effort"]
                     if agent_id == "glm-zai"
-                    else overrides["reasoning_effort"],
+                    else overrides[
+                        "anthropic_reasoning_effort"
+                        if agent_id in {"claude-api", "claude-login"}
+                        else "reasoning_effort"
+                    ],
                     agent_id,
                     digest(prompt.encode()),
                 )
@@ -224,7 +228,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self,
     ):
         self.without_plots()
-        for plan, count in [(self.plan, 1360), (self.medium, 560)]:
+        for plan, count in [(self.plan, 1480), (self.medium, 560)]:
             fresh = self.base / plan.stem / "{evaluation}"
             info = inspect_plan(plan, results_dir=fresh)
             expected = Counter(
@@ -277,7 +281,7 @@ class CombinedCutoffTests(unittest.TestCase):
             key: read_json(path) for key, path in baseline.items() if path.exists()
         }
         self.assertEqual(
-            len({entry["config"] for entry in info["evaluations"].values()}), 2
+            len({entry["config"] for entry in info["evaluations"].values()}), 3
         )
         standard = {
             f"{model}-{effort}"
@@ -294,6 +298,12 @@ class CombinedCutoffTests(unittest.TestCase):
             standard,
         )
         for key, entry in entries.items():
+            if key.startswith("claude-"):
+                self.assertEqual(
+                    (entry["runtime"]["agent"], entry["configured_auth_mode"]),
+                    ("claude-api", "api"),
+                )
+                continue
             if key.startswith("glm-"):
                 self.assertEqual(entry["runtime"]["agent"], "glm-zai")
                 continue
@@ -313,16 +323,44 @@ class CombinedCutoffTests(unittest.TestCase):
                 ("api-flex-reason", "xhigh"): 80,
                 ("api-standard-reason", "high"): 120,
                 ("api-standard-reason", "xhigh"): 83,
+                ("claude-api", "medium"): 120,
                 ("glm-zai", "high"): 40,
                 ("glm-zai", "max"): 120,
             },
         )
         execute_plan(self.plan, remaining=True)
-        self.assertEqual(len(self.invocations), 827)
+        self.assertEqual(len(self.invocations), 947)
         for key, old in saved.items():
             self.assertEqual(old, read_json(baseline[key])[: len(old)])
         self.assertIn(
-            "1360 scored · 0 remaining", inspect_plan(self.plan, format="text")
+            "1480 scored · 0 remaining", inspect_plan(self.plan, format="text")
+        )
+
+    def test_selected_claude_login_completes_the_same_api_slots(self):
+        login_ids = ["claude-sonnet-5-6-medium", "claude-opus-5-6-medium"]
+        fable = "claude-fable-5-2-medium"
+        login = {"agent": "claude-login"}
+        api_entries = inspect_plan(self.plan)["evaluations"]
+        login_entries = inspect_plan(
+            self.plan, evaluation_ids=login_ids, parameters=login
+        )["evaluations"]
+        for key in login_ids:
+            self.assertEqual(login_entries[key]["configured_auth_mode"], "oauth")
+            self.assertEqual(
+                login_entries[key]["measurement_revision"],
+                api_entries[key]["measurement_revision"],
+            )
+        execute_plan(
+            self.plan, evaluation_ids=login_ids, parameters=login, remaining=True
+        )
+        execute_plan(self.plan, evaluation_ids=[*login_ids, fable], remaining=True)
+        self.assertEqual(
+            Counter((a, m) for m, _, a, _ in self.invocations),
+            {
+                ("claude-login", "claude-sonnet-5-6"): 40,
+                ("claude-login", "claude-opus-5-6"): 40,
+                ("claude-api", "claude-fable-5-2"): 40,
+            },
         )
 
     def test_inline_extension_scopes_settings_and_enters_unpinned_report(self):

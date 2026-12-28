@@ -42,9 +42,20 @@ def session_usage(messages: Sequence[Mapping[str, object]]) -> SessionUsage | No
         meta = message.get("metadata")
         if not isinstance(meta, Mapping):
             continue
-        usage = meta.get("usage")
-        if not isinstance(usage, dict) or not usage:
+        native = meta.get("anthropic_usage")
+        if not isinstance(native, Mapping):
+            native = {}
+        usage = meta.get("usage") or native
+        if not isinstance(usage, Mapping) or not usage:
             continue
+        reasoning_tokens = meta.get("usage_turn_reasoning_tokens_cumulative")
+        if native:
+            # The Anthropic extension normalizes missing thinking detail to zero.
+            # These tool-free calls have one response per fresh session.
+            detail = native.get("output_tokens_details")
+            reasoning_tokens = (
+                detail.get("thinking_tokens") if isinstance(detail, Mapping) else None
+            )
         cost = meta.get("usage_turn_cost_cumulative", meta.get("usage_total_cost"))
         estimate = Decimal(str(cost)) if type(cost) in (float, int) else None
         if estimate is not None and (
@@ -62,15 +73,22 @@ def session_usage(messages: Sequence[Mapping[str, object]]) -> SessionUsage | No
             input_tokens=meta.get(
                 "usage_turn_input_tokens_cumulative", usage.get("input_tokens")
             ),
-            cached_input_tokens=meta.get("usage_turn_cached_tokens_cumulative"),
-            cache_write_tokens=meta.get("usage_turn_cache_write_tokens_cumulative"),
+            cached_input_tokens=meta.get(
+                "usage_turn_cached_tokens_cumulative",
+                native.get("cache_read_input_tokens"),
+            ),
+            cache_write_tokens=meta.get(
+                "usage_turn_cache_write_tokens_cumulative",
+                native.get("cache_creation_input_tokens"),
+            ),
             output_tokens=meta.get(
                 "usage_turn_output_tokens_cumulative", usage.get("output_tokens")
             ),
-            reasoning_tokens=meta.get("usage_turn_reasoning_tokens_cumulative"),
+            reasoning_tokens=reasoning_tokens,
             auth_mode=meta.get("usage_effective_auth_mode"),
             service_tier=meta.get("usage_service_tier")
-            or meta.get("openai_service_tier"),
+            or meta.get("openai_service_tier")
+            or native.get("service_tier"),
         )
     return None
 

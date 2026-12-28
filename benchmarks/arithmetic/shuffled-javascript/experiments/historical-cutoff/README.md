@@ -15,15 +15,16 @@ plan="$study/plans/combined.json"
 benchmark-workflow report --plan "$plan" --with-summary --output scratch/combined
 ```
 
-Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,360 repeats across 34 evaluations. The supplied GPT and GLM results cover all 1,360. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
+Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,480 repeats across 37 evaluations. The supplied GPT and GLM results cover 1,360. The three Claude evaluations add 120 open measurements. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
 
-**Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md). For the [combined plan](plans/combined.json), define `OPENAI_API_KEY` and `ZAI_API_KEY` in `~/.crystal/.env` or export them in the shell that starts the benchmark. Exported values take precedence. Both API configurations use Crystal Lattice’s `${env:...}` references. Check model and effort access on each account. Inspection and reporting run offline.
+**Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md). The [combined plan](plans/combined.json) defaults to API keys for all models. Set `OPENAI_API_KEY` for GPT, `ZAI_API_KEY` for GLM, and `ANTHROPIC_API_KEY` for Claude in `~/.crystal/.env` or export them in the shell. Exported values take precedence. Only the API providers you run need their keys. To use a saved Claude login for selected evaluations, see [Claude login](#claude-login). Check model and effort access on each account. Inspection and reporting run offline.
 
 | Shared definition | Agent for new requests | Concurrency | Starts per minute | Timeout |
 | --- | --- | ---: | ---: | ---: |
 | [GPT default](evaluations/gpt.json) | [OpenAI Flex](crystal.json) · `api-flex-reason` | 10 | 60 | 900 s |
 | [GPT entries with a tier override](plans/combined.json) | [OpenAI Standard](crystal.json) · `api-standard-reason` | 10 | 60 | 900 s |
 | [GLM](evaluations/glm.json) | [Z.ai coding endpoint](crystal-zai.json) · `glm-zai` | 3 | 30 | 900 s |
+| [Claude](evaluations/anthropic.json) | [Anthropic API](crystal-anthropic.json) · `claude-api` | 2 | 15 | 900 s |
 
 **One execution fills the selected providers’ gaps.** The combined plan selects Standard at every included effort for GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra. The other GPT entries inherit Flex. Check `Agent`, `Tier` and `Remaining` before submitting. Leave off `--param agent=...` to preserve the per-entry choices. Both OpenAI agents use the same API key.
 
@@ -35,20 +36,40 @@ benchmark-workflow report --plan "$plan" --with-summary
 
 `execute` appends evidence. `report` reads it offline, even if some evaluations are incomplete. [Check completion](#check-completion) and open the updated [combined report](comparisons/combined/report/report.md). The earlier preview in `scratch/combined` stays unchanged until you repeat the command with `--output`.
 
+### Claude login
+
+Install the [pinned Crystal Lattice revision](../../../../../docs/crystal-lattice.md) (both packages) in the environment that runs `benchmark-workflow`. It includes the Anthropic OAuth plugin. The [Claude configuration](crystal-anthropic.json) opens the saved login at `~/.crystal/auth/anthropic-oauth.json`. To sign in on a new machine, run:
+
+```bash
+crystal-lattice --config "$study/crystal-anthropic.json" auth login anthropic --method browser
+```
+
+Use `--evaluation` once per model and `--param 'agent="claude-login"'` to run that selection with the saved login. Omit the agent override to use the Anthropic API key. Both agents use the same prompts, model IDs and medium effort, so either route can fill the remaining repeats in the same results directory. To run Sonnet and Opus via login and Fable via API:
+
+```bash
+benchmark-workflow execute --plan "$plan" --remaining \
+  --evaluation claude-sonnet-5-6-medium --evaluation claude-opus-5-6-medium \
+  --param 'agent="claude-login"'
+benchmark-workflow execute --plan "$plan" --remaining --evaluation claude-fable-5-2-medium
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+To preview either command offline, use `inspect --format text` in place of `execute --remaining`, keeping the same `--plan`, `--evaluation` and `--param` arguments. The `Auth` column shows `oauth` for login and `api` for the API key.
+
 ## Choose a plan
 
 **The table counts only the [original archived observations](executions/extended.json).** It shows how much each plan could reuse before the later measurements. Use `inspect --format text` for the live counts after collecting more evidence. **Open** counts repeats without a scored answer, including cancellations. An empty results directory needs the full target. Plans reuse compatible answers by evaluation ID, so their totals overlap. The other plans retain their original per-evaluation files and agent defaults. Check their settings with `inspect --format text` before running them.
 
 | Plan | Prompts | Evaluations | Target | Scored | Open | Comparison |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Combined](plans/combined.json) | 40 | 34 | 1,360 | 533 | 827 | [All selected models and efforts](comparisons/combined/report/report.md) |
+| [Combined](plans/combined.json) | 40 | 37 | 1,480 | 533 | 947 | [All selected models and efforts](comparisons/combined/report/report.md) |
 | [Medium](plans/medium.json) | 40 | 14 | 560 | 496 | 64 | [One medium effort per GPT model](comparisons/medium/report/report.md) |
 | [Balanced medium](plans/balanced-medium.json) | 40 | 7 | 280 | 280 | 0 | [Corrected seven-model panel](comparisons/balanced-medium/report/report.md) |
 | [Sol extension](plans/sol-extension.json) | 73 | 4 | 292 | 292 | 0 | [Three Sol models](comparisons/sol-extension/report/report.md) |
 | [Full coverage](plans/full-coverage.json) | 80 | 15 | 1,200 | 800 | 400 | [Historical evaluations on the complete prompt union](comparisons/full-coverage/report/report.md) |
 | [Original cutoff](plans/cutoff.json) | 77 | 4 | 230 | 228 | 2 | [Original selection](comparisons/cutoff/report/report.md) |
 
-The combined plan contains 30 GPT evaluations across 15 models and four GLM evaluations across three models. The archived medium scores include 280 API and 216 ChatGPT answers. Those historical ChatGPT requests specified medium effort without provider confirmation of the effective effort. The seven-model view uses corrected explicit-medium API runs.
+The combined plan contains 30 GPT evaluations across 15 models, four GLM evaluations across three models, and three Claude medium evaluations. The archived medium scores include 280 API and 216 ChatGPT answers. Those historical ChatGPT requests specified medium effort without provider confirmation of the effective effort. The seven-model view uses corrected explicit-medium API runs.
 
 ## Run selected evaluations
 
@@ -107,6 +128,7 @@ For example, the following fragment adds a high-effort entry. Replace `my-model`
 
 - [GPT](evaluations/gpt.json) supplies `reasoning_effort` of `medium` by default. For that effort, just set `model`. To use Standard instead of Flex, put `"agent": "api-standard-reason"` alongside `overrides` inside `runtime`.
 - For [GLM](evaluations/glm.json), reference `../evaluations/glm.json` and use `"overrides": {"model": "glm-5.4", "request_options": {"reasoning_effort": "high"}}`. The [provider configuration](crystal-zai.json) declares `"$merge": {"deep": ["request_options"]}`. The [pinned Crystal Lattice revision](../../../../../docs/crystal-lattice.md) keeps other agent options such as `thinking` when the plan sets effort.
+- For [Claude](evaluations/anthropic.json), set `model` to the Messages API model ID. The shared definition sets `anthropic_reasoning_effort` to `medium`.
 - Each shared file declares `condition_paths` once. The grid reads `model` and `reasoning_effort` for GPT, or `model` and `request_options.reasoning_effort` for GLM, from the effective agent settings. The title is a display label. Check the `Model` and `Effort` columns before executing.
 - A preconfigured agent can supply both values. Omit `runtime.overrides` when neither the definition nor the entry needs to override them. An entry inherits any settings already in the shared file, including the GPT medium default. Use a separate shared definition without that default to let the agent choose the effort.
 - To change just the scheduling, add `"execution": {"concurrency": 3}` inside the entry. Other nested defaults remain in effect. An array such as `stages` replaces the whole list.
@@ -134,6 +156,7 @@ The `report` command prints the paths it wrote. For the balanced plans, paths be
 plans/combined.json                  # membership, titles and individual settings
 evaluations/gpt.json                 # shared GPT definition
 evaluations/glm.json                 # shared GLM definition
+evaluations/anthropic.json           # shared Claude definition
 evaluations/<id>/
   results/
     scores.json                      saved attempts and grades after execution

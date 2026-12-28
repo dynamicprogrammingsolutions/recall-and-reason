@@ -22,7 +22,7 @@ replaces the whole object.
 The [combined arithmetic panel](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#run-the-final-selection-across-all-models)
 reads `OPENAI_API_KEY` for Standard and Flex, and `ZAI_API_KEY` for the
 Z.ai coding endpoint. Define these in `~/.crystal/.env` or export them in
-your shell. Keep actual keys out of benchmark files.
+your shell. Claude uses `ANTHROPIC_API_KEY` by default. To run selected Claude evaluations with a saved login, follow the [experiment’s login instructions](../benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff/README.md#claude-login).
 
 Crystal Lattice resolves `${env:NAME}` placeholders in the selected JSON
 configuration. It checks exported variables first, then `.env` beside the

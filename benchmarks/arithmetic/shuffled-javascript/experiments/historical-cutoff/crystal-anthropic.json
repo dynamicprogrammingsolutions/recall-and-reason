@@ -1,0 +1,41 @@
+{
+  "plugins": [
+    "path:${env:BUILTIN_PLUGINS}/anthropic-compatible",
+    "path:${env:BUILTIN_PLUGINS}/anthropic-auth-app",
+    "path:${env:BUILTIN_PLUGINS}/feature-system-message",
+    "plugins.tool_gating_feature.ToolGatingFeature"
+  ],
+  "plugin_policy": {
+    "allow_bash_tools": false
+  },
+  "application": {
+    "anthropic_auth": {
+      "credentials_path": "${env:HOME}/.crystal/auth/anthropic-oauth.json"
+    }
+  },
+  "providers": {
+    "anthropic": {
+      "provider": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "provider_transport": "requests",
+      "capabilities": {
+        "anthropic_reasoning_controls": true
+      },
+      "max_tokens": 64000,
+      "anthropic_reasoning_mode": "adaptive",
+      "system_message": "Solve the problem using only the supplied data and follow its answer format."
+    }
+  },
+  "agents": {
+    "claude-api": {
+      "provider": "anthropic",
+      "auth_mode": "api",
+      "api_key": "${env:ANTHROPIC_API_KEY}"
+    },
+    "claude-login": {
+      "provider": "anthropic",
+      "auth_mode": "oauth",
+      "anthropic_oauth_credentials_path": "${env:HOME}/.crystal/auth/anthropic-oauth.json"
+    }
+  }
+}

@@ -154,6 +154,32 @@ class BenchmarkTests(unittest.TestCase):
                 final["questions_by_number_correct"], {"0": 1, "1": 0, "2": 0, "3": 1}
             )
 
+    def test_anthropic_reported_usage_preserves_unknown_reasoning(self):
+        for details, count in [
+            ({}, None),
+            ({"thinking_tokens": 0}, 0),
+            ({"thinking_tokens": 15}, 15),
+        ]:
+            raw = {
+                "input_tokens": 30,
+                "output_tokens": 20,
+                "output_tokens_details": details,
+            }
+            usage = session_usage(
+                [
+                    {
+                        "metadata": {
+                            "anthropic_usage": raw,
+                            "usage_turn_reasoning_tokens_cumulative": 0,
+                        }
+                    }
+                ]
+            )
+            self.assertEqual(
+                (usage.input_tokens, usage.output_tokens, usage.reasoning_tokens),
+                (30, 20, count),
+            )
+
     def test_session_usage_uses_latest_cumulative_cost(self):
         messages = [
             {

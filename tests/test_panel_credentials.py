@@ -41,7 +41,7 @@ class PanelCredentialTests(unittest.TestCase):
             home = root / "home"
             (home / ".crystal").mkdir(parents=True)
             (home / ".crystal/.env").write_text(
-                "OPENAI_API_KEY=example-openai\nZAI_API_KEY=example-zai\n"
+                "OPENAI_API_KEY=example-openai\nZAI_API_KEY=example-zai\nANTHROPIC_API_KEY=example-anthropic\n"
             )
             (root / ".env").touch()
             for filename, agent, key, expected in (
@@ -53,6 +53,12 @@ class PanelCredentialTests(unittest.TestCase):
                     "example-openai",
                 ),
                 ("crystal-zai.json", "glm-zai", "ZAI_API_KEY", "example-zai"),
+                (
+                    "crystal-anthropic.json",
+                    "claude-api",
+                    "ANTHROPIC_API_KEY",
+                    "example-anthropic",
+                ),
             ):
                 config = root / filename
                 config.write_bytes((STUDY / filename).read_bytes())
