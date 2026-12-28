@@ -21,11 +21,14 @@
     "status": "current",
     "population": {
       "evaluation": "claude-sonnet-5-6-medium",
-      "condition_revisions": [],
+      "condition_revisions": [
+        "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371",
+        "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e"
+      ],
       "model": "claude-sonnet-5-6",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": null,
+      "routes": "unknown authentication / unknown tier (8), unknown authentication / standard (40). Agents claude-api, claude-login. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 48/48 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -53,11 +56,14 @@
     "status": "current",
     "population": {
       "evaluation": "claude-sonnet-5-6-medium",
-      "condition_revisions": [],
+      "condition_revisions": [
+        "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371",
+        "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e"
+      ],
       "model": "claude-sonnet-5-6",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": null,
+      "routes": "unknown authentication / unknown tier (8), unknown authentication / standard (40). Agents claude-api, claude-login. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 48/48 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

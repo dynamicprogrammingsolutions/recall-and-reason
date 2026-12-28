@@ -1,0 +1,30 @@
+{
+  "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504": {
+    "agent": "claude-api",
+    "crystal": {
+      "sha256": "37a9349a3d61bfd285cb8dd5548bd3186919795741b2681bfa710477f87b7b41"
+    },
+    "overrides": {
+      "model": "claude-fable-5-2",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "conditions": {
+      "model": "claude-fable-5-2",
+      "effort": "medium"
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "937125f103960844d34941a1a1dd912d4bb76ea88db869dad63322a2ff2374a0",
+    "measurement_revision": "fe07d7583342ca748838ae25a542c7be2387765a718a471f9391a1c9d55dc4a1",
+    "endpoint_sha256": "748434c10e6680adac4e66bcb89fa725e6195b1d85b07433f9a673aef2c4f319",
+    "scorer_source": {
+      "commit": "51e24a7323b990aa53382e782d91d3268d824087",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

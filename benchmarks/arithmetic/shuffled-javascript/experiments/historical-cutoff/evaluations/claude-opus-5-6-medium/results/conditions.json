@@ -1,0 +1,30 @@
+{
+  "931ff66e5fe6535b5e67398d587523dbe209bcdfebf690ffa6a9fd11024e18f9": {
+    "agent": "claude-api",
+    "crystal": {
+      "sha256": "37a9349a3d61bfd285cb8dd5548bd3186919795741b2681bfa710477f87b7b41"
+    },
+    "overrides": {
+      "model": "claude-opus-5-6",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "conditions": {
+      "model": "claude-opus-5-6",
+      "effort": "medium"
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "c60d03925454266aa9af1867d96377c7d85c5df560f889d66bba2e58eb818f58",
+    "measurement_revision": "6f2c2831006dc2d16b1fae48c42a44f38abcbfdfa619b81577722f58fb4ba0d8",
+    "endpoint_sha256": "748434c10e6680adac4e66bcb89fa725e6195b1d85b07433f9a673aef2c4f319",
+    "scorer_source": {
+      "commit": "51e24a7323b990aa53382e782d91d3268d824087",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}

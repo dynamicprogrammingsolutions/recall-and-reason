@@ -15,7 +15,7 @@ plan="$study/plans/combined.json"
 benchmark-workflow report --plan "$plan" --with-summary --output scratch/combined
 ```
 
-Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,480 repeats across 37 evaluations. The supplied GPT and GLM results cover 1,360. The three Claude evaluations add 120 open measurements. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
+Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,480 repeats across 37 evaluations. The supplied scores cover all 1,480 measurements, including 40 each for Claude Sonnet, Opus and Fable. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
 
 **Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md). The [combined plan](plans/combined.json) defaults to API keys for all models. Set `OPENAI_API_KEY` for GPT, `ZAI_API_KEY` for GLM, and `ANTHROPIC_API_KEY` for Claude in `~/.crystal/.env` or export them in the shell. Exported values take precedence. Only the API providers you run need their keys. To use a saved Claude login for selected evaluations, see [Claude login](#claude-login). Check model and effort access on each account. Inspection and reporting run offline.
 
@@ -24,7 +24,7 @@ Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section
 | [GPT default](evaluations/gpt.json) | [OpenAI Flex](crystal.json) · `api-flex-reason` | 10 | 60 | 900 s |
 | [GPT entries with a tier override](plans/combined.json) | [OpenAI Standard](crystal.json) · `api-standard-reason` | 10 | 60 | 900 s |
 | [GLM](evaluations/glm.json) | [Z.ai coding endpoint](crystal-zai.json) · `glm-zai` | 3 | 30 | 900 s |
-| [Claude](evaluations/anthropic.json) | [Anthropic API](crystal-anthropic.json) · `claude-api` | 2 | 15 | 900 s |
+| [Claude](evaluations/anthropic.json) | [Anthropic API](crystal-anthropic.json) · `claude-api` | 10 | 60 | 900 s |
 
 **One execution fills the selected providers’ gaps.** The combined plan selects Standard at every included effort for GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra. The other GPT entries inherit Flex. Check `Agent`, `Tier` and `Remaining` before submitting. Leave off `--param agent=...` to preserve the per-entry choices. Both OpenAI agents use the same API key.
 

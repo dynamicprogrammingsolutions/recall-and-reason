@@ -42,10 +42,57 @@
     "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
     "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
   ],
-  "attempt_ids": [],
+  "attempt_ids": [
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n12--shuffled-compact-js/1/1",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k2-n4--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n6--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/s5-k2-n5--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/s2-k1-n25--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/s5-k2-n16--shuffled-compact-js/1/1",
+    "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k2-n10--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s7-k2-n9--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k2-n16--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s9-k1-n24--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s8-k1-n24--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s5-k1-n35--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n56--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s9-k1-n31--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k2-n31--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s8-k1-n40--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s7-k2-n25--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k2-n27--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n89--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/s5-k1-n64--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+    "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+  ],
   "measurement_revision": "fe07d7583342ca748838ae25a542c7be2387765a718a471f9391a1c9d55dc4a1",
-  "condition_revisions": [],
-  "invocations": [],
+  "condition_revisions": [
+    "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
+  ],
+  "invocations": [
+    "7f51be82df394e98979ff7e50f4afdbc",
+    "8cf7b739c3eb402e9ce1d52636ef4ffe",
+    "b1199ccc31bb40e1aef77bf6e18349e2"
+  ],
   "report_stage": {
     "implementation": "gridbench.cutoff_report:model",
     "options": {
@@ -107,7 +154,9 @@
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../../anthropic.json": "5f07915243f51af88ecccfc1d0ed05076abc8343974313c6bdd20d2836ceef81",
-    "../../../../../crystal-anthropic.json": "6141c9f74508939b02a676156baa1bff5bd6b9fd717e30516c71a7247c5c9bdb"
+    "../../../../anthropic.json": "2a7405b936cdd2f128e07c5f3e4e831aec6dca09532988e4d7e88363bf8bac8f",
+    "../../../../../crystal-anthropic.json": "6141c9f74508939b02a676156baa1bff5bd6b9fd717e30516c71a7247c5c9bdb",
+    "../../scores.json": "18b6ba9a1d8dcd2adfc06576b1baa890c50cecd8b62960e4203c2906b7b35e9f",
+    "../../conditions.json": "59d132274523dc0e44a4f58fc3f1d254012671e75d884a8e1dd28473ccf2a298"
   }
 }

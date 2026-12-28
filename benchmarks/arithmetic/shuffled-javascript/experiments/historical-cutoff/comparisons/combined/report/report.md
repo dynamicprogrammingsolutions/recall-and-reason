@@ -1,8 +1,8 @@
 # Balanced panel · All selected evaluations
 
-**909/1360 correct** across 37 evaluations · 201 unscored attempts · 40 frozen shuffled JavaScript prompts.
+**1020/1480 correct** across 37 evaluations · 209 unscored attempts · 40 frozen shuffled JavaScript prompts.
 
-120 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
+0 selected model–prompt combinations have no attempt. Only scored answers enter accuracy.
 
 Each evaluation uses the same 40 prompts. Effort labels describe the request. The historical ChatGPT results lack confirmation of effective effort. Missing measurements have no grade.
 
@@ -44,15 +44,15 @@ Each evaluation uses the same 40 prompts. Effort labels describe the request. Th
 | GLM 5.3 · max | 40/40 | 22/40 | 14.62 | — (0/80) |
 | GLM 5.4 · high | 40/40 | 27/40 | 10.48 | — (0/42) |
 | GLM 5.4 · max | 40/40 | 25/40 | 9.05 | — (0/82) |
-| Claude Sonnet 5.6 · medium | 0/40 | — | — | — |
-| Claude Opus 5.6 · medium | 0/40 | — | — | — |
-| Claude Fable 5.2 · medium | 0/40 | — | — | — |
+| Claude Sonnet 5.6 · medium | 40/40 | 40/40 | 2.47 | — (0/48) |
+| Claude Opus 5.6 · medium | 40/40 | 32/40 | 1.53 | — (0/40) |
+| Claude Fable 5.2 · medium | 40/40 | 39/40 | 2.15 | — (0/40) |
 
 Efficiency divides total reasoning tokens by total reference actions on exactly the measured, correct attempts with reasoning usage. Lower values mean fewer tokens per reference action on that model’s solved subset. Cost includes attempts with reported estimates.
 
-Recorded routes by observation are chatgpt / default (216), unknown authentication / unknown tier (361), api / flex (661), api / default (323).
+Recorded routes by observation are chatgpt / default (216), unknown authentication / unknown tier (369), api / flex (661), api / default (323), unknown authentication / standard (120).
 
-Estimated total cost with coverage was $60.907558 (940/1561).
+Estimated total cost with coverage was $60.907558 (940/1689).
 
 Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.
 
@@ -95,9 +95,9 @@ Each panel describes one evaluation. Green marks a passing prompt, red a failure
 | GLM 5.3 · max | unknown authentication / unknown tier (80). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 80/80 attempts. |
 | GLM 5.4 · high | unknown authentication / unknown tier (42). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 42/42 attempts. |
 | GLM 5.4 · max | unknown authentication / unknown tier (82). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 82/82 attempts. |
-| Claude Sonnet 5.6 · medium | No recorded attempts. |
-| Claude Opus 5.6 · medium | No recorded attempts. |
-| Claude Fable 5.2 · medium | No recorded attempts. |
+| Claude Sonnet 5.6 · medium | unknown authentication / unknown tier (8), unknown authentication / standard (40). Agents claude-api, claude-login. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 48/48 attempts. |
+| Claude Opus 5.6 · medium | unknown authentication / standard (40). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 40/40 attempts. |
+| Claude Fable 5.2 · medium | unknown authentication / standard (40). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 40/40 attempts. |
 
 
 ## Effective calculations
@@ -218,30 +218,30 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 
 | Calculations | glm-5.4 · high | glm-5.4 · max | claude-sonnet-5-6 | claude-opus-5-6 |
 | --- | --- | --- | --- | --- |
-| 8–23 | 5/5 · 7.10 | 5/5 · 6.97 | — | — |
-| 24–47 | 5/5 · 8.09 | 5/5 · 7.56 | — | — |
-| 48–79 | 5/5 · 8.50 | 5/5 · 8.44 | — | — |
-| 80–127 | 5/5 · 7.51 | 5/5 · 8.76 | — | — |
-| 128–199 | 2/5 · 11.55 | 3/5 · 8.50 | — | — |
-| 200–319 | 3/5 · 16.41 | 1/5 · 11.09 | — | — |
-| 320–511 | 2/5 · 8.10 | 0/5 · — | — | — |
-| 512–799 | 0/5 · — | 1/5 · 10.39 | — | — |
-| Overall | 27/40 · 10.48 | 25/40 · 9.05 | — | — |
-| Estimated cost | — (0/42) | — (0/82) | — | — |
+| 8–23 | 5/5 · 7.10 | 5/5 · 6.97 | 5/5 · 2.48 | 0/5 · — |
+| 24–47 | 5/5 · 8.09 | 5/5 · 7.56 | 5/5 · 2.67 | 2/5 · 1.29 |
+| 48–79 | 5/5 · 8.50 | 5/5 · 8.44 | 5/5 · 2.80 | 5/5 · 1.71 |
+| 80–127 | 5/5 · 7.51 | 5/5 · 8.76 | 5/5 · 2.57 | 5/5 · 1.95 |
+| 128–199 | 2/5 · 11.55 | 3/5 · 8.50 | 5/5 · 2.27 | 5/5 · 1.39 |
+| 200–319 | 3/5 · 16.41 | 1/5 · 11.09 | 5/5 · 2.65 | 5/5 · 1.54 |
+| 320–511 | 2/5 · 8.10 | 0/5 · — | 5/5 · 2.27 | 5/5 · 1.39 |
+| 512–799 | 0/5 · — | 1/5 · 10.39 | 5/5 · 2.57 | 5/5 · 1.62 |
+| Overall | 27/40 · 10.48 | 25/40 · 9.05 | 40/40 · 2.47 | 32/40 · 1.53 |
+| Estimated cost | — (0/42) | — (0/82) | — (0/48) | — (0/40) |
 
 
 | Calculations | claude-fable-5-2 |
 | --- | --- |
-| 8–23 | — |
-| 24–47 | — |
-| 48–79 | — |
-| 80–127 | — |
-| 128–199 | — |
-| 200–319 | — |
-| 320–511 | — |
-| 512–799 | — |
-| Overall | — |
-| Estimated cost | — |
+| 8–23 | 4/5 · 2.14 |
+| 24–47 | 5/5 · 2.20 |
+| 48–79 | 5/5 · 2.21 |
+| 80–127 | 5/5 · 2.33 |
+| 128–199 | 5/5 · 2.05 |
+| 200–319 | 5/5 · 2.15 |
+| 320–511 | 5/5 · 2.13 |
+| 512–799 | 5/5 · 2.17 |
+| Overall | 39/40 · 2.15 |
+| Estimated cost | — (0/40) |
 
 
 ## Normative actions (experimental grouping)
@@ -354,28 +354,28 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 
 | Normative actions | glm-5.4 · high | glm-5.4 · max | claude-sonnet-5-6 | claude-opus-5-6 |
 | --- | --- | --- | --- | --- |
-| 64–127 | 3/3 · 6.80 | 3/3 · 6.81 | — | — |
-| 128–255 | 7/7 · 8.48 | 7/7 · 7.59 | — | — |
-| 256–511 | 3/3 · 8.70 | 3/3 · 9.30 | — | — |
-| 512–1,023 | 7/7 · 7.57 | 7/7 · 8.44 | — | — |
-| 1,024–2,047 | 2/7 · 10.19 | 3/7 · 8.73 | — | — |
-| 2,048–4,095 | 4/6 · 12.99 | 1/6 · 9.46 | — | — |
-| 4,096–8,191 | 1/7 · 9.29 | 1/7 · 10.39 | — | — |
-| Overall | 27/40 · 10.48 | 25/40 · 9.05 | — | — |
-| Estimated cost | — (0/42) | — (0/82) | — | — |
+| 64–127 | 3/3 · 6.80 | 3/3 · 6.81 | 3/3 · 2.71 | 0/3 · — |
+| 128–255 | 7/7 · 8.48 | 7/7 · 7.59 | 7/7 · 2.78 | 2/7 · 1.84 |
+| 256–511 | 3/3 · 8.70 | 3/3 · 9.30 | 3/3 · 2.94 | 3/3 · 1.84 |
+| 512–1,023 | 7/7 · 7.57 | 7/7 · 8.44 | 7/7 · 2.54 | 7/7 · 1.81 |
+| 1,024–2,047 | 2/7 · 10.19 | 3/7 · 8.73 | 7/7 · 2.63 | 7/7 · 1.63 |
+| 2,048–4,095 | 4/6 · 12.99 | 1/6 · 9.46 | 6/6 · 2.32 | 6/6 · 1.34 |
+| 4,096–8,191 | 1/7 · 9.29 | 1/7 · 10.39 | 7/7 · 2.45 | 7/7 · 1.55 |
+| Overall | 27/40 · 10.48 | 25/40 · 9.05 | 40/40 · 2.47 | 32/40 · 1.53 |
+| Estimated cost | — (0/42) | — (0/82) | — (0/48) | — (0/40) |
 
 
 | Normative actions | claude-fable-5-2 |
 | --- | --- |
-| 64–127 | — |
-| 128–255 | — |
-| 256–511 | — |
-| 512–1,023 | — |
-| 1,024–2,047 | — |
-| 2,048–4,095 | — |
-| 4,096–8,191 | — |
-| Overall | — |
-| Estimated cost | — |
+| 64–127 | 2/3 · 1.86 |
+| 128–255 | 7/7 · 2.35 |
+| 256–511 | 3/3 · 2.43 |
+| 512–1,023 | 7/7 · 2.22 |
+| 1,024–2,047 | 7/7 · 2.18 |
+| 2,048–4,095 | 6/6 · 2.12 |
+| 4,096–8,191 | 7/7 · 2.13 |
+| Overall | 39/40 · 2.15 |
+| Estimated cost | — (0/40) |
 
 
 ## Where passes and failures overlap
@@ -418,9 +418,9 @@ First failure is the smallest workload with a missed answer. Last pass is the la
 | glm-5.3 | Effective | 94 | 276 | 185.0 | 182 |
 | glm-5.4 · high | Effective | 138 | 398 | 268.0 | 260 |
 | glm-5.4 · max | Effective | 164 | 513 | 338.5 | 349 |
-| claude-sonnet-5-6 | Effective | — | — | — | — |
-| claude-opus-5-6 | Effective | — | — | — | — |
-| claude-fable-5-2 | Effective | — | — | — | — |
+| claude-sonnet-5-6 | Effective | — | 764 | — | — |
+| claude-opus-5-6 | Effective | 10 | 764 | 387.0 | 754 |
+| claude-fable-5-2 | Effective | 18 | 764 | 391.0 | 746 |
 
 
 ## Listed work and peak live computed values
@@ -623,11 +623,17 @@ Each dot places one prompt at its exact reference action count. Its height is th
 - [glm-5.4 · max · conditions](../../../evaluations/glm-5.4-max/results/conditions.json)
 - [Crystal Lattice configuration](../../../crystal-anthropic.json)
 - [claude-sonnet-5-6 · report](../../../evaluations/claude-sonnet-5-6-medium/results/reports/combined/report.md)
+- [claude-sonnet-5-6 · attempts and usage](../../../evaluations/claude-sonnet-5-6-medium/results/scores.json)
 - [claude-sonnet-5-6 · settings](../../../evaluations/anthropic.json)
+- [claude-sonnet-5-6 · conditions](../../../evaluations/claude-sonnet-5-6-medium/results/conditions.json)
 - [claude-opus-5-6 · report](../../../evaluations/claude-opus-5-6-medium/results/reports/combined/report.md)
+- [claude-opus-5-6 · attempts and usage](../../../evaluations/claude-opus-5-6-medium/results/scores.json)
 - [claude-opus-5-6 · settings](../../../evaluations/anthropic.json)
+- [claude-opus-5-6 · conditions](../../../evaluations/claude-opus-5-6-medium/results/conditions.json)
 - [claude-fable-5-2 · report](../../../evaluations/claude-fable-5-2-medium/results/reports/combined/report.md)
+- [claude-fable-5-2 · attempts and usage](../../../evaluations/claude-fable-5-2-medium/results/scores.json)
 - [claude-fable-5-2 · settings](../../../evaluations/anthropic.json)
+- [claude-fable-5-2 · conditions](../../../evaluations/claude-fable-5-2-medium/results/conditions.json)
 - [Profile, selection and source checksums](report-inputs.json)
 - [Detailed tables](tables.csv)
 - [Point outcomes and associated observations](points.json)

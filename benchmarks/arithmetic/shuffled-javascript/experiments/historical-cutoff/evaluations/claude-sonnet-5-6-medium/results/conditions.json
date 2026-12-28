@@ -1,0 +1,58 @@
+{
+  "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e": {
+    "agent": "claude-login",
+    "crystal": {
+      "sha256": "44619b252fc392f20792f6f54ab8deaa67e57def7b886d6b9b414a1f56299f33"
+    },
+    "overrides": {
+      "model": "claude-sonnet-5-6",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "conditions": {
+      "model": "claude-sonnet-5-6",
+      "effort": "medium"
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "8370a1c692a0b47bcf95dd3dbc6d860f06d12af8ecd72b2dcc651e205cc2c3cd",
+    "measurement_revision": "608619e28d90777a7a680f699f95474adcf73a05247c7b28ba8312b8aa5fabf3",
+    "endpoint_sha256": "748434c10e6680adac4e66bcb89fa725e6195b1d85b07433f9a673aef2c4f319",
+    "scorer_source": {
+      "commit": "51e24a7323b990aa53382e782d91d3268d824087",
+      "path": "gridbench/sweep.py"
+    }
+  },
+  "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371": {
+    "agent": "claude-api",
+    "crystal": {
+      "sha256": "37a9349a3d61bfd285cb8dd5548bd3186919795741b2681bfa710477f87b7b41"
+    },
+    "overrides": {
+      "model": "claude-sonnet-5-6",
+      "disable_all_tools": true,
+      "enable_web_search": false
+    },
+    "conditions": {
+      "model": "claude-sonnet-5-6",
+      "effort": "medium"
+    },
+    "required_auth_mode": null,
+    "required_service_tier": null,
+    "scoring": {
+      "grader": "gridbench.sweep:grade"
+    },
+    "scorer_sha256": "7515cf04546afe3205c229b0c3f1474d6d7825a5f375444c6e6b521b14d427f6",
+    "overrides_sha256": "8370a1c692a0b47bcf95dd3dbc6d860f06d12af8ecd72b2dcc651e205cc2c3cd",
+    "measurement_revision": "608619e28d90777a7a680f699f95474adcf73a05247c7b28ba8312b8aa5fabf3",
+    "endpoint_sha256": "748434c10e6680adac4e66bcb89fa725e6195b1d85b07433f9a673aef2c4f319",
+    "scorer_source": {
+      "commit": "51e24a7323b990aa53382e782d91d3268d824087",
+      "path": "gridbench/sweep.py"
+    }
+  }
+}
