@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from test_historical_cutoff import STUDY, copy_cutoff_snapshot
-from test_workflow_measurements import reply
+from test_workflow_measurements import reply, valid_wrong_answer
 
 from gridbench.workflow import read_csv
 from recallbench.runner import json_write
@@ -71,7 +71,8 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertTrue(overrides["disable_all_tools"])
             self.assertFalse(overrides["enable_web_search"])
             result = reply(
-                "0", tier="flex" if agent_id == "api-flex-reason" else "default"
+                valid_wrong_answer(prompt),
+                tier="flex" if agent_id == "api-flex-reason" else "default",
             )
             if agent_id == "codex-reason":
                 result.final_messages[0]["metadata"]["usage_effective_auth_mode"] = (
@@ -88,6 +89,16 @@ class CombinedCutoffTests(unittest.TestCase):
         ]:
             mock.start()
             self.addCleanup(mock.stop)
+
+    def request_hash(self, entry, sample_id):
+        sample = self.samples[sample_id]
+        templates = entry.get("request_templates", {}).get("evaluate", {})
+        text = templates.get("user_message", "{prompt}").format(
+            prompt=sample["prompt"],
+            program=sample["prompt"].partition("\n\n")[2],
+            expected_count=len(sample["answer"]),
+        )
+        return digest(text.encode())
 
     def cli(self, plan, *args):
         result = subprocess.run(
@@ -199,10 +210,10 @@ class CombinedCutoffTests(unittest.TestCase):
         self.select_original_panel()
         self.without_plots()
         for name, group, conditions, scored, unscored in [
-            ("combined", "balanced", 17, 533, 1),
-            ("medium", "balanced", 14, 496, 1),
-            ("full-coverage", "all", 15, 800, 2),
-            ("balanced-medium", "balanced", 7, 280, 0),
+            ("combined", "balanced", 17, 517, 17),
+            ("medium", "balanced", 14, 480, 17),
+            ("full-coverage", "all", 15, 771, 31),
+            ("balanced-medium", "balanced", 7, 276, 4),
             ("sol-extension", "sol", 4, 292, 0),
         ]:
             plan = self.root / f"plans/{name}.json"
@@ -270,7 +281,7 @@ class CombinedCutoffTests(unittest.TestCase):
                     e["conditions"]["model"],
                     e["conditions"]["effort"],
                     e["runtime"]["agent"],
-                    self.samples[k]["prompt_sha256"],
+                    self.request_hash(e, k),
                 )
                 for e in info["evaluations"].values()
                 for k in self.groups["balanced"]
@@ -351,7 +362,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.assertEqual(
             Counter((a, e) for _, e, a, _ in self.invocations),
             {
-                ("api-flex-reason", "medium"): 61,
+                ("api-flex-reason", "medium"): 77,
                 ("api-standard-reason", "medium"): 43,
                 ("api-flex-reason", "high"): 280,
                 ("api-flex-reason", "xhigh"): 80,
@@ -363,7 +374,7 @@ class CombinedCutoffTests(unittest.TestCase):
             },
         )
         execute_plan(self.plan, remaining=True)
-        self.assertEqual(len(self.invocations), 947)
+        self.assertEqual(len(self.invocations), 963)
         for key, old in saved.items():
             self.assertEqual(old, read_json(baseline[key])[: len(old)])
         self.assertIn(
@@ -634,7 +645,7 @@ class CombinedCutoffTests(unittest.TestCase):
         self.assertEqual(
             Counter(self.invocations),
             Counter(
-                ("glm-5.4", "high", "glm-zai", self.samples[i]["prompt_sha256"])
+                ("glm-5.4", "high", "glm-zai", self.request_hash(entry, i))
                 for i in self.groups["balanced"]
             ),
         )
@@ -645,7 +656,7 @@ class CombinedCutoffTests(unittest.TestCase):
         entries = inspect_plan(self.plan)["evaluations"]
         self.assertFalse(entries[key]["missing_measurements"])
         self.assertEqual(
-            sum(len(e["missing_measurements"]) for e in entries.values()), 107
+            sum(len(e["missing_measurements"]) for e in entries.values()), 123
         )
         out = self.base / "preview"
         reports = self.cli(self.plan, "--with-summary", "--output", out)
@@ -661,14 +672,14 @@ class CombinedCutoffTests(unittest.TestCase):
     def test_only_gaps_run_and_new_attempts_preserve_pinned_archive(self):
         self.select_original_panel()
         self.without_plots()
-        for plan, n in [(self.medium, 64), (self.plan, 83)]:
+        for plan, n in [(self.medium, 80), (self.plan, 83)]:
             before = inspect_plan(plan)
             expected = Counter(
                 (
                     e["conditions"]["model"],
                     e["conditions"]["effort"],
                     e["runtime"]["agent"],
-                    self.samples[x["sample_id"]]["prompt_sha256"],
+                    self.request_hash(e, x["sample_id"]),
                 )
                 for e in before["evaluations"].values()
                 for x in e["missing_measurements"]
@@ -680,8 +691,8 @@ class CombinedCutoffTests(unittest.TestCase):
             self.assertEqual(len(self.invocations), n)
             self.invocations.clear()
         for name, size, correct, scored, missing in [
-            ("historical", 1200, 497, 800, 398),
-            ("matched", 555, 327, 512, 42),
+            ("historical", 1200, 497, 771, 398),
+            ("matched", 555, 327, 496, 42),
         ]:
             directory = build_comparison(
                 self.full, self.root / f"comparisons/{name}/comparison.json"

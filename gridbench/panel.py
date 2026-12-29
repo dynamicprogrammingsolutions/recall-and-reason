@@ -274,7 +274,11 @@ def _resolve_panel(
                 run_owner=str(plan_path),
                 run_sha256=documents.files[str(source)],
                 **(
-                    {"selection_sha256": score_digest(selection["sample_ids"])}
+                    {
+                        "selection_sha256": score_digest(
+                            [selection["sample_ids"], documents.files[str(group_path)]]
+                        )
+                    }
                     if selection
                     else {}
                 ),
@@ -304,10 +308,30 @@ def _resolve_panel(
                 evaluations[key]["point_results"],
             )
             pending = missing_slots(target, relevant)
+            # Keep completed repeats measured when a later assignment skips their group.
+            points = evaluations[key]["point_results"]
+            skipped_slots = measurement_slots(
+                points, evaluation["execution"]["repeats"]
+            )
+            unmeasured = missing_slots(skipped_slots, relevant)
+            held = sum(
+                points[sample]["basis"] == "unclassified" for sample, _ in unmeasured
+            )
             evaluations[key].update(
+                scored_measurements=len(target)
+                - len(pending)
+                + len(skipped_slots)
+                - len(unmeasured),
+                assumed_measurements=len(unmeasured) - held,
+                held_measurements=held,
                 evidence="recorded" if runs else "not-recorded",
                 runs=runs,
-                coverage=coverage(samples, relevant),
+                coverage={
+                    **coverage(samples, relevant),
+                    "invalid_format": sum(
+                        r["status"] == "invalid_format" for r in relevant
+                    ),
+                },
                 target_measurements=len(target),
                 skipped_measurements=len(evaluations[key]["point_results"])
                 * evaluation["execution"]["repeats"],

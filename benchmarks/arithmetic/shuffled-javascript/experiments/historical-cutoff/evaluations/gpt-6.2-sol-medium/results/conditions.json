@@ -22,7 +22,24 @@
       "path": "gridbench/sweep.py"
     },
     "measurement_revision": "407f4e6ccd8a122abd27e1e0572e382b69b12757e46b57318f700e4ce0c70e66",
-    "endpoint_sha256": null
+    "endpoint_sha256": null,
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   },
   "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9": {
     "agent": "api-flex-reason",
@@ -47,7 +64,24 @@
     "scorer_source": {
       "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   },
   "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf": {
     "agent": "api-flex-reason",
@@ -72,7 +106,24 @@
     "scorer_source": {
       "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   },
   "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce": {
     "agent": "api-standard-reason",
@@ -97,6 +148,23 @@
     "scorer_source": {
       "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   }
 }

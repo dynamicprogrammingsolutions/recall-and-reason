@@ -14,8 +14,15 @@ HEADINGS = {
     "repeats": "Repeats",
     "scored": "Scored",
     "remaining": "Remaining",
+    "invalid_format": "Invalid format",
+    "assumed": "Assumed",
+    "held": "Held",
 }
-DEFAULT_COLUMNS = [key for key in HEADINGS if key not in ("title", "timeout_seconds")]
+DEFAULT_COLUMNS = [
+    key
+    for key in HEADINGS
+    if key not in ("title", "timeout_seconds", "assumed", "held", "invalid_format")
+]
 
 
 def _row(entry: dict) -> dict:
@@ -37,8 +44,11 @@ def _row(entry: dict) -> dict:
                 "repeats",
             )
         },
-        "scored": entry["target_measurements"] - remaining,
+        "scored": entry["scored_measurements"],
+        "assumed": entry["assumed_measurements"],
+        "held": entry["held_measurements"],
         "remaining": remaining,
+        "invalid_format": entry["coverage"].get("invalid_format", 0),
     }
 
 
@@ -66,7 +76,9 @@ def format_panel(plan_id: str, entries: list[dict], columns: list[str] | None) -
                 value.ljust(width) for value, width in zip(row, widths, strict=True)
             ).rstrip()
         )
-    lines.append(
-        f"{len(rows)} {'evaluation' if len(rows) == 1 else 'evaluations'} · {sum(r['scored'] for r in rows)} scored · {sum(r['remaining'] for r in rows)} remaining"
-    )
+    totals = [f"{len(rows)} {'evaluation' if len(rows) == 1 else 'evaluations'}"]
+    for key in ("scored", "assumed", "held", "remaining"):
+        if key in ("scored", "remaining") or key in keys:
+            totals.append(f"{sum(row[key] for row in rows)} {key}")
+    lines.append(" · ".join(totals))
     return "\n".join(lines) + "\n"

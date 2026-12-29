@@ -10,6 +10,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from gridbench.comparison_report import model_statistics
+from test_workflow_measurements import valid_wrong_answer
+
 from recallbench.runner import json_write
 from recallbench.workflow import read_json
 from recallbench.workflow_comparison import build_comparison
@@ -74,7 +76,7 @@ class ManualSkipTests(unittest.TestCase):
             seen.append(prompt)
             return SimpleNamespace(
                 status="succeeded",
-                output_text="0",
+                output_text=valid_wrong_answer(prompt),
                 error=None,
                 final_messages=[
                     {
@@ -303,7 +305,9 @@ class ManualSkipTests(unittest.TestCase):
             for i, s in enumerate(outcomes)
         }
         cells, full = model_statistics(
-            SimpleNamespace(evaluation={"title": "Example"}),
+            SimpleNamespace(
+                evaluation={"title": "Example", "execution": {"repeats": 1}}
+            ),
             list(points),
             points,
             rows,

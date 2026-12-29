@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from test_workflow_measurements import reply
+from test_workflow_measurements import reply, valid_wrong_answer
 
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
@@ -141,7 +141,7 @@ class PlanMergeTests(unittest.TestCase):
             ignore=shutil.ignore_patterns("results", "report", "runs", "__pycache__"),
         )
         self.plan = root / "plans/luna-terra.json"
-        calls = Mock(return_value=reply("0,1,4,0"))
+        calls = Mock(side_effect=lambda prompt, **kw: reply(valid_wrong_answer(prompt)))
         with (
             patch(
                 "recallbench.workflow_runtime.connect",
@@ -450,12 +450,12 @@ class PlanMergeTests(unittest.TestCase):
             "--output",
             "preview",
         )
-        self.assertEqual(
-            read_json(Path(report["output_dir"]) / "data.json"),
-            read_json(
-                GRID / "comparisons/table-and-javascript/reports/summary/data.json"
-            ),
+        expected = read_json(
+            GRID / "comparisons/table-and-javascript/reports/summary/data.json"
         )
+        for row in [*expected["evaluations"], expected["total"]]:
+            row["invalid_format"] = 0
+        self.assertEqual(read_json(Path(report["output_dir"]) / "data.json"), expected)
         self.assertFalse(any((self.base / "joined").rglob("report.md")))
         before = hashes(self.base / "joined")
         prompt = self.second / "render/prompt.txt"

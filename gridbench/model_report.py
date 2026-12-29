@@ -49,6 +49,9 @@ FIELDS.update(
     combined_points="Combined points",
     inferred_pass="Assumed passes",
     inferred_fail="Assumed failures",
+    invalid_format="Invalid format",
+    held="Held",
+    undecided="Undecided",
 )
 ACCURACY_VIEW = (
     "accuracy",
@@ -117,6 +120,9 @@ def report_points(ctx, metrics, active, *, show_assumptions=True):
             elif result.get("outcome") == "fail":
                 outcome = "Assumed fail"
         points[key] = {**metrics[key], **stats, "sample_id": key, "outcome": outcome}
+        decision = ctx.evaluation.get("point_results", {}).get(key, {})
+        if decision.get("basis") == "unclassified" and not stats["scored"]:
+            points[key]["held"] = True
     return points
 
 
@@ -151,6 +157,7 @@ def table_row(label, ids, points, active, attempts):
     unresolved = sum(points[key]["outcome"] == "Unresolved" for key in ids)
     assumed_pass = sum(points[key]["outcome"] == "Assumed pass" for key in ids)
     assumed_fail = sum(points[key]["outcome"] == "Assumed fail" for key in ids)
+    held = sum(bool(points[key].get("held")) for key in ids)
     result = f"{passed}/{len(ids)} · {scored_stats['correct']}/{scored_stats['scored']}"
     if not scored_stats["scored"]:
         result = "—"
@@ -164,6 +171,8 @@ def table_row(label, ids, points, active, attempts):
     accuracy = scored_stats["accuracy"]
     cells = {
         "setting": label,
+        "held": held,
+        "undecided": unresolved,
         "combined_points": f"{passed + assumed_pass}/{len(ids)}",
         "inferred_pass": assumed_pass,
         "inferred_fail": assumed_fail,
@@ -175,6 +184,7 @@ def table_row(label, ids, points, active, attempts):
         "result": result,
         "reasoning": reasoning if scored_stats["reasoning_n"] else "—",
         "cost": cost_label(cost_stats, precision=6) if cost_stats["attempts"] else "—",
+        "invalid_format": scored_stats["invalid_format"],
         "accuracy": f"{scored_stats['correct']}/{scored_stats['scored']} ({accuracy:.0%})"
         if accuracy is not None
         else "—",
@@ -196,6 +206,7 @@ def table_row(label, ids, points, active, attempts):
             else {}
         ),
         "unresolved_points": unresolved,
+        **({"held": held} if held else {}),
         "cost_attempts": cost_stats["attempts"],
         "cost_n": cost_stats["cost_n"],
         "estimated_cost_usd": cost_stats["estimated_cost_usd"],
@@ -352,7 +363,7 @@ def render(
         costs = summary(ctx.all_attempts)
         lines += [
             "",
-            f"**{stats['correct']}/{stats['scored']} correct measured answers.** Unscored attempts: {stats['unscored']}. Estimated total cost: {cost_label(costs, precision=6)}.",
+            f"**{stats['correct']}/{stats['scored']} correct measured answers.** Invalid-format attempts: {stats['invalid_format']}. Unscored attempts: {stats['unscored']}. Estimated total cost: {cost_label(costs, precision=6)}.",
             "",
             f"Requested effort was {ctx.evaluation['conditions']['effort']}. {execution_summary(ctx)}",
         ]

@@ -203,8 +203,16 @@ def token_values(rows):
 
 
 def summary(rows):
-    correct = [row for row in rows if row["correct"] is True]
-    scored = [row for row in rows if row["correct"] is not None]
+    correct = [
+        row
+        for row in rows
+        if row["correct"] is True and row.get("status") != "invalid_format"
+    ]
+    scored = [
+        row
+        for row in rows
+        if row["correct"] is not None and row.get("status") != "invalid_format"
+    ]
     costs = [
         Decimal(str(row["estimated_cost_usd"]))
         for row in rows
@@ -215,6 +223,7 @@ def summary(rows):
         "correct": len(correct),
         "scored": len(scored),
         "unscored": len(rows) - len(scored),
+        "invalid_format": sum(row.get("status") == "invalid_format" for row in rows),
         "accuracy": len(correct) / len(scored) if scored else None,
         "mean_reasoning": mean(all_tokens) if all_tokens else None,
         "reasoning_n": len(all_tokens),

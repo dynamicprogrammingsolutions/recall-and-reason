@@ -33,8 +33,13 @@ def model_statistics(model, ids, points, active, attempts):
         "inferred_fail": assumed_fail,
         "raw": fraction(stats["correct"], stats["scored"]),
         "unknown": states.count("Unknown"),
+        "held": sum(bool(points[k].get("held")) for k in ids),
         "unresolved": states.count("Unresolved"),
         "unscored": stats["unscored"],
+        "invalid_format": stats["invalid_format"],
+        "valid_coverage": fraction(
+            stats["scored"], total * model.evaluation["execution"]["repeats"]
+        ),
         "reasoning": f"{token_label(stats['mean_correct_reasoning'])} / {token_label(stats['mean_reasoning'])} (n={stats['correct_reasoning_n']}/{stats['reasoning_n']})",
         "cost": cost_label(costs, precision=6),
     }
@@ -47,6 +52,7 @@ def model_statistics(model, ids, points, active, attempts):
         "inferred_pass": assumed_pass,
         "inferred_fail": assumed_fail,
         "unknown": cells["unknown"],
+        **({"held": cells["held"]} if cells["held"] else {}),
         "unresolved": cells["unresolved"],
         "measured_point_accuracy": passed / (passed + failed)
         if passed + failed
@@ -140,7 +146,11 @@ def render(ctx, *, fields, tables, charts, note=None):
             rows = []
             for key, model in ctx.models.items():
                 cells, stats = model_statistics(
-                    model, members, points[key], active[key], attempts[key]
+                    model,
+                    members,
+                    points[key],
+                    active[key],
+                    attempts[key],
                 )
                 if set(selected) - cells.keys():
                     raise ValueError(

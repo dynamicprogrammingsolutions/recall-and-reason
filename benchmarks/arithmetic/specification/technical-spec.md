@@ -88,9 +88,11 @@ The [grid evaluator](product-spec.md#agent-selection-and-measurement-reuse) dele
 
 | Identity | Use in the grid evaluator |
 | --- | --- |
-| Measurement | Compare the model and effort, presentation and prompt identity, answer digest, scorer revision, applicable instructions and answer-affecting settings, and repeat. Route-only changes leave this key stable. |
+| Measurement | Compare the model and effort, canonical frozen puzzle/presentation and answer digest, declared scoring contract and answer-affecting settings, and repeat. Instruction wording, route and grader source fingerprints are recorded separately. |
 | Execution revision | Bind each attempt to its original configuration revision, agent, overrides and applicable route checks. Record reported authentication, tier and effort when available. A fingerprint identifies an explicitly configured endpoint separately from observed routing. Preserve missing values. |
 | Observation | Preserve invocation, attempt and replacement references. Importing the same observation twice is idempotent. Independent observations of one measurement remain distinct. |
+
+The condition catalog may include the grid-owned `measurement_identity` descriptor and `unscored_statuses`. The shared scored-evidence reader treats that descriptor as opaque data. Its digest is the current measurement key. A verified upgrade can attach it to a legacy condition without rewriting the original measurement and condition revisions. Old invalid-format rows are projected as `correct: null` by the declared status policy. Raw archived score rows retain their historical encoding and remain verifiable against source checksums. New exact-tuple grading returns `correct: null` directly for invalid syntax or arity.
 
 Apply eligibility to observations before counting covered repeats. Validate route checks against the execution that produced the attempt. Recovery retains the original request binding, even when a new invocation could obtain an equivalent answer using another agent. A different agent must never relabel pending or stored work. Published evidence may contain only credential-free settings and safe identifiers. An offline reader needs no local credential file.
 
@@ -103,6 +105,7 @@ New condition records distinguish the requested pair from the actual override ev
 The original cutoff and extended comparisons pin the exact evaluation file bytes. Accept the original digest or the exact conversion of the pinned literal `conditions` member to the two standard GPT `condition_paths`. Validate the converted serialization and the original checksum reconstructed from the resolved pair. All other fields, the archived condition revision and selected observation digests remain bound to the archive.
 
 The grid implementation shares its interpretation across inspection, scheduling, merge and reporting. Route-specific historical IDs and full condition revisions remain valid provenance. Each model and effort pair has one evaluation directory in the study. A one-time conversion preserves original observation IDs, source IDs, run selections, route records and historical grades. Subsequent reads need only the selected evaluation store. Pinned views still resolve their recorded IDs and checksums. Reporters use the selected attempts to calculate route coverage and count usage once per request. [AGB-008](requirements.md#agb-008) · [AGB-009](requirements.md#agb-009)
+
 
 ## Reference trace and calculation counts
 

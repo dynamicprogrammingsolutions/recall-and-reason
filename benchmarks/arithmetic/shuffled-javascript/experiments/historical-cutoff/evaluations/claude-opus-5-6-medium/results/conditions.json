@@ -25,6 +25,22 @@
     "scorer_source": {
       "commit": "51e24a7323b990aa53382e782d91d3268d824087",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "claude-opus-5-6",
+        "disable_all_tools": true,
+        "enable_web_search": false,
+        "max_tokens": 64000,
+        "reasoning_effort": "medium"
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   }
 }

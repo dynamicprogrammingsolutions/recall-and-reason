@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from test_workflow_measurements import valid_wrong_answer
+
 from recallbench.runner import json_write
 from recallbench.workflow import read_json
 from recallbench.workflow_execute import execute_plan
@@ -50,6 +52,12 @@ class IncrementalMeasurementsTests(unittest.TestCase):
                     }
                 ],
             )
+        )
+        self.invoke.side_effect = lambda prompt, **kw: SimpleNamespace(
+            **{
+                **vars(self.invoke.return_value),
+                "output_text": valid_wrong_answer(prompt),
+            }
         )
         for mock in (
             patch(
@@ -139,7 +147,7 @@ class IncrementalMeasurementsTests(unittest.TestCase):
     def test_answer_key_and_scorer_version_invalidate_only_affected_measurements(self):
         path = self.root / "generation/freeze/samples.lock.json"
         samples = read_json(path)
-        samples[0]["answer"] = [999]
+        samples[0]["answer"][0] = 999
         json_write(path, samples)
         # A grading-key edit creates a new cohort revision. This test has no bands.
         experiment = self.root / "experiment.json"
@@ -195,6 +203,6 @@ class IncrementalMeasurementsTests(unittest.TestCase):
         d = read_json(config)
         d["agents"]["api-flex-reason"]["system_message"] = "One changed instruction."
         json_write(config, d)
-        self.evaluate(4, remaining=True)
-        self.assertEqual(len(read_json(path)), len(new) + 4)
-        self.assertEqual(len(read_json(path.with_name("conditions.json"))), 3)
+        self.evaluate(0, remaining=True)
+        self.assertEqual(len(read_json(path)), len(new))
+        self.assertEqual(len(read_json(path.with_name("conditions.json"))), 2)

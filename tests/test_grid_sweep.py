@@ -35,9 +35,9 @@ class SweepTests(unittest.TestCase):
         expected = [1, 2, 3]
         self.assertEqual(grade("(1, 2, 3)", expected), (True, "answered"))
         self.assertEqual(grade("0, 0, 0", expected), (False, "answered"))
-        self.assertEqual(grade("UNKNOWN", expected), (False, "abstained"))
-        self.assertEqual(grade("1,2", expected), (False, "invalid_format"))
-        self.assertEqual(grade("R4 = 1,2,3", expected), (False, "invalid_format"))
+        self.assertEqual(grade("UNKNOWN", expected), (None, "invalid_format"))
+        self.assertEqual(grade("1,2", expected), (None, "invalid_format"))
+        self.assertEqual(grade("R4 = 1,2,3", expected), (None, "invalid_format"))
         job = GridJob("sample", "compute", "test", "medium", 1)
         points = {
             "sample": {

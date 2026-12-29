@@ -22,7 +22,24 @@
       "path": "gridbench/sweep.py"
     },
     "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
-    "endpoint_sha256": null
+    "endpoint_sha256": null,
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   },
   "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44": {
     "agent": "api-flex-reason",
@@ -47,7 +64,24 @@
     "scorer_source": {
       "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   },
   "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d": {
     "agent": "api-flex-reason",
@@ -72,6 +106,23 @@
     "scorer_source": {
       "commit": "4e3f09f3489ea9bb3cedb47138ee27d81a165fe6",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   }
 }

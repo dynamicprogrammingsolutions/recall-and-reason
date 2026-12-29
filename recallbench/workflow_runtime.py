@@ -29,6 +29,9 @@ SCORE_FIELDS = (
 )
 
 
+REQUEST_FIELDS = ("request_prompt_sha256", "request_system_sha256")
+
+
 def frozen_index(rows: list[dict]) -> dict[str, dict]:
     index = {}
     for row in rows:

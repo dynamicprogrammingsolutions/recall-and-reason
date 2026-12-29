@@ -289,7 +289,7 @@ class GridAgentTests(unittest.TestCase):
             entries = json.loads(result.stdout)["evaluations"]
             self.assertEqual(len(entries), 14)
             self.assertEqual(
-                sum(len(x["missing_measurements"]) for x in entries.values()), 64
+                sum(len(x["missing_measurements"]) for x in entries.values()), 80
             )
             for k, e in entries.items():
                 self.assertEqual(k, e["conditions"]["model"] + "-medium")
@@ -369,7 +369,8 @@ class GridAgentTests(unittest.TestCase):
         self.assertEqual(rows[:-1], original)
         self.assertEqual(rows[-1]["supersedes"], target["id"])
         self.assertEqual(
-            rows[-1]["measurement_revision"], target["measurement_revision"]
+            rows[-1]["measurement_revision"],
+            inspect_plan(self.plan)["evaluations"][KEY]["measurement_revision"],
         )
         self.assertNotEqual(
             rows[-1]["condition_revision"], target["condition_revision"]
@@ -582,4 +583,4 @@ class GridAgentTests(unittest.TestCase):
         data["agents"]["codex-reason"]["system_message"] = "Changed instruction."
         json_write(self.config, data)
         self.run_grid(self.params, remaining=True)
-        self.assertEqual(len(self.requests), 12)
+        self.assertEqual(len(self.requests), 8)

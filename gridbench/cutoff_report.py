@@ -127,7 +127,7 @@ def model(ctx: ModelReportContext, *, tables, fields, charts, note=""):
     lines = [
         f"# {ctx.evaluation['title']}",
         "",
-        f"**{result}** · {stats['unscored']} unscored · {missing} prompts without an attempt."
+        f"**{result}** · {stats['invalid_format']} invalid-format attempts · {stats['unscored']} unscored · {missing} prompts without an attempt."
         + (
             f" Estimated cost with coverage was {cost_label(cost, precision=6)}."
             if cost["attempts"]
@@ -302,6 +302,14 @@ def _matches_definition(model: ModelReportContext, expected: str) -> bool:
     return source == encoded(definition) and digest(encoded(original)) == expected
 
 
+def observation_digest(model):
+    """Verify archival bytes before applying current outcome interpretation."""
+    original = {r["id"]: r for r in read_json(model.sources["scores"])}
+    return score_digest(
+        sorted((original[r["id"]] for r in model.all_attempts), key=lambda r: r["id"])
+    )
+
+
 def verify_history(ctx: ComparisonReportContext) -> dict:
     """The pinned view accepts new invocations in the same store, never a partial archive."""
     archive = read_json(ctx.sources["archive"])
@@ -323,8 +331,7 @@ def verify_history(ctx: ComparisonReportContext) -> dict:
             != {saved["condition_revision"]}
             or not _matches_definition(model, saved["evaluation_sha256"])
             or model.evaluation["execution"]["repeats"] != 1
-            or score_digest(sorted(model.all_attempts, key=lambda r: r["id"]))
-            != saved["observations_sha256"]
+            or observation_digest(model) != saved["observations_sha256"]
             or set(model.samples) - model.evaluation["point_results"].keys()
             != {r["sample_id"] for r in model.all_attempts}
         ):
@@ -353,8 +360,7 @@ def verify_extended(ctx: ComparisonReportContext, group: str) -> None:
             {r["condition_revision"] for r in model.all_attempts}
             != {expected["condition_revision"]}
             or not _matches_definition(model, expected["evaluation_sha256"])
-            or score_digest(sorted(model.all_attempts, key=lambda r: r["id"]))
-            != expected["observations_sha256"]
+            or observation_digest(model) != expected["observations_sha256"]
         ):
             raise ValueError(f"Changed archive evidence for {key}")
 
@@ -425,7 +431,17 @@ def export_coverage(ctx, models, names, points, active, attempts, metrics=None):
     return totals
 
 
-def write_bands(ctx, lines, models, names, active, attempts, totals, tables, metrics):
+def write_bands(
+    ctx,
+    lines,
+    models,
+    names,
+    active,
+    attempts,
+    totals,
+    tables,
+    metrics,
+):
     bands = []
     for spec in tables:
         series = list(band_rows(ctx, spec["rows"], models, active, attempts, metrics))
@@ -616,7 +632,7 @@ def compare(
             if total["scored"]
             else "**No scored answers**"
         )
-        + f" across {len(models)} evaluations · {total['unscored']} {unscored_label} · {len(ctx.samples)} frozen shuffled JavaScript prompts.",
+        + f" across {len(models)} evaluations · {total['invalid_format']} invalid-format attempts · {total['unscored']} {unscored_label} · {len(ctx.samples)} frozen shuffled JavaScript prompts.",
         "",
         f"{sum(x['no_attempt'] for x in totals)} selected model–prompt combinations have no attempt. Only scored answers enter accuracy.",
         "",
@@ -695,7 +711,15 @@ def compare(
     if "archive_group" in ctx.definition:
         lines.extend(["", ctx.definition["findings"]])
     write_bands(
-        ctx, lines, models, names, active, attempts, totals, tables, efficiency_metrics
+        ctx,
+        lines,
+        models,
+        names,
+        active,
+        attempts,
+        totals,
+        tables,
+        efficiency_metrics,
     )
     if transition_axes:
         write_transitions(ctx, lines, points, names, transition_axes)

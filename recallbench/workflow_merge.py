@@ -23,27 +23,32 @@ from .workflow_results import (
     public_overrides,
     read_scores,
     recorded_conditions,
+    condition_measurement,
     score_digest,
     validate_scores,
 )
-from .workflow_runtime import SCORE_FIELDS, frozen_index
+from .workflow_runtime import REQUEST_FIELDS, SCORE_FIELDS, frozen_index
 
-MEASUREMENT_FIELDS = set(SCORE_FIELDS) | {
-    "evaluation",
-    "runtime_version",
-    "answer_sha256",
-    "condition_revision",
-    "supersedes",
-    "source_score_id",
-    "measurement_revision",
-    "presentation",
-}
+MEASUREMENT_FIELDS = (
+    set(SCORE_FIELDS)
+    | set(REQUEST_FIELDS)
+    | {
+        "evaluation",
+        "runtime_version",
+        "answer_sha256",
+        "condition_revision",
+        "supersedes",
+        "source_score_id",
+        "measurement_revision",
+        "presentation",
+    }
+)
 
 
 def _check_condition(record: dict, expected: dict, measurement: str) -> None:
     if (
         not isinstance(record, dict)
-        or expected.keys() - record.keys() - {"conditions"}
+        or expected.keys() - record.keys() - {"conditions", "request_templates_sha256"}
         or set(record)
         - expected.keys()
         - {
@@ -52,14 +57,21 @@ def _check_condition(record: dict, expected: dict, measurement: str) -> None:
             "measurement_revision",
             "endpoint_sha256",
             "overrides_sha256",
+            "measurement_identity",
+            "unscored_statuses",
+            "request_templates_sha256",
         }
     ):
         raise ValueError("Invalid condition record")
     if (
         not isinstance(record.get("overrides"), dict)
         or public_overrides(record["overrides"]) != record["overrides"]
-        or record.get("measurement_revision") != measurement
-        or any(record.get(k) != expected[k] for k in ("scoring", "scorer_sha256"))
+        or condition_measurement(record) != measurement
+        or record.get("scoring") != expected["scoring"]
+        or (
+            "measurement_identity" not in record
+            and record["scorer_sha256"] != expected["scorer_sha256"]
+        )
         or recorded_conditions(record) != recorded_conditions(expected)
         or any(
             record["overrides"].get(k) != expected["overrides"][k]
@@ -86,7 +98,7 @@ def _check_condition(record: dict, expected: dict, measurement: str) -> None:
     scorer = record["scorer_source"]
     if (
         "content" in scorer
-        and digest(scorer["content"].encode()) != expected["scorer_sha256"]
+        and digest(scorer["content"].encode()) != record["scorer_sha256"]
     ):
         raise ValueError("Embedded grader differs from its recorded revision")
 
@@ -156,9 +168,8 @@ def combine_scores(
             rows = [
                 r
                 for r in rows
-                if r["measurement_revision"] == measurement
-                and r["condition_revision"] in catalog
-                and catalog[r["condition_revision"]].get("measurement_revision")
+                if r["condition_revision"] in catalog
+                and condition_measurement(catalog[r["condition_revision"]])
                 == measurement
                 and (r["prompt_sha256"], r["answer_sha256"]) in identities_in_plan
             ]
@@ -190,7 +201,12 @@ def combine_scores(
                     != saved["import_source"]
                 ):
                     raise ValueError(f"Conflicting import provenance for {key}")
-        matched = matching_rows(rows, measurement, samples, include_superseded=True)
+        matched = matching_rows(
+            [{**r, "measurement_revision": measurement} for r in rows],
+            measurement,
+            samples,
+            include_superseded=True,
+        )
         if len(matched) != len(rows):
             raise ValueError(
                 f"Incompatible condition, prompt or answer for {key} in {source}"
@@ -219,7 +235,7 @@ def combine_scores(
         if known.setdefault(row["id"], row) != row:
             raise ValueError(f"Conflicting observation: {row['id']}")
     combined = list(known.values())
-    validate_scores(combined)
+    validate_scores(combined, catalog)
     directory.mkdir(parents=True, exist_ok=True)
     json_write(path, catalog)
     json_write(directory / "scores.json", combined)

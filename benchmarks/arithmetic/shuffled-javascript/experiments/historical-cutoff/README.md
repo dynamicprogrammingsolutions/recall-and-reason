@@ -15,7 +15,7 @@ plan="$study/plans/combined.json"
 benchmark-workflow report --plan "$plan" --with-summary --output scratch/combined
 ```
 
-Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,480 repeats across 37 evaluations. The supplied scores cover all 1,480 measurements, including 40 each for Claude Sonnet, Opus and Fable. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
+Open `scratch/combined/comparisons/combined/report.md`. Its **Evidence** section links to the individual reports. The balanced plan requests 1,480 repeats across 37 evaluations. The saved evidence includes attempts for all 1,480 requested measurements, including 40 each for Claude Sonnet, Opus and Fable. Invalid-format replies are unscored and remain open. Inspect the live valid coverage before running `--remaining`. `--remaining` submits work only when there are gaps. For an independent reproduction, select a [fresh results directory](#change-agents-or-collect-an-independent-sample).
 
 **Hosted execution can cost money.** Follow [Crystal Lattice setup](../../../../../docs/crystal-lattice.md). The [combined plan](plans/combined.json) defaults to API keys for all models. Set `OPENAI_API_KEY` for GPT, `ZAI_API_KEY` for GLM, and `ANTHROPIC_API_KEY` for Claude in `~/.crystal/.env` or export them in the shell. Exported values take precedence. Only the API providers you run need their keys. To use a saved Claude login for selected evaluations, see [Claude login](#claude-login). Check model and effort access on each account. Inspection and reporting run offline.
 
@@ -55,6 +55,10 @@ benchmark-workflow report --plan "$plan" --with-summary
 ```
 
 To preview either command offline, use `inspect --format text` in place of `execute --remaining`, keeping the same `--plan`, `--evaluation` and `--param` arguments. The `Auth` column shows `oauth` for login and `api` for the API key.
+
+## Output validity
+
+The exact-tuple grader accepts only the requested number of comma-separated integers (with its documented whitespace and parentheses allowances). Extra text, an incomplete list, an empty reply or an inability statement is `invalid_format` and supplies no correctness grade. Reports show correct / valid answers, invalid-format counts and valid coverage. Request usage remains included. This corrects the original benchmark, which incorrectly counted format errors as failures. Old raw score rows are preserved; their condition catalogs declare the corrected interpretation.
 
 ## Choose a plan
 

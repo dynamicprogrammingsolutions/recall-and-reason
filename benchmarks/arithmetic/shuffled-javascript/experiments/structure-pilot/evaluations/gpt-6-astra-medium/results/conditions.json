@@ -27,6 +27,23 @@
       "source_journal_sha256": "a5dcbb68229c6e3b382bb25b42d652c548ee348305f2784bd11330efe002c90d"
     },
     "measurement_revision": "598fcfd9a210659c8298e96871369bdc6149c674cc25718f4618318cca40c9c1",
-    "endpoint_sha256": null
+    "endpoint_sha256": null,
+    "measurement_identity": {
+      "settings": {
+        "model": "gpt-6-astra",
+        "reasoning_effort": "medium",
+        "system_message_as_instructions": true,
+        "strip_leading_system_or_developer_message": true,
+        "disable_all_tools": true,
+        "enable_web_search": false
+      },
+      "options": {},
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   }
 }

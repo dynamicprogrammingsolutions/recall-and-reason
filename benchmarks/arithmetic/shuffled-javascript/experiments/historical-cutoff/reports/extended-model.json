@@ -13,9 +13,10 @@
           "depth": "Depth",
           "result": "Result points/raw",
           "reasoning": "Reasoning correct/all",
-          "cost": "Est. cost (coverage)"
+          "cost": "Est. cost (coverage)",
+          "invalid_format": "Invalid format"
         },
-        "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+        "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate.",
         "tables": [
           {
             "title": "Effective calculations",

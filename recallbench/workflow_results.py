@@ -178,11 +178,13 @@ def condition_provenance(condition, crystal_path, grader_path):
 def read_scores(directory):
     path = directory / "scores.json"
     rows = read_json(path) if path.exists() else []
-    validate_scores(rows)
+    catalog_path = directory / "conditions.json"
+    validate_scores(rows, read_json(catalog_path) if catalog_path.exists() else {})
     return rows
 
 
-def validate_scores(rows):
+def validate_scores(rows, catalog=None):
+    catalog = catalog or {}
     superseded = set()
     indexed = {}
     for row in rows:
@@ -199,10 +201,18 @@ def validate_scores(rows):
                 or target in superseded
                 or row["correct"] is None
                 or old["correct"] is None
+                or (
+                    old["measurement_revision"] != row["measurement_revision"]
+                    and (
+                        old["condition_revision"] not in catalog
+                        or row["condition_revision"] not in catalog
+                        or condition_measurement(catalog[old["condition_revision"]])
+                        != condition_measurement(catalog[row["condition_revision"]])
+                    )
+                )
                 or any(
                     old[k] != row[k]
                     for k in (
-                        "measurement_revision",
                         "presentation",
                         "evaluation",
                         "prompt_sha256",
@@ -317,8 +327,17 @@ def append_measurements(directory, existing, additions, revision, condition):
         json_write(catalog_path, catalog)
     if fresh:
         combined = existing + fresh
-        validate_scores(combined)
+        validate_scores(combined, catalog)
         json_write(directory / "scores.json", combined)
+
+
+def condition_measurement(record):
+    identity = record.get("measurement_identity")
+    return (
+        score_digest(identity)
+        if identity is not None
+        else record.get("measurement_revision")
+    )
 
 
 def scored_rows(
@@ -331,18 +350,27 @@ def scored_rows(
     if rows is None:
         rows = read_scores(directory)
     for row in rows:
-        if (
-            row.get("evaluation") != key
-            or row.get("measurement_revision") != measurement
-        ):
+        if row.get("evaluation") != key:
             continue
         record = catalog.get(row["condition_revision"])
-        if not record or record.get("measurement_revision") != measurement:
+        if not record or record.get("measurement_revision") != row.get(
+            "measurement_revision"
+        ):
+            continue
+        canonical = condition_measurement(record)
+        if canonical != measurement:
             continue
         if recorded_conditions(record) != {
             "model": row["model"],
             "effort": row["effort"],
         }:
             raise ValueError(f"Incompatible model or effort for {key}")
-        result.append(row)
+        corrected = row["status"] in record.get("unscored_statuses", ())
+        result.append(
+            {
+                **row,
+                "measurement_revision": canonical,
+                **({"correct": None} if corrected else {}),
+            }
+        )
     return result

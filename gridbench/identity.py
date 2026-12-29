@@ -241,7 +241,7 @@ def configured_route(condition: dict) -> tuple[str | None, str | None]:
     return mode, tier
 
 
-def measurement_revision(condition: dict) -> str:
+def _measurement_data(condition: dict) -> dict:
     """The request-dependent part of the key, shared across prompts and repeats."""
     settings = request_settings(condition)
     # These are the grid's answer-affecting inputs. Credentials, endpoints,
@@ -275,14 +275,29 @@ def measurement_revision(condition: dict) -> str:
     options = {
         k: v for k, v in settings["request_options"].items() if k != "service_tier"
     }
-    return score_digest(
-        {
-            "settings": meaningful,
-            "options": options,
-            "scoring": condition["scoring"],
-            "scorer_sha256": condition["scorer_sha256"],
-        }
-    )
+    return {
+        "settings": meaningful,
+        "options": options,
+        "scoring": condition["scoring"],
+        "scorer_sha256": condition["scorer_sha256"],
+    }
+
+
+def legacy_measurement_revision(condition: dict) -> str:
+    return score_digest(_measurement_data(condition))
+
+
+def measurement_identity(condition: dict) -> dict:
+    """The grid's stable identity, separate from instruction/source provenance."""
+    data = _measurement_data(condition)
+    for key in ("system_message", "instructions", "developer_message"):
+        data["settings"].pop(key, None)
+    data.pop("scorer_sha256")
+    return data
+
+
+def measurement_revision(condition: dict) -> str:
+    return score_digest(measurement_identity(condition))
 
 
 def provenance(condition: dict, grader_path: Path) -> dict:
@@ -310,6 +325,8 @@ def provenance(condition: dict, grader_path: Path) -> dict:
         "overrides_sha256": score_digest(condition["overrides"]),
         "crystal": {"sha256": score_digest(condition["crystal"])},
         "measurement_revision": measurement_revision(condition),
+        "measurement_identity": measurement_identity(condition),
+        "unscored_statuses": ["invalid_format"],
         "endpoint_sha256": score_digest(endpoint) if endpoint else None,
         "scorer_source": recoverable_source(grader_path, grader_path.read_bytes()),
     }

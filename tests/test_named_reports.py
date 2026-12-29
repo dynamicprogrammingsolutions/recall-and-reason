@@ -94,10 +94,18 @@ class NamedReportTests(OrderedWorkflowCase):
             self.js / "results/score/reports/accuracy",
         ):
             for name in ("report.md", "data.json"):
-                self.assertEqual(
-                    (directory / name).read_bytes(),
-                    (EXAMPLE / directory.relative_to(self.root) / name).read_bytes(),
-                )
+                reference = EXAMPLE / directory.relative_to(self.root) / name
+                if name == "data.json":
+                    expected = read_json(reference)
+                    for row in expected["evaluations"]:
+                        row["invalid_format"] = 0
+                    if "total" in expected:
+                        expected["total"]["invalid_format"] = 0
+                    self.assertEqual(read_json(directory / name), expected)
+                else:
+                    self.assertEqual(
+                        (directory / name).read_bytes(), reference.read_bytes()
+                    )
         self.assert_links(self.summary)
         self.assertEqual(before, {p: digest(p.read_bytes()) for p in paths})
         self.assertFalse((self.root / "runs").exists())

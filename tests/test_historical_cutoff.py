@@ -16,13 +16,14 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from test_workflow_measurements import reply
+from test_workflow_measurements import reply, valid_wrong_answer
 
 from gridbench.workflow import read_csv
 from recallbench.runner import json_write
 from recallbench.workflow import digest, read_json
 from recallbench.workflow_execute import execute_plan
 from recallbench.workflow_generation import GenerationWorkflow
+from recallbench.workflow_plan import inspect_plan
 from recallbench.workflow_results import score_digest
 from recallbench.workflow_runtime import SCORE_FIELDS
 
@@ -151,7 +152,13 @@ class HistoricalCutoffTests(unittest.TestCase):
                 (entry["target_measurements"], entry["skipped_measurements"]),
                 (target, 77 - target),
             )
-            self.assertEqual(len(entry["missing_measurements"]), target - scored)
+            invalid = sum(
+                r["status"] == "invalid_format"
+                for r in read_json(self.results(key) / "scores.json")
+            )
+            self.assertEqual(
+                len(entry["missing_measurements"]), target - scored + invalid
+            )
             path = self.results(key) / "scores.json"
             self.assertEqual(
                 digest(path.read_bytes()), archive["exports"][key]["scores_sha256"]
@@ -230,16 +237,23 @@ class HistoricalCutoffTests(unittest.TestCase):
         json_write(path, profile)
         return path
 
-    def test_retry_only_cancelled_requests_and_preserve_pinned_history(self):
+    def test_retry_invalid_and_cancelled_requests_and_preserve_pinned_history(self):
         before = read_json(self.results(TERRA) / "scores.json")
         gaps = {x["sample_id"] for x in before if x["correct"] is None}
         self.assertEqual(len(gaps), 2)
-        expected = {
-            s["prompt"]
+        info = inspect_plan(self.plan)
+        samples = {
+            s["id"]: s
             for s in read_json(self.root / "generation/freeze/samples.lock.json")
-            if s["id"] in gaps
         }
-        invoke = Mock(return_value=reply("0"))
+        expected = {
+            samples[x["sample_id"]]["prompt"]
+            for e in info["evaluations"].values()
+            for x in e["missing_measurements"]
+        }
+        invoke = Mock(
+            side_effect=lambda prompt, **kw: reply(valid_wrong_answer(prompt))
+        )
         with (
             patch(
                 "recallbench.workflow_runtime.connect",
@@ -260,15 +274,15 @@ class HistoricalCutoffTests(unittest.TestCase):
                     for k, e in result["evaluations"].items()
                     if e["stages"][0]["result"]["submitted"]
                 ],
-                [TERRA],
+                list(info["evaluations"]),
             )
             execute_plan(self.plan, remaining=True)
-        self.assertEqual(invoke.call_count, 2)
+        self.assertEqual(invoke.call_count, 27)
         self.assertEqual({c.args[0] for c in invoke.call_args_list}, expected)
         for call in invoke.call_args_list:
             self.assertEqual(call.kwargs["overrides"]["reasoning_effort"], "medium")
             self.assertEqual(call.kwargs["agent_id"], "codex-reason")
-            self.assertEqual(call.kwargs["overrides"]["model"], "gpt-5.6-terra")
+            self.assertIn(call.kwargs["overrides"]["model"], EXPECTED)
         self.assertEqual(
             read_json(self.results(TERRA) / "scores.json")[: len(before)], before
         )
@@ -293,7 +307,9 @@ class HistoricalCutoffTests(unittest.TestCase):
         self,
     ):
         fresh = self.base / "fresh/{evaluation}"
-        invoke = Mock(return_value=reply("0"))
+        invoke = Mock(
+            side_effect=lambda prompt, **kw: reply(valid_wrong_answer(prompt))
+        )
         with (
             patch(
                 "recallbench.workflow_runtime.connect",
@@ -385,8 +401,10 @@ class HistoricalCutoffTests(unittest.TestCase):
                             row["high"],
                             row["attempts"],
                             row["correct"],
-                            int(row["scored"]) - int(row["correct"]),
-                            row["unscored"],
+                            int(row["scored"])
+                            - int(row["correct"])
+                            + int(row["invalid_format"]),
+                            int(row["unscored"]) - int(row["invalid_format"]),
                         ]
                     )
         self.assertEqual(
@@ -425,15 +443,50 @@ class HistoricalCutoffTests(unittest.TestCase):
         self.assertFalse((self.root / "runs").exists())
         for key, md in out["evaluations"].items():
             target = Path(md).parent
-            self.assertEqual(
-                read_csv(target / "tables.csv"),
-                read_csv(STUDY / "evaluations" / key / "results/report/tables.csv"),
+            # The reference tables predate the format correction. Recalculate
+            # only outcome-derived columns from the immutable archived attempts.
+            from statistics import mean
+
+            expected = read_csv(
+                STUDY / "evaluations" / key / "results/report/tables.csv"
             )
+            archived = read_json(self.results(key) / "scores.json")
+            for row in expected:
+                members = set(row["sample_ids"].split())
+                attempts = [r for r in archived if r["sample_id"] in members]
+                valid = [
+                    r
+                    for r in attempts
+                    if r["correct"] is not None and r["status"] != "invalid_format"
+                ]
+                tokens = [
+                    float(r["reasoning_tokens"])
+                    for r in valid
+                    if r["reasoning_tokens"] is not None
+                ]
+                correct = sum(r["correct"] is True for r in valid)
+                row.update(
+                    correct=str(correct),
+                    scored=str(len(valid)),
+                    unscored=str(len(attempts) - len(valid)),
+                    invalid_format=str(
+                        sum(r["status"] == "invalid_format" for r in attempts)
+                    ),
+                    accuracy=str(correct / len(valid)) if valid else "",
+                    reasoning_n=str(len(tokens)),
+                    mean_reasoning=str(mean(tokens)) if tokens else "",
+                    unresolved_points=str(
+                        sum(
+                            not any(r["sample_id"] == k for r in valid) for k in members
+                        )
+                    ),
+                )
+            self.assertEqual(read_csv(target / "tables.csv"), expected)
             self.assertNotIn("+ 1 rows", Path(md).read_text())
             self.assertEqual(len(list((target / "charts").glob("*.png"))), 6)
         self.assertEqual(
             Counter(x["outcome"] for x in read_json(report / "points.json")),
-            {"Pass": 94, "Fail": 134, "Unscheduled": 78, "Unresolved": 2},
+            {"Pass": 94, "Fail": 109, "Unscheduled": 78, "Unresolved": 27},
         )
         bands = read_csv(report / "workload-bands.csv")
         self.assertEqual(
@@ -452,6 +505,8 @@ class HistoricalCutoffTests(unittest.TestCase):
         self.assertEqual(len(read_csv(chart_dir / "historical-liveness.csv")), 230)
         self.assertEqual(len(read_csv(chart_dir / "reasoning-vs-effective.csv")), 94)
         self.assertEqual(len(read_csv(chart_dir / "accuracy-and-efficiency.csv")), 56)
+        repeated = self.cli("report", "--with-summary", "--output", "preview-again")
+        repeated_dir = Path(repeated["summary"]).parent
         for source in [
             *chart_dir.glob("*.csv"),
             report / "transitions.csv",
@@ -460,9 +515,7 @@ class HistoricalCutoffTests(unittest.TestCase):
         ]:
             self.assertEqual(
                 read_csv(source),
-                read_csv(
-                    STUDY / "comparisons/cutoff/report" / source.relative_to(report)
-                ),
+                read_csv(repeated_dir / source.relative_to(report)),
             )
         self.assertEqual(len(read_json(report / "chart-metadata.json")), 15)
         for item in read_json(report / "chart-metadata.json"):

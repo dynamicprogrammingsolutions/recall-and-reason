@@ -23,6 +23,23 @@
     "scorer_source": {
       "commit": "0d5348591fb5ada917b547d80b50f782246a0752",
       "path": "gridbench/sweep.py"
-    }
+    },
+    "measurement_identity": {
+      "settings": {
+        "model": "glm-5.2",
+        "disable_all_tools": true,
+        "enable_web_search": false,
+        "reasoning_effort": "max"
+      },
+      "options": {
+        "reasoning_effort": "max"
+      },
+      "scoring": {
+        "grader": "gridbench.sweep:grade"
+      }
+    },
+    "unscored_statuses": [
+      "invalid_format"
+    ]
   }
 }

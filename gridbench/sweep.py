@@ -94,18 +94,16 @@ class GridJob:
         return f"{self.model}/{self.effort}/{self.id}"
 
 
-def grade(response: str, expected: list[int]) -> tuple[bool, str]:
+def grade(response: str, expected: list[int]) -> tuple[bool | None, str]:
     text = response.strip()
-    if text.upper() == "UNKNOWN":
-        return False, "abstained"
     if text.startswith("(") and text.endswith(")"):
         text = text[1:-1].strip()
     if not re.fullmatch(r"[+-]?\d{1,12}(?:\s*,\s*[+-]?\d{1,12})*", text):
-        return False, "invalid_format"
+        return None, "invalid_format"
     actual = [int(x) for x in text.split(",")]
-    return actual == expected, (
-        "answered" if len(actual) == len(expected) else "invalid_format"
-    )
+    if len(actual) != len(expected):
+        return None, "invalid_format"
+    return actual == expected, "answered"
 
 
 def score(jobs: list[GridJob], points: dict, records: list[dict]) -> list[dict]:

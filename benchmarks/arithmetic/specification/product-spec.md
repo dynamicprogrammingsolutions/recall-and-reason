@@ -75,18 +75,16 @@ which format and renderer version it used.
 
 ## Answer grammar and scoring
 
-The shipped exact-tuple grader accepts a comma-separated sequence of integers in the requested output order. Each integer has one to twelve digits and an optional sign. Whitespace around the tuple and commas and one enclosing pair of parentheses are permitted. A score requires the exact arity and values of the frozen key. Operationally unscored attempts remain distinct in accuracy, retry and usage statistics.
+The shipped exact-tuple grader accepts a comma-separated sequence of integers in the requested output order. Each integer has one to twelve digits and an optional sign. Whitespace around the tuple and commas and one enclosing pair of parentheses are permitted. A score requires the exact arity and values of the frozen key. Invalid-format and operationally unscored attempts remain distinct in accuracy, retry and usage statistics. A format error supplies neither a pass nor a failure. It is not repaired by extracting a numeric substring. Reports expose invalid-format attempt counts and valid repeat coverage; usage and cost retain every actual request.
 
 | Condition | Grading status | Example for key `[2, 5]` |
 | --- | --- | --- |
 | Exact tuple | Scored, correct | `2,5` or `(2, 5)` |
 | Correct arity, unequal values | Scored, answered miss | `5,2` |
-| Invalid format or arity | Scored, invalid-format miss | `2` |
-| Explicit abstention | Scored, abstained miss | `UNKNOWN`, case-insensitive |
+| Invalid format or arity | Unscored, invalid format | `2`, `Answer: 2,5`, or an empty response |
+| Textual abstention | Unscored, invalid format | No abstention token is prescribed; `UNKNOWN` is not a numeric answer. |
 | Operational failure | Unscored | Timeout, missing model reply or rejected route |
 
-<a id="rebuild-or-run-the-four-prompt-experiment"></a>
-<a id="configure-a-grid-evaluation"></a>
 
 ## Example — shipped shuffled JavaScript configuration
 
@@ -204,7 +202,7 @@ Grid evaluations use the resolved `runtime.crystal`, `runtime.agent` and optiona
 | `benchmark-workflow execute --plan PLAN --remaining --param 'agent="codex-reason"'` | A different agent declared in the configured file |
 | `benchmark-workflow execute --plan PLAN --remaining --param 'crystal="./local.json"' --param 'agent="my-agent"'` | A file relative to the caller’s working directory and an agent declared there |
 
-**Default equivalence.** A measurement is one repeat of the same model and reasoning effort on the same presentation, prompt, answer key and grading revision under equivalent instructions and other answer-affecting settings. Changing an agent name, file path, endpoint, API versus ChatGPT authentication, or Flex versus Standard alone preserves equivalence. A changed system instruction can change the measurement even if the agent ID is unchanged. The configured route determines how new work is submitted. The recorded route describes how an existing answer was obtained.
+**Default equivalence.** A measurement is one repeat of the same model and reasoning effort on the same frozen puzzle, presentation and answer under equivalent answer-affecting settings. The frozen puzzle remains canonical when the evaluator changes the user-message wrapper or system-message wording. Such wording changes preserve earlier eligible observations. Exact sent messages and their hashes remain execution evidence. Grader implementation fingerprints are provenance; a substantive correctness-rule change requires an explicit scoring revision. Endpoint, login/API selection, credentials, tier and scheduling settings do not identify a measurement. Benchmark-owned identity rules apply independently of provider plugin configuration.
 
 **Coverage and reruns.** An eligible scored answer, correct or incorrect, fills its repeat once. `--remaining` requests missing eligible measurements. `--param new_run=true` can deliberately repeat the same measurement through another agent. Both observations survive. The existing invocation selection, replacement and explicit pooling rules apply. Two observations of repeat 1 do not complete repeat 2. Unscored attempts and invalidated results cannot supply a measured answer.
 
@@ -318,7 +316,7 @@ Instances can belong to multiple directions and reuse their recorded answers
 without another model call. Overall statistics deduplicate instance identity;
 attempt statistics preserve actual repeats and retries.
 
-Each frozen band membership identifies the metric definition, analyzer revision and half-open interval rule. For example, `[8, 24)` has label `8–23`.
+A frozen group identifies its members by puzzle ID. Metric-derived bands also identify their metric definition, analyzer revision and half-open interval rule. For example, `[8, 24)` has label `8–23`.
 Historical listed-work memberships remain available alongside effective-work memberships. Reanalyzing an instance does not silently move
 it to another frozen band. A regrouped analysis is explicitly selected.
 
@@ -342,6 +340,7 @@ or their breakdown with explicit labels; full data retains them all.
 ## Historical publication scope — shuffled cutoff and follow-ups
 
 The shuffled cutoff control preserves the original scores, replay coverage and the original listed-work bands alongside effective-work bands. The selected historical publications include Luna, Terra, Sol and the final seven-model cohort. Corrected xhigh runs and post-direction follow-ups remain with their experiment, identified by original presentation, run condition and coverage. Superseded or invalidated observations remain available as marked historical evidence. See [cutoff control](requirements.md#agb-004), [historical coverage](requirements.md#agb-006), and the [original cutoff study](../shuffled-cutoff/experiment.md).
+
 
 ### Historical cutoff selection and reports
 

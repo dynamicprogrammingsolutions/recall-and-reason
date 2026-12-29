@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from test_workflow_measurements import valid_wrong_answer
+
 from recallbench.workflow_execute import execute_plan
 from recallbench.workflow_plan import inspect_plan
 
@@ -155,7 +157,18 @@ class PlanExecutionTests(unittest.TestCase):
             TemporaryDirectory() as tmp,
             patch(
                 "recallbench.workflow_runtime.connect",
-                return_value=nullcontext(SimpleNamespace(run=Mock(return_value=reply))),
+                return_value=nullcontext(
+                    SimpleNamespace(
+                        run=Mock(
+                            side_effect=lambda prompt, **kw: SimpleNamespace(
+                                **{
+                                    **vars(reply),
+                                    "output_text": valid_wrong_answer(prompt),
+                                }
+                            )
+                        )
+                    )
+                ),
             ),
             patch("recallbench.runner.RequestStartLimiter.wait"),
         ):
@@ -230,7 +243,11 @@ class PlanExecutionTests(unittest.TestCase):
                 }
             ],
         )
-        invoke = Mock(return_value=reply)
+        invoke = Mock(
+            side_effect=lambda prompt, **kw: SimpleNamespace(
+                **{**vars(reply), "output_text": valid_wrong_answer(prompt)}
+            )
+        )
         plan = PILOT / "plans/luna-terra.json"
         with (
             TemporaryDirectory() as tmp,
@@ -277,7 +294,11 @@ class PlanExecutionTests(unittest.TestCase):
                 }
             ],
         )
-        invoke = Mock(return_value=reply)
+        invoke = Mock(
+            side_effect=lambda prompt, **kw: SimpleNamespace(
+                **{**vars(reply), "output_text": valid_wrong_answer(prompt)}
+            )
+        )
         plan = PILOT / "plans/luna-terra.json"
         with (
             TemporaryDirectory() as tmp,
