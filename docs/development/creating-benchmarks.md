@@ -306,6 +306,16 @@ For one prompt per repeat, the [grid stage code](../../benchmarks/arithmetic/exp
 
 `execute --remaining` on the paired grid submits only missing compatible repeats. A scored miss is complete. Plain `execute` can append independent attempts. If two independent answers cover the same repeat, the grid reports require an explicit pooling policy. A custom evaluator can instead define its own grouping, trial boundary, result format and checks. The recall example illustrates why one job per question would be wrong for a batched request.
 
+## Change grid request wording without discarding puzzle measurements
+
+The grid’s canonical frozen sample identifies the puzzle. Set `system_message` and `user_message` in the `gridbench.panel:evaluate` stage’s `options` to supply complete request templates. `{expected_count}` supplies output arity, `{program}` supplies the unchanged JavaScript and `{prompt}` supplies the canonical full prompt. Literal braces use `{{` and `}}`. Omitting either option preserves the agent’s system message or the canonical user prompt respectively.
+
+The [pilot plans](../../benchmarks/arithmetic/shuffled-javascript/experiments/answer-format-pilot/plans/luna.json) demonstrate separate evaluations with explicit full message text. Their human-readable labels do not select built-in wording modes. The grid handler renders each request and the existing executor records the rendered messages privately and exports their hashes. Custom run handlers still apply their skip/classification logic before submission. A different benchmark handler owns its own configuration keys and can construct its requests differently.
+
+The grid-owned `measurement_identity` descriptor excludes instruction text and grader source bytes. It retains resolved model/effort and other declared experimental settings. Use a new declared scoring revision for a substantive change to the correctness rule. Condition and request fingerprints continue to identify the actual collection procedure. Separate evaluation stores make each wording a fresh pilot condition without altering the historical comparison.
+
+Invalid grammar or arity returns `correct: null` with `status: invalid_format`. Reports show the invalid count and valid coverage; no numeric substring is extracted. Legacy catalogs can declare `unscored_statuses` while retaining original score bytes for source verification. Valid responses still compare every integer with the frozen answer.
+
 ## Change groups, charts or scoring rules
 
 The four-prompt [structure pilot](../../benchmarks/arithmetic/shuffled-javascript/experiments/structure-pilot/README.md) freezes its prompts, metrics and group membership inside one ordered generation stage. With Node.js and the plotting extra installed, rebuild the inputs offline.

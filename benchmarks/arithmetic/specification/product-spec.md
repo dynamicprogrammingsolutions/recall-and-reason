@@ -85,6 +85,33 @@ The shipped exact-tuple grader accepts a comma-separated sequence of integers in
 | Textual abstention | Unscored, invalid format | No abstention token is prescribed; `UNKNOWN` is not a numeric answer. |
 | Operational failure | Unscored | Timeout, missing model reply or rejected route |
 
+### Request message templates
+
+A `gridbench.panel:evaluate` stage accepts optional `system_message` and `user_message` options containing the complete text of each message. They are templates owned by the grid handler. No named wording mode or invocation selector is required.
+
+```json
+{
+  "id": "evaluate",
+  "use": "gridbench.panel:evaluate",
+  "options": {
+    "system_message": "Solve the supplied JavaScript using only the supplied data. Your entire final response must be exactly {expected_count} comma-separated integers in the order printed by the program. Include no explanations, labels, Markdown, code fences, or other text.",
+    "user_message": "What does this JavaScript print?\n\n{program}"
+  }
+}
+```
+
+| Placeholder | Value supplied by the grid handler |
+| --- | --- |
+| `{expected_count}` | Number of requested output integers, without reference values. |
+| `{program}` | The unchanged JavaScript body of the canonical frozen prompt. |
+| `{prompt}` | The complete canonical frozen prompt. |
+
+Unknown placeholders, conversions and format specifications are rejected. Literal braces are escaped as `{{` and `}}`. The `program` placeholder applies to the frozen grid JavaScript representation. Omitted `user_message` preserves the canonical prompt. Omitted `system_message` preserves the selected Crystal Lattice agent’s system message. A configured system template replaces that setting for the request.
+
+Instruction templates are applied at final request construction, including when a custom run handler classifies skipped points. They do not replace the run handler or change measurement eligibility. Changing the template preserves earlier valid grades. Pending work retains its original request evidence before new submissions use the updated templates. Inspector JSON identifies each configured grid stage’s templates. The usual `execute --remaining` fills open repeats with the current configuration.
+
+<a id="rebuild-or-run-the-four-prompt-experiment"></a>
+<a id="configure-a-grid-evaluation"></a>
 
 ## Example — shipped shuffled JavaScript configuration
 

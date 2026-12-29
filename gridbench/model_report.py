@@ -6,7 +6,7 @@ from statistics import mean
 from recallbench.workflow import digest, read_json
 from recallbench.workflow_report import ModelReportContext
 
-from .workflow import csv_write
+from .workflow_report import csv_write
 from .workflow_report import (
     CACHE,
     DEPTH,

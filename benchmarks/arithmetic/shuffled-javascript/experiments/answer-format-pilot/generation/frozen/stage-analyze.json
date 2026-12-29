@@ -1,0 +1,8 @@
+{
+  "implementation": "gridbench.answer_format:prepare",
+  "implementation_sha256": "e16070a2bd6d2bf2ba7de796ccc119103a96b6d36d9fcedef4b597e450a952de",
+  "metrics_sha256": "7a9ef9eb1e21f7920697bc62489cf4b3992f1a7b32def5fbb36dfb60d5a60a02",
+  "samples_sha256": "fe3b77d5ccdc6f02197a4e2a53dfbdb4069d678e93da5f4cbed634dcc022571b",
+  "source_samples_sha256": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
+  "source_metrics_sha256": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a"
+}

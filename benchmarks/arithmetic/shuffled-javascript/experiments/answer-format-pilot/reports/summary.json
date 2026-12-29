@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.comparison_report:render",
+      "options": {
+        "fields": {
+          "model": "Wording",
+          "raw": "Correct / valid",
+          "valid_coverage": "Valid / requested",
+          "invalid_format": "Invalid format",
+          "cost": "Estimated cost"
+        },
+        "tables": [
+          {
+            "title": "All selected instances",
+            "rows": null
+          },
+          {
+            "title": "Selection roles",
+            "rows": "luna-roles"
+          }
+        ],
+        "charts": [],
+        "note": "Each wording gets two fresh attempts per instance. Invalid formats are unscored. Source puzzle definitions and reference answers are unchanged."
+      }
+    }
+  }
+}

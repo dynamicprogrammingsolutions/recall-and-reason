@@ -1,0 +1,200 @@
+{
+  "comparison": "luna",
+  "sample_ids": [
+    "s4-k1-n89--shuffled-compact-js",
+    "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+    "s3-k2-n3--shuffled-compact-js",
+    "s3-k1-n5--shuffled-compact-js",
+    "s7-k2-n9--shuffled-compact-js",
+    "s5-k2-n16--shuffled-compact-js",
+    "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+  ],
+  "models": {
+    "gpt-6-luna-baseline": {
+      "measurement_revision": "8f24b48deae0cf6dfcfcb73607da555f8c80e81442cceccd98a245ffe9204f4b",
+      "condition_revisions": [
+        "af33d10d21a1a0430d6349367865e5dae7994515a7d84d8f672b8e03a0b07722"
+      ],
+      "runs": [
+        "7a6987763ba545298e91323b470d6474"
+      ],
+      "active_score_ids": [
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1"
+      ],
+      "attempt_ids": [
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "7a6987763ba545298e91323b470d6474/gpt-6-luna-baseline/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1"
+      ]
+    },
+    "gpt-6-luna-system-format": {
+      "measurement_revision": "8f24b48deae0cf6dfcfcb73607da555f8c80e81442cceccd98a245ffe9204f4b",
+      "condition_revisions": [
+        "af33d10d21a1a0430d6349367865e5dae7994515a7d84d8f672b8e03a0b07722"
+      ],
+      "runs": [
+        "2d23ba2d3b7445538818d89a542ca16c"
+      ],
+      "active_score_ids": [
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1"
+      ],
+      "attempt_ids": [
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "2d23ba2d3b7445538818d89a542ca16c/gpt-6-luna-system-format/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1"
+      ]
+    },
+    "gpt-6-luna-best-answer": {
+      "measurement_revision": "8f24b48deae0cf6dfcfcb73607da555f8c80e81442cceccd98a245ffe9204f4b",
+      "condition_revisions": [
+        "af33d10d21a1a0430d6349367865e5dae7994515a7d84d8f672b8e03a0b07722"
+      ],
+      "runs": [
+        "57c0944f360940acbfa1b2b1d861f80b"
+      ],
+      "active_score_ids": [
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1"
+      ],
+      "attempt_ids": [
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/1/1",
+        "57c0944f360940acbfa1b2b1d861f80b/gpt-6-luna-best-answer/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js/2/1"
+      ]
+    }
+  },
+  "inference": "off",
+  "overlap": null,
+  "report_stage": {
+    "implementation": "gridbench.comparison_report:render",
+    "options": {
+      "fields": {
+        "model": "Wording",
+        "raw": "Correct / valid",
+        "valid_coverage": "Valid / requested",
+        "invalid_format": "Invalid format",
+        "cost": "Estimated cost"
+      },
+      "tables": [
+        {
+          "title": "All selected instances",
+          "rows": null
+        },
+        {
+          "title": "Selection roles",
+          "sections": "luna-roles"
+        }
+      ],
+      "charts": [],
+      "note": "Each wording gets two fresh attempts per instance. Invalid formats are unscored. Source puzzle definitions and reference answers are unchanged."
+    },
+    "config_sha256": "5294690049a04e1575de10f6f568769041244b59fd1e192358e79470d299b527",
+    "implementation_sha256": "2c1643cb8037334c0a36dfe42cd56bd1c11ed18ad6aaf4002b5d26fb1b3c6e3a",
+    "python": "3.12.1"
+  },
+  "sources_sha256": {
+    "../../../plans/luna.json": "c081d7a78f7d53983c5c6d93d2fe3f73dc72e543b62c2933351fd340e5f3ff91",
+    "../../../experiment.json": "175cb402f0cf11eaa3b7a28a2bba8b3e1b906df6228cebe7c1c09f8c73b30b10",
+    "../../../generation/frozen/samples.lock.json": "fe3b77d5ccdc6f02197a4e2a53dfbdb4069d678e93da5f4cbed634dcc022571b",
+    "../../../reports/luna-summary.json": "5294690049a04e1575de10f6f568769041244b59fd1e192358e79470d299b527",
+    "../../../generation/frozen/groups.json": "989427698e898fdf8e1e85300322f989ad7df3277f41d220ca2ecbfaf72dca28",
+    "../../../generation/frozen/metrics.json": "7a9ef9eb1e21f7920697bc62489cf4b3992f1a7b32def5fbb36dfb60d5a60a02",
+    "../../../generation/frozen/stage-analyze.json": "391da56615695ac1c079195da65123dc86f18e1700ae3b133c6bc3ea9ef4e782",
+    "../comparison.json": "fdedde1ab6c43bc7da8eff6ee199b05d3cc6069dd58fdda759f561ccdd3b604b",
+    "../../../evaluations/gpt.json": "57e42f974ce6e2bb91b73c3f0785a1c8e5b88853eac36760ba16e80ff0169767",
+    "../../../../historical-cutoff/crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../../evaluations/gpt-6-luna-baseline/results/scores.json": "24ef3c3c813155fc310ae676bb182d5f4a4cbfce7f2001e63cb9a103a439a70e",
+    "../../../evaluations/gpt-6-luna-baseline/results/conditions.json": "c1f8f5527f896903e768b921abf8adbe5b848d47b88dfd0a835b32aef331754f",
+    "../../../evaluations/gpt-6-luna-baseline/results/reports/luna/report.md": "a701676a2b192bccdc5410dce0051e53e91f2a7c0887991218c2d59763dba0d5",
+    "../../../evaluations/gpt-6-luna-system-format/results/scores.json": "59b790faa56ac1d6deb37a7a5f1560cbf607f9fba7e66a86f652055c7b1a5e8e",
+    "../../../evaluations/gpt-6-luna-system-format/results/conditions.json": "c1f8f5527f896903e768b921abf8adbe5b848d47b88dfd0a835b32aef331754f",
+    "../../../evaluations/gpt-6-luna-system-format/results/reports/luna/report.md": "fa37c1ac1d2486ad2178fc519f90eff731f1b2201c07c70b723f6230bf4b6d6c",
+    "../../../evaluations/gpt-6-luna-best-answer/results/scores.json": "b1d1344f370384a4ebaec5668a8854e7f9b55be66241a6e0a5c142f78be6027b",
+    "../../../evaluations/gpt-6-luna-best-answer/results/conditions.json": "c1f8f5527f896903e768b921abf8adbe5b848d47b88dfd0a835b32aef331754f",
+    "../../../evaluations/gpt-6-luna-best-answer/results/reports/luna/report.md": "7c0073b5debc7e1e18064a8b262f0223f597d3f98fdebcd23c807a4af98b806b"
+  }
+}

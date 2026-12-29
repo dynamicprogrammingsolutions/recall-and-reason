@@ -18,7 +18,11 @@
   "stages": [
     {
       "id": "evaluate",
-      "use": "gridbench.panel:evaluate"
+      "use": "gridbench.panel:evaluate",
+      "options": {
+        "system_message": "Solve the supplied JavaScript using only the supplied data. Your entire final response must be exactly {expected_count} comma-separated integers in the order printed by the program. Include no explanations, labels, Markdown, code fences, or other text. If uncertain, still provide your best numeric answer in that format.",
+        "user_message": "What does this JavaScript print?\n\n{program}"
+      }
     }
   ],
   "merge": {

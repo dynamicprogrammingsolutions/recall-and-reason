@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "evaluation",
+  "runtime": {
+    "crystal": "../../historical-cutoff/crystal.json",
+    "agent": "api-flex-reason",
+    "overrides": {
+      "reasoning_effort": "medium"
+    }
+  },
+  "condition_paths": {
+    "model": "model",
+    "effort": "reasoning_effort"
+  },
+  "execution": {
+    "repeats": 2,
+    "concurrency": 4,
+    "requests_per_minute": 60,
+    "timeout_seconds": 900
+  },
+  "stages": [
+    {
+      "id": "evaluate",
+      "use": "gridbench.panel:evaluate"
+    }
+  ],
+  "merge": {
+    "use": "gridbench.panel:merge"
+  }
+}

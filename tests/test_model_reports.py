@@ -30,6 +30,32 @@ def csv_rows(path):
         return list(csv.DictReader(stream))
 
 
+class ReportCSVTests(unittest.TestCase):
+    def test_csv_fingerprints_survive_git_text_normalization(self):
+        from gridbench.workflow_report import csv_write
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "table.csv"
+            csv_write(path, [{"label": "α\nβ", "value": 2}])
+            recorded = path.read_bytes()
+            self.assertNotIn(b"\r", recorded)
+            subprocess.run(
+                ["git", "init", "-q"], cwd=tmp, check=True, capture_output=True
+            )
+            subprocess.run(
+                ["git", "-c", "core.autocrlf=input", "add", "table.csv"],
+                cwd=tmp,
+                check=True,
+                capture_output=True,
+            )
+            saved = subprocess.check_output(["git", "show", ":table.csv"], cwd=tmp)
+            self.assertEqual(saved, recorded)
+            with path.open(encoding="utf8", newline="") as stream:
+                self.assertEqual(
+                    list(csv.DictReader(stream)), [{"label": "α\nβ", "value": "2"}]
+                )
+
+
 class ModelReportsTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()

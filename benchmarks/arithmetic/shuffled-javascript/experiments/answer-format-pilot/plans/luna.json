@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "luna",
+  "experiment": "../experiment.json",
+  "sample_group": {
+    "dimension": "cohort",
+    "group": "luna"
+  },
+  "evaluations": {
+    "gpt-6-luna-baseline": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "gpt-6-luna · baseline",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-luna"
+        }
+      },
+      "stages": [
+        {
+          "id": "evaluate",
+          "use": "gridbench.panel:evaluate",
+          "options": {
+            "system_message": "Solve the problem using only the supplied data and follow its answer format.",
+            "user_message": "What does this JavaScript print? Return only the comma-separated integers.\n\n{program}"
+          }
+        }
+      ]
+    },
+    "gpt-6-luna-system-format": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "gpt-6-luna · system-format",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-luna"
+        }
+      },
+      "stages": [
+        {
+          "id": "evaluate",
+          "use": "gridbench.panel:evaluate",
+          "options": {
+            "system_message": "Solve the supplied JavaScript using only the supplied data. Your entire final response must be exactly {expected_count} comma-separated integers in the order printed by the program. Include no explanations, labels, Markdown, code fences, or other text.",
+            "user_message": "What does this JavaScript print?\n\n{program}"
+          }
+        }
+      ]
+    },
+    "gpt-6-luna-best-answer": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "gpt-6-luna · best-answer",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-luna"
+        }
+      },
+      "stages": [
+        {
+          "id": "evaluate",
+          "use": "gridbench.panel:evaluate",
+          "options": {
+            "system_message": "Solve the supplied JavaScript using only the supplied data. Your entire final response must be exactly {expected_count} comma-separated integers in the order printed by the program. Include no explanations, labels, Markdown, code fences, or other text. If uncertain, still provide your best numeric answer in that format.",
+            "user_message": "What does this JavaScript print?\n\n{program}"
+          }
+        }
+      ]
+    }
+  },
+  "comparison": "../comparisons/luna/comparison.json"
+}

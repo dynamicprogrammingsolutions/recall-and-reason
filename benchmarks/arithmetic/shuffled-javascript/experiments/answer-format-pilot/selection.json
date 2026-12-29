@@ -1,0 +1,89 @@
+{
+  "baseline_commit": "f74d05b",
+  "previous_observations": {
+    "luna": {
+      "new-s2-k1-n46-729955b292513--shuffled-compact-js": {
+        "score_id": "lower/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+        "status": "invalid_format",
+        "correct": null
+      },
+      "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js": {
+        "score_id": "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "status": "answered",
+        "correct": false
+      },
+      "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js": {
+        "score_id": "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "status": "answered",
+        "correct": false
+      },
+      "s3-k1-n5--shuffled-compact-js": {
+        "score_id": "loop-js-luna-medium-low/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s3-k1-n5--shuffled-compact-js",
+        "status": "answered",
+        "correct": true
+      },
+      "s3-k2-n3--shuffled-compact-js": {
+        "score_id": "loop-js-luna-medium-low/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s3-k2-n3--shuffled-compact-js",
+        "status": "answered",
+        "correct": true
+      },
+      "s4-k1-n89--shuffled-compact-js": {
+        "score_id": "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js",
+        "status": "invalid_format",
+        "correct": null
+      },
+      "s5-k2-n16--shuffled-compact-js": {
+        "score_id": "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s5-k2-n16--shuffled-compact-js",
+        "status": "answered",
+        "correct": false
+      },
+      "s7-k2-n9--shuffled-compact-js": {
+        "score_id": "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s7-k2-n9--shuffled-compact-js",
+        "status": "answered",
+        "correct": true
+      }
+    },
+    "terra": {
+      "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js": {
+        "score_id": "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+        "status": "invalid_format",
+        "correct": null
+      },
+      "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js": {
+        "score_id": "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "status": "answered",
+        "correct": false
+      },
+      "s3-k1-n5--shuffled-compact-js": {
+        "score_id": "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "status": "answered",
+        "correct": true
+      },
+      "s3-k2-n3--shuffled-compact-js": {
+        "score_id": "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "status": "answered",
+        "correct": true
+      },
+      "s8-k1-n40--shuffled-compact-js": {
+        "score_id": "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js",
+        "status": "invalid_format",
+        "correct": null
+      },
+      "s4-k1-n89--shuffled-compact-js": {
+        "score_id": "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js",
+        "status": "invalid_format",
+        "correct": null
+      },
+      "s8-k1-n24--shuffled-compact-js": {
+        "score_id": "upper-2/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n24--shuffled-compact-js",
+        "status": "answered",
+        "correct": false
+      },
+      "s7-k2-n9--shuffled-compact-js": {
+        "score_id": "upper-1/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s7-k2-n9--shuffled-compact-js",
+        "status": "answered",
+        "correct": true
+      }
+    }
+  }
+}

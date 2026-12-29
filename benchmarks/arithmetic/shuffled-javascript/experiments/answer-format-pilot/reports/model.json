@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.model_report:render",
+      "options": {
+        "fields": {
+          "setting": "Setting",
+          "accuracy": "Correct / valid",
+          "invalid_format": "Invalid format",
+          "reasoning": "Reasoning correct/all"
+        },
+        "tables": [
+          {
+            "title": "Instances by setting",
+            "rows": "setting"
+          }
+        ],
+        "charts": []
+      }
+    }
+  }
+}

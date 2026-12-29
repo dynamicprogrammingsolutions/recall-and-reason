@@ -27,6 +27,8 @@ def invoke_run(ctx, entry, **controls):
         service_tier=settings.get("expected_service_tier"),
         **controls,
     )
+    if "request_builder" in entry:
+        arguments["request_builder"] = entry["request_builder"]
     stage = entry.get("run_stage")
     if stage is None:
         return execute(ctx, **arguments)

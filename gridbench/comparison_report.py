@@ -7,7 +7,7 @@ from .model_report import (
     verified_metrics,
     write_charts,
 )
-from .workflow import csv_write
+from .workflow_report import csv_write
 from .workflow_report import cost_label, execution_summary, summary, table, token_label
 
 

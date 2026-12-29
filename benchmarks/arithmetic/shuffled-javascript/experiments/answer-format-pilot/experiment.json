@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "answer-format-pilot",
+  "title": "Output format instruction placement",
+  "inputs": {
+    "samples": "generation/frozen/samples.lock.json",
+    "groups": "generation/frozen/groups.json"
+  },
+  "workflows": {
+    "generation": "generation.json"
+  },
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  },
+  "paths": {
+    "run_dir": "runs/{plan}",
+    "results_dir": "evaluations/{evaluation}/results"
+  },
+  "analysis": {
+    "metrics": "generation/frozen/metrics.json",
+    "analysis_provenance": "generation/frozen/stage-analyze.json"
+  },
+  "reports": {
+    "per_model": "reports/model.json",
+    "summary": "reports/summary.json"
+  },
+  "inspection": {
+    "use": "gridbench.panel:inspect"
+  }
+}

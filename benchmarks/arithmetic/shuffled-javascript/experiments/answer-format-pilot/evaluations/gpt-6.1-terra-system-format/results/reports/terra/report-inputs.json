@@ -1,0 +1,72 @@
+{
+  "evaluation": "gpt-6.1-terra-system-format",
+  "sample_ids": [
+    "s4-k1-n89--shuffled-compact-js",
+    "s8-k1-n40--shuffled-compact-js",
+    "s3-k2-n3--shuffled-compact-js",
+    "s3-k1-n5--shuffled-compact-js",
+    "s7-k2-n9--shuffled-compact-js",
+    "s8-k1-n24--shuffled-compact-js",
+    "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+    "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+  ],
+  "attempt_ids": [
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s3-k2-n3--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s3-k2-n3--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s3-k1-n5--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s3-k1-n5--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s7-k2-n9--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s7-k2-n9--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s8-k1-n24--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/s8-k1-n24--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/2/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+    "fc2403589c364ebd80263b5debac81c3/gpt-6.1-terra-system-format/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/2/1"
+  ],
+  "measurement_revision": "1bed5569f9a33aaa9c137e3a76fa9dd9a3be99f1974869be2c9d382a70a815cd",
+  "condition_revisions": [
+    "21161853f58eac52c0d5cce590e8886bad062e6c6d04427ceda5f487eb918a14"
+  ],
+  "invocations": [
+    "fc2403589c364ebd80263b5debac81c3"
+  ],
+  "report_stage": {
+    "implementation": "gridbench.model_report:render",
+    "options": {
+      "fields": {
+        "setting": "Setting",
+        "accuracy": "Correct / valid",
+        "invalid_format": "Invalid format",
+        "reasoning": "Reasoning correct/all"
+      },
+      "tables": [
+        {
+          "title": "Instances by setting",
+          "rows": "setting"
+        }
+      ],
+      "charts": []
+    },
+    "config_sha256": "703927ec73c243e0a6a730e4721da718d70899eadddf8ae37b91a91fe8f61d8f",
+    "implementation_sha256": "29907efdb2c45f91be5d383ac42b55a1ff8ed2e7a9343db227f5e4bfb58a901b",
+    "python": "3.12.1"
+  },
+  "sources_sha256": {
+    "../../../../../plans/terra.json": "324c91ecbc06e430a8027e644ce58a6a76a655889274eefddf7b1e0a22d6e586",
+    "../../../../../experiment.json": "175cb402f0cf11eaa3b7a28a2bba8b3e1b906df6228cebe7c1c09f8c73b30b10",
+    "../../../../../generation/frozen/samples.lock.json": "fe3b77d5ccdc6f02197a4e2a53dfbdb4069d678e93da5f4cbed634dcc022571b",
+    "../../../../../reports/model.json": "703927ec73c243e0a6a730e4721da718d70899eadddf8ae37b91a91fe8f61d8f",
+    "../../../../../generation/frozen/groups.json": "989427698e898fdf8e1e85300322f989ad7df3277f41d220ca2ecbfaf72dca28",
+    "../../../../../generation/frozen/metrics.json": "7a9ef9eb1e21f7920697bc62489cf4b3992f1a7b32def5fbb36dfb60d5a60a02",
+    "../../../../../generation/frozen/stage-analyze.json": "391da56615695ac1c079195da65123dc86f18e1700ae3b133c6bc3ea9ef4e782",
+    "../../../../gpt.json": "57e42f974ce6e2bb91b73c3f0785a1c8e5b88853eac36760ba16e80ff0169767",
+    "../../../../../../historical-cutoff/crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
+    "../../scores.json": "9b28f18f0ef66a60d27990ccad1a7b4737c2730e5254a948905237de6f74441f",
+    "../../conditions.json": "5bd78b254ad4e31b63a1fe13109a1d12e905a5f90141b49110d8b804fb26b37e"
+  }
+}

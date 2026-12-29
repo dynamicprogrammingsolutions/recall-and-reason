@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib.metadata import PackageNotFoundError, version
 
 from .crystal import CrystalBackend, connect
 from .runner import SessionUsage, read_attempts, run_jobs
 from .workflow import Context, digest, implementation
-from .workflow_results import checked_points, tool_free_overrides
+from .workflow_results import checked_points, score_digest, tool_free_overrides
 
 USAGE_FIELDS = tuple(SessionUsage.__dataclass_fields__) + ("observed_effort",)
 SCORE_FIELDS = (
@@ -27,7 +27,6 @@ SCORE_FIELDS = (
     "started_at_unix",
     *USAGE_FIELDS,
 )
-
 
 REQUEST_FIELDS = ("request_prompt_sha256", "request_system_sha256")
 
@@ -52,7 +51,12 @@ def checked_scores(rows: list[dict], samples: dict[str, dict]) -> list[dict]:
         if row["correct"] is not None and type(row["correct"]) is not bool:
             raise ValueError(f"Invalid scored outcome: {row['id']}")
         identities.add(row["id"])
-        result.append({key: row.get(key) for key in SCORE_FIELDS})
+        result.append(
+            {
+                **{key: row.get(key) for key in SCORE_FIELDS},
+                **{key: row[key] for key in REQUEST_FIELDS if key in row},
+            }
+        )
     return result
 
 
@@ -95,6 +99,7 @@ def execute(
     attempt_offsets: dict | None = None,
     point_results=(),
     prepare_only=False,
+    request_builder=None,
 ):
     if not effort or any(
         type(n) is not int or n < 1 for n in (concurrency, requests_per_minute, timeout)
@@ -154,6 +159,28 @@ def execute(
     }
     if overrides is not None:
         manifest["overrides"] = request
+    messages = {}
+    if request_builder is not None:
+        for job in jobs:
+            sample = samples[job.key.rsplit("/", 2)[1]]
+            built = request_builder(sample)
+            if not isinstance(built.get("prompt"), str) or not isinstance(
+                built.get("overrides"), dict
+            ):
+                raise ValueError(
+                    "A prepared request needs prompt text and an override object"
+                )
+            actual = tool_free_overrides({**request, **built["overrides"]})
+            system = actual.get("system_message")
+            messages[job.key] = {
+                "prompt": built["prompt"],
+                "overrides": actual,
+                "prompt_sha256": digest(built["prompt"].encode()),
+                "system_sha256": digest(system.encode())
+                if isinstance(system, str)
+                else None,
+            }
+        manifest["request_inputs_sha256"] = score_digest(messages)
     log = ctx.workspace / "requests.jsonl"
     saved_manifest = ctx.workspace / "invocation.json"
     if saved_manifest.exists() and ctx.input("invocation") != manifest:
@@ -161,6 +188,8 @@ def execute(
     if log.exists() and not saved_manifest.exists():
         raise ValueError("Request journal requires its invocation manifest")
     ctx.output("invocation", manifest)
+    if request_builder is not None:
+        ctx.output("request-inputs", messages)
     attempts = read_attempts(log)
     by_key = {job.key: job for job in jobs}
     if any(
@@ -189,9 +218,25 @@ def execute(
                 service_tier,
                 use_job_model=False,
             )
+
+            def send(job):
+                if request_builder is None:
+                    return backend(job)
+                sent = messages[job.key]
+                prepared = CrystalBackend(
+                    runtime,
+                    agent,
+                    timeout,
+                    sent["overrides"],
+                    auth_mode,
+                    service_tier,
+                    use_job_model=False,
+                )
+                return prepared(replace(job, prompt=sent["prompt"]))
+
             run_jobs(
                 pending,
-                backend,
+                send if request_builder is not None else backend,
                 log,
                 concurrency=concurrency,
                 attempts=1,
@@ -211,6 +256,11 @@ def score(ctx: Context, *, grader: str):
     sample_ids = [key for key in plan["samples"] for _ in range(plan["repeats"])]
     by_key = {job.key: row_id for job, row_id in zip(jobs, sample_ids, strict=True)}
     rows = []
+    request_inputs = (
+        ctx.input("request-inputs")
+        if (ctx.workspace / "request-inputs.json").exists()
+        else {}
+    )
     for attempt in read_attempts(ctx.workspace / "requests.jsonl"):
         sample = samples[by_key[attempt["key"]]]
         if digest(attempt["prompt"].encode("utf8")) != sample["prompt_sha256"]:
@@ -233,6 +283,18 @@ def score(ctx: Context, *, grader: str):
                 "status": status,
                 "seconds": attempt.get("seconds"),
                 "started_at_unix": attempt.get("started_at_unix"),
+                **(
+                    {
+                        "request_prompt_sha256": request_inputs[attempt["key"]][
+                            "prompt_sha256"
+                        ],
+                        "request_system_sha256": request_inputs[attempt["key"]][
+                            "system_sha256"
+                        ],
+                    }
+                    if attempt["key"] in request_inputs
+                    else {}
+                ),
             }
         )
     ctx.output("scores", checked_scores(rows, samples))

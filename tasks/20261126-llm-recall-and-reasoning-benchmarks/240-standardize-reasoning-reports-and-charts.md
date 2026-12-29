@@ -138,6 +138,19 @@ grid and recall examples to qualify the workflow for later historical migration.
   messages, and sessions private; publish scored/statistical exports sufficient
   for offline report rebuilding and configuration sufficient for new execution.
 
+- [x] Correct the original grid benchmark’s treatment of invalid syntax and
+  arity: invalid-format attempts have no correctness grade and are exposed
+  separately from valid coverage, while their request usage remains included.
+- [x] Preserve equivalent puzzle measurements across system/user instruction
+  wording changes and retain exact request provenance.
+- [x] Compare output-format wording on cheap Luna/Terra models using fixed
+  earlier failures, correct controls, boundary cases and clearly hard cases,
+  in result stores separate from the historical study.
+
+- [x] Define complete request message text in evaluation configuration and use
+  it for ordinary remaining-work execution, without named wording selectors
+  or replacement of custom skip handlers.
+
 ## Scope and open design questions
 
 The user approved [grid condition resolution](#grid-condition-resolution) as one
@@ -1673,3 +1686,138 @@ Archived inputs, scores, condition catalogs and selections remain intact.
 
 The larger historical migration, hosted work and publication are still
 separate review items.
+
+
+## Completion Notes
+
+### Original-benchmark answer-format correction and wording pilot
+
+This entry completes the answer-format correction authorized in the current
+conversation. It does not complete the broader historical migration or final
+publication work above. The defect was present in the original benchmark:
+invalid syntax and wrong arity were encoded as incorrect answers. The user
+confirmed that they must be unscored and explicitly identifiable. No numeric
+substring is extracted or credited from an invalid reply.
+
+The exact-tuple grader now returns `correct: null` and `invalid_format` for
+invalid syntax, incomplete or excessive integer lists, empty responses and
+textual inability statements. Numeric tuples with the expected arity remain
+correct or incorrect according to the answer key. Current reports distinguish
+invalid formats and valid coverage; invalid replies are unresolved in plots,
+not measured failures. Usage and cost retain actual requests. The refreshed
+40- and 50-prompt comparisons expose 50 invalid-format attempts and 1,430
+valid grades in their existing evidence, with the wider panel’s assumptions
+and held points separate.
+
+The grid-owned measurement descriptor separates instruction text and grader
+implementation bytes from the stable puzzle/model/effort/scoring contract.
+Condition revisions and actual request hashes still identify collection
+conditions. Existing catalogs were upgraded only after verifying their old
+measurement fingerprint. Original raw score encodings and checksums remain
+intact; their status policy supplies the corrected interpretation. Originals
+of the modified catalogs are retained locally under
+`.migration/format-correction/before/`. Compatible point-result snapshots
+retain their classifications under the new measurement descriptor. Replacement,
+merge and offline consumers use the same equivalence. A substantive scoring
+rule change remains expressible through an explicit scoring revision.
+
+The separate experiment at
+`benchmarks/arithmetic/shuffled-javascript/experiments/answer-format-pilot/`
+contains the frozen selection, three wordings, two plans, six evaluations,
+scored exports, role tables, findings and standalone run instructions. It uses
+existing generation/evaluation/report handlers and the existing `run.use`
+mechanism; there is no provider-specific translation or new mandatory workflow
+extension. All 96 actual API requests succeeded at explicit medium effort.
+Three replies were invalid format and are unscored. Actual sent messages remain
+private in `runs/`; scored exports contain their fingerprints. No historical
+model-panel calls were made for this correction.
+
+| Model | Wording | Correct / valid | Invalid format / requested |
+| --- | --- | ---: | ---: |
+| GPT-6 Luna | Original request | 6/16 | 0/16 |
+| GPT-6 Luna | Count-specific system format | 6/16 | 0/16 |
+| GPT-6 Luna | System format plus best numeric answer | 5/16 | 0/16 |
+| GPT-6.1 Terra | Original request | 10/14 | 2/16 |
+| GPT-6.1 Terra | Count-specific system format | 13/15 | 1/16 |
+| GPT-6.1 Terra | System format plus best numeric answer | 12/16 | 0/16 |
+
+Both models solved all four easy control trials in every arm. On the clearly
+hard cases, Terra’s best-answer wording returned four valid wrong answers.
+System-format wording produced one correct, two wrong and one invalid reply;
+the baseline produced two wrong and two invalid replies. Luna returned valid
+wrong answers on all hard trials. These results distinguish compliance from
+solving. They do not establish superiority or equivalence on this small sample.
+The current baseline also differs from some historical ChatGPT collection,
+which lacked confirmation of effective effort. No candidate was automatically
+adopted in the historical study.
+
+Verification: `python -m unittest discover -s tests` passed all 203 tests with
+Node.js and the installed SDK. The focused format tests cover strict arity,
+no answer extraction, historical status interpretation, the unchanged program
+under wording variants, exact request fingerprints, and zero new calls when
+wording changes after valid coverage. Regression fixtures now return valid
+wrong tuples when they intend a graded failure. Historical CSV checks reconstruct
+the original encoding while current report checks verify the correction. All
+116 pilot report-input entries and 1,214 entries in the refreshed main report
+manifests matched their recorded hashes. The 96-request journal count and the
+reported outcomes were checked independently of the report tables.
+
+The living arithmetic product, technical and requirements files now specify
+this behavior, including AGB-013 and the expanded reuse contract in AGB-008.
+Developer instructions cover request wording and legacy interpretation. The
+experiment README and findings explain reproduction and the pilot’s limits.
+Selecting a production wording and any broader model validation remain a later
+review decision.
+
+
+## Post-completion follow-up
+
+### Full message configuration and permanent default
+
+The user approved replacing the pilot’s named wording selector with full
+message text in configuration. `gridbench.panel:evaluate` now accepts optional
+`system_message` and `user_message` stage options. The grid handler substitutes
+`expected_count`, `program` and `prompt`; omitted messages keep the selected
+agent’s system message and canonical user prompt. Unsupported placeholders
+and options are rejected during resolution.
+
+The shared GPT, GLM and Claude definitions in the historical-cutoff experiment
+now explicitly contain the approved count-specific system message and the
+question/program user message. Ordinary `execute --remaining` on the original
+combined plan uses them. All 37 measurement identities and destinations remain
+unchanged, with the same 50 open invalid-format repeats at this checkpoint.
+The archived per-evaluation definitions keep their historical instructions.
+
+Request construction composes with the existing custom run handler. The grid
+passes a private builder through the scored execution facility; no wording
+registry, provider translation or new mandatory workflow stage is introduced.
+The journal retains canonical input identity, private request-inputs records
+rendered messages and overrides, and score rows retain their hashes. Template
+content and implementation fingerprints bind pending work. Existing graded
+replies are exported under their original conditions before a changed template
+is used for unfinished work.
+
+The pilot’s two plans now contain complete messages in each evaluation stage.
+The arm names remain descriptive labels. The duplicated pilot submission loop
+and named selector were removed. All 96 recorded prompt/system hash pairs
+match the explicit template configurations, so this refactor requires no new
+pilot calls or reinterpretation of its outcomes.
+
+Focused verification exercised the unmodified combined plan with disposable
+copies of the current stores and a local stand-in at the runtime boundary:
+exactly 50 prepared requests, correct output count in every system message,
+zero additional calls on the second `--remaining`, and original grades left
+unchanged. Separate regression tests cover custom band skips, optional message
+defaults, unsupported fields, interrupted template changes and provenance.
+No hosted requests were submitted for this follow-up. The living specifications,
+AGB-014, contributor guide and experiment instructions describe the configured
+message contract.
+
+
+Verification for the full-message follow-up: all 207 tests passed with
+`python -m unittest discover -s tests`. Ruff passed on the affected modules and
+tests. The 40-/50-prompt comparisons and both pilot comparisons were refreshed,
+and all 1,318 report-source checksum entries matched. The inspection baseline
+confirmed identical measurement keys, result destinations and remaining slots
+for all 37 evaluations. Full explicit pilot configurations reproduced all 96
+saved user/system request hash pairs. No hosted submissions were made.

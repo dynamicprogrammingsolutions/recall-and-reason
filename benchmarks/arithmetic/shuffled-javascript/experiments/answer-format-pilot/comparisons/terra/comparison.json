@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "comparison",
+  "id": "terra",
+  "title": "gpt-6.1-terra · wording pilot",
+  "experiment": "../../experiment.json",
+  "inference": "off",
+  "profile": "../../reports/terra-summary.json"
+}

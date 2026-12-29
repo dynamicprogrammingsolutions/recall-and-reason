@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 from contextlib import nullcontext
+from functools import partial
 from importlib.util import find_spec
 from pathlib import Path
 from uuid import uuid4
@@ -30,6 +31,7 @@ from recallbench.workflow_results import (
 )
 from recallbench.workflow_runtime import frozen_index
 
+from .answer_format import configured_templates, render_request, validate_templates
 from .identity import (
     configured_route,
     measurement_revision,
@@ -231,7 +233,13 @@ def _resolve_panel(
         runtime = evaluation["runtime"]
         documents.file(path, runtime["crystal"])
         destination = declared.results_dir
+        templates = configured_templates(evaluation)
         condition = condition_record(evaluation, crystal_config, scoring, grader_path)
+        if templates:
+            condition["request_templates_sha256"] = score_digest(templates)
+            request_source = documents.file(
+                path, str(_source_path(path, "gridbench.answer_format"))
+            )
         revision = score_digest(condition)
         measurement = measurement_revision(condition)
         scores_file = destination / "scores.json"
@@ -245,6 +253,16 @@ def _resolve_panel(
             source_rows[key] = scored_rows(destination, key, measurement)
         evaluations[key] = {
             **declared.description(),
+            **(
+                {
+                    "request_templates": templates,
+                    "request_implementation_sha256": documents.files[
+                        str(request_source)
+                    ],
+                }
+                if templates
+                else {}
+            ),
             "measurement_revision": measurement,
             "conditions": evaluation["conditions"],
             "runtime": runtime,
@@ -419,6 +437,16 @@ def _inputs(binding, entry):
             "sample_order": list(binding["samples"]),
             "run": entry.get("run_stage"),
             "implementation": entry.get("run_sha256"),
+            **(
+                {
+                    "request_templates": entry["request_templates"],
+                    "request_implementation_sha256": entry[
+                        "request_implementation_sha256"
+                    ],
+                }
+                if entry.get("request_templates")
+                else {}
+            ),
         }
     )
 
@@ -550,9 +578,19 @@ def _execution_ledger(root, entry, samples, files, plan_path, grader, *, fresh):
     return ledger
 
 
-def evaluate(ctx):
+def evaluate(ctx, *, system_message=None, user_message=None):
     """One ordered stage owns coverage, journal recovery and scored export."""
 
+    templates = validate_templates(
+        {
+            k: v
+            for k, v in (
+                ("system_message", system_message),
+                ("user_message", user_message),
+            )
+            if v is not None
+        }
+    )
     params = ctx.parameters
     unknown = set(params) - {
         "agent",
@@ -593,6 +631,8 @@ def evaluate(ctx):
         discover_results=False,
     )
     entry = resolved["evaluations"][key]
+    if templates:
+        entry["request_builder"] = partial(render_request, **templates)
     samples = selected_samples(resolved)
     root = ctx.run_dir / key / score_digest(str(ctx.results_dir))
 

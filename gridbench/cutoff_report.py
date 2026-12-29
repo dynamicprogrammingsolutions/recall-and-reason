@@ -17,7 +17,7 @@ from .model_report import (
     write_charts,
     write_tables,
 )
-from .workflow import csv_write
+from .workflow_report import csv_write
 from .workflow_report import (
     WORK,
     companion,

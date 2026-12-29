@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 from collections import Counter, defaultdict
 from decimal import Decimal
 from itertools import pairwise
@@ -13,7 +14,17 @@ from recallbench.workflow_import import read_imports, read_scored_run
 from recallbench.workflow_runtime import frozen_index
 
 from .loop_shape_matrix_report import _spearman
-from .workflow import analyze, csv_write
+from .workflow import analyze
+
+
+def csv_write(path, rows):
+    """Keep report bytes stable when Git normalizes text files on publication."""
+    fields = list(dict.fromkeys(key for row in rows for key in row))
+    with path.open("w", encoding="utf8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
 
 EFFECTIVE = "work_sensitive"
 LISTED = "work_listed"

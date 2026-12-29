@@ -60,6 +60,18 @@ To preview either command offline, use `inspect --format text` in place of `exec
 
 The exact-tuple grader accepts only the requested number of comma-separated integers (with its documented whitespace and parentheses allowances). Extra text, an incomplete list, an empty reply or an inability statement is `invalid_format` and supplies no correctness grade. Reports show correct / valid answers, invalid-format counts and valid coverage. Request usage remains included. This corrects the original benchmark, which incorrectly counted format errors as failures. Old raw score rows are preserved; their condition catalogs declare the corrected interpretation.
 
+The shared [GPT](evaluations/gpt.json), [GLM](evaluations/glm.json) and [Claude](evaluations/anthropic.json) definitions now contain full count-specific system instructions in their evaluation stage options. The system text also requires: “If uncertain, still provide your best numeric answer in that format.” The user message contains the question and unchanged program. `{expected_count}` is filled for each instance. Edit `options.system_message` and `options.user_message` to customize the complete text; there is no wording-name parameter.
+
+Rerun the original plan’s open invalid-format slots with the current instructions:
+
+```bash
+benchmark-workflow inspect --plan "$plan" --format text
+benchmark-workflow execute --plan "$plan" --remaining
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+Existing valid grades remain eligible. The [wording pilot](../answer-format-pilot/README.md) keeps the tested requests in separate stores, with explicit full-text configurations for each arm. The archived per-evaluation definitions retain their original instructions for historical reproduction.
+
 ## Choose a plan
 
 **The table counts only the [original archived observations](executions/extended.json).** It shows how much each plan could reuse before the later measurements. Use `inspect --format text` for the live counts after collecting more evidence. **Open** counts repeats without a scored answer, including cancellations. An empty results directory needs the full target. Plans reuse compatible answers by evaluation ID, so their totals overlap. The other plans retain their original per-evaluation files and agent defaults. Check their settings with `inspect --format text` before running them.

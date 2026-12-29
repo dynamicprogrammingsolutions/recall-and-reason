@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "samples_sha256": "fe3b77d5ccdc6f02197a4e2a53dfbdb4069d678e93da5f4cbed634dcc022571b",
+  "dimensions": [
+    {
+      "id": "cohort",
+      "groups": [
+        {
+          "id": "luna",
+          "label": "luna",
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "terra",
+          "label": "terra",
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js",
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js",
+            "s7-k2-n9--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js",
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luna-roles",
+      "groups": [
+        {
+          "id": "invalid",
+          "label": "Previously invalid format",
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "new-s2-k1-n46-729955b292513--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "control",
+          "label": "Previously correct control",
+          "sample_ids": [
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "boundary",
+          "label": "Solveability boundary",
+          "sample_ids": [
+            "s7-k2-n9--shuffled-compact-js",
+            "s5-k2-n16--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "hard",
+          "label": "Previously 0/5 workload bands",
+          "sample_ids": [
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terra-roles",
+      "groups": [
+        {
+          "id": "invalid",
+          "label": "Previously invalid format",
+          "sample_ids": [
+            "s4-k1-n89--shuffled-compact-js",
+            "s8-k1-n40--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "control",
+          "label": "Previously correct control",
+          "sample_ids": [
+            "s3-k2-n3--shuffled-compact-js",
+            "s3-k1-n5--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "boundary",
+          "label": "Solveability boundary",
+          "sample_ids": [
+            "s7-k2-n9--shuffled-compact-js",
+            "s8-k1-n24--shuffled-compact-js"
+          ]
+        },
+        {
+          "id": "hard",
+          "label": "Previously 0/5 workload bands",
+          "sample_ids": [
+            "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+            "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js"
+          ]
+        }
+      ]
+    }
+  ]
+}
