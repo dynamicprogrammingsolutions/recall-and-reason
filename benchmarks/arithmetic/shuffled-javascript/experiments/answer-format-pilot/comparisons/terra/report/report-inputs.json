@@ -173,7 +173,7 @@
       "note": "Each wording gets two fresh attempts per instance. Invalid formats are unscored. Source puzzle definitions and reference answers are unchanged."
     },
     "config_sha256": "e6f449434a9bf984ff6bd6155b50e1e9b000a02ee3488332d611fddb466bef58",
-    "implementation_sha256": "2c1643cb8037334c0a36dfe42cd56bd1c11ed18ad6aaf4002b5d26fb1b3c6e3a",
+    "implementation_sha256": "0c7aa2fdea38719b9e68b993fe18e01a8c129dedafec47f8a9d9ab11a82ddc2c",
     "python": "3.12.1"
   },
   "sources_sha256": {

@@ -541,13 +541,13 @@ def token_label(value):
     return f"{value:,.0f}" if value is not None else "—"
 
 
-def cost_label(stats, precision=4):
+def cost_label(stats, precision=4, *, coverage=True):
     amount = (
         f"${stats['estimated_cost_usd']:.{precision}f}"
         if stats["estimated_cost_usd"] is not None
         else "—"
     )
-    return f"{amount} ({stats['cost_n']}/{stats['attempts']})"
+    return f"{amount} ({stats['cost_n']}/{stats['attempts']})" if coverage else amount
 
 
 def count_label(stats):

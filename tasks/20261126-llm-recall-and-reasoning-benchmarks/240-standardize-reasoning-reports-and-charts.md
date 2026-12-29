@@ -1821,3 +1821,30 @@ and all 1,318 report-source checksum entries matched. The inspection baseline
 confirmed identical measurement keys, result destinations and remaining slots
 for all 37 evaluations. Full explicit pilot configurations reproduced all 96
 saved user/system request hash pairs. No hosted submissions were made.
+
+
+### Comparison display and best-answer default
+
+The user retained the original scored/planned and correct/scored columns and
+requested removal of the confusing cost-count suffix and invalid-format
+column from the main comparison tables. The combined, extended and ten-band
+summary profiles omit the diagnostic column and set `cost_coverage` to false.
+The report handlers keep all diagnostic data in their CSV exports; detailed
+model reports still expose the history. Available-cost totals remain estimates,
+and the summary note identifies missing estimates rather than implying zero.
+No correctness denominator or underlying observation was changed.
+
+The full system text in the shared GPT, GLM and Claude definitions now also
+includes “If uncertain, still provide your best numeric answer in that format.”
+All three definitions exactly match the complete instructions of the pilot’s
+zero-invalid best-answer arm. This is a literal configuration change, not a
+named mode or invocation parameter. The pilot’s recorded configurations and
+observations remain unchanged. No model requests were submitted for this edit.
+
+The 40- and 50-prompt comparisons were regenerated. Terra’s main row remains
+37/40 valid coverage, 25/37 correct, 1.24 reasoning tokens per normative action
+and $0.3253 estimated cost; the coverage suffix and invalid-format column are
+absent. The detailed CSV still retains the cumulative invalid count and the
+cost coverage. All 209 tests passed, including display and default-instruction
+regressions. Ruff and whitespace checks passed, and the refreshed main report
+source checksums matched.

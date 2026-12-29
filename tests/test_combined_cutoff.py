@@ -206,6 +206,39 @@ class CombinedCutoffTests(unittest.TestCase):
         }
         json_write(self.plan, plan)
 
+    def test_compact_summary_preserves_score_denominators_and_hides_diagnostics(self):
+        self.select_original_panel()
+        self.without_plots()
+        report = build_comparison(
+            self.plan, self.root / "comparisons/combined/comparison.json"
+        )
+        text = report.read_text()
+        header = next(
+            line for line in text.splitlines() if line.startswith("| Evaluation |")
+        )
+        self.assertIn("Scored / planned | Correct / scored", header)
+        self.assertNotIn("Invalid format", header)
+        self.assertIn("Estimated cost", header)
+        model_rows = [
+            line
+            for line in text.splitlines()
+            if line.startswith("| GPT-") and "| $" in line
+        ]
+        self.assertTrue(model_rows)
+        self.assertTrue(all(" (" not in line.split("| $", 1)[1] for line in model_rows))
+        tables = read_csv(report.parent / "tables.csv")
+        self.assertTrue(
+            all(
+                "invalid_format" in row and "cost_n" in row and "cost_attempts" in row
+                for row in tables
+            )
+        )
+        from gridbench.workflow_report import cost_label
+
+        stats = {"estimated_cost_usd": 1, "cost_n": 2, "attempts": 3}
+        self.assertEqual(cost_label(stats), "$1.0000 (2/3)")
+        self.assertEqual(cost_label(stats, coverage=False), "$1.0000")
+
     def test_scope_and_conditions_are_shared_by_inspection_execution_and_reports(self):
         self.select_original_panel()
         self.without_plots()

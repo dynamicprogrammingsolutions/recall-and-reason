@@ -15,7 +15,7 @@ def fraction(numerator, denominator):
     return f"{numerator}/{denominator}" if denominator else "—"
 
 
-def model_statistics(model, ids, points, active, attempts):
+def model_statistics(model, ids, points, active, attempts, *, cost_coverage=True):
     stats = summary([r for key in ids for r in active[key]])
     costs = summary([r for key in ids for r in attempts[key]])
     states = [points[k]["outcome"] for k in ids]
@@ -41,7 +41,7 @@ def model_statistics(model, ids, points, active, attempts):
             stats["scored"], total * model.evaluation["execution"]["repeats"]
         ),
         "reasoning": f"{token_label(stats['mean_correct_reasoning'])} / {token_label(stats['mean_reasoning'])} (n={stats['correct_reasoning_n']}/{stats['reasoning_n']})",
-        "cost": cost_label(costs, precision=6),
+        "cost": cost_label(costs, precision=6, coverage=cost_coverage),
     }
     full = {
         **stats,
@@ -65,7 +65,7 @@ def model_statistics(model, ids, points, active, attempts):
     return cells, full
 
 
-def render(ctx, *, fields, tables, charts, note=None):
+def render(ctx, *, fields, tables, charts, note=None, cost_coverage=True):
     """Tables compare evaluations within a group. Charts share axes across model panels."""
     metrics = verified_metrics(ctx)
     ids = list(ctx.samples)
@@ -151,6 +151,7 @@ def render(ctx, *, fields, tables, charts, note=None):
                     points[key],
                     active[key],
                     attempts[key],
+                    cost_coverage=cost_coverage,
                 )
                 if set(selected) - cells.keys():
                     raise ValueError(

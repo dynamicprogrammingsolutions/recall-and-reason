@@ -441,6 +441,7 @@ def write_bands(
     totals,
     tables,
     metrics,
+    cost_coverage=True,
 ):
     bands = []
     for spec in tables:
@@ -478,7 +479,9 @@ def write_bands(
                     [
                         "Estimated cost",
                         *[
-                            cost_label(summary(models[k].all_attempts))
+                            cost_label(
+                                summary(models[k].all_attempts), coverage=cost_coverage
+                            )
                             if models[k].all_attempts
                             else "—"
                             for k in keys
@@ -579,6 +582,7 @@ def compare(
     efficiency=None,
     transition_axes=None,
     metric_bands=None,
+    cost_coverage=True,
 ):
     metrics = verified_metrics(ctx)
     if metric_bands:
@@ -665,7 +669,9 @@ def compare(
             "token_efficiency": efficiency_label(stats)
             if efficiency_metrics is not None
             else None,
-            "cost": cost_label(summary(m.all_attempts), precision=4)
+            "cost": cost_label(
+                summary(m.all_attempts), precision=4, coverage=cost_coverage
+            )
             if m.all_attempts
             else "—",
             "effort": details["requested_effort"],
@@ -681,7 +687,7 @@ def compare(
             "",
             route_summary(all_attempts) if all_attempts else "No recorded attempts.",
             "",
-            f"Estimated total cost with coverage was {cost_label(summary(all_attempts), precision=6)}."
+            f"Estimated total cost from available estimates was {cost_label(summary(all_attempts), precision=6, coverage=cost_coverage)}."
             if all_attempts
             else "",
             "",
@@ -720,6 +726,7 @@ def compare(
         totals,
         tables,
         efficiency_metrics,
+        cost_coverage,
     )
     if transition_axes:
         write_transitions(ctx, lines, points, names, transition_axes)

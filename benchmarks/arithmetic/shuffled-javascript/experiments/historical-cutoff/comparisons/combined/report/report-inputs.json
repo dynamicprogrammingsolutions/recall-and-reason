@@ -4159,9 +4159,9 @@
         "coverage": "Scored / planned",
         "result": "Correct / scored",
         "token_efficiency": "Reasoning tokens / normative action · correct",
-        "cost": "Estimated cost (coverage)"
+        "cost": "Estimated cost"
       },
-      "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.",
+      "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate. Estimated costs include only attempts with recorded estimates; missing costs are not zero. Coverage counts and invalid-format history remain in the detailed CSV evidence.",
       "tables": [
         {
           "title": "Effective calculations",
@@ -4252,17 +4252,18 @@
             8192
           ]
         }
-      }
+      },
+      "cost_coverage": false
     },
-    "config_sha256": "48792799d8740a8b017e98efcda6285a662b25ee9a33d8443a060bcd7e9b6e65",
-    "implementation_sha256": "1293ea5924e3da65df5c07165dfb5ce2bba7378acbd9cf431ab432d33824265e",
+    "config_sha256": "8503105b3b18c85ccf871f39606f018fa306322531457d896ebee72fe2b49aa1",
+    "implementation_sha256": "fe9659c2202441e3aa6a743c39c7cbf9deb2f0755de6b83b35bfba2e14a95642",
     "python": "3.12.1"
   },
   "sources_sha256": {
     "../../../plans/combined.json": "ea8a79a4c6382f91a9a0e1e529103b0cf673b42bc8e2215a3b8a1924d3a28479",
     "../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
-    "../../../reports/combined-summary.json": "48792799d8740a8b017e98efcda6285a662b25ee9a33d8443a060bcd7e9b6e65",
+    "../../../reports/combined-summary.json": "8503105b3b18c85ccf871f39606f018fa306322531457d896ebee72fe2b49aa1",
     "../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
     "../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
     "../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",

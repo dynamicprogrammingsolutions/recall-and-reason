@@ -332,7 +332,7 @@ arithmetic dependency depth. [Table requirement](requirements.md#agb-003)
 The workload-band view groups observations by a declared workload metric and
 numeric band. Listed-work and effective-work bands appear as separately labeled views. Each model and effort has its own table with the compact setting columns. The first cell identifies the band
 and its observed width, height, calculations, and repeat settings. Structure metrics are averaged over distinct prompts. The table reports both point and attempt results.
-A cross-model comparison table can supplement those tables. Each table includes unscored counts, usage coverage, an overall row and estimated total cost with coverage. Cutoffs describe the observed cohort. Reports give the sampled lower and upper bounds and midpoint where supported, mark missing or provisional endpoints, and separate wide tables by model group.
+A cross-model comparison table can supplement those tables. Full evidence tables retain unscored counts, usage coverage, an overall row and estimated total cost. Report profiles select displayed fields and may omit diagnostic columns. The comparison handlers accept `cost_coverage: false` to omit request-count suffixes from displayed costs while retaining the coverage data in CSV exports. Scored/planned and correct/scored keep their valid-answer denominators. Cutoffs describe the observed cohort. Reports give the sampled lower and upper bounds and midpoint where supported, mark missing or provisional endpoints, and separate wide tables by model group.
 
 ## Frozen groupings and comparison outcomes
 

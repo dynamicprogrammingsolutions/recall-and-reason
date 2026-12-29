@@ -11,9 +11,9 @@
           "result": "Correct / scored",
           "unscored": "Unscored",
           "reasoning": "Reasoning correct / all",
-          "cost": "Estimated cost (coverage)"
+          "cost": "Estimated cost"
         },
-        "note": "Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory.",
+        "note": "Each panel describes one evaluation. Only attempted prompts appear in the charts. Green marks a pass, red a failure and gray an unresolved answer. The coverage file also lists every prompt with no attempt. Spearman correlations are exploratory. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate. Estimated costs include only attempts with recorded estimates; missing costs are not zero. Coverage counts and invalid-format history remain in the detailed CSV evidence.",
         "tables": [
           {
             "title": "Effective calculations",
@@ -74,7 +74,8 @@
         ],
         "transition_axes": {
           "work_sensitive": "Effective"
-        }
+        },
+        "cost_coverage": false
       }
     }
   }

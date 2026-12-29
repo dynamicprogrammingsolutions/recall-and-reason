@@ -9,9 +9,9 @@
           "coverage": "Scored / planned",
           "result": "Correct / scored",
           "token_efficiency": "Reasoning tokens / normative action · correct",
-          "cost": "Estimated cost (coverage)"
+          "cost": "Estimated cost"
         },
-        "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.",
+        "note": "Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate. Estimated costs include only attempts with recorded estimates; missing costs are not zero. Coverage counts and invalid-format history remain in the detailed CSV evidence.",
         "tables": [
           {
             "title": "Effective calculations",
@@ -102,7 +102,8 @@
               8192
             ]
           }
-        }
+        },
+        "cost_coverage": false
       }
     }
   }

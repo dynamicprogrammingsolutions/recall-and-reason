@@ -8,53 +8,53 @@ Each evaluation uses the same 40 prompts. Effort labels describe the request. Th
 
 ## Coverage and measured results
 
-| Evaluation | Scored / planned | Correct / scored | Reasoning tokens / normative action · correct | Estimated cost (coverage) |
+| Evaluation | Scored / planned | Correct / scored | Reasoning tokens / normative action · correct | Estimated cost |
 | --- | --- | --- | --- | --- |
-| GPT-6 Luna · medium | 40/40 | 11/40 | 2.69 | $0.0376 (42/54) |
-| GPT-5.6 Luna · medium | 40/40 | 11/40 | 4.13 | $0.1087 (41/62) |
-| GPT-5.6 Terra · medium | 40/40 | 15/40 | 2.83 | $1.3666 (40/49) |
-| GPT-6.1 Terra · medium | 40/40 | 25/40 | 1.24 | $0.3754 (45/73) |
-| GPT-5.6 Sol · medium | 40/40 | 26/40 | 3.11 | $3.3458 (40/43) |
-| GPT-5.6 Sol · high | 40/40 | 31/40 | 3.99 | $3.1871 (40/40) |
-| GPT-5.6 Sol · xhigh | 40/40 | 33/40 | 5.81 | $4.4078 (40/40) |
-| GPT-6.1 Sol · medium | 40/40 | 32/40 | 1.37 | $1.1048 (40/43) |
-| GPT-6.1 Sol · high | 40/40 | 33/40 | 3.06 | $1.2928 (40/40) |
-| GPT-6.1 Sol · xhigh | 40/40 | 37/40 | 3.67 | $1.4834 (40/40) |
-| GPT-6.2 Sol · medium | 40/40 | 17/40 | 0.72 | $0.7572 (37/46) |
-| GPT-6.2 Sol · high | 40/40 | 22/40 | 1.24 | — (0/40) |
-| GPT-6.2 Sol · xhigh | 40/40 | 27/40 | 3.54 | $2.3444 (37/46) |
-| GPT-5.2 · medium | 40/40 | 35/40 | 5.95 | $2.7228 (42/42) |
-| GPT-5.2 · high | 40/40 | 36/40 | 7.05 | $3.9476 (40/40) |
-| GPT-5.4 · medium | 40/40 | 31/40 | 6.23 | $3.5663 (40/40) |
-| GPT-5.4 · high | 40/40 | 29/40 | 8.87 | $4.8971 (40/40) |
-| GPT-5.4 mini · medium | 40/40 | 17/40 | 6.41 | $0.9035 (40/40) |
-| GPT-5.5 · medium | 40/40 | 26/40 | 3.69 | $4.4311 (40/40) |
-| GPT-5.5 · high | 40/40 | 22/40 | 6.14 | $6.4010 (40/40) |
-| GPT-6 Sol · medium | 40/40 | 24/40 | 2.09 | $0.9879 (42/42) |
-| GPT-6 Sol · high | 40/40 | 25/40 | 2.98 | $1.5621 (42/42) |
-| GPT-6 Astra · medium | 40/40 | 35/40 | 1.30 | $3.1947 (40/40) |
-| GPT-6 Astra · high | 40/40 | 36/40 | 2.79 | $5.9441 (40/40) |
-| GPT-6.2 Astra · medium | 40/40 | 31/40 | 0.62 | $3.2482 (40/40) |
-| GPT-6.2 Astra · high | 40/40 | 34/40 | 1.26 | — (0/40) |
-| GPT-6.2 Astra · xhigh | 40/40 | 37/40 | 2.01 | — (0/40) |
-| GPT-6.3 Astra · medium | 40/40 | 23/40 | 0.45 | — (0/80) |
-| GPT-6.3 Astra · high | 40/40 | 24/40 | 0.99 | — (0/40) |
-| GPT-6.3 Astra · xhigh | 40/40 | 29/40 | 2.12 | — (0/40) |
-| GLM 5.2 · max | 35/40 | 29/35 | 16.35 | — (0/59) |
-| GLM 5.3 · max | 37/40 | 23/37 | 15.65 | — (0/92) |
-| GLM 5.4 · high | 40/40 | 27/40 | 10.48 | — (0/42) |
-| GLM 5.4 · max | 40/40 | 25/40 | 9.05 | — (0/82) |
-| Claude Sonnet 5.6 · medium | 40/40 | 40/40 | 2.47 | — (0/48) |
-| Claude Opus 5.6 · medium | 40/40 | 39/40 | 1.53 | — (0/56) |
-| Claude Fable 5.2 · medium | 39/40 | 39/39 | 2.15 | — (0/47) |
+| GPT-6 Luna · medium | 40/40 | 11/40 | 2.69 | $0.0376 |
+| GPT-5.6 Luna · medium | 40/40 | 11/40 | 4.13 | $0.1087 |
+| GPT-5.6 Terra · medium | 40/40 | 15/40 | 2.83 | $1.3666 |
+| GPT-6.1 Terra · medium | 40/40 | 25/40 | 1.24 | $0.3754 |
+| GPT-5.6 Sol · medium | 40/40 | 26/40 | 3.11 | $3.3458 |
+| GPT-5.6 Sol · high | 40/40 | 31/40 | 3.99 | $3.1871 |
+| GPT-5.6 Sol · xhigh | 40/40 | 33/40 | 5.81 | $4.4078 |
+| GPT-6.1 Sol · medium | 40/40 | 32/40 | 1.37 | $1.1048 |
+| GPT-6.1 Sol · high | 40/40 | 33/40 | 3.06 | $1.2928 |
+| GPT-6.1 Sol · xhigh | 40/40 | 37/40 | 3.67 | $1.4834 |
+| GPT-6.2 Sol · medium | 40/40 | 17/40 | 0.72 | $0.7572 |
+| GPT-6.2 Sol · high | 40/40 | 22/40 | 1.24 | — |
+| GPT-6.2 Sol · xhigh | 40/40 | 27/40 | 3.54 | $2.3444 |
+| GPT-5.2 · medium | 40/40 | 35/40 | 5.95 | $2.7228 |
+| GPT-5.2 · high | 40/40 | 36/40 | 7.05 | $3.9476 |
+| GPT-5.4 · medium | 40/40 | 31/40 | 6.23 | $3.5663 |
+| GPT-5.4 · high | 40/40 | 29/40 | 8.87 | $4.8971 |
+| GPT-5.4 mini · medium | 40/40 | 17/40 | 6.41 | $0.9035 |
+| GPT-5.5 · medium | 40/40 | 26/40 | 3.69 | $4.4311 |
+| GPT-5.5 · high | 40/40 | 22/40 | 6.14 | $6.4010 |
+| GPT-6 Sol · medium | 40/40 | 24/40 | 2.09 | $0.9879 |
+| GPT-6 Sol · high | 40/40 | 25/40 | 2.98 | $1.5621 |
+| GPT-6 Astra · medium | 40/40 | 35/40 | 1.30 | $3.1947 |
+| GPT-6 Astra · high | 40/40 | 36/40 | 2.79 | $5.9441 |
+| GPT-6.2 Astra · medium | 40/40 | 31/40 | 0.62 | $3.2482 |
+| GPT-6.2 Astra · high | 40/40 | 34/40 | 1.26 | — |
+| GPT-6.2 Astra · xhigh | 40/40 | 37/40 | 2.01 | — |
+| GPT-6.3 Astra · medium | 40/40 | 23/40 | 0.45 | — |
+| GPT-6.3 Astra · high | 40/40 | 24/40 | 0.99 | — |
+| GPT-6.3 Astra · xhigh | 40/40 | 29/40 | 2.12 | — |
+| GLM 5.2 · max | 35/40 | 29/35 | 16.35 | — |
+| GLM 5.3 · max | 37/40 | 23/37 | 15.65 | — |
+| GLM 5.4 · high | 40/40 | 27/40 | 10.48 | — |
+| GLM 5.4 · max | 40/40 | 25/40 | 9.05 | — |
+| Claude Sonnet 5.6 · medium | 40/40 | 40/40 | 2.47 | — |
+| Claude Opus 5.6 · medium | 40/40 | 39/40 | 1.53 | — |
+| Claude Fable 5.2 · medium | 39/40 | 39/39 | 2.15 | — |
 
 Efficiency divides total reasoning tokens by total reference actions on exactly the measured, correct attempts with reasoning usage. Lower values mean fewer tokens per reference action on that model’s solved subset. Cost includes attempts with reported estimates.
 
 Recorded routes by observation are chatgpt / default (216), unknown authentication / unknown tier (397), api / flex (689), api / default (323), unknown authentication / standard (143).
 
-Estimated total cost with coverage was $61.618041 (968/1768).
+Estimated total cost from available estimates was $61.618041.
 
-Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory.
+Each panel describes one evaluation. Green marks a passing prompt, red a failure and gray an unresolved outcome. Empty panels have no eligible measurements. Spearman correlations are exploratory. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate. Estimated costs include only attempts with recorded estimates; missing costs are not zero. Coverage counts and invalid-format history remain in the detailed CSV evidence.
 
 ### Execution evidence
 
@@ -115,7 +115,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 0/5 · — | 0/5 · — | 0/5 · — | 0/5 · — |
 | 512–799 | 0/5 · — | 0/5 · — | 0/5 · — | 0/5 · — |
 | Overall | 11/40 · 2.69 | 11/40 · 4.13 | 15/40 · 2.83 | 25/40 · 1.24 |
-| Estimated cost | $0.0376 (42/54) | $0.1087 (41/62) | $1.3666 (40/49) | $0.3754 (45/73) |
+| Estimated cost | $0.0376 | $0.1087 | $1.3666 | $0.3754 |
 
 
 | Calculations | gpt-5.6-sol · medium | gpt-5.6-sol · high | gpt-5.6-sol · xhigh | gpt-6.1-sol · medium |
@@ -129,7 +129,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 1/5 · 3.12 | 4/5 · 3.94 | 4/5 · 6.50 | 2/5 · 1.97 |
 | 512–799 | 0/5 · — | 2/5 · 4.26 | 3/5 · 6.22 | 2/5 · 1.28 |
 | Overall | 26/40 · 3.11 | 31/40 · 3.99 | 33/40 · 5.81 | 32/40 · 1.37 |
-| Estimated cost | $3.3458 (40/43) | $3.1871 (40/40) | $4.4078 (40/40) | $1.1048 (40/43) |
+| Estimated cost | $3.3458 | $3.1871 | $4.4078 | $1.1048 |
 
 
 | Calculations | gpt-6.1-sol · high | gpt-6.1-sol · xhigh | gpt-6.2-sol · medium | gpt-6.2-sol · high |
@@ -143,7 +143,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 4/5 · 3.04 | 5/5 · 3.21 | 0/5 · — | 0/5 · — |
 | 512–799 | 2/5 · 3.21 | 4/5 · 3.62 | 0/5 · — | 0/5 · — |
 | Overall | 33/40 · 3.06 | 37/40 · 3.67 | 17/40 · 0.72 | 22/40 · 1.24 |
-| Estimated cost | $1.2928 (40/40) | $1.4834 (40/40) | $0.7572 (37/46) | — (0/40) |
+| Estimated cost | $1.2928 | $1.4834 | $0.7572 | — |
 
 
 | Calculations | gpt-6.2-sol · xhigh | gpt-5.2 · medium | gpt-5.2 · high | gpt-5.4 · medium |
@@ -157,7 +157,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 0/5 · — | 4/5 · 5.44 | 5/5 · 6.98 | 5/5 · 6.23 |
 | 512–799 | 1/5 · 5.95 | 1/5 · 8.85 | 2/5 · 8.94 | 1/5 · 7.69 |
 | Overall | 27/40 · 3.54 | 35/40 · 5.95 | 36/40 · 7.05 | 31/40 · 6.23 |
-| Estimated cost | $2.3444 (37/46) | $2.7228 (42/42) | $3.9476 (40/40) | $3.5663 (40/40) |
+| Estimated cost | $2.3444 | $2.7228 | $3.9476 | $3.5663 |
 
 
 | Calculations | gpt-5.4 · high | gpt-5.4-mini | gpt-5.5 · medium | gpt-5.5 · high |
@@ -171,7 +171,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 3/5 · 8.81 | 0/5 · — | 1/5 · 3.07 | 1/5 · 4.33 |
 | 512–799 | 0/5 · — | 0/5 · — | 2/5 · 2.77 | 0/5 · — |
 | Overall | 29/40 · 8.87 | 17/40 · 6.41 | 26/40 · 3.69 | 22/40 · 6.14 |
-| Estimated cost | $4.8971 (40/40) | $0.9035 (40/40) | $4.4311 (40/40) | $6.4010 (40/40) |
+| Estimated cost | $4.8971 | $0.9035 | $4.4311 | $6.4010 |
 
 
 | Calculations | gpt-6-sol · medium | gpt-6-sol · high | gpt-6-astra · medium | gpt-6-astra · high |
@@ -185,7 +185,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 0/5 · — | 2/5 · 2.58 | 5/5 · 1.36 | 4/5 · 3.17 |
 | 512–799 | 0/5 · — | 0/5 · — | 4/5 · 1.37 | 5/5 · 2.65 |
 | Overall | 24/40 · 2.09 | 25/40 · 2.98 | 35/40 · 1.30 | 36/40 · 2.79 |
-| Estimated cost | $0.9879 (42/42) | $1.5621 (42/42) | $3.1947 (40/40) | $5.9441 (40/40) |
+| Estimated cost | $0.9879 | $1.5621 | $3.1947 | $5.9441 |
 
 
 | Calculations | gpt-6.2-astra · medium | gpt-6.2-astra · high | gpt-6.2-astra · xhigh | gpt-6.3-astra · medium |
@@ -199,7 +199,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 3/5 · 0.57 | 4/5 · 1.19 | 5/5 · 2.02 | 0/5 · — |
 | 512–799 | 0/5 · — | 2/5 · 1.20 | 2/5 · 1.76 | 0/5 · — |
 | Overall | 31/40 · 0.62 | 34/40 · 1.26 | 37/40 · 2.01 | 23/40 · 0.45 |
-| Estimated cost | $3.2482 (40/40) | — (0/40) | — (0/40) | — (0/80) |
+| Estimated cost | $3.2482 | — | — | — |
 
 
 | Calculations | gpt-6.3-astra · high | gpt-6.3-astra · xhigh | glm-5.2 | glm-5.3 |
@@ -213,7 +213,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 1/5 · 1.37 | 2/5 · 2.62 | 0/4 · — | 0/5 · — |
 | 512–799 | 0/5 · — | 2/5 · 2.43 | 0/1 · — | 0/2 · — |
 | Overall | 24/40 · 0.99 | 29/40 · 2.12 | 29/35 · 16.35 | 23/37 · 15.65 |
-| Estimated cost | — (0/40) | — (0/40) | — (0/59) | — (0/92) |
+| Estimated cost | — | — | — | — |
 
 
 | Calculations | glm-5.4 · high | glm-5.4 · max | claude-sonnet-5-6 | claude-opus-5-6 |
@@ -227,7 +227,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 2/5 · 8.10 | 0/5 · — | 5/5 · 2.27 | 5/5 · 1.39 |
 | 512–799 | 0/5 · — | 1/5 · 10.39 | 5/5 · 2.57 | 5/5 · 1.62 |
 | Overall | 27/40 · 10.48 | 25/40 · 9.05 | 40/40 · 2.47 | 39/40 · 1.53 |
-| Estimated cost | — (0/42) | — (0/82) | — (0/48) | — (0/56) |
+| Estimated cost | — | — | — | — |
 
 
 | Calculations | claude-fable-5-2 |
@@ -241,7 +241,7 @@ Each cell shows correct / scored attempts and reasoning tokens per normative act
 | 320–511 | 5/5 · 2.13 |
 | 512–799 | 5/5 · 2.17 |
 | Overall | 39/39 · 2.15 |
-| Estimated cost | — (0/47) |
+| Estimated cost | — |
 
 
 ## Normative actions (experimental grouping)
@@ -258,7 +258,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 0/6 · — | 0/6 · — | 0/6 · — | 3/6 · 1.21 |
 | 4,096–8,191 | 0/7 · — | 0/7 · — | 0/7 · — | 0/7 · — |
 | Overall | 11/40 · 2.69 | 11/40 · 4.13 | 15/40 · 2.83 | 25/40 · 1.24 |
-| Estimated cost | $0.0376 (42/54) | $0.1087 (41/62) | $1.3666 (40/49) | $0.3754 (45/73) |
+| Estimated cost | $0.0376 | $0.1087 | $1.3666 | $0.3754 |
 
 
 | Normative actions | gpt-5.6-sol · medium | gpt-5.6-sol · high | gpt-5.6-sol · xhigh | gpt-6.1-sol · medium |
@@ -271,7 +271,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 3/6 · 3.22 | 4/6 · 3.74 | 5/6 · 6.60 | 3/6 · 1.81 |
 | 4,096–8,191 | 0/7 · — | 4/7 · 4.35 | 4/7 · 6.02 | 3/7 · 1.23 |
 | Overall | 26/40 · 3.11 | 31/40 · 3.99 | 33/40 · 5.81 | 32/40 · 1.37 |
-| Estimated cost | $3.3458 (40/43) | $3.1871 (40/40) | $4.4078 (40/40) | $1.1048 (40/43) |
+| Estimated cost | $3.3458 | $3.1871 | $4.4078 | $1.1048 |
 
 
 | Normative actions | gpt-6.1-sol · high | gpt-6.1-sol · xhigh | gpt-6.2-sol · medium | gpt-6.2-sol · high |
@@ -284,7 +284,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 4/6 · 3.40 | 4/6 · 3.50 | 0/6 · — | 1/6 · 1.31 |
 | 4,096–8,191 | 4/7 · 3.00 | 6/7 · 3.41 | 0/7 · — | 0/7 · — |
 | Overall | 33/40 · 3.06 | 37/40 · 3.67 | 17/40 · 0.72 | 22/40 · 1.24 |
-| Estimated cost | $1.2928 (40/40) | $1.4834 (40/40) | $0.7572 (37/46) | — (0/40) |
+| Estimated cost | $1.2928 | $1.4834 | $0.7572 | — |
 
 
 | Normative actions | gpt-6.2-sol · xhigh | gpt-5.2 · medium | gpt-5.2 · high | gpt-5.4 · medium |
@@ -297,7 +297,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 1/6 · 3.03 | 6/6 · 5.56 | 6/6 · 6.85 | 4/6 · 5.61 |
 | 4,096–8,191 | 1/7 · 5.95 | 2/7 · 7.11 | 4/7 · 8.23 | 3/7 · 7.39 |
 | Overall | 27/40 · 3.54 | 35/40 · 5.95 | 36/40 · 7.05 | 31/40 · 6.23 |
-| Estimated cost | $2.3444 (37/46) | $2.7228 (42/42) | $3.9476 (40/40) | $3.5663 (40/40) |
+| Estimated cost | $2.3444 | $2.7228 | $3.9476 | $3.5663 |
 
 
 | Normative actions | gpt-5.4 · high | gpt-5.4-mini | gpt-5.5 · medium | gpt-5.5 · high |
@@ -310,7 +310,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 2/6 · 8.38 | 0/6 · — | 2/6 · 3.53 | 2/6 · 5.77 |
 | 4,096–8,191 | 2/7 · 9.14 | 0/7 · — | 3/7 · 2.87 | 1/7 · 4.33 |
 | Overall | 29/40 · 8.87 | 17/40 · 6.41 | 26/40 · 3.69 | 22/40 · 6.14 |
-| Estimated cost | $4.8971 (40/40) | $0.9035 (40/40) | $4.4311 (40/40) | $6.4010 (40/40) |
+| Estimated cost | $4.8971 | $0.9035 | $4.4311 | $6.4010 |
 
 
 | Normative actions | gpt-6-sol · medium | gpt-6-sol · high | gpt-6-astra · medium | gpt-6-astra · high |
@@ -323,7 +323,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 2/6 · 2.44 | 2/6 · 3.10 | 5/6 · 1.15 | 4/6 · 3.04 |
 | 4,096–8,191 | 0/7 · — | 2/7 · 2.58 | 6/7 · 1.40 | 7/7 · 2.71 |
 | Overall | 24/40 · 2.09 | 25/40 · 2.98 | 35/40 · 1.30 | 36/40 · 2.79 |
-| Estimated cost | $0.9879 (42/42) | $1.5621 (42/42) | $3.1947 (40/40) | $5.9441 (40/40) |
+| Estimated cost | $0.9879 | $1.5621 | $3.1947 | $5.9441 |
 
 
 | Normative actions | gpt-6.2-astra · medium | gpt-6.2-astra · high | gpt-6.2-astra · xhigh | gpt-6.3-astra · medium |
@@ -336,7 +336,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 5/6 · 0.57 | 5/6 · 1.18 | 6/6 · 2.24 | 1/6 · 0.37 |
 | 4,096–8,191 | 0/7 · — | 4/7 · 1.21 | 4/7 · 1.76 | 0/7 · — |
 | Overall | 31/40 · 0.62 | 34/40 · 1.26 | 37/40 · 2.01 | 23/40 · 0.45 |
-| Estimated cost | $3.2482 (40/40) | — (0/40) | — (0/40) | — (0/80) |
+| Estimated cost | $3.2482 | — | — | — |
 
 
 | Normative actions | gpt-6.3-astra · high | gpt-6.3-astra · xhigh | glm-5.2 | glm-5.3 |
@@ -349,7 +349,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 3/6 · 1.14 | 3/6 · 2.47 | 3/5 · 15.99 | 0/6 · — |
 | 4,096–8,191 | 0/7 · — | 3/7 · 2.44 | 0/3 · — | 0/4 · — |
 | Overall | 24/40 · 0.99 | 29/40 · 2.12 | 29/35 · 16.35 | 23/37 · 15.65 |
-| Estimated cost | — (0/40) | — (0/40) | — (0/59) | — (0/92) |
+| Estimated cost | — | — | — | — |
 
 
 | Normative actions | glm-5.4 · high | glm-5.4 · max | claude-sonnet-5-6 | claude-opus-5-6 |
@@ -362,7 +362,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 4/6 · 12.99 | 1/6 · 9.46 | 6/6 · 2.32 | 6/6 · 1.34 |
 | 4,096–8,191 | 1/7 · 9.29 | 1/7 · 10.39 | 7/7 · 2.45 | 7/7 · 1.55 |
 | Overall | 27/40 · 10.48 | 25/40 · 9.05 | 40/40 · 2.47 | 39/40 · 1.53 |
-| Estimated cost | — (0/42) | — (0/82) | — (0/48) | — (0/56) |
+| Estimated cost | — | — | — | — |
 
 
 | Normative actions | claude-fable-5-2 |
@@ -375,7 +375,7 @@ The same 40 prompts are regrouped by the action count of the shuffled reference 
 | 2,048–4,095 | 6/6 · 2.12 |
 | 4,096–8,191 | 7/7 · 2.13 |
 | Overall | 39/39 · 2.15 |
-| Estimated cost | — (0/47) |
+| Estimated cost | — |
 
 
 ## Where passes and failures overlap

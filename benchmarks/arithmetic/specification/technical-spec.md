@@ -295,3 +295,9 @@ cohort view as specified above. Reasoning and cost statistics always use actual 
 ## Evidence identity across renderings
 
 The reusable grid code separates program identity from layout-dependent data. Backfill joins the archived sample to the exact prompt and answer, verifies the request journal when available, and records the analyzer revision and coverage. A renderer or layout change requires a fresh prompt identity check. A new measurement cannot inherit the earlier presentation’s score solely because both reference the same puzzle. [Cutoff evidence](../shuffled-cutoff/experiment.md#inputs-and-coverage) · [Implementation references](../../../docs/development/benchmark-handlers.md)
+
+Comparison report profiles can set `cost_coverage` to false and omit
+`invalid_format` from their field mapping. This affects rendered table cells
+only: costs remain sums of available estimates, and the CSV evidence retains
+attempt counts, cost-estimate coverage and invalid-format counts. The
+scored/planned and correct/scored fields keep their existing definitions.
