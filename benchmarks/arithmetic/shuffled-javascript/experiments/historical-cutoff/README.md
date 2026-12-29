@@ -2,7 +2,7 @@
 
 How far can a model follow a shuffled arithmetic program as the amount of work grows? Each puzzle asks for the comma-separated integers printed by JavaScript. The balanced panel gives every evaluation the same 40 programs, five in each of eight difficulty bands. An **evaluation** pairs a model with a requested reasoning effort. A **plan** chooses the evaluations and prompts to run together.
 
-[Read the comparison](comparisons/combined/report/report.md) · [GPT findings from December 25, 2026](findings.md) · [Choose a plan](#choose-a-plan) · [Run selected evaluations](#run-selected-evaluations) · [Add a model or effort](#add-a-model-or-effort) · [Find reports](#find-the-results-and-reports) · [Historical studies](#how-the-panels-relate)
+[Read the comparison](comparisons/combined/report/report.md) · [Ten-band extension](#run-the-ten-band-extension) · [GPT findings from December 25, 2026](findings.md) · [Choose a plan](#choose-a-plan) · [Run selected evaluations](#run-selected-evaluations) · [Add a model or effort](#add-a-model-or-effort) · [Find reports](#find-the-results-and-reports) · [Historical studies](#how-the-panels-relate)
 
 ## Run the final selection across all models
 
@@ -55,6 +55,64 @@ benchmark-workflow report --plan "$plan" --with-summary
 ```
 
 To preview either command offline, use `inspect --format text` in place of `execute --remaining`, keeping the same `--plan`, `--evaluation` and `--param` arguments. The `Auth` column shows `oauth` for login and `api` for the API key.
+
+## Run the ten-band extension
+
+The [50-prompt plan](plans/combined-50.json) selects all 37 reviewed GPT, GLM and Claude evaluations and reuses their scores from the [40-prompt baseline](plans/combined.json). Each entry in the expanded plan specifies its own model and effort. [Per-model and cross-model preview](comparisons/combined-50/report/report.md).
+
+From the repository root in the activated environment, inspect the schedule and rebuild the reports offline. The frozen inputs and saved decisions are included. `prepare_only` also refreshes the decisions after a plan edit.
+
+```bash
+study=benchmarks/arithmetic/shuffled-javascript/experiments/historical-cutoff
+plan="$study/plans/combined-50.json"
+benchmark-workflow inspect --plan "$plan" --format text
+benchmark-workflow execute --plan "$plan" --param prepare_only=true
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+The comparison is in `comparisons/combined-50/report/report.md`. Each individual report is in `evaluations/<id>/results/reports/combined-50/report.md`. Pass `--output scratch/ten-band` to `report` for a separate output directory. With Node.js available, `benchmark-workflow prepare --plan "$plan"` regenerates the 50 prompts, checks their answers and rebuilds the same frozen files.
+
+**Saved coverage.** At one repeat, the 37 evaluations have 1,471 valid measured points, 90 assumed failures, 55 held points and 234 eligible gaps. The gaps include nine baseline invalid-format slots and 225 new points. Measured evidence takes precedence over skip assignments. Use `inspect` for current counts after collecting more evidence. Starting from a fresh store needs additional measurements.
+
+```bash
+benchmark-workflow execute --plan "$plan" --remaining
+benchmark-workflow report --plan "$plan" --with-summary
+```
+
+### Band assignments and review
+
+The [frozen groups](generation/balanced-50/groups.json) list five puzzle IDs per band. We selected the original 40 puzzles in their original order and added ten shuffled JavaScript puzzles with the same prompt format, generator and exact-answer grader. Effective calculations informed selection. The ranges below document this study's choices. The [recipe](balanced-50/generation.json) declares membership explicitly, independently of metrics and chart axes.
+
+| Groups | Effective calculations used for selection, inclusive |
+| --- | --- |
+| `band1`–`band4` | 8–23, 24–47, 48–79, 80–127 |
+| `band5`–`band8` | 128–199, 200–319, 320–511, 512–799 |
+| `band9` | 800–1,279. The five selected workloads are 835, 903, 1,030, 1,202 and 1,219. |
+| `band10` | 1,280–2,047. The five selected workloads are 1,299, 1,447, 1,659, 1,780 and 1,924. |
+
+Review each model and effort independently. Two consecutive bands with five **measured** failures each justify assigning assumed failures to unmeasured prompts in later bands. Count distinct prompts with completed grades. Repeats, errors, timeouts and previous assumptions cannot supply the five failures. The plan records the reviewed assignments and the executor follows them on each replay.
+
+Nine evaluations already qualify. Seven others ended band8 at 0/5 and have `run.options.skip.unclassified` set to `["band10"]` while band9 is measured. In the comparison's **Assigned bands** tables, review those evaluations after the first pass. For a complete band9 at 0/5, change `unclassified` to `assume_fail`. For a complete band9 with any pass, remove the entry's `run` selection to release band10. Leave an incomplete band on hold. Then repeat `inspect`, `execute --remaining`, and `report --with-summary`. Each release adds up to five requests. An absent skip declaration leaves all selected puzzles eligible, including for a newly added evaluation. To revise frozen memberships, copy the generation recipe to a new revision with a new stage ID, point the expanded experiment at its generated files and run `prepare`. Keep the original puzzle IDs and keys to reuse their scores. GLM 5.2 max and GLM 5.3 max have both band9 and band10 held until their baseline grades support two consecutive complete 0/5 bands. Invalid-format replies do not supply a failure. Review the measured baseline: if it supports the documented cutoff, change the two held bands to `assume_fail`; otherwise remove that entry’s `run` selection to measure them.
+
+Claude Sonnet 5.6, Opus 5.6 and Fable 5.2 are scheduled for both new bands. Consult the [baseline measured results](comparisons/combined/report/workload-bands.csv) for the current scores and valid coverage; invalid-format replies are excluded from measured failures.
+
+The held model and effort pairs in the initial plan are GPT-5.6 Sol medium, GPT-5.4 high, GPT-5.5 high, GPT-6 Sol high, GPT-6.2 Astra medium, GPT-6.3 Astra high and GLM 5.4 high for band10, plus GLM 5.2 max and GLM 5.3 max for both band9 and band10. The reports distinguish held points within the undecided population. Assumptions add no attempts, cost or tokens. The [baseline comparison](comparisons/combined/report/report.md) provides the common measured 40-prompt view.
+
+### Reproduce the measured coverage in a fresh store
+
+To collect the original 40 measured answers per evaluation before applying the published skips, use the same results root and evaluation IDs for both plans. This selects only the baseline entries included in the expanded plan. The commands submit hosted requests and the answers may vary on replay.
+
+```bash
+root='scratch/reproduce-ten-band/{evaluation}/results'
+python -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["evaluations"]))' "$plan" |
+  while IFS= read -r id; do
+    benchmark-workflow execute --plan "$study/plans/combined.json" --evaluation "$id" --results-dir "$root" --remaining || exit 1
+  done
+benchmark-workflow execute --plan "$plan" --results-dir "$root" --remaining
+benchmark-workflow report --plan "$plan" --results-dir "$root" --with-summary --output scratch/reproduce-ten-band/reports
+```
+
+Running just the expanded plan in an empty store also skips the 30 original points past the reviewed cutoffs. The combined denominator remains 50 per evaluation and the reports disclose the resulting measured coverage.
 
 ## Output validity
 

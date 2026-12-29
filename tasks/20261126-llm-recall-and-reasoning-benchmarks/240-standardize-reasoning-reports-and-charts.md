@@ -1848,3 +1848,31 @@ absent. The detailed CSV still retains the cumulative invalid count and the
 cost coverage. All 209 tests passed, including display and default-instruction
 regressions. Ruff and whitespace checks passed, and the refreshed main report
 source checksums matched.
+
+
+### Commit grouping and publication snapshot
+
+The reviewed work was divided into six commits: interrupted-run recovery;
+outcome and coverage accounting; configured messages with the 96-request pilot;
+latest baseline retry measurements; comparison presentation; and the fifty-prompt
+extension. Each candidate was checked in a detached worktree containing only
+its staged changes. The final candidate passed all 210 tests.
+
+The baseline snapshot contains 1,471 valid grades and nine open slots. The
+expanded snapshot partitions 1,850 points into 1,471 measured, 90 assumed
+failures, 55 held and 234 eligible gaps. GLM 5.2 max and GLM 5.3 max now hold
+both bands 9 and 10 until valid baseline evidence supports the study's declared
+cutoff. All nine remaining assumed-failure assignments were checked against
+two consecutive fully graded 0/5 bands. This validation does not add a rule to
+the executor; it verifies this study's explicit published decisions.
+
+The final classification set has 18 active receipts. Empty pilot receipts and
+superseded intermediate band receipts are excluded from publication. The 96
+pilot observations and all earlier scored evidence retain their identities.
+Report CSV exports now use LF line terminators, with a regression test through
+Git's text normalization, so source checksums survive checkout. The frozen
+puzzle analyzer implementation is unchanged.
+
+The baseline, pilot and expanded reports were regenerated against the relevant
+committed code and results. All 1,318 report-source checksum entries matched.
+No hosted model requests were made while preparing these commits.

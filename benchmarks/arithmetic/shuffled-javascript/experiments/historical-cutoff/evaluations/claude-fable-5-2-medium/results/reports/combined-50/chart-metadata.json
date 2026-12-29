@@ -1,0 +1,27 @@
+[
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured only",
+    "unit": "one frozen prompt per panel",
+    "source": "open-formulas.csv",
+    "panels": [
+      "All prompts"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective calculations and mean open formulas",
+    "panel_dimension": null,
+    "interpretation": "Each marker represents one puzzle. Orange marks an assumed failure and gray an undecided point. Correlations use observed grades or recorded reasoning usage.",
+    "condition_revisions": [
+      "13a602e4c4e0ec669deecde88935b27b356e18f5d0e4dcaec94023e8d7708a5d",
+      "c0447dec4f94aa31ee99e8eaf0e3637b38ed0c94d5fd3fc802b4f0baaf211997",
+      "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
+    ]
+  }
+]

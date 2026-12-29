@@ -1,0 +1,74 @@
+{
+  "provenance": {
+    "evaluation": "gpt-6-sol-medium",
+    "plan_sha256": "bb6759fc767956ae7e155d0d32557075965453811e1bd9d9399e46f6eac2f3ba",
+    "samples_sha256": "ed27c64f77c268018f1e98a0b75c91e81bab6b211b026e0593142a9de98886f1",
+    "measurement_revision": "4c20d83fba4a702036f9e5f7d0c80ba439b3a5ddf64b1254e2450e35cdd16912",
+    "run_stage": {
+      "use": "../stages/bands.py:evaluate",
+      "options": {
+        "dimension": "bands",
+        "skip": {
+          "assume_fail": [
+            "band9",
+            "band10"
+          ]
+        }
+      }
+    },
+    "selection_sha256": "a0867368484889264348cd5fab0516febb981308848eb4f6bad07a7bacc3b14e",
+    "implementation_sha256": "960d313b2087a0c6c959581bf64150706232d36d4bf2ab7547f31bdd91f233f7"
+  },
+  "points": [
+    {
+      "sample_id": "expanded-s6-k2-n79-249130--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s8-k1-n186-249121--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s7-k1-n214-249152--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s6-k2-n127-249123--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s8-k2-n86-249134--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s7-k2-n114-249135--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s8-k1-n262-249156--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s6-k2-n237-249147--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s7-k1-n326-249128--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    },
+    {
+      "sample_id": "expanded-s8-k2-n150-249129--shuffled-compact-js",
+      "basis": "assumed",
+      "outcome": "fail"
+    }
+  ]
+}

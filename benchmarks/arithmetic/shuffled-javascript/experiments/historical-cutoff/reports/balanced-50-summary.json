@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "stages": {
+    "report": {
+      "use": "gridbench.comparison_report:render",
+      "options": {
+        "note": "Combined points count passes over all selected prompts, including held and open prompts in the denominator. The total is provisional while prompts remain undecided. Measured accuracy uses graded answers. A held prompt awaits a band decision. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate. Estimated costs include only attempts with recorded estimates; missing costs are not zero. Coverage counts and invalid-format history remain in the detailed CSV evidence.",
+        "fields": {
+          "model": "Evaluation",
+          "raw": "Measured correct/scored",
+          "combined_points": "Combined passes/cohort",
+          "inferred_fail": "Assumed fail",
+          "held": "Held",
+          "unknown": "Unknown (includes held)",
+          "unresolved": "Unresolved",
+          "reasoning": "Reasoning correct/all",
+          "cost": "Estimated cost"
+        },
+        "tables": [
+          {
+            "title": "Model totals"
+          },
+          {
+            "title": "Assigned bands",
+            "sections": "bands",
+            "fields": [
+              "model",
+              "raw",
+              "combined_points",
+              "inferred_fail",
+              "held",
+              "unknown",
+              "unresolved"
+            ]
+          }
+        ],
+        "charts": [
+          {
+            "view": "open-formulas",
+            "title": "Effective calculations and mean open formulas",
+            "x_scale": "log",
+            "note": "Each marker represents one puzzle. Orange marks an assumed failure and gray an undecided point. Correlations use observed grades or recorded reasoning usage."
+          }
+        ],
+        "cost_coverage": false
+      }
+    }
+  }
+}

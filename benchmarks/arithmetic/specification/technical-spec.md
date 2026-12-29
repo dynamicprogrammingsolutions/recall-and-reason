@@ -110,6 +110,9 @@ The original cutoff and extended comparisons pin the exact evaluation file bytes
 
 The grid implementation shares its interpretation across inspection, scheduling, merge and reporting. Route-specific historical IDs and full condition revisions remain valid provenance. Each model and effort pair has one evaluation directory in the study. A one-time conversion preserves original observation IDs, source IDs, run selections, route records and historical grades. Subsequent reads need only the selected evaluation store. Pinned views still resolve their recorded IDs and checksums. Reporters use the selected attempts to calculate route coverage and count usage once per request. [AGB-008](requirements.md#agb-008) · [AGB-009](requirements.md#agb-009)
 
+### Explicit group decisions
+
+The ten-band plan selects a frozen cohort with `sample_group`. The experiment's [group selection handler](../shuffled-javascript/experiments/historical-cutoff/stages/bands.py) resolves `run.options.dimension` and the group IDs in `skip` against the experiment's frozen group file. For each selected member it emits an existing evaluator point record. Overlapping assignments with different outcomes are rejected. The classifier runs in both preparation and execution. Frozen group content and selected IDs are part of the selection fingerprint used for its decision snapshot. Prompt and measurement identities remain independent of that fingerprint. Inspection partitions targeted repeat slots by compatible graded evidence, then classifies the remaining slots as assumed, held or eligible. The [expanded reports](../shuffled-javascript/experiments/historical-cutoff/reports/balanced-50-summary.json) use explicit membership for tables and continuous metrics for chart axes.
 
 ## Reference trace and calculation counts
 
@@ -295,6 +298,7 @@ cohort view as specified above. Reasoning and cost statistics always use actual 
 ## Evidence identity across renderings
 
 The reusable grid code separates program identity from layout-dependent data. Backfill joins the archived sample to the exact prompt and answer, verifies the request journal when available, and records the analyzer revision and coverage. A renderer or layout change requires a fresh prompt identity check. A new measurement cannot inherit the earlier presentation’s score solely because both reference the same puzzle. [Cutoff evidence](../shuffled-cutoff/experiment.md#inputs-and-coverage) · [Implementation references](../../../docs/development/benchmark-handlers.md)
+
 
 Comparison report profiles can set `cost_coverage` to false and omit
 `invalid_format` from their field mapping. This affects rendered table cells

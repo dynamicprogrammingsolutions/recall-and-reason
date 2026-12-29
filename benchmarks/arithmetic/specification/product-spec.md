@@ -368,6 +368,11 @@ or their breakdown with explicit labels; full data retains them all.
 
 The shuffled cutoff control preserves the original scores, replay coverage and the original listed-work bands alongside effective-work bands. The selected historical publications include Luna, Terra, Sol and the final seven-model cohort. Corrected xhigh runs and post-direction follow-ups remain with their experiment, identified by original presentation, run condition and coverage. Superseded or invalidated observations remain available as marked historical evidence. See [cutoff control](requirements.md#agb-004), [historical coverage](requirements.md#agb-006), and the [original cutoff study](../shuffled-cutoff/experiment.md).
 
+### Ten-band shuffled JavaScript panel
+
+The [ten-band revision](../shuffled-javascript/experiments/historical-cutoff/balanced-50.json) selects 50 distinct prompts, five per named group. The first 40 preserve the baseline order and measurement identities. Group assignment, effective-work measurement and chart axes are independent. Each plan entry may classify specified groups as assumed failures or hold them unclassified. Membership changes refresh the affected decisions and retain compatible scores.
+
+For this study, review uses two consecutive five-prompt bands with complete measured failures for the same model and effort. The plan records the chosen group IDs. A replay uses those assignments. Inspection distinguishes measured, assumed, held and eligible missing repeats. Per-model and summary reports expose measured accuracy, combined passes over the selected cohort, and held or undecided coverage. Observed outcomes take precedence and only attempts contribute usage and cost. The 40-prompt comparison remains independently reproducible. [Grouping requirement](requirements.md#agb-005)
 
 ### Historical cutoff selection and reports
 

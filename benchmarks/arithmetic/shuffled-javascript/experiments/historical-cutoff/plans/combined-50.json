@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "kind": "evaluation-plan",
+  "id": "combined-50",
+  "experiment": "../balanced-50.json",
+  "sample_group": {
+    "dimension": "cohort",
+    "group": "balanced-50"
+  },
+  "evaluations": {
+    "gpt-6-luna-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Luna · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-luna"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band6",
+              "band7",
+              "band8",
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-luna-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Luna · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-luna"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band7",
+              "band8",
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-terra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Terra · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-terra"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.1-terra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Terra · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-terra"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.6-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "gpt-5.6-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.6 Sol · xhigh",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.6-sol",
+          "reasoning_effort": "xhigh"
+        }
+      }
+    },
+    "gpt-6.1-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol"
+        }
+      }
+    },
+    "gpt-6.1-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "gpt-6.1-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.1 Sol · xhigh",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "xhigh"
+        }
+      }
+    },
+    "gpt-6.2-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · medium",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · high",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "high"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Sol · xhigh",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        }
+      }
+    },
+    "gpt-5.2-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.2 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.2"
+        }
+      }
+    },
+    "gpt-5.2-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.2 · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.2",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "gpt-5.4-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4"
+        }
+      }
+    },
+    "gpt-5.4-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4",
+          "reasoning_effort": "high"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.4-mini-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.4 mini · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.4-mini"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band8",
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.5-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.5 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.5"
+        }
+      }
+    },
+    "gpt-5.5-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-5.5 · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-5.5",
+          "reasoning_effort": "high"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6-sol-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Sol · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-sol"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6-sol-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Sol · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-sol",
+          "reasoning_effort": "high"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Astra · medium",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-astra"
+        }
+      }
+    },
+    "gpt-6-astra-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6 Astra · high",
+      "runtime": {
+        "overrides": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "gpt-6.2-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Astra · medium",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.2-astra-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Astra · high",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "gpt-6.2-astra-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.2 Astra · xhigh",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.2-astra",
+          "reasoning_effort": "xhigh"
+        }
+      }
+    },
+    "gpt-6.3-astra-medium": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · medium",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "assume_fail": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.3-astra-high": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · high",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "high"
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.3-astra-xhigh": {
+      "evaluation": "../evaluations/gpt.json",
+      "title": "GPT-6.3 Astra · xhigh",
+      "runtime": {
+        "agent": "api-standard-reason",
+        "overrides": {
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "xhigh"
+        }
+      }
+    },
+    "glm-5.2-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.2 · max",
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.2",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.3-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.3 · max",
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.3",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band9",
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.4-high": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.4 · high",
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.4",
+          "request_options": {
+            "reasoning_effort": "high"
+          }
+        }
+      },
+      "run": {
+        "use": "../stages/bands.py:evaluate",
+        "options": {
+          "dimension": "bands",
+          "skip": {
+            "unclassified": [
+              "band10"
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.4-max": {
+      "evaluation": "../evaluations/glm.json",
+      "title": "GLM 5.4 · max",
+      "runtime": {
+        "overrides": {
+          "model": "glm-5.4",
+          "request_options": {
+            "reasoning_effort": "max"
+          }
+        }
+      }
+    },
+    "claude-sonnet-5-6-medium": {
+      "evaluation": "../evaluations/anthropic.json",
+      "title": "Claude Sonnet 5.6 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "claude-sonnet-5-6"
+        }
+      }
+    },
+    "claude-opus-5-6-medium": {
+      "evaluation": "../evaluations/anthropic.json",
+      "title": "Claude Opus 5.6 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "claude-opus-5-6"
+        }
+      }
+    },
+    "claude-fable-5-2-medium": {
+      "evaluation": "../evaluations/anthropic.json",
+      "title": "Claude Fable 5.2 · medium",
+      "runtime": {
+        "overrides": {
+          "model": "claude-fable-5-2"
+        }
+      }
+    }
+  },
+  "comparison": "../comparisons/combined-50/comparison.json"
+}

@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "evaluation": "gpt-6.3-astra-high",
+    "plan_sha256": "bb6759fc767956ae7e155d0d32557075965453811e1bd9d9399e46f6eac2f3ba",
+    "samples_sha256": "ed27c64f77c268018f1e98a0b75c91e81bab6b211b026e0593142a9de98886f1",
+    "measurement_revision": "080f35b6fa607413be5fb829f9d574f96dac1ebc8209cc6ed8f4e4cef1d81057",
+    "run_stage": {
+      "use": "../stages/bands.py:evaluate",
+      "options": {
+        "dimension": "bands",
+        "skip": {
+          "unclassified": [
+            "band10"
+          ]
+        }
+      }
+    },
+    "selection_sha256": "a0867368484889264348cd5fab0516febb981308848eb4f6bad07a7bacc3b14e",
+    "implementation_sha256": "960d313b2087a0c6c959581bf64150706232d36d4bf2ab7547f31bdd91f233f7"
+  },
+  "points": [
+    {
+      "sample_id": "expanded-s7-k2-n114-249135--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "expanded-s8-k1-n262-249156--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "expanded-s6-k2-n237-249147--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "expanded-s7-k1-n326-249128--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    },
+    {
+      "sample_id": "expanded-s8-k2-n150-249129--shuffled-compact-js",
+      "basis": "unclassified",
+      "outcome": null
+    }
+  ]
+}

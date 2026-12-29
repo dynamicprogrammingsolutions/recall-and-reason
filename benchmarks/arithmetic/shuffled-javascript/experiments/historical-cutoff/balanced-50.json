@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "experiment",
+  "id": "historical-cutoff",
+  "title": "Ten-band shuffled JavaScript panel",
+  "inputs": {
+    "samples": "generation/balanced-50/samples.lock.json",
+    "groups": "generation/balanced-50/groups.json"
+  },
+  "workflows": {
+    "generation": "balanced-50/generation.json"
+  },
+  "scoring": {
+    "grader": "gridbench.sweep:grade"
+  },
+  "paths": {
+    "run_dir": "runs/{plan}",
+    "results_dir": "evaluations/{evaluation}/results"
+  },
+  "analysis": {
+    "metrics": "generation/balanced-50/metrics.json",
+    "analysis_provenance": "generation/balanced-50/stage-analyze.json"
+  },
+  "reports": {
+    "per_model": "reports/balanced-50-model.json",
+    "summary": "reports/balanced-50-summary.json"
+  },
+  "inspection": {
+    "use": "gridbench.panel:inspect",
+    "options": {
+      "columns": [
+        "id",
+        "scored",
+        "assumed",
+        "held",
+        "remaining"
+      ]
+    }
+  }
+}

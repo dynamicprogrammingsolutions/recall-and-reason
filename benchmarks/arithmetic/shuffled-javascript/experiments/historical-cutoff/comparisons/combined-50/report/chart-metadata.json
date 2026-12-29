@@ -1,0 +1,205 @@
+[
+  {
+    "chart": "open-formulas",
+    "x": "work_sensitive",
+    "x_scale": "log",
+    "y": "all_open_formulas_mean",
+    "y_scale": "linear",
+    "y_denominator": null,
+    "product": "raw x × raw y",
+    "outcomes": "measured and manual assumptions",
+    "unit": "one frozen prompt per panel",
+    "source": "open-formulas.csv",
+    "panels": [
+      "gpt-6-luna-medium",
+      "gpt-5.6-luna-medium",
+      "gpt-5.6-terra-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-5.6-sol-medium",
+      "gpt-5.6-sol-high",
+      "gpt-5.6-sol-xhigh",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-sol-high",
+      "gpt-6.1-sol-xhigh",
+      "gpt-6.2-sol-medium",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-xhigh",
+      "gpt-5.2-medium",
+      "gpt-5.2-high",
+      "gpt-5.4-medium",
+      "gpt-5.4-high",
+      "gpt-5.4-mini-medium",
+      "gpt-5.5-medium",
+      "gpt-5.5-high",
+      "gpt-6-sol-medium",
+      "gpt-6-sol-high",
+      "gpt-6-astra-medium",
+      "gpt-6-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.3-astra-medium",
+      "gpt-6.3-astra-high",
+      "gpt-6.3-astra-xhigh",
+      "glm-5.2-max",
+      "glm-5.3-max",
+      "glm-5.4-high",
+      "glm-5.4-max",
+      "claude-sonnet-5-6-medium",
+      "claude-opus-5-6-medium",
+      "claude-fable-5-2-medium"
+    ],
+    "marker": "circle",
+    "missing_points": 0,
+    "title": "Effective calculations and mean open formulas",
+    "panel_dimension": null,
+    "interpretation": "Each marker represents one puzzle. Orange marks an assumed failure and gray an undecided point. Correlations use observed grades or recorded reasoning usage.",
+    "condition_revisions": {
+      "gpt-6-luna-medium": [
+        "05d3dca8a2c7b4f00e59e317babe91c8de30d0e6c57e33b545f00d6f8c0b2fc5",
+        "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
+        "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
+        "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
+      ],
+      "gpt-5.6-luna-medium": [
+        "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
+        "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "b83dfcc66b4990a36d182e01cb3fc0376749b3ec7426f8e6aab5e7a1ab910fc3",
+        "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
+      ],
+      "gpt-5.6-terra-medium": [
+        "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
+        "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
+        "f38cad7b0836c42cdb5b3c5aaf8f9566da7da1ef7e0c09a01eaf0770b87b2805"
+      ],
+      "gpt-6.1-terra-medium": [
+        "58941ffc22325469c792140bac90bdc6520ae95189c30b34bf832c373bf0cbe2",
+        "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
+        "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
+        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "b52e12ddada464d24ce3e2bb54ed2b8ff1c0ae586045a504111c07cbaa8dc696"
+      ],
+      "gpt-5.6-sol-medium": [
+        "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
+        "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
+        "f05cb4af37f396f187d79be0620f36ad49458d6b0d69f4b2d467525deb203705"
+      ],
+      "gpt-5.6-sol-high": [
+        "21d1de4a3dac5e88fff676f514f4ede19b321ccbc569767ae923a5d2b4bd56e9"
+      ],
+      "gpt-5.6-sol-xhigh": [
+        "afcd146e60760a83d6ab438262e88b88b49423d7eebbd0464a1101793fe733fb"
+      ],
+      "gpt-6.1-sol-medium": [
+        "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
+        "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
+        "f4d71a2824cd508097262a53e24e51015d7da549c0744a9031a5036041af2d3d"
+      ],
+      "gpt-6.1-sol-high": [
+        "608ca7019d81d205777b1a681a4a571442a0b04e03b120a5e41b7d0c9fba79cd"
+      ],
+      "gpt-6.1-sol-xhigh": [
+        "68daaf5f5865d0d54f51efab90da4eadf674bfbd293a82121793d0fd736f8612"
+      ],
+      "gpt-6.2-sol-medium": [
+        "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
+        "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
+        "74da14b404869c7a12a632a81745fe14de431607a74cda3ca25f0a33d3c09de9",
+        "c8494074fd3cc0829a31578dea5f5e8ff502c6a5160e374d9085a7f2ef1eb4ce"
+      ],
+      "gpt-6.2-sol-high": [
+        "e363b4185227cbd7428d50146c4592c7ce26a7e9088f20c6ed3baa76f665f9c4"
+      ],
+      "gpt-6.2-sol-xhigh": [
+        "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
+        "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
+        "535cb7c6e4bc0edf8651561e0f16e9e3e6c02255d2b47286108a60eee6a54ab8",
+        "5c887b1eecaf28ca558d169b8ae7150e30d67a901a7c5cbe6b324e735aa7c490"
+      ],
+      "gpt-5.2-medium": [
+        "68568b4e542ce3cbaeff54f4a5d84a77da205e4e2a617d1285fa309f62fe536a",
+        "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
+      ],
+      "gpt-5.2-high": [
+        "1d6dcd7ac0c941a7c41895b43346d5ad02245644a82e87930397125c9c37f2f7"
+      ],
+      "gpt-5.4-medium": [
+        "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
+      ],
+      "gpt-5.4-high": [
+        "edf768d8aec0d78390391c746f11e8059adda2fd6dbda78f8159a2212a535df0"
+      ],
+      "gpt-5.4-mini-medium": [
+        "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
+      ],
+      "gpt-5.5-medium": [
+        "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
+      ],
+      "gpt-5.5-high": [
+        "41ac10222a9591a501f13d8a8ea0999cbea86abe02ab9f7207074bc29d8aeb1e"
+      ],
+      "gpt-6-sol-medium": [
+        "73741db1c944db50a7944cde6cecb963a45c4122f36ef33c4345f717a90363e2",
+        "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
+      ],
+      "gpt-6-sol-high": [
+        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66",
+        "b67823bf004fad1b122c997aeb552c8e41093f6599b068e967e5e983a27dd89d"
+      ],
+      "gpt-6-astra-medium": [
+        "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
+      ],
+      "gpt-6-astra-high": [
+        "887579fa197a47efee40ec38d55bdfb28749334fa146dc476bb703ac788d6eb1"
+      ],
+      "gpt-6.2-astra-medium": [
+        "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
+      ],
+      "gpt-6.2-astra-high": [
+        "3cc865e31c5cd68cc03619fa9e2542c37ff8522a484fbb010134ecc9da260525"
+      ],
+      "gpt-6.2-astra-xhigh": [
+        "6cad87fd12f0596dfd4c95586d1ded7fe734ee55987c10c86b04426b6b447be3"
+      ],
+      "gpt-6.3-astra-medium": [
+        "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
+        "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
+      ],
+      "gpt-6.3-astra-high": [
+        "0bc000c7065ffd227b625536bc0e94318d768a9608e1e45a7c717955245081cd"
+      ],
+      "gpt-6.3-astra-xhigh": [
+        "77a6cbebf48e3892a50bb51ca10970908e3a7933c1c70418867efdb1e38003d6"
+      ],
+      "glm-5.2-max": [
+        "19f44716e6c8d0786bee778fccbddd12fee27e6693d80204711f8eb3b77e5158",
+        "1f71fa767d530054ad2c97d34e1d0f31786c995a3265d18fd7f3f3a41fdd28ee",
+        "4ef00f6c4ae52c2ddf386efe3aca05ee39de1393af79b2f246cd85a9c7781ea1"
+      ],
+      "glm-5.3-max": [
+        "5c9a9fc2eac25a6bba994e35e72841ca71bc1e834445d2eef6306002f6aa9cca",
+        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea",
+        "ecf35d64d9d7fd1d0509d064ef91d7ae08bb4bd33acc7c81ed943a9ffde5438e"
+      ],
+      "glm-5.4-high": [
+        "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
+      ],
+      "glm-5.4-max": [
+        "a365bf7c9b0dfd62c19d522c73eda325a8c3f95022141a1493732bd4b458cecf"
+      ],
+      "claude-sonnet-5-6-medium": [
+        "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371",
+        "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e"
+      ],
+      "claude-opus-5-6-medium": [
+        "0a9ccd507092814447df90c2d44388f35a4daee6a8528fdb87a05d30f1268c62",
+        "931ff66e5fe6535b5e67398d587523dbe209bcdfebf690ffa6a9fd11024e18f9"
+      ],
+      "claude-fable-5-2-medium": [
+        "13a602e4c4e0ec669deecde88935b27b356e18f5d0e4dcaec94023e8d7708a5d",
+        "c0447dec4f94aa31ee99e8eaf0e3637b38ed0c94d5fd3fc802b4f0baaf211997",
+        "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
+      ]
+    }
+  }
+]
