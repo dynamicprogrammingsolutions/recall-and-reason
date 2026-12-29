@@ -53,7 +53,14 @@ gpt-6.1-terra,s6-k2-n10--shuffled-compact-js,527.0,577.0,304079.0,Pass,1,1,1.0,5
 gpt-6.1-terra,s4-k2-n16--shuffled-compact-js,657.0,705.0,463185.0,Pass,1,1,1.0,705.0,1
 gpt-6.1-terra,s9-k1-n24--shuffled-compact-js,919.0,824.0,757256.0,Pass,1,1,1.0,824.0,1
 gpt-6.1-terra,s5-k1-n35--shuffled-compact-js,1297.0,1508.0,1955876.0,Pass,1,1,1.0,1508.0,1
+gpt-6.1-terra,s4-k1-n56--shuffled-compact-js,1617.0,2393.0,3869481.0,Pass,1,1,1.0,2393.0,1
+gpt-6.1-terra,s8-k1-n40--shuffled-compact-js,1844.0,2292.0,4226448.0,Pass,1,1,1.0,2292.0,1
+gpt-6.1-terra,s4-k1-n89--shuffled-compact-js,2625.0,2952.0,7749000.0,Pass,1,1,1.0,2952.0,1
+gpt-6.1-terra,s4-k2-n31--shuffled-compact-js,1328.0,1981.0,2630768.0,Pass,1,1,1.0,1981.0,1
+gpt-6.1-terra,s7-k2-n25--shuffled-compact-js,1683.0,2417.0,4067811.0,Pass,1,1,1.0,2417.0,1
+gpt-6.1-terra,s6-k2-n27--shuffled-compact-js,1576.0,2473.0,3897448.0,Pass,1,1,1.0,2473.0,1
 gpt-6.1-terra,s5-k1-n64--shuffled-compact-js,2473.0,2875.0,7109875.0,Pass,1,1,1.0,2875.0,1
+gpt-6.1-terra,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,2098.0,2907.0,6098886.0,Pass,1,1,1.0,2907.0,1
 gpt-5.6-sol · medium,s4-k1-n4--shuffled-compact-js,79.0,156.0,12324.0,Pass,1,1,1.0,156.0,1
 gpt-5.6-sol · medium,s3-k1-n5--shuffled-compact-js,95.0,265.0,25175.0,Pass,1,1,1.0,265.0,1
 gpt-5.6-sol · medium,s4-k1-n7--shuffled-compact-js,163.0,368.0,59984.0,Pass,1,1,1.0,368.0,1
@@ -830,6 +837,7 @@ glm-5.2,s5-k1-n35--shuffled-compact-js,1297.0,27477.0,35637669.0,Pass,1,1,1.0,27
 glm-5.2,s4-k1-n56--shuffled-compact-js,1617.0,34699.0,56108283.0,Pass,1,1,1.0,34699.0,1
 glm-5.2,s9-k1-n31--shuffled-compact-js,1370.0,11719.0,16055030.0,Pass,1,1,1.0,11719.0,1
 glm-5.2,s8-k1-n40--shuffled-compact-js,1844.0,17895.0,32998380.0,Pass,1,1,1.0,17895.0,1
+glm-5.2,s4-k1-n89--shuffled-compact-js,2625.0,39566.0,103860750.0,Pass,1,1,1.0,39566.0,1
 glm-5.2,s4-k2-n31--shuffled-compact-js,1328.0,37139.0,49320592.0,Pass,1,1,1.0,37139.0,1
 glm-5.2,s7-k2-n25--shuffled-compact-js,1683.0,30714.0,51691662.0,Pass,1,1,1.0,30714.0,1
 glm-5.2,s5-k1-n64--shuffled-compact-js,2473.0,44109.0,109081557.0,Pass,1,1,1.0,44109.0,1
@@ -852,6 +860,7 @@ glm-5.3,s7-k2-n9--shuffled-compact-js,445.0,6617.0,2944565.0,Pass,1,1,1.0,6617.0
 glm-5.3,new-s2-k1-n46-729955b292513--shuffled-compact-js,732.0,8222.0,6018504.0,Pass,1,1,1.0,8222.0,1
 glm-5.3,s4-k2-n16--shuffled-compact-js,657.0,8188.0,5379516.0,Pass,1,1,1.0,8188.0,1
 glm-5.3,s8-k1-n24--shuffled-compact-js,990.0,14261.0,14118390.0,Pass,1,1,1.0,14261.0,1
+glm-5.3,s5-k1-n35--shuffled-compact-js,1297.0,33607.0,43588279.0,Pass,1,1,1.0,33607.0,1
 glm-5.3,s4-k1-n56--shuffled-compact-js,1617.0,27628.0,44674476.0,Pass,1,1,1.0,27628.0,1
 glm-5.3,s9-k1-n31--shuffled-compact-js,1370.0,13164.0,18034680.0,Pass,1,1,1.0,13164.0,1
 glm-5.3,s8-k1-n40--shuffled-compact-js,1844.0,24553.0,45275732.0,Pass,1,1,1.0,24553.0,1
@@ -948,8 +957,15 @@ claude-sonnet-5-6,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,4131.0,1
 claude-sonnet-5-6,high-s8-k2-n55-7569198256367--shuffled-compact-js,4371.0,11124.0,48623004.0,Pass,1,1,1.0,11124.0,1
 claude-sonnet-5-6,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,6499.0,16692.0,108481308.0,Pass,1,1,1.0,16692.0,1
 claude-sonnet-5-6,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,6353.0,15609.0,99163977.0,Pass,1,1,1.0,15609.0,1
-claude-opus-5-6,s4-k1-n12--shuffled-compact-js,297.0,321.0,95337.0,Pass,1,1,1.0,321.0,1
-claude-opus-5-6,s5-k2-n5--shuffled-compact-js,217.0,344.0,74648.0,Pass,1,1,1.0,344.0,1
+claude-opus-5-6,s4-k1-n4--shuffled-compact-js,79.0,0.0,0.0,Pass,1,1,1.0,0.0,1
+claude-opus-5-6,s3-k1-n5--shuffled-compact-js,95.0,112.0,10640.0,Pass,1,1,1.0,112.0,1
+claude-opus-5-6,s4-k1-n7--shuffled-compact-js,163.0,153.0,24939.0,Pass,1,1,1.0,153.0,1
+claude-opus-5-6,s3-k2-n3--shuffled-compact-js,84.0,220.0,18480.0,Pass,1,1,1.0,220.0,1
+claude-opus-5-6,s6-k1-n6--shuffled-compact-js,157.0,237.0,37209.0,Pass,1,1,1.0,237.0,1
+claude-opus-5-6,s4-k1-n12--shuffled-compact-js,297.0,383.0,113751.0,Pass,1,1,1.0,383.0,1
+claude-opus-5-6,s4-k2-n4--shuffled-compact-js,134.0,311.0,41674.0,Pass,1,1,1.0,311.0,1
+claude-opus-5-6,s3-k2-n6--shuffled-compact-js,183.0,340.0,62220.0,Pass,1,1,1.0,340.0,1
+claude-opus-5-6,s5-k2-n5--shuffled-compact-js,217.0,355.0,77035.0,Pass,1,1,1.0,355.0,1
 claude-opus-5-6,new-s4-k2-n7-804825184d505--shuffled-compact-js,248.0,513.0,127224.0,Pass,1,1,1.0,513.0,1
 claude-opus-5-6,s2-k1-n25--shuffled-compact-js,396.0,747.0,295812.0,Pass,1,1,1.0,747.0,1
 claude-opus-5-6,s5-k2-n16--shuffled-compact-js,783.0,1079.0,844857.0,Pass,1,1,1.0,1079.0,1
@@ -980,10 +996,10 @@ claude-opus-5-6,balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js,4131.0,602
 claude-opus-5-6,high-s8-k2-n55-7569198256367--shuffled-compact-js,4371.0,5540.0,24215340.0,Pass,1,1,1.0,5540.0,1
 claude-opus-5-6,high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js,6499.0,11974.0,77819026.0,Pass,1,1,1.0,11974.0,1
 claude-opus-5-6,high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js,6353.0,12659.0,80422627.0,Pass,1,1,1.0,12659.0,1
-claude-fable-5-2,s4-k1-n4--shuffled-compact-js,79.0,148.0,11692.0,Pass,1,1,1.0,148.0,1
-claude-fable-5-2,s3-k1-n5--shuffled-compact-js,95.0,176.0,16720.0,Pass,1,1,1.0,176.0,1
-claude-fable-5-2,s4-k1-n7--shuffled-compact-js,163.0,335.0,54605.0,Pass,1,1,1.0,335.0,1
-claude-fable-5-2,s6-k1-n6--shuffled-compact-js,157.0,398.0,62486.0,Pass,1,1,1.0,398.0,1
+claude-fable-5-2,s4-k1-n4--shuffled-compact-js,79.0,191.0,15089.0,Pass,1,1,1.0,191.0,1
+claude-fable-5-2,s3-k1-n5--shuffled-compact-js,95.0,207.0,19665.0,Pass,1,1,1.0,207.0,1
+claude-fable-5-2,s4-k1-n7--shuffled-compact-js,163.0,282.0,45966.0,Pass,1,1,1.0,282.0,1
+claude-fable-5-2,s6-k1-n6--shuffled-compact-js,157.0,405.0,63585.0,Pass,1,1,1.0,405.0,1
 claude-fable-5-2,s4-k1-n12--shuffled-compact-js,297.0,554.0,164538.0,Pass,1,1,1.0,554.0,1
 claude-fable-5-2,s4-k2-n4--shuffled-compact-js,134.0,356.0,47704.0,Pass,1,1,1.0,356.0,1
 claude-fable-5-2,s3-k2-n6--shuffled-compact-js,183.0,410.0,75030.0,Pass,1,1,1.0,410.0,1

@@ -24,12 +24,13 @@
       "condition_revisions": [
         "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
         "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "b83dfcc66b4990a36d182e01cb3fc0376749b3ec7426f8e6aab5e7a1ab910fc3",
         "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
       ],
       "model": "gpt-5.6-luna",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
+      "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (22). Agents api-flex-reason, codex-reason. Effective effort unavailable for 62/62 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -60,12 +61,13 @@
       "condition_revisions": [
         "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
         "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "b83dfcc66b4990a36d182e01cb3fc0376749b3ec7426f8e6aab5e7a1ab910fc3",
         "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
       ],
       "model": "gpt-5.6-luna",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (21). Agents api-flex-reason, codex-reason. Effective effort unavailable for 61/61 attempts.",
+      "routes": "chatgpt / default (19), unknown authentication / unknown tier (21), api / flex (22). Agents api-flex-reason, codex-reason. Effective effort unavailable for 62/62 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

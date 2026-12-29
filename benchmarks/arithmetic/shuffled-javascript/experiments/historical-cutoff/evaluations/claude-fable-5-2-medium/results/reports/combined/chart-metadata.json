@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "claude-fable-5-2-medium",
       "condition_revisions": [
+        "13a602e4c4e0ec669deecde88935b27b356e18f5d0e4dcaec94023e8d7708a5d",
+        "c0447dec4f94aa31ee99e8eaf0e3637b38ed0c94d5fd3fc802b4f0baaf211997",
         "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
       ],
       "model": "claude-fable-5-2",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "unknown authentication / standard (40). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 40/40 attempts.",
+      "routes": "unknown authentication / standard (47). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 47/47 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "claude-fable-5-2-medium",
       "condition_revisions": [
+        "13a602e4c4e0ec669deecde88935b27b356e18f5d0e4dcaec94023e8d7708a5d",
+        "c0447dec4f94aa31ee99e8eaf0e3637b38ed0c94d5fd3fc802b4f0baaf211997",
         "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
       ],
       "model": "claude-fable-5-2",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "unknown authentication / standard (40). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 40/40 attempts.",
+      "routes": "unknown authentication / standard (47). Agent claude-api. Configured endpoint fingerprints 748434c10e66. Effective effort unavailable for 47/47 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

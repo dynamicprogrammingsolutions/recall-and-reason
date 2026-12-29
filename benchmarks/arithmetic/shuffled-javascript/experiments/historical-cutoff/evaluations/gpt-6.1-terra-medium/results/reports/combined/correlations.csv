@@ -1,7 +1,7 @@
 chart,panel,outcome,axis,n,spearman
-open-formulas,All prompts,accuracy,x,40,-0.7422728107521713
-open-formulas,All prompts,accuracy,y,40,-0.757474551202161
-open-formulas,All prompts,accuracy,xy,40,-0.7748877592757739
-open-formulas,All prompts,correct_reasoning,x,18,0.9731682146542827
-open-formulas,All prompts,correct_reasoning,y,18,0.8431372549019608
-open-formulas,All prompts,correct_reasoning,xy,18,0.9545923632610939
+open-formulas,All prompts,accuracy,x,40,-0.5905342074383149
+open-formulas,All prompts,accuracy,y,40,-0.6553727534035038
+open-formulas,All prompts,accuracy,xy,40,-0.6464256850976539
+open-formulas,All prompts,correct_reasoning,x,25,0.9738461538461538
+open-formulas,All prompts,correct_reasoning,y,25,0.8992307692307693
+open-formulas,All prompts,correct_reasoning,xy,25,0.96

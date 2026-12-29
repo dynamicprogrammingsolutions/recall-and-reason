@@ -16,4 +16,11 @@ All prompts,s6-k2-n10--shuffled-compact-js,94.0,577.0,54238.0,Pass,1,1,1.0,577.0
 All prompts,s4-k2-n16--shuffled-compact-js,107.0,705.0,75435.0,Pass,1,1,1.0,705.0,1
 All prompts,s9-k1-n24--shuffled-compact-js,115.0,824.0,94760.0,Pass,1,1,1.0,824.0,1
 All prompts,s5-k1-n35--shuffled-compact-js,138.0,1508.0,208104.0,Pass,1,1,1.0,1508.0,1
+All prompts,s4-k1-n56--shuffled-compact-js,164.0,2393.0,392452.0,Pass,1,1,1.0,2393.0,1
+All prompts,s8-k1-n40--shuffled-compact-js,193.0,2292.0,442356.0,Pass,1,1,1.0,2292.0,1
+All prompts,s4-k1-n89--shuffled-compact-js,199.0,2952.0,587448.0,Pass,1,1,1.0,2952.0,1
+All prompts,s4-k2-n31--shuffled-compact-js,227.0,1981.0,449687.0,Pass,1,1,1.0,1981.0,1
+All prompts,s7-k2-n25--shuffled-compact-js,242.0,2417.0,584914.0,Pass,1,1,1.0,2417.0,1
+All prompts,s6-k2-n27--shuffled-compact-js,276.0,2473.0,682548.0,Pass,1,1,1.0,2473.0,1
 All prompts,s5-k1-n64--shuffled-compact-js,282.0,2875.0,810750.0,Pass,1,1,1.0,2875.0,1
+All prompts,high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js,283.0,2907.0,822681.0,Pass,1,1,1.0,2907.0,1

@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "glm-5.2-max",
       "condition_revisions": [
+        "19f44716e6c8d0786bee778fccbddd12fee27e6693d80204711f8eb3b77e5158",
+        "1f71fa767d530054ad2c97d34e1d0f31786c995a3265d18fd7f3f3a41fdd28ee",
         "4ef00f6c4ae52c2ddf386efe3aca05ee39de1393af79b2f246cd85a9c7781ea1"
       ],
       "model": "glm-5.2",
       "requested_effort": "max",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (43). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 43/43 attempts.",
+      "routes": "unknown authentication / unknown tier (59). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 59/59 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 12,
+    "missing_points": 11,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "glm-5.2-max",
       "condition_revisions": [
+        "19f44716e6c8d0786bee778fccbddd12fee27e6693d80204711f8eb3b77e5158",
+        "1f71fa767d530054ad2c97d34e1d0f31786c995a3265d18fd7f3f3a41fdd28ee",
         "4ef00f6c4ae52c2ddf386efe3aca05ee39de1393af79b2f246cd85a9c7781ea1"
       ],
       "model": "glm-5.2",
       "requested_effort": "max",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (43). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 43/43 attempts.",
+      "routes": "unknown authentication / unknown tier (59). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 59/59 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

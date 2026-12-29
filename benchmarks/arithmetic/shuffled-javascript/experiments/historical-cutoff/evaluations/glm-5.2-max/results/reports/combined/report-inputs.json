@@ -85,13 +85,33 @@
     "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
     "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
     "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
-    "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+    "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+    "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+    "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
   ],
-  "measurement_revision": "21c0985e7b927b52c31cd36a060c4449c5f3097065b94d0bcb0438d12e59c35e",
+  "measurement_revision": "7e13323de048ca6b13654cbd0c2168d2a3765c6cbc13a24d75119941782aae64",
   "condition_revisions": [
+    "19f44716e6c8d0786bee778fccbddd12fee27e6693d80204711f8eb3b77e5158",
+    "1f71fa767d530054ad2c97d34e1d0f31786c995a3265d18fd7f3f3a41fdd28ee",
     "4ef00f6c4ae52c2ddf386efe3aca05ee39de1393af79b2f246cd85a9c7781ea1"
   ],
   "invocations": [
+    "2a05ce0a442e42e89d4433fad4b64950",
+    "76290084959240d5931d8a0fc34078a2",
     "b16dfd65c58c485885fdeeed84a99946"
   ],
   "report_stage": {
@@ -106,9 +126,10 @@
         "depth": "Depth",
         "result": "Result points/raw",
         "reasoning": "Reasoning correct/all",
-        "cost": "Est. cost (coverage)"
+        "cost": "Est. cost (coverage)",
+        "invalid_format": "Invalid format"
       },
-      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate.",
       "tables": [
         {
           "title": "Effective calculations",
@@ -140,24 +161,24 @@
         }
       ]
     },
-    "config_sha256": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
-    "implementation_sha256": "4c502da15168b24b4d4cd1db1dd12b4b07a055662fbad36532a1e76b51507081",
+    "config_sha256": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
+    "implementation_sha256": "1293ea5924e3da65df5c07165dfb5ce2bba7378acbd9cf431ab432d33824265e",
     "python": "3.12.1"
   },
   "sources_sha256": {
     "../../../../../plans/combined.json": "ea8a79a4c6382f91a9a0e1e529103b0cf673b42bc8e2215a3b8a1924d3a28479",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
-    "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
+    "../../../../../reports/extended-model.json": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
     "../../../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
     "../../../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
     "../../../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../../glm.json": "1fa16bd0fc6e742074f96a10cde5736898d259a9464e3e75de44f9f5cc010348",
+    "../../../../glm.json": "0a6d18dbb5705e6be44000d1a62f4945589fc0b2c0b6b3f0f41b5e0a53a387e9",
     "../../../../../crystal-zai.json": "2648e2b04756cdf41106a4a4cc881b7e1db9b1a2e3a0f459878bab50450bb231",
-    "../../scores.json": "aec3604b3261b277ef3b0f9e33cdd138038c1d6fabab86965e8d0234700b5e68",
-    "../../conditions.json": "4e3d6aa3dbe56a10ad6cca511ec1a26356f311156164c1d0edb336543d7cb3b5"
+    "../../scores.json": "8269d74add3510ad218b074aa7f561f21b5e29037829d48aef70e3de4bc237f0",
+    "../../conditions.json": "8b462f6ae5822ef8d1706060c5acfa57b9ef194330acf579da2a2cb06c80fa09"
   }
 }

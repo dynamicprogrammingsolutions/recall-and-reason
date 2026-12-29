@@ -22,12 +22,14 @@
     "population": {
       "evaluation": "glm-5.3-max",
       "condition_revisions": [
-        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea"
+        "5c9a9fc2eac25a6bba994e35e72841ca71bc1e834445d2eef6306002f6aa9cca",
+        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea",
+        "ecf35d64d9d7fd1d0509d064ef91d7ae08bb4bd33acc7c81ed943a9ffde5438e"
       ],
       "model": "glm-5.3",
       "requested_effort": "max",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (80). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 80/80 attempts.",
+      "routes": "unknown authentication / unknown tier (92). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 92/92 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -48,7 +50,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 18,
+    "missing_points": 17,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -56,12 +58,14 @@
     "population": {
       "evaluation": "glm-5.3-max",
       "condition_revisions": [
-        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea"
+        "5c9a9fc2eac25a6bba994e35e72841ca71bc1e834445d2eef6306002f6aa9cca",
+        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea",
+        "ecf35d64d9d7fd1d0509d064ef91d7ae08bb4bd33acc7c81ed943a9ffde5438e"
       ],
       "model": "glm-5.3",
       "requested_effort": "max",
       "observed_efforts": [],
-      "routes": "unknown authentication / unknown tier (80). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 80/80 attempts.",
+      "routes": "unknown authentication / unknown tier (92). Agent glm-zai. Configured endpoint fingerprints fa39a99cf08f. Effective effort unavailable for 92/92 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

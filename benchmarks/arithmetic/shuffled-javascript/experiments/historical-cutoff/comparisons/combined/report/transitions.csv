@@ -2,7 +2,7 @@ model,metric,first_fail,last_pass,midpoint,overlap
 gpt-6-luna,work_sensitive,35,75,55.0,40
 gpt-5.6-luna,work_sensitive,22,115,68.5,93
 gpt-5.6-terra,work_sensitive,50,242,146.0,192
-gpt-6.1-terra,work_sensitive,50,282,166.0,232
+gpt-6.1-terra,work_sensitive,50,283,166.5,233
 gpt-5.6-sol · medium,work_sensitive,107,441,274.0,334
 gpt-5.6-sol · high,work_sensitive,92,645,368.5,553
 gpt-5.6-sol · xhigh,work_sensitive,92,764,428.0,672
@@ -29,10 +29,10 @@ gpt-6.2-astra · xhigh,work_sensitive,645,720,682.5,75
 gpt-6.3-astra · medium,work_sensitive,70,283,176.5,213
 gpt-6.3-astra · high,work_sensitive,64,371,217.5,307
 gpt-6.3-astra · xhigh,work_sensitive,120,720,420.0,600
-glm-5.2,work_sensitive,199,283,241.0,84
+glm-5.2,work_sensitive,276,283,279.5,7
 glm-5.3,work_sensitive,94,276,185.0,182
 glm-5.4 · high,work_sensitive,138,398,268.0,260
 glm-5.4 · max,work_sensitive,164,513,338.5,349
 claude-sonnet-5-6,work_sensitive,,764,,
-claude-opus-5-6,work_sensitive,10,764,387.0,754
-claude-fable-5-2,work_sensitive,18,764,391.0,746
+claude-opus-5-6,work_sensitive,45,764,404.5,719
+claude-fable-5-2,work_sensitive,,764,,

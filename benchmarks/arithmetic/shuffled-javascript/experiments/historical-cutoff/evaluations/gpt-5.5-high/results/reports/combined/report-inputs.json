@@ -84,7 +84,7 @@
     "e603aec8f6354a0daf63aa747bf3f5a4/gpt-5.5-high/gpt-5.5/high/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
     "e603aec8f6354a0daf63aa747bf3f5a4/gpt-5.5-high/gpt-5.5/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
   ],
-  "measurement_revision": "c7f2a847798060f5a44469a8f468eb29e12f28b5327df9c1091f0319478dab44",
+  "measurement_revision": "0a093c736d4707726aacace57106071985e28616b64e9825731cf70e6628b8af",
   "condition_revisions": [
     "41ac10222a9591a501f13d8a8ea0999cbea86abe02ab9f7207074bc29d8aeb1e"
   ],
@@ -103,9 +103,10 @@
         "depth": "Depth",
         "result": "Result points/raw",
         "reasoning": "Reasoning correct/all",
-        "cost": "Est. cost (coverage)"
+        "cost": "Est. cost (coverage)",
+        "invalid_format": "Invalid format"
       },
-      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate.",
       "tables": [
         {
           "title": "Effective calculations",
@@ -137,24 +138,24 @@
         }
       ]
     },
-    "config_sha256": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
-    "implementation_sha256": "4c502da15168b24b4d4cd1db1dd12b4b07a055662fbad36532a1e76b51507081",
+    "config_sha256": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
+    "implementation_sha256": "1293ea5924e3da65df5c07165dfb5ce2bba7378acbd9cf431ab432d33824265e",
     "python": "3.12.1"
   },
   "sources_sha256": {
     "../../../../../plans/combined.json": "ea8a79a4c6382f91a9a0e1e529103b0cf673b42bc8e2215a3b8a1924d3a28479",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
-    "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
+    "../../../../../reports/extended-model.json": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
     "../../../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
     "../../../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
     "../../../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../../gpt.json": "16635848030e84a9555cd418113f4204519302a83050c38eb3826e071bf75532",
+    "../../../../gpt.json": "3f16c3632eae33415e0dd1e397d9cc3ae78565d4a2d2d1191ba2128a630d85e0",
     "../../../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
     "../../scores.json": "921c5c8ac347ff8cc1d13702186f7e42f0ccf777d10d19d539681cc5a6f77c87",
-    "../../conditions.json": "9b48d1625cd9765f99a3999207403a2ec4d578525d97193c2a0952fcaf73e741"
+    "../../conditions.json": "9b1f0a4dc8d993e5043365ebce4179ba78657719e6d7140e98188fba4e9a025a"
   }
 }

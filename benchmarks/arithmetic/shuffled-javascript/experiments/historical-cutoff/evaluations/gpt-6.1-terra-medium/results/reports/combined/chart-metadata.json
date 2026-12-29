@@ -22,14 +22,16 @@
     "population": {
       "evaluation": "gpt-6.1-terra-medium",
       "condition_revisions": [
+        "58941ffc22325469c792140bac90bdc6520ae95189c30b34bf832c373bf0cbe2",
         "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
         "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
-        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "b52e12ddada464d24ce3e2bb54ed2b8ff1c0ae586045a504111c07cbaa8dc696"
       ],
       "model": "gpt-6.1-terra",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
+      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (33). Agents api-flex-reason, codex-reason. Effective effort unavailable for 73/73 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -50,7 +52,7 @@
       "All prompts"
     ],
     "marker": "circle",
-    "missing_points": 22,
+    "missing_points": 15,
     "title": "Reasoning on correct answers",
     "panel_dimension": null,
     "interpretation": "Each dot uses one prompt with a correct answer and recorded reasoning usage. The product is effective calculations times mean correct-answer reasoning tokens.",
@@ -58,14 +60,16 @@
     "population": {
       "evaluation": "gpt-6.1-terra-medium",
       "condition_revisions": [
+        "58941ffc22325469c792140bac90bdc6520ae95189c30b34bf832c373bf0cbe2",
         "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
         "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
-        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "b52e12ddada464d24ce3e2bb54ed2b8ff1c0ae586045a504111c07cbaa8dc696"
       ],
       "model": "gpt-6.1-terra",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (14). Agents api-flex-reason, codex-reason. Effective effort unavailable for 54/54 attempts.",
+      "routes": "chatgpt / default (26), unknown authentication / unknown tier (14), api / flex (33). Agents api-flex-reason, codex-reason. Effective effort unavailable for 73/73 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

@@ -92,7 +92,7 @@
     "571fd07472514b2783e2a0397829f868/claude-sonnet-5-6-medium/claude-sonnet-5-6/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
     "571fd07472514b2783e2a0397829f868/claude-sonnet-5-6-medium/claude-sonnet-5-6/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
   ],
-  "measurement_revision": "608619e28d90777a7a680f699f95474adcf73a05247c7b28ba8312b8aa5fabf3",
+  "measurement_revision": "e01239f436b5b5bd5771ab135838b0c7172f4e1290a33f9219b8782181ab785c",
   "condition_revisions": [
     "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371",
     "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e"
@@ -113,9 +113,10 @@
         "depth": "Depth",
         "result": "Result points/raw",
         "reasoning": "Reasoning correct/all",
-        "cost": "Est. cost (coverage)"
+        "cost": "Est. cost (coverage)",
+        "invalid_format": "Invalid format"
       },
-      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage.",
+      "note": "Each puzzle asks for the exact output of a shuffled JavaScript program. Points use a strict majority of the repeat target or scored attempts, whichever is larger. The result column shows solved points / selected prompts and correct / scored attempts. Gray marks unresolved points. Reasoning shows mean tokens on correct answers and on all scored attempts, with usage counts.\n\nWidth × height, calculations per cell and repeated rule cycles identify each setting. A trailing row count adds a partial cycle. Structural values average over distinct prompts. Cache reads and cumulative open formulas describe the reference calculation, separate from model token usage. Invalid-format replies are unscored, not failures. Valid coverage and all-attempt usage are separate.",
       "tables": [
         {
           "title": "Effective calculations",
@@ -147,24 +148,24 @@
         }
       ]
     },
-    "config_sha256": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
-    "implementation_sha256": "4c502da15168b24b4d4cd1db1dd12b4b07a055662fbad36532a1e76b51507081",
+    "config_sha256": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
+    "implementation_sha256": "1293ea5924e3da65df5c07165dfb5ce2bba7378acbd9cf431ab432d33824265e",
     "python": "3.12.1"
   },
   "sources_sha256": {
     "../../../../../plans/combined.json": "ea8a79a4c6382f91a9a0e1e529103b0cf673b42bc8e2215a3b8a1924d3a28479",
     "../../../../../extended.json": "7b06ee223bb5a82dd27d22cf49540664b4e5ca41dffc03e804a17de4ffd1a375",
     "../../../../../generation/extended/samples.lock.json": "eafd3b89fa574b1e6260945253a62505e3770cf5d138464fa66cb8bdc98244b5",
-    "../../../../../reports/extended-model.json": "904ba5abdc67dca61c93ad4cefcc1f7d432d9c563201b1f438cbb74b2d70049a",
+    "../../../../../reports/extended-model.json": "2a752c2b8f8d44aab94af42d8173f4e1ffc71365e26be7a3ba0ee30391bc64b3",
     "../../../../../generation/extended/groups.json": "709b401db731983c024eeb2d463aff88c0d8c672d0133363ed4c5014f7cfbe85",
     "../../../../../generation/extended/metrics.json": "d8bc78dfedd52f231c1e61e12645ec78192225ff59a2731d29517414f5e5b20a",
     "../../../../../generation/extended/stage-analyze.json": "abcb238f75aa1df4e28496888f3a5ec6f79cbffa2582b7bbed27232fb2991ff8",
     "../../../../../executions/extended.json": "92f617be583aabfc045fb4fdba0f68d6a457812f60f5c73c282040c2ddc2dc2b",
     "../../../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
-    "../../../../anthropic.json": "2a7405b936cdd2f128e07c5f3e4e831aec6dca09532988e4d7e88363bf8bac8f",
+    "../../../../anthropic.json": "34175b7f28f9f45387f3f75d3829992631ae2e74e3595d8ab51e548f7fca514e",
     "../../../../../crystal-anthropic.json": "6141c9f74508939b02a676156baa1bff5bd6b9fd717e30516c71a7247c5c9bdb",
     "../../scores.json": "b87c80ac126516d7cadb2610082958f1250eac3cf9dda45e706b18876d334a3d",
-    "../../conditions.json": "08180327c82540fd5ffdf628c3a2731cfc8959ed369a00026f4a9a611fc86b7d"
+    "../../conditions.json": "76b2a20135534144e4ecb894fbe7b6f3f8599daa35f38a63938cea00b44f0baa"
   }
 }

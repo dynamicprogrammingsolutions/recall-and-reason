@@ -44,13 +44,15 @@
   ],
   "models": {
     "gpt-6-luna-medium": {
-      "measurement_revision": "6b280cbf2818a48c99d429f730fdf946938c78ec0c87615b86f162e31a6d0564",
+      "measurement_revision": "8f24b48deae0cf6dfcfcb73607da555f8c80e81442cceccd98a245ffe9204f4b",
       "condition_revisions": [
+        "05d3dca8a2c7b4f00e59e317babe91c8de30d0e6c57e33b545f00d6f8c0b2fc5",
         "728dc417e2ae0f6b74e1bd44ae2819965addd82039aa2b203b2464c6de02bfe2",
         "85dfab4ac14f9f7b1f5561b3e3664e0b5a9ee56ee0d351032d13f410cc746f6d",
         "9f90df9ef25fe7469d628c913494d04b7f87417d85c50a5996daa1bd4d7ffb44"
       ],
       "runs": [
+        "2edd0653e4e647089286b745398fadf8",
         "a0e787e73f8247d7a075fedbd510982e",
         "bf9bffe7a76e47f0b55833fe11fc9f79",
         "loop-js-luna-medium",
@@ -109,7 +111,9 @@
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
-        "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
+        "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s8-k1-n24--shuffled-compact-js",
@@ -163,18 +167,22 @@
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
         "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
-        "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
+        "bf9bffe7a76e47f0b55833fe11fc9f79/gpt-6-luna-medium/gpt-6-luna/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1",
+        "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1"
       ]
     },
     "gpt-5.6-luna-medium": {
-      "measurement_revision": "2c92b603cd5974416166766b163392e382db31e21e6fd67cd8e18b16014db467",
+      "measurement_revision": "888a475ff671629fe33ab3e810b406b73481525db035392c4e118b056246099f",
       "condition_revisions": [
         "05eaf6d6829c18ed2a1be5c3b56783ac45ed175cbcdbfe5b86546fac5d6b207d",
         "95e06f2a58d3e389c5212f26eb389335694eb477bbf46dee43bd36be2aadaed5",
+        "b83dfcc66b4990a36d182e01cb3fc0376749b3ec7426f8e6aab5e7a1ab910fc3",
         "c65da73222afb0800add3ebdb8b3aecbb7f56eaed25b48612c9512e2433f60cb"
       ],
       "runs": [
         "8961ac07767a4d5c94fbb5c3077c2b6a",
+        "b9f88f10b1c84df690a280f1402d748d",
         "eda4860d8d07486b8b2346797133c302",
         "lower",
         "upper-1",
@@ -241,7 +249,8 @@
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-        "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+        "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "b9f88f10b1c84df690a280f1402d748d/gpt-5.6-luna-medium/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "lower/gpt-5.6-luna-medium-chatgpt/gpt-5.6-luna/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js",
@@ -304,11 +313,12 @@
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-        "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+        "eda4860d8d07486b8b2346797133c302/gpt-5.6-luna-medium/gpt-5.6-luna/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "b9f88f10b1c84df690a280f1402d748d/gpt-5.6-luna-medium/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
       ]
     },
     "gpt-5.6-terra-medium": {
-      "measurement_revision": "ef8d71cc6abc234387e36ee8b7171ee77372dd6cf273dbbbc0b3645ff195c7fc",
+      "measurement_revision": "ed59b19baa8f3ed0e6e5eeb677c12c289240302e4f348eb7014557fc16edd7f0",
       "condition_revisions": [
         "12e85cda125531de2984b819c127e6233ba1ae9781eefd0aba268cd3ef404cb8",
         "3417e8fb183395c9f10b517552b5ca7695cf6a03ae4121fc620fd99b9ce3d5bf",
@@ -430,15 +440,19 @@
       ]
     },
     "gpt-6.1-terra-medium": {
-      "measurement_revision": "cd16039cf25358ebf43204edf1dbb68a38b3d8bf1eb5550261eff128f5f4316a",
+      "measurement_revision": "1bed5569f9a33aaa9c137e3a76fa9dd9a3be99f1974869be2c9d382a70a815cd",
       "condition_revisions": [
+        "58941ffc22325469c792140bac90bdc6520ae95189c30b34bf832c373bf0cbe2",
         "5cb5d218d4093fca20b3546e2963bc8451e3c9417a3c9d3a75767abf6e0493ed",
         "8ded9d44b5fdab98753950839863b19ba94418f2896bfc9a5a736cf963c9a568",
-        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b"
+        "a436f80440a146ec54e911d013ec30fb95376ae51359b98c492d69fe4757d12b",
+        "b52e12ddada464d24ce3e2bb54ed2b8ff1c0ae586045a504111c07cbaa8dc696"
       ],
       "runs": [
         "54d57d9e17b24a49aacb1a535b5fe3bb",
         "8821548e0d3f4d11be9b62d5871acb4e",
+        "afcf04e2b0dc41ed94297226a4660f37",
+        "f4d124b6cbdc4746ae2e12e12559d4ed",
         "lower",
         "upper-1",
         "upper-2",
@@ -500,7 +514,26 @@
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
-        "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
+        "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "lower/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s2-k1-n25--shuffled-compact-js",
@@ -556,11 +589,30 @@
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
         "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
-        "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
+        "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+        "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
       ]
     },
     "gpt-5.6-sol-medium": {
-      "measurement_revision": "efad9008513ec69e81f279443ee998937152859f425c9872a03b710ffb1d62ee",
+      "measurement_revision": "228abca0a18cbb5fdcd82f86e90f7137c1bca8583214bcbfcc616f11280d3330",
       "condition_revisions": [
         "44aee00b99bacb155ccf45696a76096ddfa586cbcd7ecd2d4c243f3c09a1ca2c",
         "bf6542dcdf637d2ce055eec5840c988ada28cfa6b8c193d2688fe2de9a0cc445",
@@ -663,7 +715,7 @@
       ]
     },
     "gpt-5.6-sol-high": {
-      "measurement_revision": "0f33eb49ce8bb4ba166a610bc8347671f4bb82e4f0adffb097a6328137f0ac8a",
+      "measurement_revision": "b67b7d49395cc14c420886012884c318e1ff07b070da580c29f6ad5e2452846c",
       "condition_revisions": [
         "21d1de4a3dac5e88fff676f514f4ede19b321ccbc569767ae923a5d2b4bd56e9"
       ],
@@ -756,7 +808,7 @@
       ]
     },
     "gpt-5.6-sol-xhigh": {
-      "measurement_revision": "cf131733c52741d48bf3b3075332028c16380ab7f83710478a4dc798eb5a23aa",
+      "measurement_revision": "6e92e597196e4b577f2a6347e79ec9fbe4a5d131245d24c14da85d6950f647ba",
       "condition_revisions": [
         "afcd146e60760a83d6ab438262e88b88b49423d7eebbd0464a1101793fe733fb"
       ],
@@ -849,7 +901,7 @@
       ]
     },
     "gpt-6.1-sol-medium": {
-      "measurement_revision": "57a67f18a6e5dbcc3b937a9dfb1cd92658fae0f3dd958ed40911cd5d892ec190",
+      "measurement_revision": "b43130938fe4492784a5ea5e967a790c2c57475bb9e12b14e69e5b325038c7e5",
       "condition_revisions": [
         "68eb87e552760f4bea53fe468dcb57680f0fdb85c4531499a1b4e0305d858eb2",
         "b72c479f987b16f0ba40f5e1bfc9b60629122ba98f57469dc33013c5e161bae0",
@@ -952,7 +1004,7 @@
       ]
     },
     "gpt-6.1-sol-high": {
-      "measurement_revision": "be4a4f5433e9ac987c62321bfe084296ade22a80e65df29a407854bda0d935d0",
+      "measurement_revision": "e4be1065b372949ba31fb0af4d068386eb40378eed941519f596c3e04454d347",
       "condition_revisions": [
         "608ca7019d81d205777b1a681a4a571442a0b04e03b120a5e41b7d0c9fba79cd"
       ],
@@ -1045,7 +1097,7 @@
       ]
     },
     "gpt-6.1-sol-xhigh": {
-      "measurement_revision": "a6d83bf94ef4442b31cc2ddaf437235281a8f223df043e9c1d0d42e84cd8d057",
+      "measurement_revision": "632c38ec585a6ad7f3cb20e7a6938e31351626582173bf23de7975b909240dcb",
       "condition_revisions": [
         "68daaf5f5865d0d54f51efab90da4eadf674bfbd293a82121793d0fd736f8612"
       ],
@@ -1138,7 +1190,7 @@
       ]
     },
     "gpt-6.2-sol-medium": {
-      "measurement_revision": "407f4e6ccd8a122abd27e1e0572e382b69b12757e46b57318f700e4ce0c70e66",
+      "measurement_revision": "a159683a94491edf2ee55d66e954afcb53f3b7a0d12b386bf965424886cc65e9",
       "condition_revisions": [
         "0d1df1c24639aba0b106d680bf4c41a81a63949ae120a7d37486a7f440d6dfbf",
         "2c6f12c0754c0de70468087cbc0b3182cf6a6151e001068760590e8f5181c0bf",
@@ -1249,7 +1301,7 @@
       ]
     },
     "gpt-6.2-sol-high": {
-      "measurement_revision": "240e2ac4677db28ea5af8329f7538119c8afcde212d153bae777e179ac884ae4",
+      "measurement_revision": "9619382c78a83e9d26735e4a501a6738e3c4803de718ebe835608b14b4e62e53",
       "condition_revisions": [
         "e363b4185227cbd7428d50146c4592c7ce26a7e9088f20c6ed3baa76f665f9c4"
       ],
@@ -1342,7 +1394,7 @@
       ]
     },
     "gpt-6.2-sol-xhigh": {
-      "measurement_revision": "9876bec5b6a710545684f43971b15eb9ee2e194d740e40efa7ebbb3011a38ccd",
+      "measurement_revision": "c1ee062586e765d3b1352244ec894f4b13883c61bc566a59ff794b9a4c0b374e",
       "condition_revisions": [
         "1962e030361666daa41a64b4e3b804e6ef459a3c6b11b2fd91b5d0f800ea9d5a",
         "2970f626fee1947a42e9deafdf1cb12465ca99a6030c5e2f89d71836c27d8f66",
@@ -1453,11 +1505,13 @@
       ]
     },
     "gpt-5.2-medium": {
-      "measurement_revision": "af36e41f306aa960ec909ff0c164126d9fd056d2da369a95365c9e7146674fa1",
+      "measurement_revision": "4e1f681356825d9ceb630a800108fadc1b826277b9ae1794b70970c1d866a3de",
       "condition_revisions": [
+        "68568b4e542ce3cbaeff54f4a5d84a77da205e4e2a617d1285fa309f62fe536a",
         "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
       ],
       "runs": [
+        "416a7e49430943169b453f75af2bf12e",
         "explicit-medium"
       ],
       "active_score_ids": [
@@ -1500,7 +1554,9 @@
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s2-k1-n25--shuffled-compact-js",
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n5--shuffled-compact-js",
-        "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js"
+        "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js",
+        "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
@@ -1542,11 +1598,13 @@
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s2-k1-n25--shuffled-compact-js",
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js",
         "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s5-k2-n5--shuffled-compact-js",
-        "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js"
+        "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/s3-k2-n6--shuffled-compact-js",
+        "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ]
     },
     "gpt-5.2-high": {
-      "measurement_revision": "742df677933d91007c14b3a1cef2cba9f9a6036e4bd8ccb6300fc41847747dfd",
+      "measurement_revision": "4ecd55b08ea331ba5418a8b6b7109cb15e820c9b0fbee53bc7c8b70dfb52360d",
       "condition_revisions": [
         "1d6dcd7ac0c941a7c41895b43346d5ad02245644a82e87930397125c9c37f2f7"
       ],
@@ -1639,7 +1697,7 @@
       ]
     },
     "gpt-5.4-medium": {
-      "measurement_revision": "af24f42c713b153d91f51f54bf8fed4e11eac1f9de298ffdfa4af57f42a8f065",
+      "measurement_revision": "6f933f53dcbfd7231456d13be522e9b8d8be9f8a878669bd6c16156fa12d850c",
       "condition_revisions": [
         "5c4675122f5f866642c758aa5ad04792fea0275c74773957d902f0c30b9d3df8"
       ],
@@ -1732,7 +1790,7 @@
       ]
     },
     "gpt-5.4-high": {
-      "measurement_revision": "f7b26efa814b892805edbad3d902190be14c0cc3da03296aa3beec8c8857b950",
+      "measurement_revision": "77149d917b2d5c5f038b7585776f6de7363f0595f13daf7425f8b0cc044b3623",
       "condition_revisions": [
         "edf768d8aec0d78390391c746f11e8059adda2fd6dbda78f8159a2212a535df0"
       ],
@@ -1825,7 +1883,7 @@
       ]
     },
     "gpt-5.4-mini-medium": {
-      "measurement_revision": "7518fa61b7b3b8ae5c93136adb273d62595d12536126fa8a3acb249c4d33b805",
+      "measurement_revision": "12b5b74669e39e4faae3e2405646225978e8f8b1175ada06f70bce02b6071a85",
       "condition_revisions": [
         "61be539c3ee7c8f90190999e12bc0229b9d1483279a42948ad488a50c2aed323"
       ],
@@ -1918,7 +1976,7 @@
       ]
     },
     "gpt-5.5-medium": {
-      "measurement_revision": "c50665a2ba7da1c9eb49a575883ba6aea15f46c80a7d1744a72a391dbab96500",
+      "measurement_revision": "caeb27651bb2f1d118497eec24da32eedd9b03aec1d613e723f1457cf0095225",
       "condition_revisions": [
         "14ff7f5b5a4f6047d459598ce3c1167bf0c8e7083f9756079f4ebcb6ee014f95"
       ],
@@ -2011,7 +2069,7 @@
       ]
     },
     "gpt-5.5-high": {
-      "measurement_revision": "c7f2a847798060f5a44469a8f468eb29e12f28b5327df9c1091f0319478dab44",
+      "measurement_revision": "0a093c736d4707726aacace57106071985e28616b64e9825731cf70e6628b8af",
       "condition_revisions": [
         "41ac10222a9591a501f13d8a8ea0999cbea86abe02ab9f7207074bc29d8aeb1e"
       ],
@@ -2104,11 +2162,13 @@
       ]
     },
     "gpt-6-sol-medium": {
-      "measurement_revision": "2f00eeba65a08a4ec8848f97a7310615a5d86507d5b95f9a29fd5b188408a6b2",
+      "measurement_revision": "4c20d83fba4a702036f9e5f7d0c80ba439b3a5ddf64b1254e2450e35cdd16912",
       "condition_revisions": [
+        "73741db1c944db50a7944cde6cecb963a45c4122f36ef33c4345f717a90363e2",
         "8e76bef1181501c6f980aed7cea6cd3adebf9171f56d90f7f92c0d4f2fe82063"
       ],
       "runs": [
+        "ce83af446c80485a94e7ed149e2285d4",
         "explicit-medium"
       ],
       "active_score_ids": [
@@ -2151,7 +2211,9 @@
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n24--shuffled-compact-js",
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
-        "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js"
+        "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js",
+        "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s5-k2-n5--shuffled-compact-js",
@@ -2193,15 +2255,19 @@
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s8-k1-n24--shuffled-compact-js",
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
         "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js",
-        "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js"
+        "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/s6-k1-n6--shuffled-compact-js",
+        "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ]
     },
     "gpt-6-sol-high": {
-      "measurement_revision": "00053054d72b6b117ac495dbdc2587a75f4af0a8afecd52eb5fc04d7b387f309",
+      "measurement_revision": "9875889663ecbb89650e0888bf5d1691e65de738d6f974e602c294a6214b3c62",
       "condition_revisions": [
-        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66"
+        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66",
+        "b67823bf004fad1b122c997aeb552c8e41093f6599b068e967e5e983a27dd89d"
       ],
       "runs": [
+        "a733d072cd78437f8b3dbe0b3d414ce6",
         "d473d8ba875c49139a437618ccc5c38c"
       ],
       "active_score_ids": [
@@ -2244,7 +2310,9 @@
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-        "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+        "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/s4-k1-n4--shuffled-compact-js/1/1",
@@ -2286,11 +2354,13 @@
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
         "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-        "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+        "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ]
     },
     "gpt-6-astra-medium": {
-      "measurement_revision": "598fcfd9a210659c8298e96871369bdc6149c674cc25718f4618318cca40c9c1",
+      "measurement_revision": "5e1198d0ea17bd78b815ab50abdcbd67c9c08ee5c0566c21e1d5770b5fe74dee",
       "condition_revisions": [
         "22a5e54442c1f96dba2f22681d08488b774b3d13d648b6ef2fabc66f2c68771e"
       ],
@@ -2383,7 +2453,7 @@
       ]
     },
     "gpt-6-astra-high": {
-      "measurement_revision": "dff28b90bf77fc4706ed9409701cfe5abdbc24b06342cb92af76e2c12389b31c",
+      "measurement_revision": "0a509cc31b110aecfaf6fffa30eec970c3c13c0835a29d9eabee6e344a47905b",
       "condition_revisions": [
         "887579fa197a47efee40ec38d55bdfb28749334fa146dc476bb703ac788d6eb1"
       ],
@@ -2476,7 +2546,7 @@
       ]
     },
     "gpt-6.2-astra-medium": {
-      "measurement_revision": "42432fed221a56190c28b419d4791eef8e1c8abe02948a0887eb13304042cc55",
+      "measurement_revision": "ad1507944ebbbcb55ff5da22a820b078f7a6eae59197de89b66d8adb6353bb97",
       "condition_revisions": [
         "48f07c27bbe117655d95010c993149c67ae9a8d350f6ca60aa12500484c1585a"
       ],
@@ -2569,7 +2639,7 @@
       ]
     },
     "gpt-6.2-astra-high": {
-      "measurement_revision": "93dd3cf666c47bc667dcbdfea39777ad7739f1a5ae98b97359a961dc3679fc29",
+      "measurement_revision": "84eba53f1bb9a625ce3caf352c80899fb0c7d0b4b9ca170b1aaa6e9ae20065bd",
       "condition_revisions": [
         "3cc865e31c5cd68cc03619fa9e2542c37ff8522a484fbb010134ecc9da260525"
       ],
@@ -2662,7 +2732,7 @@
       ]
     },
     "gpt-6.2-astra-xhigh": {
-      "measurement_revision": "0917608c4d0b92a9905575d0c88175aaf3dc07bb4413f8cf5dac90fd6a472b6c",
+      "measurement_revision": "6fb5f3ede4754de751cc9c897e1eb0d69708c4f6e59fa65061a4543fa9f03e06",
       "condition_revisions": [
         "6cad87fd12f0596dfd4c95586d1ded7fe734ee55987c10c86b04426b6b447be3"
       ],
@@ -2755,7 +2825,7 @@
       ]
     },
     "gpt-6.3-astra-medium": {
-      "measurement_revision": "ca4682408d635572559ce4051a1c40fcb1ebdd7b25aca65205611ee8eade8549",
+      "measurement_revision": "d389d79589cdc78efeb63b2e0c5f8a8038e16377617ae107af1461a8e72d147c",
       "condition_revisions": [
         "0559a439d6f3cf073047700b4df2f2a8ab72d07b9172bdaa0c27dd470099c4ba",
         "499df7e6cc60a64a3b4ed20bede9aedc9f9a4d51768b89e400aad3c1fe749b92"
@@ -2930,7 +3000,7 @@
       ]
     },
     "gpt-6.3-astra-high": {
-      "measurement_revision": "d8eddbbddba738c7d794eb70ddd6603d34b9cf5f48d2711f870f5e3d00f26e56",
+      "measurement_revision": "080f35b6fa607413be5fb829f9d574f96dac1ebc8209cc6ed8f4e4cef1d81057",
       "condition_revisions": [
         "0bc000c7065ffd227b625536bc0e94318d768a9608e1e45a7c717955245081cd"
       ],
@@ -3023,7 +3093,7 @@
       ]
     },
     "gpt-6.3-astra-xhigh": {
-      "measurement_revision": "a6cc02fde1559ed5f4b90831757cbe9ab1819ca813fd1a56d5e30a1ee56ffa2c",
+      "measurement_revision": "13340b3fc912102d95fed24c0af8dbfa11f10edc5e97d7bd17eb221b30e1fe00",
       "condition_revisions": [
         "77a6cbebf48e3892a50bb51ca10970908e3a7933c1c70418867efdb1e38003d6"
       ],
@@ -3116,11 +3186,15 @@
       ]
     },
     "glm-5.2-max": {
-      "measurement_revision": "21c0985e7b927b52c31cd36a060c4449c5f3097065b94d0bcb0438d12e59c35e",
+      "measurement_revision": "7e13323de048ca6b13654cbd0c2168d2a3765c6cbc13a24d75119941782aae64",
       "condition_revisions": [
+        "19f44716e6c8d0786bee778fccbddd12fee27e6693d80204711f8eb3b77e5158",
+        "1f71fa767d530054ad2c97d34e1d0f31786c995a3265d18fd7f3f3a41fdd28ee",
         "4ef00f6c4ae52c2ddf386efe3aca05ee39de1393af79b2f246cd85a9c7781ea1"
       ],
       "runs": [
+        "2a05ce0a442e42e89d4433fad4b64950",
+        "76290084959240d5931d8a0fc34078a2",
         "b16dfd65c58c485885fdeeed84a99946"
       ],
       "active_score_ids": [
@@ -3166,7 +3240,23 @@
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
-        "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+        "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/s3-k1-n5--shuffled-compact-js/1/1",
@@ -3211,15 +3301,35 @@
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
         "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
-        "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+        "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
       ]
     },
     "glm-5.3-max": {
-      "measurement_revision": "ba45a4a2df2c84a02f98a3b40184771b9de201e56707ee1481b35a8a1417c17f",
+      "measurement_revision": "01c29cb0e8d369ebfa570136440827b3ee2bc592b24db2d3c8f0c59d8691ae3a",
       "condition_revisions": [
-        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea"
+        "5c9a9fc2eac25a6bba994e35e72841ca71bc1e834445d2eef6306002f6aa9cca",
+        "e9c91dec3fc08aa611a8b5f19263362cbe88fd818ffab6ee959d114aea0b2dea",
+        "ecf35d64d9d7fd1d0509d064ef91d7ae08bb4bd33acc7c81ed943a9ffde5438e"
       ],
       "runs": [
+        "1108f96ae82249b5834b8de81008c864",
+        "17eba64875ef4b2383b63ae53ccc3b06",
         "2b1c301b37af48fa97b0a421bb08eae9"
       ],
       "active_score_ids": [
@@ -3302,7 +3412,19 @@
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2",
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
-        "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+        "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s4-k1-n4--shuffled-compact-js/1/1",
@@ -3384,11 +3506,23 @@
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2",
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
         "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
-        "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+        "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+        "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+        "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
       ]
     },
     "glm-5.4-high": {
-      "measurement_revision": "031693ade8328a75743df13d79bbe317207b650b4f25232bb351f9213b115ccb",
+      "measurement_revision": "45fac1ed7dca6ec697981086676e9ce7f7c39052b618bd9dd6b9db884b320980",
       "condition_revisions": [
         "378e876ecde3773a5d62e18a422fd3990bd6fe0a710980bd45dd2ea029c9e34f"
       ],
@@ -3486,7 +3620,7 @@
       ]
     },
     "glm-5.4-max": {
-      "measurement_revision": "83e629ea30a6bffda70dea578559cc8f6496eccd2eae8895e269cc25b1ae875d",
+      "measurement_revision": "0ee8bf23225fb63755e1abd3200313bb8baae78e2a53a0579f0b00e46ff544a4",
       "condition_revisions": [
         "a365bf7c9b0dfd62c19d522c73eda325a8c3f95022141a1493732bd4b458cecf"
       ],
@@ -3664,7 +3798,7 @@
       ]
     },
     "claude-sonnet-5-6-medium": {
-      "measurement_revision": "608619e28d90777a7a680f699f95474adcf73a05247c7b28ba8312b8aa5fabf3",
+      "measurement_revision": "e01239f436b5b5bd5771ab135838b0c7172f4e1290a33f9219b8782181ab785c",
       "condition_revisions": [
         "6a85eb315de9a3f5b699e8ca2a5889f2ebb031457cf6242ba2dda9362a5b0371",
         "eb3c8527077b36bb9f8ec993ab223d64f8e47e30947b165518f7ec9a6d857a4e"
@@ -3775,24 +3909,26 @@
       ]
     },
     "claude-opus-5-6-medium": {
-      "measurement_revision": "6f2c2831006dc2d16b1fae48c42a44f38abcbfdfa619b81577722f58fb4ba0d8",
+      "measurement_revision": "30de548453a0b7b8eb60a1633b419070a360f05df0910514ab2b9c2a24e95721",
       "condition_revisions": [
+        "0a9ccd507092814447df90c2d44388f35a4daee6a8528fdb87a05d30f1268c62",
         "931ff66e5fe6535b5e67398d587523dbe209bcdfebf690ffa6a9fd11024e18f9"
       ],
       "runs": [
-        "c837e8b26a27413992a1822eebbadb04"
+        "1508f9da20bf4d47a2ae66309300400a",
+        "157a5fb565704f06a2a1132dd4da1ac7",
+        "5ac50267966e4dd8a50cfe9135a071dd",
+        "6bbfd9e9c9164028ba525a17f2d65d02",
+        "73a0fcaf6b464954ad53524e6aad20ca",
+        "74ba819757cd4784bcaddc89f64ad721",
+        "92e870e45c114662b2bfdc934cdd3807",
+        "b4d1a5c4305846a78ba07406ad8a333d",
+        "c837e8b26a27413992a1822eebbadb04",
+        "e9ad08a0f9d2492a8c517e7ae779b208",
+        "ec2c018201684ed3992e3b7a810488da",
+        "f6a11e04ef7f44bca150b370ee7207cc"
       ],
       "active_score_ids": [
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/new-s4-k2-n7-804825184d505--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s2-k1-n25--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/new-s4-k1-n22-69f631d7af551--shuffled-compact-js/1/1",
@@ -3822,7 +3958,23 @@
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "e9ad08a0f9d2492a8c517e7ae779b208/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "ec2c018201684ed3992e3b7a810488da/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "74ba819757cd4784bcaddc89f64ad721/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "157a5fb565704f06a2a1132dd4da1ac7/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "1508f9da20bf4d47a2ae66309300400a/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "b4d1a5c4305846a78ba07406ad8a333d/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1",
+        "73a0fcaf6b464954ad53524e6aad20ca/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+        "f6a11e04ef7f44bca150b370ee7207cc/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
+        "92e870e45c114662b2bfdc934cdd3807/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1",
+        "6bbfd9e9c9164028ba525a17f2d65d02/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
@@ -3864,25 +4016,45 @@
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
         "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+        "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+        "e9ad08a0f9d2492a8c517e7ae779b208/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "ec2c018201684ed3992e3b7a810488da/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "74ba819757cd4784bcaddc89f64ad721/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "157a5fb565704f06a2a1132dd4da1ac7/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "1508f9da20bf4d47a2ae66309300400a/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "b4d1a5c4305846a78ba07406ad8a333d/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1",
+        "73a0fcaf6b464954ad53524e6aad20ca/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+        "f6a11e04ef7f44bca150b370ee7207cc/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
+        "92e870e45c114662b2bfdc934cdd3807/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1",
+        "6bbfd9e9c9164028ba525a17f2d65d02/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+        "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
       ]
     },
     "claude-fable-5-2-medium": {
-      "measurement_revision": "fe07d7583342ca748838ae25a542c7be2387765a718a471f9391a1c9d55dc4a1",
+      "measurement_revision": "943d1f07841072d8cf20f46de810b0f2859c15572ea366ef3d6285bd990682ed",
       "condition_revisions": [
+        "13a602e4c4e0ec669deecde88935b27b356e18f5d0e4dcaec94023e8d7708a5d",
+        "c0447dec4f94aa31ee99e8eaf0e3637b38ed0c94d5fd3fc802b4f0baaf211997",
         "fc757b851d0073e59fa441382758546c28c6625183c4c7a7b863dbade5604504"
       ],
       "runs": [
+        "21b127875dee46a09a7943eabd333f79",
         "7f51be82df394e98979ff7e50f4afdbc",
+        "801f1e0355ea4eeaa4e69d06d446a5b9",
         "8cf7b739c3eb402e9ce1d52636ef4ffe",
-        "b1199ccc31bb40e1aef77bf6e18349e2"
+        "987fddf453914c0cb9d28b5c3e676066",
+        "b1199ccc31bb40e1aef77bf6e18349e2",
+        "b385ff5f07054e618586f6373d987b3e",
+        "d21199b2bf264be48418637f4fd67367",
+        "d8daeccd2821490eb2638e64e37f04e3",
+        "eec26bd410bd4fcf95546190a146596f"
       ],
       "active_score_ids": [
-        "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
-        "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1",
-        "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1",
-        "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
-        "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1",
         "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n12--shuffled-compact-js/1/1",
         "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k2-n4--shuffled-compact-js/1/1",
         "7f51be82df394e98979ff7e50f4afdbc/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n6--shuffled-compact-js/1/1",
@@ -3917,7 +4089,14 @@
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-        "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+        "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "801f1e0355ea4eeaa4e69d06d446a5b9/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "d8daeccd2821490eb2638e64e37f04e3/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "b385ff5f07054e618586f6373d987b3e/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "d21199b2bf264be48418637f4fd67367/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "eec26bd410bd4fcf95546190a146596f/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "987fddf453914c0cb9d28b5c3e676066/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "21b127875dee46a09a7943eabd333f79/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
       ],
       "attempt_ids": [
         "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
@@ -3959,7 +4138,14 @@
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
         "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-        "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+        "b1199ccc31bb40e1aef77bf6e18349e2/claude-fable-5-2-medium/claude-fable-5-2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+        "801f1e0355ea4eeaa4e69d06d446a5b9/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
+        "d8daeccd2821490eb2638e64e37f04e3/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1",
+        "b385ff5f07054e618586f6373d987b3e/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1",
+        "d21199b2bf264be48418637f4fd67367/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "eec26bd410bd4fcf95546190a146596f/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1",
+        "987fddf453914c0cb9d28b5c3e676066/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+        "21b127875dee46a09a7943eabd333f79/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
       ]
     }
   },
@@ -4069,7 +4255,7 @@
       }
     },
     "config_sha256": "48792799d8740a8b017e98efcda6285a662b25ee9a33d8443a060bcd7e9b6e65",
-    "implementation_sha256": "4c502da15168b24b4d4cd1db1dd12b4b07a055662fbad36532a1e76b51507081",
+    "implementation_sha256": "1293ea5924e3da65df5c07165dfb5ce2bba7378acbd9cf431ab432d33824265e",
     "python": "3.12.1"
   },
   "sources_sha256": {
@@ -4084,122 +4270,122 @@
     "../../../extended/generation.json": "37d3a4a6ffb59fe3452cc497e653f39f3d0c10205c4d85c34f5c3f409a708f05",
     "../../../executions/historical.json": "5c445f2e901c37aa335898689d94c91e6a41cd6605827d20e8ee3920617a76fb",
     "../comparison.json": "9d488f00ca97c48200cd0baa44328a695d9a999ef4ad3bd0d95a7f4d31f03eed",
-    "../../../evaluations/gpt.json": "16635848030e84a9555cd418113f4204519302a83050c38eb3826e071bf75532",
+    "../../../evaluations/gpt.json": "3f16c3632eae33415e0dd1e397d9cc3ae78565d4a2d2d1191ba2128a630d85e0",
     "../../../crystal.json": "16a3a07fd1901c06f5abbc2953e4dd982cbb16590c23dc3f55ea028929fb2045",
-    "../../../evaluations/gpt-6-luna-medium/results/scores.json": "c4bef5ce03e8d14e4c9c5378eb61970821f41e358593ddc29c25321cbaed1b29",
-    "../../../evaluations/gpt-6-luna-medium/results/conditions.json": "3343627a272616c33c82305b3f8bf7415b418dba5ab51bf046a4b69faff85a7b",
-    "../../../evaluations/gpt-6-luna-medium/results/reports/combined/report.md": "bbf013a2e7dba8f0496287823df1edfa736ad8ad6fdc4eb4285d0ac71c5d6ca7",
-    "../../../evaluations/gpt-5.6-luna-medium/results/scores.json": "af94409f2c9ab8303a87dcb4552e4c56dbc1c2c80c1da6dbcdcd8371c714af55",
-    "../../../evaluations/gpt-5.6-luna-medium/results/conditions.json": "3575bfbffdecf917552280537d54775a67ec0ebc9c46853547a0915f9ceb0189",
-    "../../../evaluations/gpt-5.6-luna-medium/results/reports/combined/report.md": "5cffc6c0a6cf46f54b2bcc8928e22be8dd2fa6264d58dabc8794011fddadd488",
+    "../../../evaluations/gpt-6-luna-medium/results/scores.json": "d3d449ea6743733bf654523eeae9cf2e958ea5da2e52bb0a2cc4e79252499020",
+    "../../../evaluations/gpt-6-luna-medium/results/conditions.json": "6aa0c4ac8a95bb9b69bffaf2c346f156a234b3d63e0e8c5e1a0821ee1b4933d6",
+    "../../../evaluations/gpt-6-luna-medium/results/reports/combined/report.md": "86762bc8a65b86da4183cf55d22c0ea7a70003e13c2eebaa3c39f306f58c6a6e",
+    "../../../evaluations/gpt-5.6-luna-medium/results/scores.json": "7e0b171cab9d0e00d213537af5edc4f38782de666536ea2e06c1240925b4ca17",
+    "../../../evaluations/gpt-5.6-luna-medium/results/conditions.json": "4c252a9ee4b9ee495e3faa2b06832e9e09d08ace8984722cf0d728e08e5c2160",
+    "../../../evaluations/gpt-5.6-luna-medium/results/reports/combined/report.md": "7b214be5d827705e4110f12fd36353182ebad7f84190ce9537a29048f16c6aec",
     "../../../evaluations/gpt-5.6-terra-medium/results/scores.json": "a7ab4ddee109e094636e74c615189a3f49f924b4710dd04e811db23e10b92c35",
-    "../../../evaluations/gpt-5.6-terra-medium/results/conditions.json": "587a6827715eebe805bd2d0b6ff828622b6663c06853e6fb702206070715bb88",
-    "../../../evaluations/gpt-5.6-terra-medium/results/reports/combined/report.md": "552cb11b895bd1dbc9e79c8016a3423a849be82a31824180db178dd9d03ecbee",
-    "../../../evaluations/gpt-6.1-terra-medium/results/scores.json": "546cd5dad5a2ea941ee2ced08b8b295e464a5ab452b8d748208a7b0907bca605",
-    "../../../evaluations/gpt-6.1-terra-medium/results/conditions.json": "1d2f706ba65f6d64eb6fd56762d1bed531e05071baa1fe6d0319754ad2532a8e",
-    "../../../evaluations/gpt-6.1-terra-medium/results/reports/combined/report.md": "490d3ee9290d2ae16c65f28cf9c4da3f8a2ab38e23bfbe183569fba41355f107",
+    "../../../evaluations/gpt-5.6-terra-medium/results/conditions.json": "af36a013893348e7e7641822e9a5391859016234d008c32ac66d3006571014fa",
+    "../../../evaluations/gpt-5.6-terra-medium/results/reports/combined/report.md": "8c4fa0767d02083b44f49c8a709b49964c28369654ed0f4a26a8e2dd2aa7e4d7",
+    "../../../evaluations/gpt-6.1-terra-medium/results/scores.json": "578b09e7c4b530ce959c9dfc688e53500ad7a4fcd2e09d48c1b0770ec5939a0e",
+    "../../../evaluations/gpt-6.1-terra-medium/results/conditions.json": "5feb6ce4c4879dff3eee2ed44d0a81f97af40d5ae83a0e92b331c2cc63900561",
+    "../../../evaluations/gpt-6.1-terra-medium/results/reports/combined/report.md": "d0ad0559898fad58d0cfdb928d523b57aca4a90225050a822fa2464c21beb2c5",
     "../../../evaluations/gpt-5.6-sol-medium/results/scores.json": "5ff3b75d58c8ad673c0c34ff0aede0c4c7f4edcd4f41ed3c5d911df73a0793c5",
-    "../../../evaluations/gpt-5.6-sol-medium/results/conditions.json": "70639fbb8aa80c687971a594a4518f55a58932786494ac101553b9b3283bede9",
-    "../../../evaluations/gpt-5.6-sol-medium/results/reports/combined/report.md": "cfcc6b522a47f6ffa19c52eaaa1e28bf216c1c94242830b0ad5c862ea60e9990",
+    "../../../evaluations/gpt-5.6-sol-medium/results/conditions.json": "41c70f2097463ba9b7f0e0656bcca96521036d2f1e4882506069928ee767211a",
+    "../../../evaluations/gpt-5.6-sol-medium/results/reports/combined/report.md": "bc3110c59a33d3c5e6954361b637f227dcf6f5616ea9dd069b34d96b2a6f03a0",
     "../../../evaluations/gpt-5.6-sol-high/results/scores.json": "cb18af8371375a51b736b76eec0f3f52a4468e99fc4418cfcc7f82baf06c6317",
-    "../../../evaluations/gpt-5.6-sol-high/results/conditions.json": "ea32dcb4233fdc154e45f32865a8be955e6626aa86e74be38ea6dea4d5188f98",
-    "../../../evaluations/gpt-5.6-sol-high/results/reports/combined/report.md": "518b232d36202e7965359c1dfcf5ccc60db60f7185636bf8fa28d51d962657a4",
+    "../../../evaluations/gpt-5.6-sol-high/results/conditions.json": "adbe60b71837ae50395cf97dd62b319cc1ad11bc9939d2ca719d5e1a874d1019",
+    "../../../evaluations/gpt-5.6-sol-high/results/reports/combined/report.md": "2eb0d675d7709dc9c3f6344485a0323c97e656c24c40eac13011bb64b01ac05b",
     "../../../evaluations/gpt-5.6-sol-xhigh/results/scores.json": "cbac921090965f9bbccde8ac8a6b65ea96bf7955a0cc4f582b17a9ef25bfa6b4",
-    "../../../evaluations/gpt-5.6-sol-xhigh/results/conditions.json": "9ff40a700aec6c67178ff9d37187ce20353234623c74a819e7c47c70141d57f1",
-    "../../../evaluations/gpt-5.6-sol-xhigh/results/reports/combined/report.md": "def8add78d590dfac7f3ef6d419062aa188e5da0a2bea2b759c37e89cde07956",
+    "../../../evaluations/gpt-5.6-sol-xhigh/results/conditions.json": "6b8f0d4ae0bf893bd2b16794bc06073417f63e8f6b78d6f6f4c3c45f7e5867a9",
+    "../../../evaluations/gpt-5.6-sol-xhigh/results/reports/combined/report.md": "33845ef1ecf41af19ed695c61ebb590325297dc8d6ba73e8aa38a945905a151d",
     "../../../evaluations/gpt-6.1-sol-medium/results/scores.json": "5c95f7e259619eff4e8b7df154fa9577890aeb2b9708222ea827e0e999efccc8",
-    "../../../evaluations/gpt-6.1-sol-medium/results/conditions.json": "c2ba253921d367ef67d468a8f96ece45c992cf2b03ba4cd4aa85d239563e06de",
-    "../../../evaluations/gpt-6.1-sol-medium/results/reports/combined/report.md": "226b3a4116d12535765559610d44ae45fb72617c25213b0f384bf7d66ecd4ee1",
+    "../../../evaluations/gpt-6.1-sol-medium/results/conditions.json": "db4612750bbfd71f2db4dc6bf1b6e326868830feeed7adb91b40d8bd5d23efe5",
+    "../../../evaluations/gpt-6.1-sol-medium/results/reports/combined/report.md": "f55d370d46a3c797b800f41ec35146112b94a796687052c4d4367af5a88fbf8b",
     "../../../evaluations/gpt-6.1-sol-high/results/scores.json": "ab7f4ecbca6ac110fa427f66071dbf979c5e9def2d21a3ff58bdd114c00ba394",
-    "../../../evaluations/gpt-6.1-sol-high/results/conditions.json": "f820d55bc5c67229a47b985e9b8245cb34c01f8e708354c29666a8ead9f4d508",
-    "../../../evaluations/gpt-6.1-sol-high/results/reports/combined/report.md": "9277affb325c24820231f639729dbfb37fa38c3e203bc47155b1e1e5a7a819a5",
+    "../../../evaluations/gpt-6.1-sol-high/results/conditions.json": "95af873ca477118569c2a838176e5401d3791fdd7c3fa4012b01f22b2e578548",
+    "../../../evaluations/gpt-6.1-sol-high/results/reports/combined/report.md": "19e0107b7a0f2b32aecda45a32972d7d98e2b0349146bb8bfe05f4e89e9dc7f2",
     "../../../evaluations/gpt-6.1-sol-xhigh/results/scores.json": "52c122db25d5d0cb1824225bab072ac46ad3ca4cef241f61cd5828cf20a80e24",
-    "../../../evaluations/gpt-6.1-sol-xhigh/results/conditions.json": "4580dfcd3eaf854ba9f158c780ecccb31135bd65dbbc1762ceec8431ace4a5bb",
-    "../../../evaluations/gpt-6.1-sol-xhigh/results/reports/combined/report.md": "3da5d304e8f891ac0a9b0a5b718880ccc752160c6d32eec00e2eef39bf35a7c2",
+    "../../../evaluations/gpt-6.1-sol-xhigh/results/conditions.json": "c11d4b8e97b078cfb1d047e0c9c623395d52798e2403b192dd7863652eb2ee1e",
+    "../../../evaluations/gpt-6.1-sol-xhigh/results/reports/combined/report.md": "9a36d1ddac7822a7d40f1b0d5aa1b6077af86465c0e089b39f8cc3fd59748a56",
     "../../../evaluations/gpt-6.2-sol-medium/results/scores.json": "914197127d7e87a9d4afe5a8c2f0e35abc2e2f5e9e8a2a7bbdb32ed6c4d7e856",
-    "../../../evaluations/gpt-6.2-sol-medium/results/conditions.json": "48b818b2719b9c044f2d29e3785cb9c97747edfdd03a35e1de0ead13ff617478",
-    "../../../evaluations/gpt-6.2-sol-medium/results/reports/combined/report.md": "77bf653416014cc77be920531a6eb2a7aa409a06dfc2a7d0534e4d9cfb5b458a",
+    "../../../evaluations/gpt-6.2-sol-medium/results/conditions.json": "35f01aaa52845e45ca99c3021e0057bc45461c989faea2c4bfd5336c489bee2d",
+    "../../../evaluations/gpt-6.2-sol-medium/results/reports/combined/report.md": "84475ff42a52ea6b1e3134584fe64ecc0f1b8040641fa47afa04a77a361f0efa",
     "../../../evaluations/gpt-6.2-sol-high/results/scores.json": "8ef3013df89a5bac914a642678d768ab543b2966eb1a940f5b1bacec668ce1a6",
-    "../../../evaluations/gpt-6.2-sol-high/results/conditions.json": "ef3a54a7e7c97bf818dfc6fe137900198d45264e52ad19a1ea26bf7a19ea5e1d",
-    "../../../evaluations/gpt-6.2-sol-high/results/reports/combined/report.md": "d3e5d1505810521c867a55f60bcd6d26d28ec11af8a9223ba55cef7927015468",
+    "../../../evaluations/gpt-6.2-sol-high/results/conditions.json": "9f93ad1f3aef24192d6f372d6e73209b401e885e03e83f6206003ef928f53a17",
+    "../../../evaluations/gpt-6.2-sol-high/results/reports/combined/report.md": "d4c5bde04dfa594588348d02267c530dec4d3685528fb020f4053f5f130a7c80",
     "../../../evaluations/gpt-6.2-sol-xhigh/results/scores.json": "285db2bde2ccbccdad94bb2cad107ddb2d67aa3f3cd78b4b8a769167f29db2b3",
-    "../../../evaluations/gpt-6.2-sol-xhigh/results/conditions.json": "9b6b4915107bfeb8d7974637b2de25b3538a305dd8afac455bc302e30072a0d6",
-    "../../../evaluations/gpt-6.2-sol-xhigh/results/reports/combined/report.md": "a6d20ccbf2cd717d36f795e888b933b8c5e9868369be862ec09c7fccce5f8ea6",
-    "../../../evaluations/gpt-5.2-medium/results/scores.json": "f7af5d6e3f5f964f44654c1b253143d7dc141f4d0dbb6f97bd4911f7877c10ba",
-    "../../../evaluations/gpt-5.2-medium/results/conditions.json": "6ab2a0e6f28148e89cd85443142b3a2f0c74097409530540ac7052acd6e19592",
-    "../../../evaluations/gpt-5.2-medium/results/reports/combined/report.md": "5b7bd199bc3604dd7387d9111dc1f368d029563498d58bd355c56cd20b94b7f8",
+    "../../../evaluations/gpt-6.2-sol-xhigh/results/conditions.json": "be46976be06b495fe461c4ea1da8e932e5711c9d4e7de15d3f48074334aa00c6",
+    "../../../evaluations/gpt-6.2-sol-xhigh/results/reports/combined/report.md": "7c7289cb0f67626b37296246fbb5aa37ecf2ba1e5c35f682c3288d4c5c01797b",
+    "../../../evaluations/gpt-5.2-medium/results/scores.json": "ecf39d43f4ac1f3cafea3ff83fcbb2bc8d10947c196cdccbc546d020fb8e2238",
+    "../../../evaluations/gpt-5.2-medium/results/conditions.json": "0846adb293957834065e0709dbd2064d92880901f4bf1ff30685425cc728d5cd",
+    "../../../evaluations/gpt-5.2-medium/results/reports/combined/report.md": "a5243aabe3d33a4e44d5f8fd89aef4fa60e1b1dbdf1d2fe34f021c38d5cda081",
     "../../../evaluations/gpt-5.2-high/results/scores.json": "bfa4051ad6962b335d71750b2c0c3213195f94aa45be5c19cba602ffa71d68e6",
-    "../../../evaluations/gpt-5.2-high/results/conditions.json": "336d6644d0425dfe18bfa98497ba00e55a4b70824f6ffcacec55814451674b82",
-    "../../../evaluations/gpt-5.2-high/results/reports/combined/report.md": "3b65c28680226a8573431912c05496b25dabaf0ba04bd59cec54911e8035ad49",
+    "../../../evaluations/gpt-5.2-high/results/conditions.json": "0c409b4730d4c50068cbdc16cbb0faeca1bbdef05121d074e8343c2712eebf69",
+    "../../../evaluations/gpt-5.2-high/results/reports/combined/report.md": "599738a8c538a090339db7361149a2cee099ae523bf81ab7af1126492eeae1c9",
     "../../../evaluations/gpt-5.4-medium/results/scores.json": "d5ec9c83f82efd5d6780a6a266f5323da6eef559ce0abdf389c9a9d894b35c5c",
-    "../../../evaluations/gpt-5.4-medium/results/conditions.json": "68bf8e8254b1f133213afbd73b19db1f7aaf1c1d00973a04030c8231f2578978",
-    "../../../evaluations/gpt-5.4-medium/results/reports/combined/report.md": "cf902d45153b5c0fe80612cba809089e8ddaa0a832f71113a43f3f98e2c913eb",
+    "../../../evaluations/gpt-5.4-medium/results/conditions.json": "d5fdbaef197ad5eefd47d5b41683c9d6f6db7267d19728f3bbc05f1dc4f2def9",
+    "../../../evaluations/gpt-5.4-medium/results/reports/combined/report.md": "a49993211d7b727950184a1a2d37e32be3ca628a11670c08c294111093dadd1b",
     "../../../evaluations/gpt-5.4-high/results/scores.json": "560367370a4b37ada674b924aa8e85e64649b79e29fc01fe2c7faf096b2d559b",
-    "../../../evaluations/gpt-5.4-high/results/conditions.json": "413d82863e377261cf8bca84e2dfef3e695711d1b52a5839d3aafe16ca89a943",
-    "../../../evaluations/gpt-5.4-high/results/reports/combined/report.md": "cc228135b7eb541519b9f311fae7df54a404f1d931200cb6c9b1513d604cdace",
+    "../../../evaluations/gpt-5.4-high/results/conditions.json": "41372b5f560a6f8a2d6d4b067111dc2d75e5a41637a41363e86acb86b41ed349",
+    "../../../evaluations/gpt-5.4-high/results/reports/combined/report.md": "7ba25649a3b5cc34bf7a91a426bf71fd0d43dfc996508101ab4dba6f078928e9",
     "../../../evaluations/gpt-5.4-mini-medium/results/scores.json": "5f19d25dbf5be8c5a08bc29cdcecbffe9fb2a4ba6627ed7315d73208df34bcbc",
-    "../../../evaluations/gpt-5.4-mini-medium/results/conditions.json": "ace17bfa6917f45a2d8983045ebc83c68b34981b3df0b579e91bbadcaf290121",
-    "../../../evaluations/gpt-5.4-mini-medium/results/reports/combined/report.md": "76d7eeb4f21fa433bbdd5b1eb6bd1e4a7ca32ef0e0e633e045be8aa16fa68111",
+    "../../../evaluations/gpt-5.4-mini-medium/results/conditions.json": "7739cab4e7aebeb1f51c900bdd1260b3b145aea8a86d2921be593c2b2d9832a2",
+    "../../../evaluations/gpt-5.4-mini-medium/results/reports/combined/report.md": "086dad7510fb81261cf1a1395e197a199b80ec8f23c7532324c6cecb963ca6f9",
     "../../../evaluations/gpt-5.5-medium/results/scores.json": "57d65400c912b8600378518dd9f73a36d25ccdccaeda0e6ca60559b9bcc13611",
-    "../../../evaluations/gpt-5.5-medium/results/conditions.json": "649b98e394f0e12dc4cea1a9a864359aa0244d4bd1a8240426072198f59bdff3",
-    "../../../evaluations/gpt-5.5-medium/results/reports/combined/report.md": "33c9730c4da39db8b1a195edc8eda187992a14da49c99df09e3de301a5062eeb",
+    "../../../evaluations/gpt-5.5-medium/results/conditions.json": "5b2191cfc2b6dacd6e3205ddd4d7ab7adef843a2900353dcd73a739900961568",
+    "../../../evaluations/gpt-5.5-medium/results/reports/combined/report.md": "9b45f9679864024ff2f8ac166f483fed1ae51f87e38adf4760d34e428c1b994e",
     "../../../evaluations/gpt-5.5-high/results/scores.json": "921c5c8ac347ff8cc1d13702186f7e42f0ccf777d10d19d539681cc5a6f77c87",
-    "../../../evaluations/gpt-5.5-high/results/conditions.json": "9b48d1625cd9765f99a3999207403a2ec4d578525d97193c2a0952fcaf73e741",
-    "../../../evaluations/gpt-5.5-high/results/reports/combined/report.md": "5d6d8c9967bd14a26088b2ed49d0a7168009c03e151b8a514eeae3dacb083342",
-    "../../../evaluations/gpt-6-sol-medium/results/scores.json": "15973b6ad3891a675febbcf1cd169258adea40a31b9133b71978e3c9b00775b3",
-    "../../../evaluations/gpt-6-sol-medium/results/conditions.json": "ef6791780bb25485ae7362648d8b88263d505d33f31feb5800a7667aab05fb0c",
-    "../../../evaluations/gpt-6-sol-medium/results/reports/combined/report.md": "8637469ba16b1f6bad4f40c1a0ff425c1a266fa313126c835d61e0e860ff6e36",
-    "../../../evaluations/gpt-6-sol-high/results/scores.json": "db9153b04da55ba4cd06945f4bbbb8ad7262b5063142997ac3b0017b0bc3ff73",
-    "../../../evaluations/gpt-6-sol-high/results/conditions.json": "310040207918d0b2542c47d6f32e640967d9feb40a108fe758f23cf6a825da94",
-    "../../../evaluations/gpt-6-sol-high/results/reports/combined/report.md": "8fd26e7b96ca31e279280da0ed8e9d53abf0e4481ab8c07aac49d40113393b54",
+    "../../../evaluations/gpt-5.5-high/results/conditions.json": "9b1f0a4dc8d993e5043365ebce4179ba78657719e6d7140e98188fba4e9a025a",
+    "../../../evaluations/gpt-5.5-high/results/reports/combined/report.md": "373cda21ef8ec4d36ae7ca3317a22bfceff4ce9707b8abc168edba2daf5b905f",
+    "../../../evaluations/gpt-6-sol-medium/results/scores.json": "a7ec838f8dfe4c3eef3a9c73d852c2ac4a9af065750a6ac31a9ec23b306d3bfe",
+    "../../../evaluations/gpt-6-sol-medium/results/conditions.json": "f14cc01a0c5d1fefc4c762dc646c6df7cdc6a6a4f46f9ef9ab57eb7625f3fc56",
+    "../../../evaluations/gpt-6-sol-medium/results/reports/combined/report.md": "90f532ec44a813406a3384fdc3998ef4414dee7d5ec2b8348f836c1e03768e1f",
+    "../../../evaluations/gpt-6-sol-high/results/scores.json": "0868d2dfd807b4961f135c8d411c7944f160dd9e1029d3cb28efbb8ea62d9d2d",
+    "../../../evaluations/gpt-6-sol-high/results/conditions.json": "f333d049a1fd48f0c267039d33989d3c346b95c2c841c0b0c1a682e2655abe20",
+    "../../../evaluations/gpt-6-sol-high/results/reports/combined/report.md": "50ad9a6328ceee14bb220cd09751923fb4499a81eb00509c6ec000bcc8b79a88",
     "../../../evaluations/gpt-6-astra-medium/results/scores.json": "2c7622b43a229c6993bcc82e2f4d16113855a4a59222713568bb1bd9ef5159ca",
-    "../../../evaluations/gpt-6-astra-medium/results/conditions.json": "6f520332843e936a6ec609304d4a151d4df40378e60b27d8f426be4f240f8eee",
-    "../../../evaluations/gpt-6-astra-medium/results/reports/combined/report.md": "91515666733a017dab5a7df6e73db92b543220ba3ec5ec1ccae50788a27aef78",
+    "../../../evaluations/gpt-6-astra-medium/results/conditions.json": "cbe2c56ac1cbd3c123f79a6807f2fc30f8f582d259e542c50d5f4ec785db37a3",
+    "../../../evaluations/gpt-6-astra-medium/results/reports/combined/report.md": "ba35d614762c8012e36a88fae29a7f21c015320de26c94f0e390acd266f9d4cf",
     "../../../evaluations/gpt-6-astra-high/results/scores.json": "6df43d82107a1452fcdfa28cc6b24ff923356beadb7d680ec60ee2dbf08a9034",
-    "../../../evaluations/gpt-6-astra-high/results/conditions.json": "617857d3a2d09af6693ebe7f4394bb7102a1e21471204e87b0b83c19a8cf8aa3",
-    "../../../evaluations/gpt-6-astra-high/results/reports/combined/report.md": "69d36b0a37f3b717a68d40a10df1dfea9b054f8e342d6d7d3bc537d3039e5519",
+    "../../../evaluations/gpt-6-astra-high/results/conditions.json": "84633624bba9db04998a41afa4bd97221972a89065ed3899932b2315990eb7f6",
+    "../../../evaluations/gpt-6-astra-high/results/reports/combined/report.md": "212477026ded0b9ed72faf527f31855788ba72724ba92e6875b163e19ca3fcdb",
     "../../../evaluations/gpt-6.2-astra-medium/results/scores.json": "ee28d4a5cc5dc338024b4fdbc176492c959d347647ad0cbb18f098c87b51254a",
-    "../../../evaluations/gpt-6.2-astra-medium/results/conditions.json": "508c2c9ea9f820719acb7bbea43d138b0927ee782bbdfa1eff5a6672d9c49f58",
-    "../../../evaluations/gpt-6.2-astra-medium/results/reports/combined/report.md": "13c7e1eea627b31b4f6a215e0bb2adc4c9037819558371862cf87d355436b584",
+    "../../../evaluations/gpt-6.2-astra-medium/results/conditions.json": "2128c79596302503d6255ba663adb8fc9808f3aadd5a6f217c0ee1a89cc638e4",
+    "../../../evaluations/gpt-6.2-astra-medium/results/reports/combined/report.md": "34d841b308c260e30845c0f28075a0ecdac02bc3d3f5b3f5f9b8fdd0ab2275c1",
     "../../../evaluations/gpt-6.2-astra-high/results/scores.json": "ed6a1415195d13171d1bd7dd3c1fc8dccadafadd78461de9c12b04dd0662b2b1",
-    "../../../evaluations/gpt-6.2-astra-high/results/conditions.json": "ab25690c1e18ac9a5b283ef58a87fa1c97356ae5ce3091abdbfa6d1840163d29",
-    "../../../evaluations/gpt-6.2-astra-high/results/reports/combined/report.md": "90f54d4d4faf1ad2da2bc6666790f8998b17d47d3a790f600ca36e979019f113",
+    "../../../evaluations/gpt-6.2-astra-high/results/conditions.json": "236f2779690c682a3fd70577a4a061695685878a38e52e3b34308264fefe60b7",
+    "../../../evaluations/gpt-6.2-astra-high/results/reports/combined/report.md": "27febb13d9b6bf7606f362c8a9a4240be0bf32281fdb4227fe90700827014fa4",
     "../../../evaluations/gpt-6.2-astra-xhigh/results/scores.json": "abe17a86a23b9b051f53c4c95793d57e0dbd70f948bc96306f3486318f12d1c8",
-    "../../../evaluations/gpt-6.2-astra-xhigh/results/conditions.json": "c0c8b55d05df14749a2a6d34dadd7d36b657b1d49bb03c576e55eb629db081fa",
-    "../../../evaluations/gpt-6.2-astra-xhigh/results/reports/combined/report.md": "d7e4f6293a84e0bdab2cbe3a0e71fb35f167c986349b95287458e9918d740c0b",
+    "../../../evaluations/gpt-6.2-astra-xhigh/results/conditions.json": "8632d05fb580940e0e724e272c38f13c9476bb0f13656a8814e76e17e04d0bd2",
+    "../../../evaluations/gpt-6.2-astra-xhigh/results/reports/combined/report.md": "316d661eebf4f41874fec92cb09aa5d4cd9002da0a19d91f8d13afbfc52627c0",
     "../../../evaluations/gpt-6.3-astra-medium/results/scores.json": "f1c35de5fa9c92e1a57cfbe7788ff41d6601562e0980ae349e04912cd4887876",
-    "../../../evaluations/gpt-6.3-astra-medium/results/conditions.json": "7e1c3ad27211b68565441958fdc082b5618de414e1ecb6d9e6e7592ebb670d03",
-    "../../../evaluations/gpt-6.3-astra-medium/results/reports/combined/report.md": "ef3a52e2cc11778edb8c8b713bead324a375f323d566c3411977f7717b519587",
+    "../../../evaluations/gpt-6.3-astra-medium/results/conditions.json": "7ac70d045aac1aad3c6f54d737c65911a0260ccd35c5dfcfc69fd30115f96aaa",
+    "../../../evaluations/gpt-6.3-astra-medium/results/reports/combined/report.md": "dec61f1d99eac4e01b5bd3da6640144ed97d79b38e692618f6694d62aee07117",
     "../../../evaluations/gpt-6.3-astra-high/results/scores.json": "2bd51c0c4c9838a3f7141901899a3d99b408216c94b668be16f16ae73d6d2029",
-    "../../../evaluations/gpt-6.3-astra-high/results/conditions.json": "d9ef917a96e61b17769c0457b96fdb4691e145567a1d78296eb26be930e90088",
-    "../../../evaluations/gpt-6.3-astra-high/results/reports/combined/report.md": "f580b5b7109727b8775779ca286f3d0e24699ec4085ccb369ef541f9fd10a2d6",
+    "../../../evaluations/gpt-6.3-astra-high/results/conditions.json": "7a1f6cdd218ca69b64ed2706ed511b7926762b06836bd4c6d90505445b25b360",
+    "../../../evaluations/gpt-6.3-astra-high/results/reports/combined/report.md": "45c5152b4a9c547ef3081c9168ac0c66b0d85afc37498b29292ddd9f047e3c97",
     "../../../evaluations/gpt-6.3-astra-xhigh/results/scores.json": "f3ae1dc4b160a9c56047a50193fbb61d4884868f058e6e18a20c8aa5a1b03da6",
-    "../../../evaluations/gpt-6.3-astra-xhigh/results/conditions.json": "8f6aeb1cb2d471ce35b01230d5a1113b7e03ef2eb386229aa83b6eda8b91cb57",
-    "../../../evaluations/gpt-6.3-astra-xhigh/results/reports/combined/report.md": "1a8b9b1797bc4987502075fa65ce641d25471fc0a3502031c7598cf92ce851be",
-    "../../../evaluations/glm.json": "1fa16bd0fc6e742074f96a10cde5736898d259a9464e3e75de44f9f5cc010348",
+    "../../../evaluations/gpt-6.3-astra-xhigh/results/conditions.json": "6b09bf1e4652874365bc2cf55bdf31433d0bf9fa4f4ea984e9fc7a3cd64f75ea",
+    "../../../evaluations/gpt-6.3-astra-xhigh/results/reports/combined/report.md": "c31ef27fcb3fefd257a75821ec187c8357e0a10f175411c83d82bfb3928b0f82",
+    "../../../evaluations/glm.json": "0a6d18dbb5705e6be44000d1a62f4945589fc0b2c0b6b3f0f41b5e0a53a387e9",
     "../../../crystal-zai.json": "2648e2b04756cdf41106a4a4cc881b7e1db9b1a2e3a0f459878bab50450bb231",
-    "../../../evaluations/glm-5.2-max/results/scores.json": "aec3604b3261b277ef3b0f9e33cdd138038c1d6fabab86965e8d0234700b5e68",
-    "../../../evaluations/glm-5.2-max/results/conditions.json": "4e3d6aa3dbe56a10ad6cca511ec1a26356f311156164c1d0edb336543d7cb3b5",
-    "../../../evaluations/glm-5.2-max/results/reports/combined/report.md": "6285313dbf7adaeae164edb453c3f1d391877a634c3732fac870cc85260d070e",
-    "../../../evaluations/glm-5.3-max/results/scores.json": "a9942ed05ee812af5c478ec8a103523a2435cc1ac491b53ec2d985b5d84f7350",
-    "../../../evaluations/glm-5.3-max/results/conditions.json": "b69905e6d16a9ba4454eca694524e8d1ee19101ed410ef9eeaa2df45d99723f7",
-    "../../../evaluations/glm-5.3-max/results/reports/combined/report.md": "5cb59f9c1b85989b15db49b9a6a3b741bf8e06e238e2ca6bfa4da52e00d43d79",
+    "../../../evaluations/glm-5.2-max/results/scores.json": "8269d74add3510ad218b074aa7f561f21b5e29037829d48aef70e3de4bc237f0",
+    "../../../evaluations/glm-5.2-max/results/conditions.json": "8b462f6ae5822ef8d1706060c5acfa57b9ef194330acf579da2a2cb06c80fa09",
+    "../../../evaluations/glm-5.2-max/results/reports/combined/report.md": "9eea566353ef21e82afb991fb420ac384689949368cb0eadd730bac79a2cd2a9",
+    "../../../evaluations/glm-5.3-max/results/scores.json": "ddb35cd527d0fd5980507e63ee1a470e960b3cad4fa88d84abdbddf8e1688ab5",
+    "../../../evaluations/glm-5.3-max/results/conditions.json": "a598558581348ce615e8dfab2cd38abc5377fa37e16aa0be988e8242dff67fcf",
+    "../../../evaluations/glm-5.3-max/results/reports/combined/report.md": "a5b7a7c92326aab61d71bae3f06231607cf9acab2e4f4a213eac993cd590fcd2",
     "../../../evaluations/glm-5.4-high/results/scores.json": "99887899c0f6f3c0171c7ed69f3bb02a882b2cdaf342572c0769e419f4b589f6",
-    "../../../evaluations/glm-5.4-high/results/conditions.json": "2346b32f92fdae92354b5422508bd795838d8d07d5695d72e89d1902b46d7c6a",
-    "../../../evaluations/glm-5.4-high/results/reports/combined/report.md": "62e1ecaecb695731a5290a1902a577692b8e6ab8cf31fd7448ad0927a03281bb",
+    "../../../evaluations/glm-5.4-high/results/conditions.json": "62dd2a01a4e45982f285c6716988d8a6c05b674f163f905603566762210d1947",
+    "../../../evaluations/glm-5.4-high/results/reports/combined/report.md": "6f33bfd47237546fd263a96ab192750573c6ff281e42fc23e5f8a0bf6f9dbb93",
     "../../../evaluations/glm-5.4-max/results/scores.json": "e664759c11435130bcbfa84885d1781f69d8bb49c6e7623d8986af4bfeb96ef7",
-    "../../../evaluations/glm-5.4-max/results/conditions.json": "b55e504cfa515759aa055a4fa904cac78fc389d06594aa7395edf07c587a0071",
-    "../../../evaluations/glm-5.4-max/results/reports/combined/report.md": "1ca59c13359e2f9414ed50a9e1e9f54869b883ed1be70040de18012e5071000c",
-    "../../../evaluations/anthropic.json": "2a7405b936cdd2f128e07c5f3e4e831aec6dca09532988e4d7e88363bf8bac8f",
+    "../../../evaluations/glm-5.4-max/results/conditions.json": "38eb42fe1fe3ada011b7f6479c15d2b4397339f8f620a8c2060dea4f57336b35",
+    "../../../evaluations/glm-5.4-max/results/reports/combined/report.md": "5c91c1f54513627663c204753a17a563c6f33ad8d9022f46d4ce2378c2194071",
+    "../../../evaluations/anthropic.json": "34175b7f28f9f45387f3f75d3829992631ae2e74e3595d8ab51e548f7fca514e",
     "../../../crystal-anthropic.json": "6141c9f74508939b02a676156baa1bff5bd6b9fd717e30516c71a7247c5c9bdb",
     "../../../evaluations/claude-sonnet-5-6-medium/results/scores.json": "b87c80ac126516d7cadb2610082958f1250eac3cf9dda45e706b18876d334a3d",
-    "../../../evaluations/claude-sonnet-5-6-medium/results/conditions.json": "08180327c82540fd5ffdf628c3a2731cfc8959ed369a00026f4a9a611fc86b7d",
-    "../../../evaluations/claude-sonnet-5-6-medium/results/reports/combined/report.md": "e6fc0677885f1c47de6e4528b955e9beb5f42c6260c2b0a343cd2a570fcc105e",
-    "../../../evaluations/claude-opus-5-6-medium/results/scores.json": "2738383f723b7771facd24230cb3bf211af3ae5f0a7e15bfe5f07e960b92cd4a",
-    "../../../evaluations/claude-opus-5-6-medium/results/conditions.json": "51ab0194e604224ba7c45c6d210dec409bc20245515fabc2f4dd2fc12d424907",
-    "../../../evaluations/claude-opus-5-6-medium/results/reports/combined/report.md": "e15ffd00542b1b08e0d07842b26ef415729e9d640499fae9d6a0ca9d20529c7e",
-    "../../../evaluations/claude-fable-5-2-medium/results/scores.json": "18b6ba9a1d8dcd2adfc06576b1baa890c50cecd8b62960e4203c2906b7b35e9f",
-    "../../../evaluations/claude-fable-5-2-medium/results/conditions.json": "59d132274523dc0e44a4f58fc3f1d254012671e75d884a8e1dd28473ccf2a298",
-    "../../../evaluations/claude-fable-5-2-medium/results/reports/combined/report.md": "9c6ee86c7f7f22a383db934a7a34d5469f07ab5177beb86c77726e2c74fb3e95"
+    "../../../evaluations/claude-sonnet-5-6-medium/results/conditions.json": "76b2a20135534144e4ecb894fbe7b6f3f8599daa35f38a63938cea00b44f0baa",
+    "../../../evaluations/claude-sonnet-5-6-medium/results/reports/combined/report.md": "a3e913b307ec306a55aa575b88e9dc77a13ebad7e3f540aeb9247eccf4e16e21",
+    "../../../evaluations/claude-opus-5-6-medium/results/scores.json": "6b3d707d851cc207ac1fc82108d6063f1a2a2738d8e8d85e96760fef1fb6f2da",
+    "../../../evaluations/claude-opus-5-6-medium/results/conditions.json": "05ea022ee01f9b387e2ac018d5f420b3dcf7c4f832bc6f6907178c50297fd412",
+    "../../../evaluations/claude-opus-5-6-medium/results/reports/combined/report.md": "aef77af023b3a6a2bc94df710e8698b93ff15f4f060254c61a9a4dea80fff069",
+    "../../../evaluations/claude-fable-5-2-medium/results/scores.json": "9fff7b535d065568f2725ead0ef6a9bb614bf7b108be9ed9b22dd5b96954afbd",
+    "../../../evaluations/claude-fable-5-2-medium/results/conditions.json": "bddac20e02b1cbc500f2bbf4b4ff38180192e5da4c5847d3b231212b02eef5fc",
+    "../../../evaluations/claude-fable-5-2-medium/results/reports/combined/report.md": "b356a1e90fbe28557dcc125309c00061540c1f1008f6bb7c648d1b2a17502eec"
   }
 }

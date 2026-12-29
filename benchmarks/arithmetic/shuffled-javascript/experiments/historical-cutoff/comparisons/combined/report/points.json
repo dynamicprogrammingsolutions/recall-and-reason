@@ -171,10 +171,12 @@
     "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "lower/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+      "lower/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+      "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "lower/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+      "lower/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+      "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -270,10 +272,12 @@
     "sample_id": "s4-k1-n89--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js"
+      "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js",
+      "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js"
+      "loop-js-luna-medium/gpt-6-luna-medium-chatgpt/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js",
+      "2edd0653e4e647089286b745398fadf8/gpt-6-luna-medium/gpt-6-luna/medium/s4-k1-n89--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -635,10 +639,12 @@
     "sample_id": "new-s2-k1-n46-729955b292513--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "lower/gpt-5.6-luna-medium-chatgpt/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+      "lower/gpt-5.6-luna-medium-chatgpt/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+      "b9f88f10b1c84df690a280f1402d748d/gpt-5.6-luna-medium/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "lower/gpt-5.6-luna-medium-chatgpt/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js"
+      "lower/gpt-5.6-luna-medium-chatgpt/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js",
+      "b9f88f10b1c84df690a280f1402d748d/gpt-5.6-luna-medium/gpt-5.6-luna/medium/new-s2-k1-n46-729955b292513--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1647,12 +1653,14 @@
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s4-k1-n56--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n56--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1660,65 +1668,77 @@
     "sample_id": "s9-k1-n31--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s9-k1-n31--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s8-k1-n40--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s8-k1-n40--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s4-k1-n89--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k1-n89--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s4-k2-n31--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js"
+      "upper-3/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s4-k2-n31--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s7-k2-n25--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s7-k2-n25--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "s6-k2-n27--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js"
+      "upper-4/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/s6-k2-n27--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1735,12 +1755,14 @@
   {
     "evaluation": "gpt-6.1-terra-medium",
     "sample_id": "high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js"
+      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1748,10 +1770,12 @@
     "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js"
+      "upper-5/gpt-6.1-terra-medium-chatgpt/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1760,11 +1784,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1773,11 +1799,15 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n104-8ef2f26c65ad5--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1799,11 +1829,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k1-n71-8b5d485ce00a4--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1825,11 +1857,15 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1838,11 +1874,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1851,11 +1889,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -1864,11 +1904,15 @@
     "outcome": "Fail",
     "active_score_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "8821548e0d3f4d11be9b62d5871acb4e/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+      "54d57d9e17b24a49aacb1a535b5fe3bb/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "f4d124b6cbdc4746ae2e12e12559d4ed/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "afcf04e2b0dc41ed94297226a4660f37/gpt-6.1-terra-medium/gpt-6.1-terra/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -6290,10 +6334,12 @@
     "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+      "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+      "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -6301,10 +6347,12 @@
     "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+      "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+      "explicit-medium/gpt-5.2-medium-flex/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+      "416a7e49430943169b453f75af2bf12e/gpt-5.2-medium/gpt-5.2/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -9370,10 +9418,12 @@
     "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+      "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js"
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
+      "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -9381,10 +9431,12 @@
     "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+      "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js"
+      "explicit-medium/gpt-6-sol-medium-flex/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
+      "ce83af446c80485a94e7ed149e2285d4/gpt-6-sol-medium/gpt-6-sol/medium/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -9810,10 +9862,12 @@
     "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
+      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -9821,10 +9875,12 @@
     "sample_id": "high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
+      "d473d8ba875c49139a437618ccc5c38c/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
+      "a733d072cd78437f8b3dbe0b3d414ce6/gpt-6-sol-high/gpt-6-sol/high/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13694,12 +13750,14 @@
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "s4-k1-n89--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/s4-k1-n89--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13760,12 +13818,16 @@
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13773,10 +13835,14 @@
     "sample_id": "high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13795,10 +13861,14 @@
     "sample_id": "balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s9-k1-n68-d832368f64e9c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13815,49 +13885,65 @@
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "glm-5.2-max",
     "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "76290084959240d5931d8a0fc34078a2/glm-5.2-max/glm-5.2/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -13866,11 +13952,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1",
-      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2"
+      "b16dfd65c58c485885fdeeed84a99946/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/2",
+      "2a05ce0a442e42e89d4433fad4b64950/glm-5.2-max/glm-5.2/max/high-s7-k1-n130-4db208dd6e6b6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14136,14 +14224,16 @@
   {
     "evaluation": "glm-5.3-max",
     "sample_id": "s5-k1-n35--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s5-k1-n35--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14217,11 +14307,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/s7-k2-n25--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14256,11 +14348,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n28-43b09daa7fa4d--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14269,11 +14363,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n83-b1b57ee2eb7ee--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14282,11 +14378,13 @@
     "outcome": "Fail",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s10-k1-n79-db8e1ab40fbb2--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14331,14 +14429,18 @@
   {
     "evaluation": "glm-5.3-max",
     "sample_id": "high-s6-k2-n65-9655ffd62909c--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k2-n65-9655ffd62909c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -14347,37 +14449,47 @@
     "outcome": "Fail",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/balanced-s6-k2-n65-452da5d4ffe71--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "glm-5.3-max",
     "sample_id": "high-s8-k2-n55-7569198256367--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s8-k2-n55-7569198256367--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "glm-5.3-max",
     "sample_id": "high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
       "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
-      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2"
+      "2b1c301b37af48fa97b0a421bb08eae9/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/2",
+      "17eba64875ef4b2383b63ae53ccc3b06/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1",
+      "1108f96ae82249b5834b8de81008c864/glm-5.3-max/glm-5.3/max/high-s6-k1-n161-03cb4a802e75c--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -15820,56 +15932,69 @@
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s4-k1-n4--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1"
+      "e9ad08a0f9d2492a8c517e7ae779b208/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+      "e9ad08a0f9d2492a8c517e7ae779b208/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n4--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s3-k1-n5--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1"
+      "ec2c018201684ed3992e3b7a810488da/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+      "ec2c018201684ed3992e3b7a810488da/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k1-n5--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s4-k1-n7--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1"
+      "74ba819757cd4784bcaddc89f64ad721/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+      "74ba819757cd4784bcaddc89f64ad721/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n7--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s3-k2-n3--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1"
+      "157a5fb565704f06a2a1132dd4da1ac7/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "157a5fb565704f06a2a1132dd4da1ac7/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n3--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s6-k1-n6--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1"
+      "1508f9da20bf4d47a2ae66309300400a/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+      "1508f9da20bf4d47a2ae66309300400a/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s6-k1-n6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -15877,32 +16002,39 @@
     "sample_id": "s4-k1-n12--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1"
+      "b4d1a5c4305846a78ba07406ad8a333d/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1",
+      "b4d1a5c4305846a78ba07406ad8a333d/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k1-n12--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s4-k2-n4--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1"
+      "73a0fcaf6b464954ad53524e6aad20ca/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+      "73a0fcaf6b464954ad53524e6aad20ca/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s4-k2-n4--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-opus-5-6-medium",
     "sample_id": "s3-k2-n6--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
+      "f6a11e04ef7f44bca150b370ee7207cc/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
+      "f6a11e04ef7f44bca150b370ee7207cc/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1",
+      "5ac50267966e4dd8a50cfe9135a071dd/claude-opus-5-6-medium/claude-opus-5-6/medium/s3-k2-n6--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -15910,10 +16042,11 @@
     "sample_id": "s5-k2-n5--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1"
+      "92e870e45c114662b2bfdc934cdd3807/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1",
+      "92e870e45c114662b2bfdc934cdd3807/claude-opus-5-6-medium/claude-opus-5-6/medium/s5-k2-n5--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -15921,10 +16054,11 @@
     "sample_id": "balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js",
     "outcome": "Fail",
     "active_score_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1"
+      "6bbfd9e9c9164028ba525a17f2d65d02/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1"
+      "c837e8b26a27413992a1822eebbadb04/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1",
+      "6bbfd9e9c9164028ba525a17f2d65d02/claude-opus-5-6-medium/claude-opus-5-6/medium/balanced-s5-k2-n6-d5a387414170d--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -16262,10 +16396,11 @@
     "sample_id": "s4-k1-n4--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1"
+      "801f1e0355ea4eeaa4e69d06d446a5b9/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1"
+      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1",
+      "801f1e0355ea4eeaa4e69d06d446a5b9/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n4--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -16273,10 +16408,11 @@
     "sample_id": "s3-k1-n5--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1"
+      "d8daeccd2821490eb2638e64e37f04e3/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1"
+      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1",
+      "d8daeccd2821490eb2638e64e37f04e3/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k1-n5--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -16284,21 +16420,27 @@
     "sample_id": "s4-k1-n7--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1"
+      "b385ff5f07054e618586f6373d987b3e/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1"
+      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1",
+      "b385ff5f07054e618586f6373d987b3e/claude-fable-5-2-medium/claude-fable-5-2/medium/s4-k1-n7--shuffled-compact-js/1/1"
     ]
   },
   {
     "evaluation": "claude-fable-5-2-medium",
     "sample_id": "s3-k2-n3--shuffled-compact-js",
-    "outcome": "Fail",
+    "outcome": "Unresolved",
     "active_score_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
+      "d21199b2bf264be48418637f4fd67367/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "987fddf453914c0cb9d28b5c3e676066/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "21b127875dee46a09a7943eabd333f79/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
+      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "d21199b2bf264be48418637f4fd67367/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "987fddf453914c0cb9d28b5c3e676066/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1",
+      "21b127875dee46a09a7943eabd333f79/claude-fable-5-2-medium/claude-fable-5-2/medium/s3-k2-n3--shuffled-compact-js/1/1"
     ]
   },
   {
@@ -16306,10 +16448,11 @@
     "sample_id": "s6-k1-n6--shuffled-compact-js",
     "outcome": "Pass",
     "active_score_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1"
+      "eec26bd410bd4fcf95546190a146596f/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1"
     ],
     "attempt_ids": [
-      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1"
+      "8cf7b739c3eb402e9ce1d52636ef4ffe/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1",
+      "eec26bd410bd4fcf95546190a146596f/claude-fable-5-2-medium/claude-fable-5-2/medium/s6-k1-n6--shuffled-compact-js/1/1"
     ]
   },
   {

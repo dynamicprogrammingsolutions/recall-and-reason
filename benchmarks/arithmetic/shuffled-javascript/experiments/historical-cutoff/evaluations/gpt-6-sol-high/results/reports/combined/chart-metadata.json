@@ -22,12 +22,13 @@
     "population": {
       "evaluation": "gpt-6-sol-high",
       "condition_revisions": [
-        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66"
+        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66",
+        "b67823bf004fad1b122c997aeb552c8e41093f6599b068e967e5e983a27dd89d"
       ],
       "model": "gpt-6-sol",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "routes": "api / flex (42). Agent api-flex-reason. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -56,12 +57,13 @@
     "population": {
       "evaluation": "gpt-6-sol-high",
       "condition_revisions": [
-        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66"
+        "78713c92b4faabb78f01cef2e4c03ab69de15f2034c111325310d3763a598a66",
+        "b67823bf004fad1b122c997aeb552c8e41093f6599b068e967e5e983a27dd89d"
       ],
       "model": "gpt-6-sol",
       "requested_effort": "high",
       "observed_efforts": [],
-      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "routes": "api / flex (42). Agent api-flex-reason. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1

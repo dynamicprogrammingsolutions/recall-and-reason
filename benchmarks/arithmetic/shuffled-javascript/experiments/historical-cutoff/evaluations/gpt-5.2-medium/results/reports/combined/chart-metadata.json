@@ -22,12 +22,13 @@
     "population": {
       "evaluation": "gpt-5.2-medium",
       "condition_revisions": [
+        "68568b4e542ce3cbaeff54f4a5d84a77da205e4e2a617d1285fa309f62fe536a",
         "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
       ],
       "model": "gpt-5.2",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "routes": "api / flex (42). Agent api-flex-reason. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
@@ -56,12 +57,13 @@
     "population": {
       "evaluation": "gpt-5.2-medium",
       "condition_revisions": [
+        "68568b4e542ce3cbaeff54f4a5d84a77da205e4e2a617d1285fa309f62fe536a",
         "6cc3f081e731b4d6ab526dfa3bc38426f69f51b9cd45d9c2f68a0cb10a65c037"
       ],
       "model": "gpt-5.2",
       "requested_effort": "medium",
       "observed_efforts": [],
-      "routes": "api / flex (40). Agent api-flex-reason. Effective effort unavailable for 40/40 attempts.",
+      "routes": "api / flex (42). Agent api-flex-reason. Effective effort unavailable for 42/42 attempts.",
       "presentation": "shuffled-compact-js",
       "scheduled": 40,
       "repeats": 1
