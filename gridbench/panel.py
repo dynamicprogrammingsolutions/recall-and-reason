@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import os
+import sys
 from contextlib import nullcontext
 from importlib.util import find_spec
 from pathlib import Path
 from uuid import uuid4
 
 from recallbench.runner import json_write
-from recallbench.workflow import read_json
+from recallbench.workflow import Context, digest, read_json
 from recallbench.workflow_documents import identifier
 from recallbench.workflow_evaluation import OrderedPlan, StageResult
-from recallbench.workflow_execute import run_evaluation
+from recallbench.workflow_execute import export_journal, run_evaluation
 from recallbench.workflow_groups import coverage, group_coverage, validate_groups
 from recallbench.workflow_points import point_snapshot, save_points
 from recallbench.workflow_results import (
@@ -22,8 +23,10 @@ from recallbench.workflow_results import (
     measurement_slots,
     missing_slots,
     public_overrides,
+    read_scores,
     score_digest,
     scored_rows,
+    selected_crystal,
 )
 from recallbench.workflow_runtime import frozen_index
 
@@ -375,56 +378,151 @@ def _resolve_panel(
     }
 
 
-def _execution_ledger(
-    root: Path, entry: dict, samples: dict, files: dict, plan_path: Path, *, fresh: bool
-) -> dict:
-    """Bind a batch to this evaluation, retaining the original source revisions."""
-    state = root / "execution.json"
-    previous = read_json(state) if state.exists() else {}
-    pending = bool(previous) and (root / previous["id"] / "pending.json").exists()
-    plan_sha = files[str(plan_path)]
-    source_sha = files[entry.get("run_owner", entry["config"])]
-    binding = {
+def _binding(entry, samples, files):
+    return {
         "crystal": files[entry["runtime"]["crystal"]],
         "condition": entry["condition_revision"],
         "samples": samples,
         "execution": entry["execution"],
         "points": entry["point_results"],
     }
-    # A custom run can change how a request is made independently of the
-    # classifications it returns. Keep its options and implementation bound.
-    inputs = score_digest(
+
+
+def _inputs(binding, entry):
+    return score_digest(
         {
             **binding,
-            "sample_order": list(samples),
+            "sample_order": list(binding["samples"]),
             "run": entry.get("run_stage"),
             "implementation": entry.get("run_sha256"),
         }
     )
-    current = {
-        "inputs": inputs,
-        "plan_sha256": plan_sha,
-        "source_sha256": source_sha,
+
+
+def _journal_ledger(ledger, manifest, entry, samples, files, plan_path):
+    if "condition" in ledger:
+        return ledger
+    # Old ledgers stored only the fingerprint. Reconstruct the original agent
+    # from the saved request and accept it only if the entire binding matches.
+    if manifest["crystal_sha256"] != files[entry["runtime"]["crystal"]]:
+        return None
+    old = {
+        **entry["condition"],
+        "agent": manifest["agent"],
+        "crystal": selected_crystal(
+            read_json(Path(entry["runtime"]["crystal"])), manifest["agent"]
+        ),
+        "conditions": {"model": manifest["model"], "effort": manifest["effort"]},
+        "overrides": manifest.get("overrides", entry["condition"]["overrides"]),
+        "required_auth_mode": manifest["auth_mode"],
+        "required_service_tier": manifest["service_tier"],
     }
-    if previous and "plan_sha256" not in previous:
-        # Older ledgers included the entire plan in their only fingerprint.
-        # Upgrade only after verifying that original binding in full.
-        if previous["inputs"] == score_digest({"plan": plan_sha, **binding}):
-            previous = {"id": previous["id"], **current}
-            json_write(state, previous)
+    revision = score_digest(old)
+    binding = {**_binding(entry, samples, files), "condition": revision}
+    expected = (
+        _inputs(binding, entry)
+        if "plan_sha256" in ledger
+        else score_digest({"plan": files[str(plan_path)], **binding})
+    )
+    if ledger["inputs"] == expected:
+        return {
+            **ledger,
+            "condition_revision": revision,
+            "condition": provenance(old, Path(entry["grader_path"])),
+        }
+    return None
+
+
+def _recover_recorded(root, ledger, entry, files, plan_path, grader):
+    """Return the recovered measurement revision, or None if no rows were exported."""
+    directory = root / ledger["id"]
+    try:
+        batch = read_json(directory / "pending.json")
+        raw_dir = directory / score_digest(batch)
+        journal = raw_dir / "requests.jsonl"
+        if not journal.exists() or not journal.stat().st_size:
+            return None
+        context = Context(Path(entry["config"]), raw_dir)
+        manifest = context.input("invocation")
+        samples = frozen_index(context.input("samples.lock"))
+        if (
+            digest((raw_dir / "samples.lock.json").read_bytes())
+            != manifest["sample_sha256"]
+        ):
+            raise ValueError("sample snapshot differs from its manifest")
+        saved = _journal_ledger(ledger, manifest, entry, samples, files, plan_path)
+        if (
+            saved is None
+            or saved["condition"]["scorer_sha256"]
+            != entry["condition"]["scorer_sha256"]
+        ):
+            raise ValueError("original condition or grader could not be verified")
+    except (FileNotFoundError, KeyError, ValueError, TypeError) as error:
+        print(f"Preserving unexported journal in {directory}: {error}", file=sys.stderr)
+        return None
+    results = Path(entry["results_dir"])
+    export_journal(
+        context,
+        grader,
+        samples,
+        batch,
+        results,
+        read_scores(results),
+        entry["id"],
+        saved,
+        complete=False,
+    )
+    return saved["condition"]["measurement_revision"]
+
+
+def _execution_ledger(root, entry, samples, files, plan_path, grader, *, fresh):
+    state = root / "execution.json"
+    previous = read_json(state) if state.exists() else {}
+    binding = _binding(entry, samples, files)
+    current = {
+        "inputs": _inputs(binding, entry),
+        "plan_sha256": files[str(plan_path)],
+        "source_sha256": files[entry.get("run_owner", entry["config"])],
+    }
+    if (
+        previous
+        and "plan_sha256" not in previous
+        and previous["inputs"]
+        == score_digest({"plan": current["plan_sha256"], **binding})
+    ):
+        previous = {"id": previous["id"], **current}
+    recovered = []
+    revision = None
+    pending = bool(previous) and (root / previous["id"] / "pending.json").is_file()
     if pending:
-        if previous["inputs"] != inputs or "source_sha256" not in previous:
-            raise ValueError(
-                f"Pending trial has different inputs for {entry['id']}. "
-                "Resume it with its original evaluation settings and frozen inputs."
+        reuse = previous["inputs"] == current["inputs"]
+        if not reuse:
+            revision = _recover_recorded(
+                root, previous, entry, files, plan_path, grader
             )
+            if revision == entry["measurement_revision"]:
+                recovered = [*previous.get("recovered", []), previous["id"]]
+    else:
+        reuse = not fresh and all(previous.get(k) == v for k, v in current.items())
+    if reuse:
+        if "condition" not in previous:
+            previous.update(
+                condition_revision=entry["condition_revision"],
+                condition=provenance(entry["condition"], Path(entry["grader_path"])),
+            )
+            json_write(state, previous)
         return previous
-    # A subsequent batch gets its own current provenance after a source edit.
-    if not fresh and all(previous.get(k) == v for k, v in current.items()):
-        return previous
-    ledger = {"id": uuid4().hex, **current}
+    ledger = {
+        "id": uuid4().hex,
+        **current,
+        "condition_revision": entry["condition_revision"],
+        "condition": provenance(entry["condition"], Path(entry["grader_path"])),
+        "recovered": recovered,
+    }
     root.mkdir(parents=True, exist_ok=True)
     json_write(state, ledger)
+    if revision is not None:
+        (root / previous["id"] / "pending.json").unlink()
     return ledger
 
 
@@ -494,10 +592,8 @@ def evaluate(ctx):
             samples,
             resolved["files"],
             ctx.plan.path,
+            grader,
             fresh=bool(force or replace),
-        )
-        entry["provenance"] = lambda: provenance(
-            entry["condition"], Path(entry["grader_path"])
         )
         result, contributes = run_evaluation(
             entry,
@@ -512,7 +608,8 @@ def evaluate(ctx):
             incremental=ctx.remaining or retry,
             retry_only=retry,
         )
-        if contributes:
+        runs = [*ledger.get("recovered", []), *([ledger["id"]] if contributes else [])]
+        if runs:
             path = ctx.run_dir / "execution.json"
             run = read_json(path) if path.exists() else {}
             sha = resolved["files"][str(ctx.plan.path)]
@@ -528,7 +625,7 @@ def evaluate(ctx):
                     "results_override": str(ctx.results_override),
                     "runs": {},
                 }
-            run["runs"][key] = [ledger["id"]]
+            run["runs"][key] = runs
             json_write(path, run)
         return StageResult(result, failed=result["state"] == "unscored-attempts")
 

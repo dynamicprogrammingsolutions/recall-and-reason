@@ -53,7 +53,6 @@ def run_evaluation(
     all_slots = measurement_slots(
         samples, entry["execution"]["repeats"], entry["point_results"]
     )
-    revision = entry["condition_revision"]
     existing = read_scores(results)
     compatible = matching_rows(
         scored_rows(results, key, entry["measurement_revision"], rows=existing),
@@ -125,7 +124,6 @@ def run_evaluation(
         entry_dir.mkdir(parents=True, exist_ok=True)
         json_write(pending, batch)
     slots = [tuple(slot) for slot in batch["slots"]]
-    replacement = batch["replacement"]
     raw_dir = entry_dir / score_digest(batch)
     raw_dir.mkdir(parents=True, exist_ok=True)
     # The runtime and optional classifier must receive exactly the same population.
@@ -149,31 +147,16 @@ def run_evaluation(
         selected_jobs=[job_key(*slot) for slot in slots],
         attempt_offsets=batch["prior_attempts"],
     )
-    score(context, grader=grader)
-    rows = context.input("scores")
-    latest = {(r["sample_id"], r["repeat"]): r for r in rows}
-    if set(latest) != set(slots):
-        raise ValueError(f"Incomplete execution journal for {key}")
-    invocation = context.input("invocation")
-    for row in rows:
-        row.update(
-            runtime_version=invocation["runtime_version"],
-            id=f"{ledger['id']}/{key}/{row['id']}",
-            invocation=ledger["id"],
-            evaluation=key,
-            condition_revision=revision,
-            measurement_revision=entry["measurement_revision"],
-            presentation=samples[row["sample_id"]]["presentation"],
-            answer_sha256=score_digest(samples[row["sample_id"]]["answer"]),
-        )
-        if replacement and row["correct"] is not None:
-            row["supersedes"] = replacement
-    append_measurements(
+    latest = export_journal(
+        context,
+        grader,
+        samples,
+        batch,
         results,
         existing,
-        rows,
-        revision,
-        entry["provenance"],
+        key,
+        ledger,
+        complete=True,
     )
     pending.unlink()
     state = (
@@ -182,6 +165,49 @@ def run_evaluation(
         else "unscored-attempts"
     )
     return {"state": state, **counts}, True
+
+
+def export_journal(
+    context,
+    grader,
+    samples,
+    batch,
+    results,
+    existing,
+    key,
+    ledger,
+    *,
+    complete,
+):
+    """Export only recorded attempts under the condition that made them."""
+    score(context, grader=grader)
+    rows = context.input("scores")
+    latest = {(r["sample_id"], r["repeat"]): r for r in rows}
+    slots = {tuple(slot) for slot in batch["slots"]}
+    if not set(latest) <= slots or (complete and set(latest) != slots):
+        raise ValueError(f"Unexpected or incomplete execution journal for {key}")
+    invocation = context.input("invocation")
+    for row in rows:
+        row.update(
+            runtime_version=invocation["runtime_version"],
+            id=f"{ledger['id']}/{key}/{row['id']}",
+            invocation=ledger["id"],
+            evaluation=key,
+            condition_revision=ledger["condition_revision"],
+            measurement_revision=ledger["condition"]["measurement_revision"],
+            presentation=samples[row["sample_id"]]["presentation"],
+            answer_sha256=score_digest(samples[row["sample_id"]]["answer"]),
+        )
+        if batch["replacement"] and row["correct"] is not None:
+            row["supersedes"] = batch["replacement"]
+    append_measurements(
+        results,
+        existing,
+        rows,
+        ledger["condition_revision"],
+        lambda: ledger["condition"],
+    )
+    return latest
 
 
 def execute_plan(

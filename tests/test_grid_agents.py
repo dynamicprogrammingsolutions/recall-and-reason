@@ -13,9 +13,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from test_historical_cutoff import copy_cutoff_snapshot
-from test_workflow_measurements import reply
+from test_workflow_measurements import reply, valid_wrong_answer
 
-from recallbench.runner import json_write, run_jobs
+from recallbench.runner import Reply, json_write, run_jobs
 from recallbench.workflow import read_json
 from recallbench.workflow_comparison import build_comparison
 from recallbench.workflow_execute import execute_plan
@@ -54,7 +54,7 @@ class GridAgentTests(unittest.TestCase):
 
         def answer(prompt, *, agent_id, overrides, **kwargs):
             self.requests.append((agent_id, overrides, prompt))
-            response = reply("0", tier="default")
+            response = reply(valid_wrong_answer(prompt), tier="default")
             if agent_id == "codex-reason":
                 response.final_messages[0]["metadata"]["usage_effective_auth_mode"] = (
                     "chatgpt"
@@ -244,7 +244,7 @@ class GridAgentTests(unittest.TestCase):
         outcome = self.run_grid({}, results_dir=target, remaining=True)
         self.assertEqual(outcome["state"], "unscored-attempts")
         self.connect.return_value = nullcontext(
-            SimpleNamespace(run=lambda *args, **kw: reply("0"))
+            SimpleNamespace(run=lambda prompt, **kw: reply(valid_wrong_answer(prompt)))
         )
         result = self.run_grid(
             {**self.params, "retry_unscored": True}, results_dir=target
@@ -496,14 +496,67 @@ class GridAgentTests(unittest.TestCase):
         skip = plan["evaluations"][key]["run"]["options"]["skip"]
         decision = skip.pop("assume_pass")
         json_write(self.plan, plan)
-        with self.assertRaisesRegex(ValueError, "Pending trial"):
-            run()
+        run()
+        rows = read_json(target / "scores.json")
+        self.assertEqual(len(rows), len(self.requests))
+        self.assertGreater(len(rows), count)
+        earlier = [r for r in rows if r["invocation"] == manifest.parent.parent.name]
+        self.assertEqual(len(earlier), count)
+        self.assertEqual(read_json(manifest), original)
         skip["assume_pass"] = decision
         json_write(self.plan, plan)
-        run()
-        self.assertEqual(len(self.requests), count)
-        self.assertEqual(len(read_json(target / "scores.json")), count)
-        self.assertEqual(read_json(manifest), original)
+        self.assertEqual(
+            run()["evaluations"][key]["stages"][0]["result"]["submitted"], 0
+        )
+
+    def test_partial_legacy_login_batch_switches_to_api_and_retries_only_gaps(self):
+        target = self.base / "switch"
+        login = self.params
+        api = {**login, "agent": "api-flex-reason"}
+
+        def interrupt(jobs, backend, journal, **kw):
+            run_jobs(jobs[:1], backend, journal, **kw)
+            run_jobs(
+                jobs[1:2], lambda job: Reply("failed", "", "unavailable"), journal, **kw
+            )
+            raise InterruptedError
+
+        with (
+            patch("recallbench.workflow_runtime.run_jobs", side_effect=interrupt),
+            self.assertRaises(InterruptedError),
+        ):
+            self.run_grid(login, remaining=True, results_dir=target)
+        pending = next((self.pilot / "runs").rglob("pending.json"))
+        path = pending.parent.parent / "execution.json"
+        ledger = read_json(path)
+        json_write(
+            path,
+            {
+                key: ledger[key]
+                for key in ("id", "inputs", "plan_sha256", "source_sha256")
+            },
+        )
+        previous_prompt = self.requests[0][2]
+        result = self.run_grid(api, remaining=True, results_dir=target)
+        self.assertEqual(result["submitted"], 3)
+        self.assertNotIn(previous_prompt, [x[2] for x in self.requests[1:]])
+        rows = read_json(target / "scores.json")
+        old = [r for r in rows if r["invocation"] == ledger["id"]]
+        self.assertEqual(len(old), 2)
+        self.assertEqual(sum(r["correct"] is None for r in old), 1)
+        self.assertEqual(sum(r["correct"] is not None for r in rows), 4)
+        catalog = read_json(target / "conditions.json")
+        self.assertEqual(
+            {catalog[r["condition_revision"]]["agent"] for r in old}, {login["agent"]}
+        )
+        self.assertEqual(
+            {catalog[r["condition_revision"]]["agent"] for r in rows if r not in old},
+            {api["agent"]},
+        )
+        self.assertFalse(pending.exists())
+        self.assertEqual(
+            self.run_grid(api, remaining=True, results_dir=target)["submitted"], 0
+        )
 
     def test_interrupt_binds_original_route_and_substantive_changes_invalidate(self):
         with (
@@ -512,8 +565,7 @@ class GridAgentTests(unittest.TestCase):
         ):
             self.run_grid({**self.params, "new_run": True})
         self.assertEqual(len(self.requests), 4)
-        with self.assertRaisesRegex(ValueError, "Pending trial"):
-            self.run_grid({}, remaining=True)
+        self.assertEqual(self.run_grid({}, remaining=True)["submitted"], 0)
         self.run_grid(self.params, remaining=True)
         self.assertEqual(len(self.requests), 4)
         data = read_json(self.config)

@@ -16,6 +16,19 @@ TABLE = "table-medium"
 JS = "javascript-medium"
 
 
+def valid_wrong_answer(prompt):
+    """A wrong arithmetic answer with the requested number of values."""
+    line = next(
+        (line for line in prompt.splitlines() if line.startswith("console.log(")), None
+    )
+    if line is None:
+        line = next(line for line in prompt.splitlines() if line.startswith("Row |"))
+        count = line.count("|")
+    else:
+        count = line.count('","') + 1
+    return ",".join(["-1"] * count)
+
+
 def reply(text, tier="flex"):
     return SimpleNamespace(
         status="succeeded",
